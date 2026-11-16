@@ -1,12 +1,11 @@
-"""pytest 없이 tests/test_*.py 의 test_* 함수를 차례로 실행.
+"""pytest 없이 test_* 함수를 차례로 실행 (대상: FILES 의 두 파일. 다른 tests/test_*.py 는 각자 main() 으로 실행하는 예전 방식).
 
-    python tests/run_tests.py                 # 모든 테스트 파일
+    python tests/run_tests.py                 # test_teleop_sim + test_hw_measure
     python tests/run_tests.py funnel,cbf      # 이름에 이 글자가 들어간 테스트만
     python tests/test_teleop_sim.py           # 그 파일만
 
 piper_teleop 원본 위치는 환경변수 CASIL_PIPER_TELEOP (기본: <작업폴더>/external/piper_teleop_src/piper_teleop-main).
 """
-import glob
 import importlib.util
 import os
 import sys
@@ -15,6 +14,7 @@ import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+FILES = ["test_teleop_sim.py", "test_hw_measure.py"]
 
 
 def run_namespace(ns, keys=None, label=""):
@@ -39,7 +39,7 @@ def run_namespace(ns, keys=None, label=""):
 def main(argv):
     keys = argv[0].split(",") if argv else None
     fails = 0
-    for path in sorted(glob.glob(os.path.join(HERE, "test_*.py"))):
+    for path in [os.path.join(HERE, f) for f in FILES]:
         name = os.path.splitext(os.path.basename(path))[0]
         spec = importlib.util.spec_from_file_location(name, path)
         mod = importlib.util.module_from_spec(spec)
