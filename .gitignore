@@ -25,7 +25,10 @@ tests/_tmp/
 # GitHub 업로드 (2026-11-16): 큰 파일·공개 데이터·외부 코드는 이 PC 에만 (다른 PC 에서는 다시 받거나 다시 만듦)
 # (앞에 / 를 붙여 최상위 폴더만 뺌. 붙이지 않으면 코드 패키지 casil/datasets 까지 빠짐)
 /datasets/
-/models/
+/models/*
+# 예외: MediaPipe 손 모델 받는 법 (README 만 올림. 모델 파일은 각 PC 에서 공식 주소로 받음)
+!/models/mediapipe/
+/models/mediapipe/*.task
 /third_party/*
 # 예외: 시뮬에 꼭 필요한 로봇 모델 (MuJoCo Menagerie, Piper MIT / G1 BSD-3, LICENSE 포함)
 !/third_party/agilex_piper/
