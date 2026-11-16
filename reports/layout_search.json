@@ -1,0 +1,252 @@
+[
+ {
+  "arm_y": 0.35,
+  "arm_z": 0.3,
+  "arm_yaw_in_deg": 0,
+  "n_full_L": 2,
+  "n_shared": 2,
+  "shared": [
+   [
+    0.15,
+    0.0
+   ],
+   [
+    0.2,
+    0.0
+   ]
+  ],
+  "full_L": [
+   [
+    0.15,
+    0.0
+   ],
+   [
+    0.2,
+    0.0
+   ]
+  ],
+  "floor_pick_ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "arm_y": 0.35,
+  "arm_z": 0.4,
+  "arm_yaw_in_deg": 0,
+  "n_full_L": 2,
+  "n_shared": 1,
+  "shared": [
+   [
+    0.2,
+    0.0
+   ]
+  ],
+  "full_L": [
+   [
+    0.2,
+    -0.1
+   ],
+   [
+    0.2,
+    0.0
+   ]
+  ],
+  "floor_pick_ok": [
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "arm_y": 0.25,
+  "arm_z": 0.3,
+  "arm_yaw_in_deg": 0,
+  "n_full_L": 3,
+  "n_shared": 0,
+  "shared": [],
+  "full_L": [
+   [
+    0.15,
+    -0.1
+   ],
+   [
+    0.2,
+    -0.1
+   ],
+   [
+    0.35,
+    0.3
+   ]
+  ],
+  "floor_pick_ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "arm_y": 0.25,
+  "arm_z": 0.3,
+  "arm_yaw_in_deg": 30,
+  "n_full_L": 2,
+  "n_shared": 0,
+  "shared": [],
+  "full_L": [
+   [
+    0.25,
+    0.1
+   ],
+   [
+    0.3,
+    0.1
+   ]
+  ],
+  "floor_pick_ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "arm_y": 0.25,
+  "arm_z": 0.4,
+  "arm_yaw_in_deg": 0,
+  "n_full_L": 2,
+  "n_shared": 0,
+  "shared": [],
+  "full_L": [
+   [
+    0.2,
+    -0.2
+   ],
+   [
+    0.2,
+    -0.1
+   ]
+  ],
+  "floor_pick_ok": [
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "arm_y": 0.35,
+  "arm_z": 0.3,
+  "arm_yaw_in_deg": 30,
+  "n_full_L": 2,
+  "n_shared": 0,
+  "shared": [],
+  "full_L": [
+   [
+    0.25,
+    0.2
+   ],
+   [
+    0.3,
+    0.2
+   ]
+  ],
+  "floor_pick_ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "arm_y": 0.25,
+  "arm_z": 0.4,
+  "arm_yaw_in_deg": 30,
+  "n_full_L": 1,
+  "n_shared": 0,
+  "shared": [],
+  "full_L": [
+   [
+    0.25,
+    0.1
+   ]
+  ],
+  "floor_pick_ok": [
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "arm_y": 0.35,
+  "arm_z": 0.4,
+  "arm_yaw_in_deg": 30,
+  "n_full_L": 1,
+  "n_shared": 0,
+  "shared": [],
+  "full_L": [
+   [
+    0.25,
+    0.2
+   ]
+  ],
+  "floor_pick_ok": [
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "arm_y": 0.25,
+  "arm_z": 0.15,
+  "arm_yaw_in_deg": 0,
+  "n_full_L": 0,
+  "n_shared": 0,
+  "shared": [],
+  "full_L": [],
+  "floor_pick_ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "arm_y": 0.25,
+  "arm_z": 0.15,
+  "arm_yaw_in_deg": 30,
+  "n_full_L": 0,
+  "n_shared": 0,
+  "shared": [],
+  "full_L": [],
+  "floor_pick_ok": [
+   true,
+   false,
+   true
+  ]
+ },
+ {
+  "arm_y": 0.35,
+  "arm_z": 0.15,
+  "arm_yaw_in_deg": 0,
+  "n_full_L": 0,
+  "n_shared": 0,
+  "shared": [],
+  "full_L": [],
+  "floor_pick_ok": [
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "arm_y": 0.35,
+  "arm_z": 0.15,
+  "arm_yaw_in_deg": 30,
+  "n_full_L": 0,
+  "n_shared": 0,
+  "shared": [],
+  "full_L": [],
+  "floor_pick_ok": [
+   true,
+   false,
+   true
+  ]
+ }
+]

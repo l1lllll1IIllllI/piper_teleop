@@ -1,0 +1,261 @@
+{
+ "summary": {
+  "L0.24_el0": {
+   "n": 225,
+   "feasible": 90,
+   "arc_max": 285.0,
+   "arc_median": 240.0,
+   "best_point": {
+    "hole": [
+     0.45,
+     0.0,
+     0.3
+    ],
+    "d": [
+     1.0,
+     0.0,
+     -0.0
+    ],
+    "arc": 285.0,
+    "regrasps_per_turn": 1
+   },
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 0
+  },
+  "L0.24_el15": {
+   "n": 225,
+   "feasible": 162,
+   "arc_max": 290.0,
+   "arc_median": 240.0,
+   "best_point": {
+    "hole": [
+     0.4,
+     0.0,
+     0.1
+    ],
+    "d": [
+     0.966,
+     0.0,
+     -0.259
+    ],
+    "arc": 290.0,
+    "regrasps_per_turn": 1
+   },
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 0
+  },
+  "L0.24_el30": {
+   "n": 225,
+   "feasible": 153,
+   "arc_max": 350.0,
+   "arc_median": 240.0,
+   "best_point": {
+    "hole": [
+     0.75,
+     0.0,
+     0.05
+    ],
+    "d": [
+     0.866,
+     0.0,
+     -0.5
+    ],
+    "arc": 350.0,
+    "regrasps_per_turn": 1
+   },
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 0
+  },
+  "L0.24_el45": {
+   "n": 225,
+   "feasible": 93,
+   "arc_max": 265.0,
+   "arc_median": 240.0,
+   "best_point": {
+    "hole": [
+     0.3,
+     0.0,
+     0.05
+    ],
+    "d": [
+     0.707,
+     0.0,
+     -0.707
+    ],
+    "arc": 265.0,
+    "regrasps_per_turn": 1
+   },
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 0
+  },
+  "L0.24_el60": {
+   "n": 225,
+   "feasible": 18,
+   "arc_max": 240.0,
+   "arc_median": 240.0,
+   "best_point": {
+    "hole": [
+     0.35,
+     0.0,
+     0.05
+    ],
+    "d": [
+     0.5,
+     0.0,
+     -0.866
+    ],
+    "arc": 240.0,
+    "regrasps_per_turn": 1
+   },
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 0
+  },
+  "L0.24_el75": {
+   "n": 225,
+   "feasible": 0,
+   "arc_max": 0,
+   "arc_median": 0,
+   "best_point": null,
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 0
+  },
+  "L0.24_el90": {
+   "n": 108,
+   "feasible": 0,
+   "arc_max": 0,
+   "arc_median": 0,
+   "best_point": null,
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 0
+  },
+  "L0.28_el0": {
+   "n": 225,
+   "feasible": 87,
+   "arc_max": 265.0,
+   "arc_median": 240.0,
+   "best_point": {
+    "hole": [
+     0.45,
+     0.0,
+     0.3
+    ],
+    "d": [
+     1.0,
+     0.0,
+     -0.0
+    ],
+    "arc": 265.0,
+    "regrasps_per_turn": 1
+   },
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 87
+  },
+  "L0.28_el15": {
+   "n": 225,
+   "feasible": 159,
+   "arc_max": 360.0,
+   "arc_median": 240.0,
+   "best_point": {
+    "hole": [
+     0.45,
+     0.0,
+     0.1
+    ],
+    "d": [
+     0.966,
+     0.0,
+     -0.259
+    ],
+    "arc": 360.0,
+    "regrasps_per_turn": 0
+   },
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 159
+  },
+  "L0.28_el30": {
+   "n": 225,
+   "feasible": 147,
+   "arc_max": 270.0,
+   "arc_median": 240.0,
+   "best_point": {
+    "hole": [
+     0.75,
+     0.0,
+     0.05
+    ],
+    "d": [
+     0.866,
+     0.0,
+     -0.5
+    ],
+    "arc": 270.0,
+    "regrasps_per_turn": 1
+   },
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 147
+  },
+  "L0.28_el45": {
+   "n": 225,
+   "feasible": 69,
+   "arc_max": 245.0,
+   "arc_median": 240.0,
+   "best_point": {
+    "hole": [
+     0.35,
+     0.0,
+     0.05
+    ],
+    "d": [
+     0.707,
+     0.0,
+     -0.707
+    ],
+    "arc": 245.0,
+    "regrasps_per_turn": 1
+   },
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 69
+  },
+  "L0.28_el60": {
+   "n": 225,
+   "feasible": 3,
+   "arc_max": 240.0,
+   "arc_median": 240.0,
+   "best_point": {
+    "hole": [
+     0.5,
+     0.0,
+     0.05
+    ],
+    "d": [
+     0.5,
+     0.0,
+     -0.866
+    ],
+    "arc": 240.0,
+    "regrasps_per_turn": 1
+   },
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 3
+  },
+  "L0.28_el75": {
+   "n": 225,
+   "feasible": 0,
+   "arc_max": 0,
+   "arc_median": 0,
+   "best_point": null,
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 0
+  },
+  "L0.28_el90": {
+   "n": 108,
+   "feasible": 0,
+   "arc_max": 0,
+   "arc_median": 0,
+   "best_point": null,
+   "cam_hole_center_visible": 0,
+   "cam_near_rim_visible": 0
+  }
+ },
+ "secs": 1337
+}

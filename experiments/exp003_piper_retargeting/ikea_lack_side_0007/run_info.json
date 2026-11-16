@@ -1,0 +1,22 @@
+{
+ "experiment_id": "exp003_piper_retargeting",
+ "clip": "experiments\\exp002_ikea_video\\lack_side_0007_dev3\\clip",
+ "clip_license": "IKEA ASM: CC BY-NC 4.0",
+ "action": null,
+ "time": "2026-10-28T22:23:40",
+ "git_commit": null,
+ "ik_wall_s": 74.6,
+ "total_wall_s": 171.1,
+ "env": {
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "torch": "2.11.0+cu128",
+  "mujoco": "3.17.0"
+ },
+ "command": "scripts\\retarget_to_piper.py --clip experiments\\exp002_ikea_video\\lack_side_0007_dev3\\clip --out experiments\\exp003_piper_retargeting\\ikea_lack_side_0007",
+ "notes": [
+  "카메라→로봇 변환은 '중력 + 사람이 카메라를 마주 봄' 가정 + 작업공간 중심 정렬 (실제 외부 보정 아님)",
+  "물체 정보 없음 → 파지·접촉·조립 지표는 계산하지 않음",
+  "IK 실패 프레임은 직전 성공 자세를 유지(강제 없음)"
+ ]
+}

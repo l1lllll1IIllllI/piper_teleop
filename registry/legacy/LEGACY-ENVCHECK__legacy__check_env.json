@@ -1,0 +1,24 @@
+{
+  "schema_version": "casil-expman/1.0",
+  "kind": "env_check",
+  "legacy": true,
+  "experiment_id": "LEGACY-ENVCHECK",
+  "run_id": "LEGACY-ENVCHECK__legacy__check_env",
+  "status": "unknown",
+  "status_note": "표준 종료 기록 없음 — 파일 존재만으로 completed 판정하지 않음",
+  "start_time": null,
+  "end_time": null,
+  "train_seed": null,
+  "axes": {},
+  "segments": [],
+  "registered": "2026-10-27T18:15:39+09:00",
+  "paths": {
+    "root": "runs/check_env"
+  },
+  "files": [
+    "runs/check_env/check_env.json",
+    "runs/check_env/press_test.png",
+    "runs/check_env/render_front.png"
+  ],
+  "note": "scripts/check_env.py 출력 (manifest 도입 이전)"
+}

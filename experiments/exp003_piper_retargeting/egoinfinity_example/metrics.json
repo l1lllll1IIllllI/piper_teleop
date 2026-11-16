@@ -1,0 +1,45 @@
+{
+ "left": {
+  "input_valid_frames": 63,
+  "ik_success": 63,
+  "ik_success_rate": 1.0,
+  "pose_success_rate_ori_le_20deg": 0.0,
+  "ori_err_median_deg": 29.2733936874404,
+  "pos_err_mean_m": 3.602327814872364e-06,
+  "pos_err_max_m": 1.5176982043832762e-05,
+  "ori_err_mean_rad": 0.49815149344825405,
+  "joint_acc_rms_rad_s2": 4.78496897429683,
+  "sim_tracking_err_mean_m": 0.006767746303070013,
+  "sim_tracking_err_max_m": 0.026819074055053054
+ },
+ "right": {
+  "input_valid_frames": 63,
+  "ik_success": 63,
+  "ik_success_rate": 1.0,
+  "pose_success_rate_ori_le_20deg": 0.6507936507936508,
+  "ori_err_median_deg": 7.929375146874263,
+  "pos_err_mean_m": 1.0658670895875764e-07,
+  "pos_err_max_m": 1.7088828086810775e-06,
+  "ori_err_mean_rad": 0.18773652587611536,
+  "joint_acc_rms_rad_s2": 9.781040583476182,
+  "sim_tracking_err_mean_m": 0.010445001828787537,
+  "sim_tracking_err_max_m": 0.03333599473548755
+ },
+ "kinematic_checks": {
+  "joint_limit_frames": {
+   "left": 42,
+   "right": 27
+  },
+  "joint_vel_violation_frames": {
+   "left": 1,
+   "right": 3
+  },
+  "collision_frames": {
+   "arm_arm": 0,
+   "self": 0,
+   "env": 0,
+   "finger_pads_only": 34
+  },
+  "n_frames": 63
+ }
+}

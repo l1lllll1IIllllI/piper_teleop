@@ -1,0 +1,748 @@
+{
+  "DEV-SMOKE_s0_20261027-181030_db4e": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_rollout_safe_success', 'val_rollout_success'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "segments: #1 interrupted, #2 failed, #3 completed (resume from step 500)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "DEV-SMOKE_s0_20261027-184324_8da9": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "DEV-SMOKE_s0_20261027-184443_56a0": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "DEV-SMOKE_s0_20261027-184456_5dda": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-000_s0_20261027-181835_3957": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-001_s0_20261027-181206_0eb4": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_action_saturation', 'val_loss'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-001_s1_20261027-181338_2dff": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_action_saturation', 'val_loss'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-001_s2_20261027-181504_27c8": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_action_saturation', 'val_loss'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-002_s0_20261027-181206_45dc": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_action_saturation', 'val_loss'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-002_s1_20261027-181344_cef0": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_action_saturation', 'val_loss'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-002_s2_20261027-181521_41e4": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_action_saturation', 'val_loss'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-003_s0_20261027-181206_d336": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_action_saturation', 'val_loss'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-003_s1_20261027-181344_749a": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_action_saturation', 'val_loss'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-003_s2_20261027-181522_dc55": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_action_saturation', 'val_loss'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-004_s0_20261027-181206_1670": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_action_saturation', 'val_loss'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-004_s1_20261027-181345_9232": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_action_saturation', 'val_loss'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-004_s2_20261027-181523_4b63": [
+    [
+      "warn",
+      "train_metrics.csv 헤더에 없어 기록되지 않은 지표: ['val_action_saturation', 'val_loss'] (val rollout 은 evals/ 원본에서 재구성)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-005_s0_20261027-184551_abb3": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-005_s1_20261027-184551_11c4": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-005_s2_20261027-184551_748d": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-006_s0_20261027-184551_cb75": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-006_s1_20261027-184551_c3c8": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-006_s2_20261027-184551_0311": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-010_s0_20261027-184607_95c9": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-010_s1_20261027-184607_0fe1": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-010_s2_20261027-184607_caaf": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-011_s0_20261027-184607_37a8": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-011_s1_20261027-184607_6691": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-011_s2_20261027-184607_cf2b": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-012_s0_20261027-184647_218c": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-012_s1_20261027-184648_2e6c": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-012_s2_20261027-184649_7263": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-013_s0_20261027-184649_542c": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-013_s1_20261027-184650_bc96": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-013_s2_20261027-184651_3395": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-014_s0_20261027-184730_5599": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-014_s1_20261027-184731_57d1": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-014_s2_20261027-184732_d4cb": [
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-015_s0_20261027-184732_ef7b": [
+    [
+      "warn",
+      "비교 주의: EXP-002 test 에피소드의 위반 장면 진단 후 추가한 비교군 — 아이디어 선택에 test split 이 쓰였으므로 결과가 낙관적일 수 있음 (설정값은 test 로 조정하지 않음)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-015_s1_20261027-184733_1385": [
+    [
+      "warn",
+      "비교 주의: EXP-002 test 에피소드의 위반 장면 진단 후 추가한 비교군 — 아이디어 선택에 test split 이 쓰였으므로 결과가 낙관적일 수 있음 (설정값은 test 로 조정하지 않음)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-015_s2_20261027-184735_af6d": [
+    [
+      "warn",
+      "비교 주의: EXP-002 test 에피소드의 위반 장면 진단 후 추가한 비교군 — 아이디어 선택에 test split 이 쓰였으므로 결과가 낙관적일 수 있음 (설정값은 test 로 조정하지 않음)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-016_s0_20261027-184810_5593": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-016_s1_20261027-184810_dd89": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-016_s2_20261027-184813_19a3": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-017_s0_20261027-190057_4e62": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음 (진단 후 추가된 비교군 계열)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-017_s1_20261027-190057_09a8": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음 (진단 후 추가된 비교군 계열)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-017_s2_20261027-190057_90dc": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음 (진단 후 추가된 비교군 계열)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-018_s0_20261027-190057_5675": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-018_s1_20261027-190057_df2e": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-018_s2_20261027-190057_e6cc": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-019_s0_20261027-190057_e890": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-019_s1_20261027-190057_d4f2": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-019_s2_20261027-190057_9a5f": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-020_s0_20261027-230352_24c6": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음 (진단 후 추가된 비교군 계열). EXP-017 진단(교착 원인)에 test 재실행을 사용"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-020_s1_20261027-230352_98ff": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음 (진단 후 추가된 비교군 계열). EXP-017 진단(교착 원인)에 test 재실행을 사용"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-020_s2_20261027-230352_e612": [
+    [
+      "warn",
+      "비교 주의: EXP-015 와 같음 (진단 후 추가된 비교군 계열). EXP-017 진단(교착 원인)에 test 재실행을 사용"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-021_s0_20261027-230352_56db": [
+    [
+      "warn",
+      "비교 주의: EXP-020 과 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-021_s1_20261027-230352_5692": [
+    [
+      "warn",
+      "비교 주의: EXP-020 과 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-021_s2_20261027-230352_54cc": [
+    [
+      "warn",
+      "비교 주의: EXP-020 과 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-022_s0_20261027-230352_0088": [
+    [
+      "warn",
+      "비교 주의: EXP-020 과 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-022_s1_20261027-230352_bfa6": [
+    [
+      "warn",
+      "비교 주의: EXP-020 과 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-022_s2_20261027-230352_a7a4": [
+    [
+      "warn",
+      "비교 주의: EXP-020 과 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-023_s0_20261027-232108_360f": [
+    [
+      "warn",
+      "비교 주의: EXP-020 과 같음 (진단 후 추가된 비교군 계열; EXP-020..022 test 의 μ 구간 분석을 보고 설계)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-023_s1_20261027-232108_7e8a": [
+    [
+      "warn",
+      "비교 주의: EXP-020 과 같음 (진단 후 추가된 비교군 계열; EXP-020..022 test 의 μ 구간 분석을 보고 설계)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-023_s2_20261027-232108_859e": [
+    [
+      "warn",
+      "비교 주의: EXP-020 과 같음 (진단 후 추가된 비교군 계열; EXP-020..022 test 의 μ 구간 분석을 보고 설계)"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-024_s0_20261027-232108_1a0f": [
+    [
+      "warn",
+      "비교 주의: EXP-023 과 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-024_s1_20261027-232108_5eb5": [
+    [
+      "warn",
+      "비교 주의: EXP-023 과 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-024_s2_20261027-232108_a1bb": [
+    [
+      "warn",
+      "비교 주의: EXP-023 과 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-025_s0_20261027-232108_6830": [
+    [
+      "warn",
+      "비교 주의: EXP-023 과 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-025_s1_20261027-232108_7c08": [
+    [
+      "warn",
+      "비교 주의: EXP-023 과 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-025_s2_20261027-232108_7575": [
+    [
+      "warn",
+      "비교 주의: EXP-023 과 같음"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-026_s0_20261027-234407_4528": [
+    [
+      "warn",
+      "비교 주의: EXP-023 과 같음 + EXP-023 val 진단을 보고 개정 (val 재사용)"
+    ],
+    [
+      "info",
+      "segments: #1 completed, #2 completed"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-026_s1_20261027-234407_820f": [
+    [
+      "warn",
+      "비교 주의: EXP-023 과 같음 + EXP-023 val 진단을 보고 개정 (val 재사용)"
+    ],
+    [
+      "info",
+      "segments: #1 completed, #2 completed"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-026_s2_20261027-234407_460c": [
+    [
+      "warn",
+      "비교 주의: EXP-023 과 같음 + EXP-023 val 진단을 보고 개정 (val 재사용)"
+    ],
+    [
+      "info",
+      "segments: #1 completed, #2 completed"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-027_s0_20261027-234407_00b4": [
+    [
+      "warn",
+      "비교 주의: EXP-026 과 같음"
+    ],
+    [
+      "info",
+      "segments: #1 completed, #2 completed"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-027_s1_20261027-234407_84ac": [
+    [
+      "warn",
+      "비교 주의: EXP-026 과 같음"
+    ],
+    [
+      "info",
+      "segments: #1 completed, #2 completed"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-027_s2_20261027-234407_a23e": [
+    [
+      "warn",
+      "비교 주의: EXP-026 과 같음"
+    ],
+    [
+      "info",
+      "segments: #1 completed, #2 completed"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-028_s0_20261027-234407_36c4": [
+    [
+      "warn",
+      "비교 주의: EXP-026 과 같음"
+    ],
+    [
+      "info",
+      "segments: #1 completed, #2 completed"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-028_s1_20261027-234407_5bed": [
+    [
+      "warn",
+      "비교 주의: EXP-026 과 같음"
+    ],
+    [
+      "info",
+      "segments: #1 completed, #2 completed"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "EXP-028_s2_20261027-234407_c003": [
+    [
+      "warn",
+      "비교 주의: EXP-026 과 같음"
+    ],
+    [
+      "info",
+      "segments: #1 completed, #2 completed"
+    ],
+    [
+      "info",
+      "git commit 없음 (git 실행 파일 없음) — code_fingerprint 로만 코드 상태 식별, commit 재현 불가"
+    ]
+  ],
+  "LEGACY-ENVCHECK__legacy__check_env": [
+    [
+      "info",
+      "기존 결과 참조 등록(legacy) — 표준 기록 형식 아님, 확인 불가 값은 null"
+    ]
+  ]
+}

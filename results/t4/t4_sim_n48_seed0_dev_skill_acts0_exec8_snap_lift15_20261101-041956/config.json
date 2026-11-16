@@ -1,0 +1,97 @@
+{
+ "args": {
+  "n": 48,
+  "seed0": 0,
+  "procs": 4,
+  "sequential": false,
+  "expert_kw": "{\"tip_bias_k\": 1.5, \"tip_bias_after\": 6, \"insert_time\": 25}",
+  "tag": "dev_skill_acts0_exec8_snap_lift15",
+  "supply": "pick",
+  "t4_kw": "{\"near_q6_start\": {\"R\": -0.25}, \"near_search_prior\": {\"R\": [0.0026, 0.0032], \"L\": [0.0024, -0.0079]}, \"near_tip_bias_max\": {\"R\": 0.005}, \"skill_policy\": {\"ckpt\": \"experiments/exp005_t4_skill_bc/act_h10st10_c16_s0/model.pt\", \"ens\": 0.0, \"execute\": 8, \"grip_modes\": [0.0, 0.012, 0.035], \"done_lift\": 0.015}}",
+  "perception": "camera",
+  "cam_kw": "{}"
+ },
+ "t4config": {
+  "top_center": [
+   0.205,
+   0.0
+  ],
+  "arm_y": 0.37,
+  "top_pos_noise": 0.01,
+  "hole_est_noise": 0.0015,
+  "start_height": 0.012,
+  "leg_time": 40.0,
+  "ctrl_dt": 0.02,
+  "simultaneous": true,
+  "grip_force": 20.0,
+  "tight_extra_deg": 6.0,
+  "supply_time": 2.0,
+  "settle_max": 3.0,
+  "settle_qvel": 0.005,
+  "settle_after": 0.5,
+  "expert_kw": {
+   "tip_bias_k": 1.5,
+   "tip_bias_after": 6,
+   "insert_time": 25
+  },
+  "supply_mode": "pick",
+  "jigs": [
+   [
+    0.06,
+    0.5
+   ],
+   [
+    0.06,
+    -0.5
+   ]
+  ],
+  "leg_slots_y": [
+   0.56,
+   0.46
+  ],
+  "pick_kw": {
+   "open_ctrl": 0.028,
+   "carry_z": 0.44
+  },
+  "carry_fwd_x": 0.25,
+  "use_tip_offset": true,
+  "touch_calib": false,
+  "grasp_off_bias": 0.0,
+  "touch_dx": 0.015,
+  "leg_tip_x": 0.55,
+  "leg_place_noise": 0.01,
+  "leg_est_noise": 0.002,
+  "floor_roll": 0.002,
+  "perception": "camera",
+  "cam_kw": {},
+  "near_q6_start": {
+   "R": -0.25
+  },
+  "near_search_prior": {
+   "R": [
+    0.0026,
+    0.0032
+   ],
+   "L": [
+    0.0024,
+    -0.0079
+   ]
+  },
+  "near_tip_bias_max": {
+   "R": 0.005
+  },
+  "skill_policy": {
+   "ckpt": "experiments/exp005_t4_skill_bc/act_h10st10_c16_s0/model.pt",
+   "ens": 0.0,
+   "execute": 8,
+   "grip_modes": [
+    0.0,
+    0.012,
+    0.035
+   ],
+   "done_lift": 0.015
+  }
+ },
+ "code_fingerprint": "sha256:b26f02c3a6a96c8f",
+ "note": "기술 정책(BC) 이 넣기+조이기+놓기 구간을 대신함 (casil.policies.skill_bc). 집기·운반·실패 다리 치우기 = T4 그대로 (치우기 = 오라클)"
+}

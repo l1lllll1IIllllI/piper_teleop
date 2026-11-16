@@ -1,0 +1,26 @@
+{
+ "mode": "full",
+ "gripper_force_N": 20.0,
+ "n": 100,
+ "seeds": [
+  400000,
+  400099
+ ],
+ "success": 78,
+ "success_rate": 0.78,
+ "success_wilson95": [
+  0.6892946528499969,
+  0.849988254963442
+ ],
+ "damaged": 0,
+ "errors": 0,
+ "t_engaged_mean_s": 3.4886025641025196,
+ "t_locked_mean_s": 16.88835897435711,
+ "regrasps_mean": 3.0,
+ "insert_judgement_accuracy": 1.0,
+ "failure_phases": {
+  "done": 5,
+  "insert_failed": 17
+ },
+ "wall_s": 109.58549213409424
+}

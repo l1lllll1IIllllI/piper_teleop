@@ -1,0 +1,354 @@
+{
+ "20_base": {
+  "force": 20,
+  "clamp_N": 10.0,
+  "config": "base",
+  "success": 26,
+  "n": 30,
+  "started": 27,
+  "damaged": 0,
+  "fail": [
+   [
+    810014,
+    "not tight"
+   ]
+  ],
+  "t_tight_med": 76.9840000000064,
+  "t_tight_max": 124.03400000023106,
+  "n_over_150": 0,
+  "tilt_med": 2.6286687407422997,
+  "tilt_max": 4.20272748576438,
+  "top_med": 0.2619826581943371,
+  "top_max": 0.8069852342958512,
+  "sim_overrides": {},
+  "file": "v2h_val_hand_mlp_s0_simtime_absheight_cbfmonitor_230s.json"
+ },
+ "20_closed": {
+  "force": 20,
+  "clamp_N": 10.0,
+  "config": "closed",
+  "success": 27,
+  "n": 30,
+  "started": 27,
+  "damaged": 0,
+  "fail": [],
+  "t_tight_med": 79.86700000002017,
+  "t_tight_max": 225.56700000071586,
+  "n_over_150": 7,
+  "tilt_med": 0.8726099246686995,
+  "tilt_max": 2.63783664443297,
+  "top_med": 0.2327180429923759,
+  "top_max": 0.3708203810999796,
+  "sim_overrides": {},
+  "file": "v2h_val_hand_mlp_s0_simtime_absheight_cbfon_r3z3e12_closedonly_230s.json"
+ },
+ "20_always": {
+  "force": 20,
+  "clamp_N": 10.0,
+  "config": "always",
+  "success": 23,
+  "n": 30,
+  "started": 27,
+  "damaged": 0,
+  "fail": [
+   [
+    810010,
+    "not tight"
+   ],
+   [
+    810023,
+    "not tight"
+   ],
+   [
+    810005,
+    "not tight"
+   ],
+   [
+    810006,
+    "not tight"
+   ]
+  ],
+  "t_tight_med": 139.16700000030332,
+  "t_tight_max": 209.66700000063994,
+  "n_over_150": 10,
+  "tilt_med": 1.5989270616355773,
+  "tilt_max": 3.918133619234087,
+  "top_med": 0.4424723675972402,
+  "top_max": 1.1738336707885342,
+  "sim_overrides": {},
+  "file": "v2h_val_hand_mlp_s0_simtime_absheight_cbfon_r3z3e12_230s.json"
+ },
+ "40_base": {
+  "force": 40,
+  "clamp_N": 20.0,
+  "config": "base",
+  "success": 19,
+  "n": 30,
+  "started": 27,
+  "damaged": 0,
+  "fail": [
+   [
+    810009,
+    "not tight"
+   ],
+   [
+    810017,
+    "not tight"
+   ],
+   [
+    810026,
+    "not tight"
+   ],
+   [
+    810019,
+    "not tight"
+   ],
+   [
+    810012,
+    "not tight"
+   ],
+   [
+    810006,
+    "not tight"
+   ],
+   [
+    810014,
+    "not tight"
+   ],
+   [
+    810007,
+    "not tight"
+   ]
+  ],
+  "t_tight_med": 73.7999999999912,
+  "t_tight_max": 83.70000000003847,
+  "n_over_150": 0,
+  "tilt_med": 3.273327899416083,
+  "tilt_max": 5.708717574458012,
+  "top_med": 1.2235976506211195,
+  "top_max": 3.2554413456748073,
+  "sim_overrides": {
+   "gripper_kp": 2500.0,
+   "gripper_force": 40.0
+  },
+  "file": "v2h_val_hand_mlp_s0_simtime_absheight_grip40_cbfmonitor_230s.json"
+ },
+ "40_closed": {
+  "force": 40,
+  "clamp_N": 20.0,
+  "config": "closed",
+  "success": 25,
+  "n": 30,
+  "started": 27,
+  "damaged": 0,
+  "fail": [
+   [
+    810006,
+    "not tight"
+   ],
+   [
+    810014,
+    "not tight"
+   ]
+  ],
+  "t_tight_med": 73.29999999998881,
+  "t_tight_max": 79.63400000001906,
+  "n_over_150": 0,
+  "tilt_med": 0.65293762159551,
+  "tilt_max": 4.327946673245444,
+  "top_med": 0.8442810518004051,
+  "top_max": 2.2156086253626843,
+  "sim_overrides": {
+   "gripper_kp": 2500.0,
+   "gripper_force": 40.0
+  },
+  "file": "v2h_val_hand_mlp_s0_simtime_absheight_grip40_cbfclosed_230s.json"
+ },
+ "40_always": {
+  "force": 40,
+  "clamp_N": 20.0,
+  "config": "always",
+  "success": 23,
+  "n": 30,
+  "started": 27,
+  "damaged": 0,
+  "fail": [
+   [
+    810002,
+    "not tight"
+   ],
+   [
+    810019,
+    "not tight"
+   ],
+   [
+    810020,
+    "not tight"
+   ],
+   [
+    810015,
+    "not tight"
+   ]
+  ],
+  "t_tight_med": 62.566999999943484,
+  "t_tight_max": 81.8000000000294,
+  "n_over_150": 0,
+  "tilt_med": 1.4402207030022072,
+  "tilt_max": 5.988602331694219,
+  "top_med": 1.9598290419556115,
+  "top_max": 4.062163861421882,
+  "sim_overrides": {
+   "gripper_kp": 2500.0,
+   "gripper_force": 40.0
+  },
+  "file": "v2h_val_hand_mlp_s0_simtime_absheight_grip40_cbfon_230s.json"
+ },
+ "80_base": {
+  "force": 80,
+  "clamp_N": 40.0,
+  "config": "base",
+  "success": 22,
+  "n": 30,
+  "started": 27,
+  "damaged": 0,
+  "fail": [
+   [
+    810017,
+    "not tight"
+   ],
+   [
+    810011,
+    "not tight"
+   ],
+   [
+    810005,
+    "not tight"
+   ],
+   [
+    810006,
+    "not tight"
+   ],
+   [
+    810014,
+    "not tight"
+   ]
+  ],
+  "t_tight_med": 75.2669999999982,
+  "t_tight_max": 90.26700000006983,
+  "n_over_150": 0,
+  "tilt_med": 4.954362552414157,
+  "tilt_max": 6.943273997258686,
+  "top_med": 4.429293937627614,
+  "top_max": 16.24613328412766,
+  "sim_overrides": {
+   "gripper_kp": 5000.0,
+   "gripper_force": 80.0
+  },
+  "file": "v2h_val_hand_mlp_s0_simtime_absheight_grip80_cbfmonitor_230s.json"
+ },
+ "80_closed": {
+  "force": 80,
+  "clamp_N": 40.0,
+  "config": "closed",
+  "success": 27,
+  "n": 30,
+  "started": 27,
+  "damaged": 0,
+  "fail": [],
+  "t_tight_med": 70.73399999997656,
+  "t_tight_max": 90.7000000000719,
+  "n_over_150": 0,
+  "tilt_med": 2.950084883020135,
+  "tilt_max": 6.75047000273153,
+  "top_med": 1.753966537182077,
+  "top_max": 5.155352481123392,
+  "sim_overrides": {
+   "gripper_kp": 5000.0,
+   "gripper_force": 80.0
+  },
+  "file": "v2h_val_hand_mlp_s0_simtime_absheight_grip80_cbfclosed_230s.json"
+ },
+ "80_always": {
+  "force": 80,
+  "clamp_N": 40.0,
+  "config": "always",
+  "success": 12,
+  "n": 30,
+  "started": 27,
+  "damaged": 0,
+  "fail": [
+   [
+    810024,
+    "not tight"
+   ],
+   [
+    810017,
+    "not tight"
+   ],
+   [
+    810025,
+    "not tight"
+   ],
+   [
+    810002,
+    "not tight"
+   ],
+   [
+    810018,
+    "not tight"
+   ],
+   [
+    810003,
+    "not tight"
+   ],
+   [
+    810011,
+    "tilt 0.4 top 12.0"
+   ],
+   [
+    810012,
+    "not tight"
+   ],
+   [
+    810020,
+    "not tight"
+   ],
+   [
+    810028,
+    "not tight"
+   ],
+   [
+    810005,
+    "not tight"
+   ],
+   [
+    810029,
+    "not tight"
+   ],
+   [
+    810014,
+    "not tight"
+   ],
+   [
+    810022,
+    "not tight"
+   ],
+   [
+    810007,
+    "not tight"
+   ]
+  ],
+  "t_tight_med": 64.05049999994465,
+  "t_tight_max": 150.06700000035536,
+  "n_over_150": 1,
+  "tilt_med": 1.5369904921841544,
+  "tilt_max": 6.677026814537016,
+  "top_med": 7.269882895103537,
+  "top_max": 53.586724054483454,
+  "sim_overrides": {
+   "gripper_kp": 5000.0,
+   "gripper_force": 80.0
+  },
+  "file": "v2h_val_hand_mlp_s0_simtime_absheight_grip80_cbfon_230s.json"
+ }
+}

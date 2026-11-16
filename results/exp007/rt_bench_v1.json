@@ -1,0 +1,968 @@
+{
+ "note": "dry-run (하드웨어 명령 없음) · 원본 piper_kin · q_meas = q_cmd · 부하 'gil' 은 가정 (실제 추적기 부하 아님)",
+ "upstream_fingerprint": {
+  "arm_base.py": "60e11c874a66e57f6702b47f902f704e61ee04b66056ae0dcfb9fbea40faf6d6",
+  "piper_kin.py": "73429ecbf9e0135c7ec8741168ae0cb01da493f32a4ddbfa2139227599140007",
+  "piper_arm.py": "cc435782fd40a23f65994e6175a3073bdedf42bd3353d3296dc2435469cfad9e",
+  "milly_kin.py": "6d15975e2f940c04e6abd7749ac038193939ecf2aeecafe2cf9ab4d0731c649d",
+  "milly_arm.py": "7eb617c510fde60c03362dbd41b096dfa2366830e9c1af34e8eadde0ba52fb94",
+  "teleop.py": "fa1ac8a4ccda11fbcf82f60efc767bef88698ee27629f59f1393b90acccf5a17",
+  "human_tracker.py": "0d0e9c87f3ee36f8b5f6da3ab93577f2a98588c3da71646dbf76c87c753b30bf",
+  "MILLY.urdf": "91c36b3eac03e85a3e864d3fc53b02f2038f1dc5a9ca79e2c6b60f23b62611a1",
+  "README.md": "095827c4f3b1dd11ffd8c0fcd9ac4d72beb17ec0ad7bd20fd88011826733d868"
+ },
+ "runs": [
+  {
+   "qp": "hildreth",
+   "load": "none",
+   "sec": 20.0,
+   "switch_ms": null,
+   "right": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 0,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 10.551700019277632,
+    "ticks": 2001,
+    "gap_ms_med": 10.005449992604554,
+    "gap_ms_p99": 10.436615016078576,
+    "gap_ms_max": 10.551700019277632,
+    "gap_over_15ms": 0,
+    "rate_hz": 99.9978615457454,
+    "ms_total": {
+     "med": 1.5085000195540488,
+     "p99": 2.011900010984391,
+     "max": 2.3986000451259315
+    },
+    "ms_filter": {
+     "med": 1.450299983844161,
+     "p99": 1.9571000011637807,
+     "max": 2.3398000048473477
+    },
+    "ms_comp": {
+     "med": 0.028399983420968056,
+     "p99": 0.055100012104958296,
+     "max": 0.14760001795366406
+    }
+   },
+   "left": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 0,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 11.273099982645363,
+    "ticks": 2001,
+    "gap_ms_med": 10.00229999772273,
+    "gap_ms_p99": 10.581583011662588,
+    "gap_ms_max": 11.273099982645363,
+    "gap_over_15ms": 0,
+    "rate_hz": 99.99762255646463,
+    "ms_total": {
+     "med": 0.016000005416572094,
+     "p99": 0.051099981646984816,
+     "max": 0.0646000262349844
+    },
+    "ms_filter": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "ms_comp": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    }
+   },
+   "main_ik_ms": {
+    "med": 0.35585000296123326,
+    "p99": 0.7641999988118187,
+    "max": 1.1732999701052904
+   },
+   "main_late_ms_p99": 0.0,
+   "main_late_ms_max": 0.002900022082030773,
+   "filter": {
+    "active": true,
+    "qp": "hildreth",
+    "rb_mm": 1.0,
+    "eps_mm": 0.0,
+    "feasible": true,
+    "slope": 0.5,
+    "height_mm": 25.0,
+    "slope_top": 3.0,
+    "depth_mm": 4.0,
+    "tilt_deg": 6.0,
+    "wrist_w": 4.0,
+    "step_frac": 0.2,
+    "slowed": 1758,
+    "cart_slide": true,
+    "slid": 1841,
+    "recover": 0.0,
+    "recovered": 0,
+    "e_deg": 12.000000000000002,
+    "gamma": 0.2,
+    "ticks": 2001,
+    "modified": 1794,
+    "corrected": 1816,
+    "shrunk": 5,
+    "hold": 0,
+    "qp_fail": 0,
+    "exit_funnel": 0,
+    "exit_tilt": 0,
+    "exit_depth": 0,
+    "exit_err": 0,
+    "margin_cmd_mm_min": 2.184517390113952e-06,
+    "margin_meas_mm_min": 2.184517390113952e-06,
+    "a_cmd_mm_min": -3.9997274662885998,
+    "d_cmd_mm_end": 0.9739908224014061,
+    "d_meas_mm_end": 0.9739908224015691,
+    "a_cmd_mm_end": -3.6354392105752975,
+    "a_meas_mm_end": -3.635439210575714,
+    "err_deg_max": 0.0,
+    "lag_xy_mm_max": 0.26355216340578913,
+    "lag_z_mm_max": 0.6737506252691983,
+    "dq_change_deg_max": 0.007047871029612051,
+    "slow_frac": 0.0
+   },
+   "tip_end_mm": [
+    -0.9688186606807148,
+    -0.10024233057443122,
+    -3.6354392105752975
+   ]
+  },
+  {
+   "qp": "exact",
+   "load": "none",
+   "sec": 20.0,
+   "switch_ms": null,
+   "right": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 0,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 10.596900014206767,
+    "ticks": 2001,
+    "gap_ms_med": 10.003200004575774,
+    "gap_ms_p99": 10.450131002580747,
+    "gap_ms_max": 10.596900014206767,
+    "gap_over_15ms": 0,
+    "rate_hz": 99.99812603510942,
+    "ms_total": {
+     "med": 1.4353999868035316,
+     "p99": 1.7245000344701111,
+     "max": 2.134300011675805
+    },
+    "ms_filter": {
+     "med": 1.3772999518550932,
+     "p99": 1.65789999300614,
+     "max": 2.077499986626208
+    },
+    "ms_comp": {
+     "med": 0.028399983420968056,
+     "p99": 0.04090002039447427,
+     "max": 0.12199999764561653
+    }
+   },
+   "left": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 0,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 11.167300050146878,
+    "ticks": 2001,
+    "gap_ms_med": 10.003100032918155,
+    "gap_ms_p99": 10.510095992940478,
+    "gap_ms_max": 11.167300050146878,
+    "gap_over_15ms": 0,
+    "rate_hz": 99.99762955618559,
+    "ms_total": {
+     "med": 0.017200014553964138,
+     "p99": 0.026100024115294218,
+     "max": 0.06880000000819564
+    },
+    "ms_filter": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "ms_comp": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    }
+   },
+   "main_ik_ms": {
+    "med": 0.3497000434435904,
+    "p99": 0.7625789853045716,
+    "max": 0.9954000124707818
+   },
+   "main_late_ms_p99": 0.0,
+   "main_late_ms_max": 0.002300017513334751,
+   "filter": {
+    "active": true,
+    "qp": "exact",
+    "rb_mm": 1.0,
+    "eps_mm": 0.0,
+    "feasible": true,
+    "slope": 0.5,
+    "height_mm": 25.0,
+    "slope_top": 3.0,
+    "depth_mm": 4.0,
+    "tilt_deg": 6.0,
+    "wrist_w": 4.0,
+    "step_frac": 0.2,
+    "slowed": 1758,
+    "cart_slide": true,
+    "slid": 1841,
+    "recover": 0.0,
+    "recovered": 0,
+    "e_deg": 12.000000000000002,
+    "gamma": 0.2,
+    "ticks": 2001,
+    "modified": 1782,
+    "corrected": 1794,
+    "shrunk": 0,
+    "hold": 0,
+    "qp_fail": 0,
+    "exit_funnel": 0,
+    "exit_tilt": 0,
+    "exit_depth": 0,
+    "exit_err": 0,
+    "margin_cmd_mm_min": 2.1705520015895263e-06,
+    "margin_meas_mm_min": 2.1705520015895263e-06,
+    "a_cmd_mm_min": -3.9997330629452374,
+    "d_cmd_mm_end": 0.9739908170180096,
+    "d_meas_mm_end": 0.9739908170180617,
+    "a_cmd_mm_end": -3.63543931671928,
+    "a_meas_mm_end": -3.6354393167195296,
+    "err_deg_max": 0.0,
+    "lag_xy_mm_max": 0.26294643651653127,
+    "lag_z_mm_max": 0.6732792422774747,
+    "dq_change_deg_max": 0.007094905693734471,
+    "slow_frac": 0.0
+   },
+   "tip_end_mm": [
+    -0.9688186553139522,
+    -0.1002423301359025,
+    -3.63543931671928
+   ]
+  },
+  {
+   "qp": "hildreth",
+   "load": "none",
+   "sec": 20.0,
+   "switch_ms": 1.0,
+   "right": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 0,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 10.70739998249337,
+    "ticks": 2001,
+    "gap_ms_med": 10.002349998103455,
+    "gap_ms_p99": 10.471126987831667,
+    "gap_ms_max": 10.70739998249337,
+    "gap_over_15ms": 0,
+    "rate_hz": 99.99779704863651,
+    "ms_total": {
+     "med": 1.4168000197969377,
+     "p99": 1.9317999831400812,
+     "max": 2.1605000365525484
+    },
+    "ms_filter": {
+     "med": 1.3612000038847327,
+     "p99": 1.8542999750934541,
+     "max": 2.104200015310198
+    },
+    "ms_comp": {
+     "med": 0.02829998265951872,
+     "p99": 0.044899992644786835,
+     "max": 0.05609996151179075
+    }
+   },
+   "left": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 0,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 10.819400020409375,
+    "ticks": 2001,
+    "gap_ms_med": 10.004600015236065,
+    "gap_ms_p99": 10.554305980913341,
+    "gap_ms_max": 10.819400020409375,
+    "gap_over_15ms": 0,
+    "rate_hz": 99.99663661312754,
+    "ms_total": {
+     "med": 0.016300007700920105,
+     "p99": 0.04379998426884413,
+     "max": 0.06180000491440296
+    },
+    "ms_filter": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "ms_comp": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    }
+   },
+   "main_ik_ms": {
+    "med": 0.3491999814286828,
+    "p99": 0.7367329631233587,
+    "max": 0.8406999986618757
+   },
+   "main_late_ms_p99": 0.0,
+   "main_late_ms_max": 0.000800006091594696,
+   "filter": {
+    "active": true,
+    "qp": "hildreth",
+    "rb_mm": 1.0,
+    "eps_mm": 0.0,
+    "feasible": true,
+    "slope": 0.5,
+    "height_mm": 25.0,
+    "slope_top": 3.0,
+    "depth_mm": 4.0,
+    "tilt_deg": 6.0,
+    "wrist_w": 4.0,
+    "step_frac": 0.2,
+    "slowed": 1758,
+    "cart_slide": true,
+    "slid": 1840,
+    "recover": 0.0,
+    "recovered": 0,
+    "e_deg": 12.000000000000002,
+    "gamma": 0.2,
+    "ticks": 2001,
+    "modified": 1792,
+    "corrected": 1815,
+    "shrunk": 4,
+    "hold": 0,
+    "qp_fail": 0,
+    "exit_funnel": 0,
+    "exit_tilt": 0,
+    "exit_depth": 0,
+    "exit_err": 0,
+    "margin_cmd_mm_min": 2.308091563360537e-06,
+    "margin_meas_mm_min": 2.308091563360537e-06,
+    "a_cmd_mm_min": -3.999726891746408,
+    "d_cmd_mm_end": 0.9739908216988028,
+    "d_meas_mm_end": 0.9739908216987314,
+    "a_cmd_mm_end": -3.6354392246092937,
+    "a_meas_mm_end": -3.635439224609155,
+    "err_deg_max": 0.0,
+    "lag_xy_mm_max": 0.2633042677511743,
+    "lag_z_mm_max": 0.6728050762362381,
+    "dq_change_deg_max": 0.007036401570147997,
+    "slow_frac": 0.0
+   },
+   "tip_end_mm": [
+    -0.968818659980164,
+    -0.10024233051834115,
+    -3.6354392246092937
+   ]
+  },
+  {
+   "qp": "exact",
+   "load": "none",
+   "sec": 20.0,
+   "switch_ms": 1.0,
+   "right": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 0,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 10.654799989424646,
+    "ticks": 2001,
+    "gap_ms_med": 10.000600013881922,
+    "gap_ms_p99": 10.442819005111232,
+    "gap_ms_max": 10.654799989424646,
+    "gap_over_15ms": 0,
+    "rate_hz": 99.99935550419389,
+    "ms_total": {
+     "med": 1.465100038331002,
+     "p99": 1.8706999835558236,
+     "max": 3.6561000160872936
+    },
+    "ms_filter": {
+     "med": 1.4076000079512596,
+     "p99": 1.824399980250746,
+     "max": 3.510700014885515
+    },
+    "ms_comp": {
+     "med": 0.028399983420968056,
+     "p99": 0.050799979362636805,
+     "max": 0.07780001033097506
+    }
+   },
+   "left": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 0,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 11.85720000648871,
+    "ticks": 2001,
+    "gap_ms_med": 10.002649971283972,
+    "gap_ms_p99": 10.635898019536398,
+    "gap_ms_max": 11.85720000648871,
+    "gap_over_15ms": 0,
+    "rate_hz": 99.9987195162505,
+    "ms_total": {
+     "med": 0.015900004655122757,
+     "p99": 0.05329999839887023,
+     "max": 0.07090001599863172
+    },
+    "ms_filter": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "ms_comp": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    }
+   },
+   "main_ik_ms": {
+    "med": 0.3493499825708568,
+    "p99": 0.7278530119219795,
+    "max": 0.9141999762505293
+   },
+   "main_late_ms_p99": 0.0,
+   "main_late_ms_max": 0.000800006091594696,
+   "filter": {
+    "active": true,
+    "qp": "exact",
+    "rb_mm": 1.0,
+    "eps_mm": 0.0,
+    "feasible": true,
+    "slope": 0.5,
+    "height_mm": 25.0,
+    "slope_top": 3.0,
+    "depth_mm": 4.0,
+    "tilt_deg": 6.0,
+    "wrist_w": 4.0,
+    "step_frac": 0.2,
+    "slowed": 1758,
+    "cart_slide": true,
+    "slid": 1841,
+    "recover": 0.0,
+    "recovered": 0,
+    "e_deg": 12.000000000000002,
+    "gamma": 0.2,
+    "ticks": 2001,
+    "modified": 1783,
+    "corrected": 1795,
+    "shrunk": 0,
+    "hold": 0,
+    "qp_fail": 0,
+    "exit_funnel": 0,
+    "exit_tilt": 0,
+    "exit_depth": 0,
+    "exit_err": 0,
+    "margin_cmd_mm_min": 2.225690408233852e-06,
+    "margin_meas_mm_min": 2.225690408233852e-06,
+    "a_cmd_mm_min": -3.999727878768317,
+    "d_cmd_mm_end": 0.9739908179899375,
+    "d_meas_mm_end": 0.9739908179900657,
+    "a_cmd_mm_end": -3.6354392971263136,
+    "a_meas_mm_end": -3.6354392971264806,
+    "err_deg_max": 0.0,
+    "lag_xy_mm_max": 0.26569011711774504,
+    "lag_z_mm_max": 0.6764271543136524,
+    "dq_change_deg_max": 0.00704831286675769,
+    "slow_frac": 0.0
+   },
+   "tip_end_mm": [
+    -0.9688186562831769,
+    -0.10024233021217721,
+    -3.6354392971263136
+   ]
+  },
+  {
+   "qp": "hildreth",
+   "load": "gil",
+   "sec": 20.0,
+   "switch_ms": null,
+   "right": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 2,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 102.15640004025772,
+    "ticks": 1523,
+    "gap_ms_med": 10.059849999379367,
+    "gap_ms_p99": 59.94884899526367,
+    "gap_ms_max": 102.15640004025772,
+    "gap_over_15ms": 592,
+    "rate_hz": 75.69241451418466,
+    "ms_total": {
+     "med": 1.4744999934919178,
+     "p99": 2.185229997849091,
+     "max": 31.2308999709785
+    },
+    "ms_filter": {
+     "med": 1.4196999836713076,
+     "p99": 2.1201420133002093,
+     "max": 31.104299996513873
+    },
+    "ms_comp": {
+     "med": 0.029699993319809437,
+     "p99": 0.056100019719451666,
+     "max": 0.16850000247359276
+    }
+   },
+   "left": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 0,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 103.54500001994893,
+    "ticks": 1414,
+    "gap_ms_med": 11.627900006715208,
+    "gap_ms_p99": 69.96567996218798,
+    "gap_ms_max": 103.54500001994893,
+    "gap_over_15ms": 606,
+    "rate_hz": 70.46917925706573,
+    "ms_total": {
+     "med": 0.01729995710775256,
+     "p99": 0.04700895806308828,
+     "max": 0.09129999671131372
+    },
+    "ms_filter": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "ms_comp": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    }
+   },
+   "main_ik_ms": {
+    "med": 0.3960499889217317,
+    "p99": 1.2619420071132275,
+    "max": 15.132599975913763
+   },
+   "main_late_ms_p99": 49.507966672535986,
+   "main_late_ms_max": 86.46499994210899,
+   "filter": {
+    "active": true,
+    "qp": "hildreth",
+    "rb_mm": 1.0,
+    "eps_mm": 0.0,
+    "feasible": true,
+    "slope": 0.5,
+    "height_mm": 25.0,
+    "slope_top": 3.0,
+    "depth_mm": 4.0,
+    "tilt_deg": 6.0,
+    "wrist_w": 4.0,
+    "step_frac": 0.2,
+    "slowed": 1326,
+    "cart_slide": true,
+    "slid": 1398,
+    "recover": 0.0,
+    "recovered": 0,
+    "e_deg": 12.000000000000002,
+    "gamma": 0.2,
+    "ticks": 1523,
+    "modified": 1338,
+    "corrected": 1350,
+    "shrunk": 3,
+    "hold": 0,
+    "qp_fail": 0,
+    "exit_funnel": 0,
+    "exit_tilt": 0,
+    "exit_depth": 0,
+    "exit_err": 0,
+    "margin_cmd_mm_min": 8.229197301888591e-06,
+    "margin_meas_mm_min": 8.229197301888591e-06,
+    "a_cmd_mm_min": -3.9996310821920344,
+    "d_cmd_mm_end": 0.9739906712039704,
+    "d_meas_mm_end": 0.9739906712039712,
+    "a_cmd_mm_end": -3.6354422201733128,
+    "a_meas_mm_end": -3.6354422201733128,
+    "err_deg_max": 0.0,
+    "lag_xy_mm_max": 0.3679548218548101,
+    "lag_z_mm_max": 1.4052637150827052,
+    "dq_change_deg_max": 0.034550888092419234,
+    "slow_frac": 0.0
+   },
+   "tip_end_mm": [
+    -0.9688185099313573,
+    0.10024231844258906,
+    -3.6354422201733128
+   ]
+  },
+  {
+   "qp": "exact",
+   "load": "gil",
+   "sec": 20.0,
+   "switch_ms": null,
+   "right": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 1,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 90.05110000725836,
+    "ticks": 1559,
+    "gap_ms_med": 10.077950020786375,
+    "gap_ms_p99": 50.0231649982743,
+    "gap_ms_max": 90.05110000725836,
+    "gap_over_15ms": 615,
+    "rate_hz": 77.76269906813519,
+    "ms_total": {
+     "med": 1.479300030041486,
+     "p99": 2.0412019861396415,
+     "max": 16.63379999808967
+    },
+    "ms_filter": {
+     "med": 1.4224000042304397,
+     "p99": 1.9592860026750731,
+     "max": 16.538599971681833
+    },
+    "ms_comp": {
+     "med": 0.029799994081258774,
+     "p99": 0.05326799815520647,
+     "max": 0.09190000128000975
+    }
+   },
+   "left": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 0,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 126.86569994548336,
+    "ticks": 1411,
+    "gap_ms_med": 11.59649997134693,
+    "gap_ms_p99": 66.41115900944014,
+    "gap_ms_max": 126.86569994548336,
+    "gap_over_15ms": 612,
+    "rate_hz": 70.34655903009032,
+    "ms_total": {
+     "med": 0.01750001683831215,
+     "p99": 0.05338999908417464,
+     "max": 0.13120000949129462
+    },
+    "ms_filter": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "ms_comp": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    }
+   },
+   "main_ik_ms": {
+    "med": 0.4016500024590641,
+    "p99": 8.463342009927139,
+    "max": 61.58129998948425
+   },
+   "main_late_ms_p99": 35.84493329981342,
+   "main_late_ms_max": 72.84753333078697,
+   "filter": {
+    "active": true,
+    "qp": "exact",
+    "rb_mm": 1.0,
+    "eps_mm": 0.0,
+    "feasible": true,
+    "slope": 0.5,
+    "height_mm": 25.0,
+    "slope_top": 3.0,
+    "depth_mm": 4.0,
+    "tilt_deg": 6.0,
+    "wrist_w": 4.0,
+    "step_frac": 0.2,
+    "slowed": 1354,
+    "cart_slide": true,
+    "slid": 1435,
+    "recover": 0.0,
+    "recovered": 0,
+    "e_deg": 12.000000000000002,
+    "gamma": 0.2,
+    "ticks": 1559,
+    "modified": 1381,
+    "corrected": 1398,
+    "shrunk": 2,
+    "hold": 0,
+    "qp_fail": 0,
+    "exit_funnel": 0,
+    "exit_tilt": 0,
+    "exit_depth": 0,
+    "exit_err": 0,
+    "margin_cmd_mm_min": 2.2724510832100586e-06,
+    "margin_meas_mm_min": 2.2724510832100586e-06,
+    "a_cmd_mm_min": -3.9995738531468095,
+    "d_cmd_mm_end": 0.9739907854421261,
+    "d_meas_mm_end": 0.973990785442126,
+    "a_cmd_mm_end": -3.6354399461750173,
+    "a_meas_mm_end": -3.6354399461750173,
+    "err_deg_max": 0.0,
+    "lag_xy_mm_max": 0.2805422107247102,
+    "lag_z_mm_max": 1.400811868862567,
+    "dq_change_deg_max": 0.08507286120983881,
+    "slow_frac": 0.0
+   },
+   "tip_end_mm": [
+    -0.9688186238310248,
+    -0.10024232760829714,
+    -3.6354399461750173
+   ]
+  },
+  {
+   "qp": "hildreth",
+   "load": "gil",
+   "sec": 20.0,
+   "switch_ms": 1.0,
+   "right": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 35,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 78.67399998940527,
+    "ticks": 1631,
+    "gap_ms_med": 10.04294998710975,
+    "gap_ms_p99": 43.9819830009947,
+    "gap_ms_max": 78.67399998940527,
+    "gap_over_15ms": 545,
+    "rate_hz": 81.47540257599384,
+    "ms_total": {
+     "med": 1.4767999527975917,
+     "p99": 11.47531002061442,
+     "max": 41.59800003981218
+    },
+    "ms_filter": {
+     "med": 1.4165000175125897,
+     "p99": 11.424709978746256,
+     "max": 41.53970000334084
+    },
+    "ms_comp": {
+     "med": 0.029799994081258774,
+     "p99": 0.05664002383127809,
+     "max": 0.08289999095723033
+    }
+   },
+   "left": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 0,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 119.95309998746961,
+    "ticks": 1485,
+    "gap_ms_med": 10.914549988228828,
+    "gap_ms_p99": 63.06207398418339,
+    "gap_ms_max": 119.95309998746961,
+    "gap_over_15ms": 578,
+    "rate_hz": 74.08949773677543,
+    "ms_total": {
+     "med": 0.017200014553964138,
+     "p99": 0.04610000178217888,
+     "max": 0.07950002327561378
+    },
+    "ms_filter": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "ms_comp": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    }
+   },
+   "main_ik_ms": {
+    "med": 0.4096499760635197,
+    "p99": 7.3974809929495615,
+    "max": 30.460899986792356
+   },
+   "main_late_ms_p99": 17.04813336255029,
+   "main_late_ms_max": 40.84936669096351,
+   "filter": {
+    "active": true,
+    "qp": "hildreth",
+    "rb_mm": 1.0,
+    "eps_mm": 0.0,
+    "feasible": true,
+    "slope": 0.5,
+    "height_mm": 25.0,
+    "slope_top": 3.0,
+    "depth_mm": 4.0,
+    "tilt_deg": 6.0,
+    "wrist_w": 4.0,
+    "step_frac": 0.2,
+    "slowed": 1420,
+    "cart_slide": true,
+    "slid": 1492,
+    "recover": 0.0,
+    "recovered": 0,
+    "e_deg": 12.000000000000002,
+    "gamma": 0.2,
+    "ticks": 1631,
+    "modified": 1431,
+    "corrected": 1438,
+    "shrunk": 1,
+    "hold": 0,
+    "qp_fail": 0,
+    "exit_funnel": 0,
+    "exit_tilt": 0,
+    "exit_depth": 0,
+    "exit_err": 0,
+    "margin_cmd_mm_min": 4.070093898196625e-06,
+    "margin_meas_mm_min": 4.070093898196625e-06,
+    "a_cmd_mm_min": -3.9997187315752303,
+    "d_cmd_mm_end": 0.9739906120115961,
+    "d_meas_mm_end": 0.9739906120115964,
+    "a_cmd_mm_end": -3.635443405396316,
+    "a_meas_mm_end": -3.635443405396316,
+    "err_deg_max": 0.0,
+    "lag_xy_mm_max": 0.2815794119677695,
+    "lag_z_mm_max": 1.3742645366941475,
+    "dq_change_deg_max": 0.039268218089574654,
+    "slow_frac": 0.0
+   },
+   "tip_end_mm": [
+    -0.9688184509096809,
+    0.10024231373870962,
+    -3.635443405396316
+   ]
+  },
+  {
+   "qp": "exact",
+   "load": "gil",
+   "sec": 20.0,
+   "switch_ms": 1.0,
+   "right": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 34,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 104.71599997254089,
+    "ticks": 1572,
+    "gap_ms_med": 10.06899995263666,
+    "gap_ms_p99": 50.086859992006794,
+    "gap_ms_max": 104.71599997254089,
+    "gap_over_15ms": 554,
+    "rate_hz": 78.41791913051398,
+    "ms_total": {
+     "med": 1.4413499739021063,
+     "p99": 11.424117986462061,
+     "max": 42.182100005447865
+    },
+    "ms_filter": {
+     "med": 1.3823499903082848,
+     "p99": 11.013272006530304,
+     "max": 42.10520000196993
+    },
+    "ms_comp": {
+     "med": 0.029800052288919687,
+     "p99": 0.05722901143599301,
+     "max": 16.140000021550804
+    }
+   },
+   "left": {
+    "n_filter_err": 0,
+    "n_comp_err": 0,
+    "n_over_budget": 0,
+    "budget_ms": 5.0,
+    "last_err": "",
+    "max_gap_ms": 90.00180003931746,
+    "ticks": 1507,
+    "gap_ms_med": 11.233349971007556,
+    "gap_ms_p99": 53.94530002085962,
+    "gap_ms_max": 90.00180003931746,
+    "gap_over_15ms": 585,
+    "rate_hz": 75.13580309961617,
+    "ms_total": {
+     "med": 0.017600017599761486,
+     "p99": 0.044939992949366625,
+     "max": 0.07459998596459627
+    },
+    "ms_filter": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    },
+    "ms_comp": {
+     "med": 0.0,
+     "p99": 0.0,
+     "max": 0.0
+    }
+   },
+   "main_ik_ms": {
+    "med": 0.40634998003952205,
+    "p99": 11.42683698853942,
+    "max": 33.33479998400435
+   },
+   "main_late_ms_p99": 11.279066617134959,
+   "main_late_ms_max": 19.73963330965489,
+   "filter": {
+    "active": true,
+    "qp": "exact",
+    "rb_mm": 1.0,
+    "eps_mm": 0.0,
+    "feasible": true,
+    "slope": 0.5,
+    "height_mm": 25.0,
+    "slope_top": 3.0,
+    "depth_mm": 4.0,
+    "tilt_deg": 6.0,
+    "wrist_w": 4.0,
+    "step_frac": 0.2,
+    "slowed": 1392,
+    "cart_slide": true,
+    "slid": 1462,
+    "recover": 0.0,
+    "recovered": 0,
+    "e_deg": 12.000000000000002,
+    "gamma": 0.2,
+    "ticks": 1572,
+    "modified": 1393,
+    "corrected": 1397,
+    "shrunk": 0,
+    "hold": 0,
+    "qp_fail": 0,
+    "exit_funnel": 0,
+    "exit_tilt": 0,
+    "exit_depth": 0,
+    "exit_err": 0,
+    "margin_cmd_mm_min": 3.6342273758514093e-06,
+    "margin_meas_mm_min": 3.6342273758514093e-06,
+    "a_cmd_mm_min": -3.9997389817517384,
+    "d_cmd_mm_end": 0.9739906550569204,
+    "d_meas_mm_end": 0.9739906550569203,
+    "a_cmd_mm_end": -3.635442566992886,
+    "a_meas_mm_end": -3.635442566992886,
+    "err_deg_max": 0.0,
+    "lag_xy_mm_max": 0.35618508063356424,
+    "lag_z_mm_max": 1.5339308747036873,
+    "dq_change_deg_max": 0.007085675599065994,
+    "slow_frac": 0.0
+   },
+   "tip_end_mm": [
+    -0.9688184938151378,
+    -0.10024231731148535,
+    -3.635442566992886
+   ]
+  }
+ ]
+}

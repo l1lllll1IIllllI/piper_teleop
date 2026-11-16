@@ -1,0 +1,38 @@
+{
+ "data": "datasets/processed/t4_skill_v1.h5",
+ "run": "diffusion_noTau_h10st10_c16_s1",
+ "hist": 10,
+ "stride": 10,
+ "chunk": 16,
+ "width": 512,
+ "depth": 4,
+ "dropout": 0.1,
+ "epochs": 60,
+ "bs": 512,
+ "lr": 0.0003,
+ "seed": 1,
+ "arms": "L,R",
+ "arch": "diffusion",
+ "d_model": 128,
+ "nhead": 4,
+ "enc_layers": 3,
+ "dec_layers": 3,
+ "z_dim": 32,
+ "kl_w": 10.0,
+ "unet_dims": [
+  64,
+  128,
+  256
+ ],
+ "ddpm_steps": 100,
+ "ddim_steps": 10,
+ "x0_clip": 8.0,
+ "drop_feats": [
+  "wrist_tau"
+ ],
+ "obs_dim": 22,
+ "act_dim": 7,
+ "n_train_segments": 756,
+ "n_val_segments": 94,
+ "n_train_samples": 706923
+}

@@ -1,0 +1,26 @@
+{
+ "run": "mlp_h3_c16",
+ "split": "heldout",
+ "seeds": [
+  100000,
+  100049
+ ],
+ "n": 50,
+ "execute": 4,
+ "temporal_ens": 0.1,
+ "grip_N": 20.0,
+ "max_time_s": 40.0,
+ "success": 34,
+ "success_rate": 0.68,
+ "success_wilson95": [
+  0.5418944286372394,
+  0.792419559060006
+ ],
+ "engaged": 38,
+ "locked": 34,
+ "damaged": 0,
+ "errors": 0,
+ "t_locked_mean_s": 16.95716216216035,
+ "wall_s": 150.27963018417358,
+ "success_basis": "시뮬레이션 물리 판정: 나사 잠김(weld) & 손상 없음"
+}

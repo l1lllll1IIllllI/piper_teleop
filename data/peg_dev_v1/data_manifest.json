@@ -1,0 +1,106 @@
+{
+  "dataset_id": "peg_dev_v1",
+  "created": "2026-10-27T18:08:47+09:00",
+  "kind": "generated (scripted expert, NOT public data)",
+  "file": "demos.hdf5",
+  "sha256": "sha256:21f4f3bde031221ac89c069ba889389eca1802b5b6bfdd123716141a2014dc5b",
+  "size_bytes": 8106313,
+  "code_fingerprint": "sha256:0f5077d34dd97461",
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "hostname": "woo",
+    "cpu": "AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD",
+    "cpu_count": 32,
+    "numpy": "2.5.4",
+    "torch": "2.11.0+cu128",
+    "mujoco": "3.17.0",
+    "h5py": "3.16.0",
+    "cuda_available": true,
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "generator": {
+    "expert": "ScriptedInserter (measured F/T + noisy hole estimate)",
+    "dart_p": 0.3,
+    "dart_std": 0.3,
+    "seeds": [
+      100000,
+      100399
+    ]
+  },
+  "env_config": {
+    "peg_half": 0.01,
+    "peg_half_len": 0.03,
+    "clearance": 0.0006,
+    "hole_depth": 0.03,
+    "wall_outer": 0.045,
+    "physics_dt": 0.001,
+    "substeps": 50,
+    "kp": 800.0,
+    "kd": 60.0,
+    "act_force_limit": 80.0,
+    "max_delta": 0.004,
+    "max_lead": 0.05,
+    "max_steps": 200,
+    "hole_xy_range": 0.03,
+    "hole_est_noise": 0.0015,
+    "friction_range": [
+      0.3,
+      0.8
+    ],
+    "solref_tc_range": [
+      0.004,
+      0.008
+    ],
+    "ft_noise_std": 0.2,
+    "ft_bias_std": 0.3,
+    "ft_lpf_alpha": 0.5,
+    "ft_delay_steps": 0,
+    "motor_gain_err": 0.03,
+    "motor_noise_std": 0.3,
+    "force_limit": 30.0,
+    "success_depth_frac": 0.85,
+    "start_xy_range": 0.04,
+    "start_height": 0.09
+  },
+  "split_rule": "trajectory-level, rng(12345) Bernoulli(val_frac) per episode",
+  "splits": {
+    "train": {
+      "episodes": 316,
+      "success": 290,
+      "success_transitions": 25607,
+      "transitions": 30807
+    },
+    "val": {
+      "episodes": 84,
+      "success": 77,
+      "success_transitions": 7207,
+      "transitions": 8607
+    }
+  },
+  "success_rate": 0.9175,
+  "safe_success_rate": 0.84,
+  "failure_last_mode": {
+    "approach": 0,
+    "descend": 0,
+    "search": 32,
+    "insert": 1
+  },
+  "peak_force_quantiles": {
+    "p50": 20.47782339362761,
+    "p90": 28.822480302569186,
+    "max": 45.38792703930887
+  },
+  "reserved_eval_seed_ranges": {
+    "val_rollout": [
+      300000,
+      300999
+    ],
+    "test": [
+      200000,
+      200999
+    ]
+  },
+  "gen_wall_s": 87.8
+}

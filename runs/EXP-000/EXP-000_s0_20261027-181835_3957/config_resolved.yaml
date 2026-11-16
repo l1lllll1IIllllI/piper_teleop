@@ -1,0 +1,14 @@
+axes:
+  task: CASIL-PegInsert-Dev
+  simulator: mujoco
+  env_version: peg_insert_dev/1.0
+  dataset_id: null
+  policy_arch: scripted_fsm
+  algorithm: scripted
+  policy_force_input: measured_ft
+  controller_force_input: not_applicable
+  cbf: none
+  clf: none
+  recovery: none
+note: 데이터 생성에 쓴 스크립트 전문가(DART 노이즈 없이). 학습 정책 아님 — 참조용
+checkpoint_selection_rule: null

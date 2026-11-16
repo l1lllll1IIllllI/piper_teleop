@@ -1,0 +1,27 @@
+{
+ "run": "v4_base_s1",
+ "split": "heldout",
+ "seeds": [
+  100000,
+  100049
+ ],
+ "n": 50,
+ "execute": 4,
+ "temporal_ens": 0.1,
+ "k_release": null,
+ "grip_N": 20.0,
+ "max_time_s": 40.0,
+ "success": 41,
+ "success_rate": 0.82,
+ "success_wilson95": [
+  0.6920368054529739,
+  0.902299172675462
+ ],
+ "engaged": 43,
+ "locked": 41,
+ "damaged": 0,
+ "errors": 0,
+ "t_locked_mean_s": 17.132738095236498,
+ "wall_s": 161.92010760307312,
+ "success_basis": "시뮬레이션 물리 판정: 나사 잠김(weld) & 손상 없음"
+}

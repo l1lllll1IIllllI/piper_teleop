@@ -1,0 +1,13 @@
+{
+  "checked": "2026-10-27T18:21:58+09:00",
+  "sha256_match": true,
+  "n_replayed": 20,
+  "max_abs_obs_err_m": 1.5673254354087174e-08,
+  "replay_ok": true,
+  "nonfinite_values": 0,
+  "obs_len_eq_actions_plus_1": true,
+  "n_episodes": 400,
+  "split_overlap": false,
+  "seed_overlap_with_eval": false,
+  "note": "float32 저장 → 허용 오차 1e-5 m"
+}

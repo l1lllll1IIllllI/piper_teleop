@@ -1,0 +1,75 @@
+{
+ "script": "wrist_response.py",
+ "backend": "dry",
+ "can": null,
+ "joints_1based": [
+  4,
+  5,
+  6
+ ],
+ "amps_deg": [
+  2.0,
+  4.0
+ ],
+ "speeds_deg": [
+  5.0,
+  15.0,
+  30.0
+ ],
+ "dwell": 1.5,
+ "cycles": 2,
+ "comp": "none",
+ "abort_err_deg": 8.0,
+ "sim_friction": null,
+ "note": "",
+ "argv": [
+  "wrist_response.py",
+  "--backend",
+  "dry",
+  "--out",
+  "runs/wrist_dry.npz"
+ ],
+ "q0_deg": [
+  0.0,
+  59.99999999999999,
+  -55.0,
+  0.0,
+  45.0,
+  0.0
+ ],
+ "n_segments": 102,
+ "est_duration_s": 169.80000000000013,
+ "reason": "done",
+ "wall_s": 133.21371150016785,
+ "timing": {
+  "n_filter_err": 0,
+  "n_comp_err": 0,
+  "n_over_budget": 0,
+  "budget_ms": 5.0,
+  "last_err": "",
+  "max_gap_ms": 10.49503700050991,
+  "ticks": 13342,
+  "gap_ms_med": 10.000000998843461,
+  "gap_ms_p99": 10.091192807885818,
+  "gap_ms_max": 10.49503700050991,
+  "gap_over_15ms": 0,
+  "rate_hz": 99.99989943492214,
+  "ms_total": {
+   "med": 0.1147874936577864,
+   "p99": 0.22197208294528542,
+   "max": 1.0355940030422062
+  },
+  "ms_filter": {
+   "med": 0.0,
+   "p99": 0.0,
+   "max": 0.0
+  },
+  "ms_comp": {
+   "med": 0.0,
+   "p99": 0.0,
+   "max": 0.0
+  }
+ },
+ "comp_summary": null,
+ "saved_at": "2026-11-16 15:31:44"
+}

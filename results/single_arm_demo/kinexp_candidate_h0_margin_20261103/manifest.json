@@ -1,0 +1,175 @@
+{
+ "args": {
+  "out": "results\\single_arm_demo\\kinexp_candidate_h0_margin_20261103",
+  "n": 20,
+  "layout": "C:\\Users\\PC\\Desktop\\Claude\\casil\\experiments\\exp006_single_piper_real\\spec\\layout_template.json",
+  "hole": 0,
+  "turns": 3.0,
+  "procs": 10
+ },
+ "episodes": [
+  {
+   "ep": "kinexp_s0",
+   "usable": false,
+   "excluded": [
+    "ik_fail_rows=66"
+   ],
+   "secs": 27.9,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s1",
+   "usable": false,
+   "excluded": [
+    "ik_fail_rows=71"
+   ],
+   "secs": 19.4,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s2",
+   "usable": true,
+   "excluded": [],
+   "secs": 2.6,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s3",
+   "usable": false,
+   "excluded": [
+    "ik_fail_rows=84"
+   ],
+   "secs": 22.5,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s4",
+   "usable": false,
+   "excluded": [
+    "ik_fail_rows=57"
+   ],
+   "secs": 34.3,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s5",
+   "usable": true,
+   "excluded": [],
+   "secs": 27.5,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s6",
+   "usable": true,
+   "excluded": [],
+   "secs": 2.7,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s7",
+   "usable": true,
+   "excluded": [],
+   "secs": 2.7,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s8",
+   "usable": true,
+   "excluded": [],
+   "secs": 2.0,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s9",
+   "usable": true,
+   "excluded": [],
+   "secs": 28.0,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s10",
+   "usable": true,
+   "excluded": [],
+   "secs": 20.8,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s11",
+   "usable": false,
+   "excluded": [
+    "ik_fail_rows=58"
+   ],
+   "secs": 14.9,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s12",
+   "usable": false,
+   "excluded": [
+    "ik_fail_rows=63"
+   ],
+   "secs": 41.0,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s13",
+   "usable": false,
+   "excluded": [
+    "ik_fail_rows=64"
+   ],
+   "secs": 16.5,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s14",
+   "usable": true,
+   "excluded": [],
+   "secs": 1.5,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s15",
+   "usable": false,
+   "excluded": [
+    "ik_fail_rows=77"
+   ],
+   "secs": 18.7,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s16",
+   "usable": false,
+   "excluded": [
+    "ik_fail_rows=60"
+   ],
+   "secs": 33.3,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s17",
+   "usable": true,
+   "excluded": [],
+   "secs": 1.4,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s18",
+   "usable": false,
+   "excluded": [
+    "ik_fail_rows=65"
+   ],
+   "secs": 16.6,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s19",
+   "usable": false,
+   "excluded": [
+    "ik_fail_rows=69"
+   ],
+   "secs": 17.3,
+   "regrasps": 5
+  }
+ ],
+ "note": "운동학 전문가 — 물리·접촉 검증 아님, 가정 배치"
+}

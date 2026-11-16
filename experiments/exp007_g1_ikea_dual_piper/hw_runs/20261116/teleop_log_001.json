@@ -1,0 +1,47 @@
+{
+ "script": "teleop_logged.py",
+ "upstream_args": [
+  "--arms",
+  "left",
+  "--max-vel",
+  "30"
+ ],
+ "note": "다리 잡기",
+ "started": "2026-11-16 16:05:02",
+ "reason": "Ctrl+C",
+ "timing": {
+  "piper0_can0": {
+   "n_filter_err": 0,
+   "n_comp_err": 0,
+   "n_over_budget": 235,
+   "budget_ms": 5.0,
+   "last_err": "",
+   "max_gap_ms": 38.351114009856246,
+   "ticks": 12001,
+   "gap_ms_med": 10.001122493122239,
+   "gap_ms_p99": 17.07094036231866,
+   "gap_ms_max": 38.351114009856246,
+   "gap_over_15ms": 555,
+   "rate_hz": 99.19004320868424,
+   "ms_total": {
+    "med": 0.4517419874900952,
+    "p99": 7.916144997579977,
+    "max": 33.524320999276824
+   },
+   "ms_filter": {
+    "med": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+   },
+   "ms_comp": {
+    "med": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+   }
+  }
+ },
+ "arms": [
+  "piper0_can0"
+ ],
+ "saved_at": "2026-11-16 16:07:08"
+}

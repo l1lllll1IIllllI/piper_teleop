@@ -1,0 +1,14 @@
+Clip : C:\Users\PC\Desktop\Claude\casil\third_party\EgoInfinity_src\EgoInfinity-main\retarget\examples\-QALmP1nHtM_678.2_682.2
+Robot: xlerobot
+Out  : C:\Users\PC\Desktop\Claude\casil\experiments\exp001_public_reproduction\xlerobot
+  Loaded: C:\Users\PC\Desktop\Claude\casil\third_party\EgoInfinity_src\EgoInfinity-main\retarget\ckpts\xlerobot.pt  (epoch 500)
+  bilateral scale → 0.266m
+  3 windows  (window=2.0s/32fr  stride=32fr)
+  anchor cand 0: ik_rate=32.5%  t=[-0.031  0.176  1.586]
+  anchor cand 1: ik_rate=19.8%  t=[-0.002  0.289  1.58 ]
+  anchor cand 2: ik_rate=25.4%  t=[0.02  0.256 1.554]
+  best anchor: ik_rate=32.5%  t=[-0.031  0.176  1.586]
+  anchor t=[-0.031  0.176  1.586]  max_rot_dev=0.227 rad
+  IK L: 0/63 (0.0%)  R: 36/63 (57.1%)  overall: 28.6%
+
+Results saved to: C:\Users\PC\Desktop\Claude\casil\experiments\exp001_public_reproduction\xlerobot

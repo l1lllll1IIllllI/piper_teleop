@@ -1,0 +1,62 @@
+{
+ "new": "TEST_v2_absheight_hand_mlp_s0_simtime",
+ "baseline": "TEST_fastik_hand_mlp_s0_simtime",
+ "n": 50,
+ "new_success": 41,
+ "baseline_success": 23,
+ "both": 20,
+ "baseline_only": [
+  820005,
+  820035,
+  820040
+ ],
+ "new_only": [
+  820002,
+  820007,
+  820009,
+  820014,
+  820017,
+  820018,
+  820019,
+  820023,
+  820024,
+  820027,
+  820028,
+  820032,
+  820033,
+  820037,
+  820038,
+  820039,
+  820041,
+  820043,
+  820045,
+  820046,
+  820048
+ ],
+ "neither": 6,
+ "sign_test_p": 0.0002771615982055664,
+ "new_wilson95": [
+  0.6920368054529739,
+  0.902299172675462
+ ],
+ "new_fail_kinds": {
+  "start IK fail R": 4,
+  "timeout": 5
+ },
+ "new_fails": {
+  "820004": "start IK fail R",
+  "820005": "timeout(turns 1.91)",
+  "820008": "start IK fail R",
+  "820012": "timeout(turns 1.91)",
+  "820013": "start IK fail R",
+  "820015": "timeout(turns 1.91)",
+  "820021": "start IK fail R",
+  "820035": "timeout(turns 1.90)",
+  "820040": "timeout(turns 1.91)"
+ },
+ "baseline_fail_kinds_of_baseline_only": {
+  "820005": "timeout(turns 1.91)",
+  "820035": "timeout(turns 1.90)",
+  "820040": "timeout(turns 1.91)"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "fixed_at": "2026-10-29, held-out 실행 전",
+ "selection_basis": "val100 (400000-400099): v4 기준선 88/100·91/100 vs v4 단계 조건부 71/100·83/100 (두 학습 seed 모두 기준선 우세, 짝 비교 p=0.0023·0.057)",
+ "policy": "ChunkMLP 기준선 (단계 조건 없음), 데이터셋 bimanual_v4_state.h5 (전문가 조임 감지 후 추가 회전 6°)",
+ "runs": ["v4_base_s0", "v4_base_s1"],
+ "execution": "temporal ensembling k=0.1",
+ "heldout_seeds": [100000, 100049],
+ "report": "두 학습 seed 모두 1 회씩 평가·보고, 같은 seed 의 v4 전문가(추가 회전 6°)와 짝 비교. 이후 설정 변경 없음.",
+ "note": "held-out seed 는 v2 모델 평가(버그 있던 환경)에 한 번 쓰였음 — 이번은 v4 확정 설정에 대한 1 회 평가"
+}

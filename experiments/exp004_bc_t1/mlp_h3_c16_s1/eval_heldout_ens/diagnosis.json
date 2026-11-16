@@ -1,0 +1,348 @@
+{
+ "fail": [
+  {
+   "seed": 100000,
+   "engaged": false,
+   "lost": true,
+   "t_lost": 12.859999999998145,
+   "grip_cmd_before_mm": [
+    35.7,
+    35.6,
+    34.2,
+    24.7,
+    5.9,
+    1.9
+   ],
+   "grip_open_cmd_max_before_mm": 35.68735558549603,
+   "leg_tilt_deg_at_lost": 4.626074522860591,
+   "tip_height_rel_mm_before": 9.269318955540673,
+   "leg_tilt_deg_max": 90.53003160334076,
+   "grip_cmd_max_mm": 37.07562664386192
+  },
+  {
+   "seed": 100007,
+   "engaged": false,
+   "lost": true,
+   "t_lost": 6.860000000000726,
+   "grip_cmd_before_mm": [
+    18.6,
+    17.2,
+    26.0,
+    32.5,
+    35.0,
+    35.1
+   ],
+   "grip_open_cmd_max_before_mm": 35.14404452272195,
+   "leg_tilt_deg_at_lost": 6.130027273260043,
+   "tip_height_rel_mm_before": 0.30010608895264523,
+   "leg_tilt_deg_max": 94.58055147130158,
+   "grip_cmd_max_mm": 36.262139561112896
+  },
+  {
+   "seed": 100011,
+   "engaged": false,
+   "lost": true,
+   "t_lost": 12.079999999998577,
+   "grip_cmd_before_mm": [
+    35.4,
+    35.5,
+    35.3,
+    34.8,
+    31.5,
+    13.1
+   ],
+   "grip_open_cmd_max_before_mm": 35.486212315282955,
+   "leg_tilt_deg_at_lost": 4.115626608383867,
+   "tip_height_rel_mm_before": 7.408185468306073,
+   "leg_tilt_deg_max": 90.61051449281125,
+   "grip_cmd_max_mm": 36.99106636120311
+  },
+  {
+   "seed": 100019,
+   "engaged": false,
+   "lost": true,
+   "t_lost": 5.900000000000405,
+   "grip_cmd_before_mm": [
+    0.9,
+    1.2,
+    11.3,
+    34.3,
+    35.3,
+    35.0
+   ],
+   "grip_open_cmd_max_before_mm": 35.347164835569615,
+   "leg_tilt_deg_at_lost": 6.424489389071847,
+   "tip_height_rel_mm_before": 0.2004396922710705,
+   "leg_tilt_deg_max": 90.12879868177615,
+   "grip_cmd_max_mm": 37.87118663964606
+  },
+  {
+   "seed": 100021,
+   "engaged": false,
+   "lost": true,
+   "t_lost": 18.279999999999724,
+   "grip_cmd_before_mm": [
+    28.0,
+    35.8,
+    30.9,
+    23.5,
+    27.9,
+    35.4
+   ],
+   "grip_open_cmd_max_before_mm": 35.781248859681774,
+   "leg_tilt_deg_at_lost": 6.615021018650766,
+   "tip_height_rel_mm_before": 40.56315812730754,
+   "leg_tilt_deg_max": 94.01218987114767,
+   "grip_cmd_max_mm": 37.57621897438819
+  },
+  {
+   "seed": 100023,
+   "engaged": false,
+   "lost": true,
+   "t_lost": 18.780000000000335,
+   "grip_cmd_before_mm": [
+    33.3,
+    33.9,
+    28.3,
+    27.0,
+    32.3,
+    34.0
+   ],
+   "grip_open_cmd_max_before_mm": 34.811562720912065,
+   "leg_tilt_deg_at_lost": 1.0866439506418233,
+   "tip_height_rel_mm_before": 42.82934946163935,
+   "leg_tilt_deg_max": 2.1305939245165755,
+   "grip_cmd_max_mm": 36.38751031571005
+  },
+  {
+   "seed": 100031,
+   "engaged": false,
+   "lost": true,
+   "t_lost": 8.320000000000661,
+   "grip_cmd_before_mm": [
+    14.0,
+    16.3,
+    19.6,
+    24.9,
+    32.4,
+    34.8
+   ],
+   "grip_open_cmd_max_before_mm": 34.841668595450315,
+   "leg_tilt_deg_at_lost": 7.043426850403665,
+   "tip_height_rel_mm_before": -0.2266839057170067,
+   "leg_tilt_deg_max": 90.24245914458474,
+   "grip_cmd_max_mm": 38.2584792424796
+  },
+  {
+   "seed": 100036,
+   "engaged": false,
+   "lost": true,
+   "t_lost": 11.339999999998987,
+   "grip_cmd_before_mm": [
+    33.9,
+    34.9,
+    35.2,
+    35.4,
+    35.4,
+    35.2
+   ],
+   "grip_open_cmd_max_before_mm": 35.39499686511549,
+   "leg_tilt_deg_at_lost": 4.530502208906137,
+   "tip_height_rel_mm_before": 6.539496367672593,
+   "leg_tilt_deg_max": 90.26554795310227,
+   "grip_cmd_max_mm": 37.73892321472993
+  },
+  {
+   "seed": 100044,
+   "engaged": false,
+   "lost": true,
+   "t_lost": 5.620000000000312,
+   "grip_cmd_before_mm": [
+    1.5,
+    8.7,
+    7.1,
+    13.1,
+    34.8,
+    35.4
+   ],
+   "grip_open_cmd_max_before_mm": 35.6713646335672,
+   "leg_tilt_deg_at_lost": 4.146914015851039,
+   "tip_height_rel_mm_before": 0.3283940023510179,
+   "leg_tilt_deg_max": 90.010653425324,
+   "grip_cmd_max_mm": 37.271492864651435
+  },
+  {
+   "seed": 100045,
+   "engaged": false,
+   "lost": true,
+   "t_lost": 21.080000000003146,
+   "grip_cmd_before_mm": [
+    35.3,
+    35.0,
+    34.7,
+    34.7,
+    34.7,
+    34.8
+   ],
+   "grip_open_cmd_max_before_mm": 35.25203474774927,
+   "leg_tilt_deg_at_lost": 0.01690241239352411,
+   "tip_height_rel_mm_before": 65.41420598073111,
+   "leg_tilt_deg_max": 1.358654634394596,
+   "grip_cmd_max_mm": 36.59001497601448
+  },
+  {
+   "seed": 100046,
+   "engaged": false,
+   "lost": true,
+   "t_lost": 20.580000000002535,
+   "grip_cmd_before_mm": [
+    32.2,
+    31.4,
+    31.7,
+    32.6,
+    32.9,
+    33.0
+   ],
+   "grip_open_cmd_max_before_mm": 33.00823812340279,
+   "leg_tilt_deg_at_lost": 0.06950626107275223,
+   "tip_height_rel_mm_before": 64.54030823131602,
+   "leg_tilt_deg_max": 1.7207669198184716,
+   "grip_cmd_max_mm": 36.764908954755036
+  },
+  {
+   "seed": 100049,
+   "engaged": false,
+   "lost": true,
+   "t_lost": 14.499999999997236,
+   "grip_cmd_before_mm": [
+    31.8,
+    29.6,
+    27.6,
+    31.9,
+    35.4,
+    34.1
+   ],
+   "grip_open_cmd_max_before_mm": 35.390882140878865,
+   "leg_tilt_deg_at_lost": 2.0539665983055526,
+   "tip_height_rel_mm_before": 41.222644880457956,
+   "leg_tilt_deg_max": 91.86892587039715,
+   "grip_cmd_max_mm": 36.71296759167552
+  }
+ ],
+ "success_sample": [
+  {
+   "seed": 100001,
+   "engaged": true,
+   "lost": true,
+   "t_lost": 38.40000000000051,
+   "grip_cmd_before_mm": [
+    33.4,
+    32.8,
+    32.3,
+    32.0,
+    31.8,
+    31.7
+   ],
+   "grip_open_cmd_max_before_mm": 33.35038162173064,
+   "leg_tilt_deg_at_lost": 1.1651783490442134,
+   "tip_height_rel_mm_before": 120.03991062357406,
+   "leg_tilt_deg_max": 1.7983800100730774,
+   "grip_cmd_max_mm": 37.325344616530735
+  },
+  {
+   "seed": 100002,
+   "engaged": true,
+   "lost": true,
+   "t_lost": 34.40000000000983,
+   "grip_cmd_before_mm": [
+    34.5,
+    34.5,
+    34.4,
+    34.0,
+    33.4,
+    32.9
+   ],
+   "grip_open_cmd_max_before_mm": 34.55411525572813,
+   "leg_tilt_deg_at_lost": 1.2684978067823742,
+   "tip_height_rel_mm_before": 94.24351729765051,
+   "leg_tilt_deg_max": 1.9360315339906713,
+   "grip_cmd_max_mm": 37.32025185846906
+  },
+  {
+   "seed": 100003,
+   "engaged": true,
+   "lost": true,
+   "t_lost": 24.780000000007668,
+   "grip_cmd_before_mm": [
+    10.0,
+    8.5,
+    7.6,
+    6.1,
+    3.7,
+    5.1
+   ],
+   "grip_open_cmd_max_before_mm": 9.99775942323894,
+   "leg_tilt_deg_at_lost": 1.7377906279392994,
+   "tip_height_rel_mm_before": 8.135895848065234,
+   "leg_tilt_deg_max": 2.678043402217606,
+   "grip_cmd_max_mm": 37.650104186880675
+  },
+  {
+   "seed": 100004,
+   "engaged": true,
+   "lost": true,
+   "t_lost": 30.60000000001478,
+   "grip_cmd_before_mm": [
+    1.0,
+    1.7,
+    1.8,
+    2.8,
+    3.1,
+    6.4
+   ],
+   "grip_open_cmd_max_before_mm": 6.388119727401429,
+   "leg_tilt_deg_at_lost": 2.9268817538455627,
+   "tip_height_rel_mm_before": 2.6858026208652075,
+   "leg_tilt_deg_max": 2.9268817538455627,
+   "grip_cmd_max_mm": 35.434252326680344
+  },
+  {
+   "seed": 100005,
+   "engaged": true,
+   "lost": true,
+   "t_lost": 24.360000000007155,
+   "grip_cmd_before_mm": [
+    9.5,
+    8.9,
+    6.4,
+    3.7,
+    3.3,
+    6.8
+   ],
+   "grip_open_cmd_max_before_mm": 10.168007257742104,
+   "leg_tilt_deg_at_lost": 2.2878840602087287,
+   "tip_height_rel_mm_before": 8.648417933749153,
+   "leg_tilt_deg_max": 2.761910574653499,
+   "grip_cmd_max_mm": 36.94137216375781
+  },
+  {
+   "seed": 100006,
+   "engaged": true,
+   "lost": true,
+   "t_lost": 36.420000000005125,
+   "grip_cmd_before_mm": [
+    33.7,
+    33.2,
+    32.6,
+    32.2,
+    31.9,
+    31.8
+   ],
+   "grip_open_cmd_max_before_mm": 33.71727527286663,
+   "leg_tilt_deg_at_lost": 1.051030997585753,
+   "tip_height_rel_mm_before": 112.97167514172452,
+   "leg_tilt_deg_max": 1.8704605569016886,
+   "grip_cmd_max_mm": 37.58015982877047
+  }
+ ]
+}

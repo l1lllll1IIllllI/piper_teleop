@@ -1,0 +1,72 @@
+﻿{"success": false, "reason": "start IK fail R", "seed": 820004, "wall": 4.6}
+{"success": false, "reason": "start IK fail R", "seed": 820008, "wall": 4.3}
+{"success": true, "tight": true, "turns": 1.925, "damaged": false, "leg_tilt_deg": 1.154, "top_moved_mm": 0.521, "t_tight": 69.1, "sec": 69.6, "infer_ms_med": 0.758, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820000, "wall": 48.8}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 2.947, "top_moved_mm": 0.408, "t_tight": 73.434, "sec": 73.934, "infer_ms_med": 0.763, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820009, "wall": 51.2}
+{"success": true, "tight": true, "turns": 1.927, "damaged": false, "leg_tilt_deg": 1.681, "top_moved_mm": 0.211, "t_tight": 75.9, "sec": 76.4, "infer_ms_med": 0.766, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820001, "wall": 54.3}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 2.955, "top_moved_mm": 0.368, "t_tight": 75.867, "sec": 76.367, "infer_ms_med": 0.748, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820007, "wall": 54.4}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 2.918, "top_moved_mm": 0.383, "t_tight": 77.0, "sec": 77.5, "infer_ms_med": 0.733, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820003, "wall": 55.2}
+{"success": true, "tight": true, "turns": 1.925, "damaged": false, "leg_tilt_deg": 3.042, "top_moved_mm": 0.271, "t_tight": 79.667, "sec": 80.167, "infer_ms_med": 0.754, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820006, "wall": 56.6}
+{"success": true, "tight": true, "turns": 1.926, "damaged": false, "leg_tilt_deg": 2.22, "top_moved_mm": 0.192, "t_tight": 81.234, "sec": 81.734, "infer_ms_med": 0.754, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820002, "wall": 57.5}
+{"success": true, "tight": true, "turns": 1.925, "damaged": false, "leg_tilt_deg": 1.724, "top_moved_mm": 0.167, "t_tight": 74.267, "sec": 74.767, "infer_ms_med": 0.74, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820014, "wall": 53.2}
+{"success": false, "reason": "start IK fail R", "seed": 820013, "wall": 3.3}
+{"success": true, "tight": true, "turns": 1.921, "damaged": false, "leg_tilt_deg": 3.307, "top_moved_mm": 1.701, "t_tight": 130.034, "sec": 130.534, "infer_ms_med": 0.741, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820018, "wall": 90.5}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 2.931, "top_moved_mm": 0.806, "t_tight": 74.2, "sec": 74.7, "infer_ms_med": 0.721, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820019, "wall": 50.7}
+{"success": true, "tight": true, "turns": 1.925, "damaged": false, "leg_tilt_deg": 1.599, "top_moved_mm": 0.157, "t_tight": 70.5, "sec": 71.0, "infer_ms_med": 0.712, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820017, "wall": 49.1}
+{"success": true, "tight": true, "turns": 1.921, "damaged": false, "leg_tilt_deg": 3.372, "top_moved_mm": 0.577, "t_tight": 77.567, "sec": 78.067, "infer_ms_med": 0.715, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820010, "wall": 55.4}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 3.183, "top_moved_mm": 0.708, "t_tight": 74.767, "sec": 75.267, "infer_ms_med": 0.723, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820011, "wall": 51.9}
+{"success": true, "tight": true, "turns": 1.923, "damaged": false, "leg_tilt_deg": 0.812, "top_moved_mm": 0.456, "t_tight": 73.7, "sec": 74.2, "infer_ms_med": 0.703, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820024, "wall": 50.5}
+{"success": false, "reason": "start IK fail R", "seed": 820021, "wall": 3.7}
+{"success": true, "tight": true, "turns": 1.925, "damaged": false, "leg_tilt_deg": 3.501, "top_moved_mm": 0.181, "t_tight": 77.4, "sec": 77.9, "infer_ms_med": 0.712, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820016, "wall": 53.4}
+{"success": true, "tight": true, "turns": 1.927, "damaged": false, "leg_tilt_deg": 1.66, "top_moved_mm": 0.276, "t_tight": 78.334, "sec": 78.834, "infer_ms_med": 0.692, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820023, "wall": 53.2}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 2.685, "top_moved_mm": 0.348, "t_tight": 70.367, "sec": 70.867, "infer_ms_med": 0.709, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820028, "wall": 49.1}
+{"success": true, "tight": true, "turns": 1.925, "damaged": false, "leg_tilt_deg": 1.891, "top_moved_mm": 0.321, "t_tight": 69.634, "sec": 70.134, "infer_ms_med": 0.695, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820029, "wall": 47.7}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 2.776, "top_moved_mm": 0.176, "t_tight": 70.867, "sec": 71.367, "infer_ms_med": 0.683, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820020, "wall": 47.9}
+{"success": true, "tight": true, "turns": 1.925, "damaged": false, "leg_tilt_deg": 0.563, "top_moved_mm": 0.254, "t_tight": 84.734, "sec": 85.234, "infer_ms_med": 0.686, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820027, "wall": 56.7}
+{"success": false, "tight": false, "turns": 1.915, "damaged": false, "leg_tilt_deg": 4.405, "top_moved_mm": 0.327, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.723, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820005, "wall": 162.2}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 3.602, "top_moved_mm": 0.368, "t_tight": 90.267, "sec": 90.767, "infer_ms_med": 0.696, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820026, "wall": 61.9}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 2.752, "top_moved_mm": 0.354, "t_tight": 101.367, "sec": 101.867, "infer_ms_med": 0.683, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820034, "wall": 68.0}
+{"success": true, "tight": true, "turns": 1.922, "damaged": false, "leg_tilt_deg": 3.163, "top_moved_mm": 0.605, "t_tight": 108.334, "sec": 108.834, "infer_ms_med": 0.712, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820031, "wall": 73.5}
+{"success": true, "tight": true, "turns": 1.925, "damaged": false, "leg_tilt_deg": 3.246, "top_moved_mm": 0.094, "t_tight": 148.934, "sec": 149.434, "infer_ms_med": 0.678, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820033, "wall": 97.8}
+{"success": true, "tight": true, "turns": 1.923, "damaged": false, "leg_tilt_deg": 2.874, "top_moved_mm": 0.328, "t_tight": 101.3, "sec": 101.8, "infer_ms_med": 0.698, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820038, "wall": 68.4}
+{"success": false, "tight": false, "turns": 1.908, "damaged": false, "leg_tilt_deg": 0.036, "top_moved_mm": 0.565, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.697, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820012, "wall": 160.1}
+{"success": true, "tight": true, "turns": 1.925, "damaged": false, "leg_tilt_deg": 1.033, "top_moved_mm": 0.233, "t_tight": 70.867, "sec": 71.367, "infer_ms_med": 0.687, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820044, "wall": 47.9}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 2.02, "top_moved_mm": 0.303, "t_tight": 77.534, "sec": 78.034, "infer_ms_med": 0.691, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820036, "wall": 52.9}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 3.899, "top_moved_mm": 0.318, "t_tight": 108.734, "sec": 109.234, "infer_ms_med": 0.686, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820037, "wall": 73.1}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 3.423, "top_moved_mm": 0.35, "t_tight": 133.134, "sec": 133.634, "infer_ms_med": 0.68, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820030, "wall": 92.2}
+{"success": true, "tight": true, "turns": 1.915, "damaged": false, "leg_tilt_deg": 2.192, "top_moved_mm": 0.27, "t_tight": 93.834, "sec": 94.334, "infer_ms_med": 0.701, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820041, "wall": 63.8}
+{"success": true, "tight": true, "turns": 1.927, "damaged": false, "leg_tilt_deg": 0.502, "top_moved_mm": 0.208, "t_tight": 69.534, "sec": 70.034, "infer_ms_med": 0.659, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820043, "wall": 45.9}
+{"success": true, "tight": true, "turns": 1.922, "damaged": false, "leg_tilt_deg": 2.183, "top_moved_mm": 0.308, "t_tight": 73.834, "sec": 74.334, "infer_ms_med": 0.67, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820022, "wall": 48.4}
+{"success": true, "tight": true, "turns": 1.923, "damaged": false, "leg_tilt_deg": 3.299, "top_moved_mm": 0.577, "t_tight": 179.667, "sec": 180.167, "infer_ms_med": 0.686, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820039, "wall": 119.5}
+{"success": true, "tight": true, "turns": 1.923, "damaged": false, "leg_tilt_deg": 3.905, "top_moved_mm": 0.627, "t_tight": 104.067, "sec": 104.567, "infer_ms_med": 0.685, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820048, "wall": 70.3}
+{"success": true, "tight": true, "turns": 1.915, "damaged": false, "leg_tilt_deg": 2.64, "top_moved_mm": 0.367, "t_tight": 103.2, "sec": 103.7, "infer_ms_med": 0.667, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820047, "wall": 69.7}
+{"success": false, "tight": false, "turns": 1.91, "damaged": false, "leg_tilt_deg": 2.696, "top_moved_mm": 0.204, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.684, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820015, "wall": 152.6}
+{"success": true, "tight": true, "turns": 1.926, "damaged": false, "leg_tilt_deg": 1.414, "top_moved_mm": 0.268, "t_tight": 146.934, "sec": 147.434, "infer_ms_med": 0.677, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820046, "wall": 92.9}
+{"success": true, "tight": true, "turns": 1.916, "damaged": false, "leg_tilt_deg": 2.495, "top_moved_mm": 0.223, "t_tight": 98.9, "sec": 99.4, "infer_ms_med": 0.732, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820032, "wall": 64.6}
+{"success": true, "tight": true, "turns": 1.923, "damaged": false, "leg_tilt_deg": 4.338, "top_moved_mm": 0.159, "t_tight": 102.634, "sec": 103.134, "infer_ms_med": 0.738, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820049, "wall": 67.6}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 3.744, "top_moved_mm": 0.344, "t_tight": 79.667, "sec": 80.167, "infer_ms_med": 0.757, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820025, "wall": 50.7}
+{"success": true, "tight": true, "turns": 1.927, "damaged": false, "leg_tilt_deg": 1.761, "top_moved_mm": 0.301, "t_tight": 68.334, "sec": 68.834, "infer_ms_med": 0.77, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820042, "wall": 42.9}
+{"success": false, "tight": false, "turns": 1.908, "damaged": false, "leg_tilt_deg": 0.121, "top_moved_mm": 0.576, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.722, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820040, "wall": 145.5}
+{"success": false, "tight": false, "turns": 1.903, "damaged": false, "leg_tilt_deg": 0.748, "top_moved_mm": 0.313, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.747, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820035, "wall": 137.7}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 0.989, "top_moved_mm": 0.357, "t_tight": 72.134, "sec": 72.634, "infer_ms_med": 0.737, "mode": "hand-simtime", "n_release": 0, "n_reengage": 0, "seed": 820045, "wall": 44.4}
+{
+ "ckpt": "runs\\exp007v2h_hand_mlp_s0\\best.pt",
+ "split": "test",
+ "mode": "simtime",
+ "ddim": null,
+ "device": "cpu",
+ "executor": {
+  "abs_height": true,
+  "recover": false
+ },
+ "n": 50,
+ "success": 41,
+ "rate": 0.82,
+ "wilson95": [
+  0.6920368054529739,
+  0.902299172675462
+ ],
+ "tight": 41,
+ "damaged": 0,
+ "t_tight_med": 77.56700000000919,
+ "infer_ms_med_median_over_eps": 0.7101749943103641
+}

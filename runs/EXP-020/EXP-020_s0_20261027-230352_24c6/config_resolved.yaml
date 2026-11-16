@@ -1,0 +1,42 @@
+axes:
+  task: CASIL-PegInsert-Dev
+  simulator: mujoco
+  env_version: peg_insert_dev/1.0
+  dataset_id: peg_dev_v1
+  policy_arch: mlp
+  algorithm: bc
+  policy_force_input: measured_ft
+  controller_force_input: measured_ft
+  cbf: analytic_cbf
+  clf: none
+  recovery: none
+parent:
+  run_id: EXP-002_s0_20261027-181206_45dc
+  experiment_id: EXP-002
+  checkpoint: runs/EXP-002/EXP-002_s0_20261027-181206_45dc/checkpoints/infer_0020000.pt
+  grad_step: 20000
+  selection:
+    checkpoint: runs/EXP-002/EXP-002_s0_20261027-181206_45dc/checkpoints/infer_0020000.pt
+    grad_step: 20000
+    key:
+    - 0.9
+    - -0.008020437322556973
+    - 20000
+    selected_by: val_rollout_safe_success, -val_loss, step
+controller:
+  type: velocity_cbf
+  v_max_mps: 0.02
+  gamma: 0.3
+  contact_fz_N: 1.5
+  force_source: measured_ft
+  model: 'impedance ZOH + Coulomb friction mu_min*Fz_meas as effective lead (slide:
+    -s*v_hat, stick: soft-threshold), mass 1.1 kg, 8 intra-step samples, exact projection
+    (Dykstra fallback)'
+  mu_min: 0.3
+  v_stick_mps: 0.001
+data_manifest:
+  dataset_id: peg_dev_v1
+  sha256: sha256:21f4f3bde031221ac89c069ba889389eca1802b5b6bfdd123716141a2014dc5b
+  path: data/peg_dev_v1/demos.hdf5
+  kind: generated (scripted expert, NOT public data)
+checkpoint_selection_rule: 부모 run 의 validation 기준 선택을 그대로 사용 (필터 설정은 test 로 고르지 않음)

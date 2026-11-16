@@ -1,0 +1,25 @@
+{
+ "mode": "insert",
+ "gripper_force_N": 20.0,
+ "n": 50,
+ "seeds": [
+  100000,
+  100049
+ ],
+ "success": 44,
+ "success_rate": 0.88,
+ "success_wilson95": [
+  0.7619492111337642,
+  0.9438247628937535
+ ],
+ "damaged": 0,
+ "errors": 0,
+ "t_engaged_mean_s": 4.223431818181787,
+ "t_locked_mean_s": null,
+ "regrasps_mean": 0.0,
+ "insert_judgement_accuracy": 1.0,
+ "failure_phases": {
+  "insert_failed": 6
+ },
+ "wall_s": 21.65688681602478
+}

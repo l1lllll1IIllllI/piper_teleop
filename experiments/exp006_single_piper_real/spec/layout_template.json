@@ -1,0 +1,13 @@
+{
+ "note": "후보 배치 예시 — 모든 값이 가정 (measured 가 모두 false). 실측 후 값을 바꾸고 measured 를 true 로",
+ "product": "UTTER",
+ "fixture": {"mode": "top_on_edge", "top_x": 0.419, "top_y": 0.581, "top_t": 0.025, "inset": 0.045},
+ "leg": {"L_out": 0.404, "leg_r": 0.02, "seat_depth": 0.018, "grip_depth": 0.02, "pre_gap": 0.015},
+ "holes": [
+  {"name": "horizontal_0.90m_z0.15", "hole": [0.90, 0.0, 0.15], "d": [1, 0, 0]},
+  {"name": "tilt30_0.80m_z0.10", "hole": [0.80, 0.0, 0.10], "d": [0.866, 0.0, -0.5]}
+ ],
+ "cam": "d405_assumed",
+ "limits": "conservative",
+ "measured": {"hole": false, "leg": false, "fixture": false}
+}

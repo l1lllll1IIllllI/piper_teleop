@@ -1,0 +1,153 @@
+{
+ "args": {
+  "out": "results\\single_arm_demo\\kinexp_candidate_h0_20261103",
+  "n": 20,
+  "layout": "C:\\Users\\PC\\Desktop\\Claude\\casil\\experiments\\exp006_single_piper_real\\spec\\layout_template.json",
+  "hole": 0,
+  "turns": 3.0,
+  "procs": 10
+ },
+ "episodes": [
+  {
+   "ep": "kinexp_s0",
+   "usable": true,
+   "excluded": [],
+   "secs": 2.3,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s1",
+   "usable": true,
+   "excluded": [],
+   "secs": 2.4,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s2",
+   "usable": true,
+   "excluded": [],
+   "secs": 2.6,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s3",
+   "usable": true,
+   "excluded": [],
+   "secs": 2.3,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s4",
+   "usable": true,
+   "excluded": [],
+   "secs": 15.3,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s5",
+   "usable": true,
+   "excluded": [],
+   "secs": 9.0,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s6",
+   "usable": true,
+   "excluded": [],
+   "secs": 2.3,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s7",
+   "usable": true,
+   "excluded": [],
+   "secs": 2.6,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s8",
+   "usable": true,
+   "excluded": [],
+   "secs": 2.0,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s9",
+   "usable": true,
+   "excluded": [],
+   "secs": 14.3,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s10",
+   "usable": true,
+   "excluded": [],
+   "secs": 1.5,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s11",
+   "usable": true,
+   "excluded": [],
+   "secs": 1.4,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s12",
+   "usable": true,
+   "excluded": [],
+   "secs": 13.3,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s13",
+   "usable": true,
+   "excluded": [],
+   "secs": 1.4,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s14",
+   "usable": true,
+   "excluded": [],
+   "secs": 1.5,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s15",
+   "usable": true,
+   "excluded": [],
+   "secs": 1.3,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s16",
+   "usable": true,
+   "excluded": [],
+   "secs": 18.7,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s17",
+   "usable": true,
+   "excluded": [],
+   "secs": 1.4,
+   "regrasps": 4
+  },
+  {
+   "ep": "kinexp_s18",
+   "usable": true,
+   "excluded": [],
+   "secs": 1.3,
+   "regrasps": 5
+  },
+  {
+   "ep": "kinexp_s19",
+   "usable": true,
+   "excluded": [],
+   "secs": 1.1,
+   "regrasps": 5
+  }
+ ],
+ "note": "운동학 전문가 — 물리·접촉 검증 아님, 가정 배치"
+}

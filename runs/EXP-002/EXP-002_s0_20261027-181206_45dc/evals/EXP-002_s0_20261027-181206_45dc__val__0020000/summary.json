@@ -1,0 +1,15 @@
+{
+  "eval_id": "EXP-002_s0_20261027-181206_45dc__val__0020000",
+  "run_id": "EXP-002_s0_20261027-181206_45dc",
+  "experiment_id": "EXP-002",
+  "checkpoint_id": "infer_0020000.pt",
+  "checkpoint_step": 20000,
+  "eval_purpose": "train_time_val",
+  "split": "val",
+  "n_episodes": 30,
+  "success_rate": 0.9333333333333333,
+  "safe_success_rate": 0.9,
+  "peak_contact_force_p50": 19.6483,
+  "finished": "2026-10-27T18:13:40+09:00",
+  "source": "eval_episodes.csv"
+}

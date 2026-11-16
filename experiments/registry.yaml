@@ -1,0 +1,185 @@
+# 실험 구성(experiment_id) 등록부. 사람이 관리한다.
+# - 축(axes)의 실제 값은 각 run 의 config_resolved.yaml / manifest.json 에서 읽는다 (여기 값은 '의도'이며 불일치 시 보고서에 경고).
+# - comparison_group: 같은 그룹 안에서만 순위·paired 비교를 한다.
+schema_version: casil-expman/1.0
+# 그룹별 paired 비교 정의 (없으면 첫 비참조 실험을 baseline 으로 사용)
+groups:
+  G1-ft-access-bc-mlp: {baseline: EXP-001}
+  G2-lead-ablation: {pairs: [[EXP-001, EXP-005], [EXP-002, EXP-006], [EXP-005, EXP-006]]}
+  G3-safety-filter: {baseline: EXP-002}
+  G3b-friction-vel-cbf: {pairs: [[EXP-017, EXP-020], [EXP-018, EXP-021], [EXP-019, EXP-022], [EXP-002, EXP-020], [EXP-015, EXP-020],
+                                 [EXP-020, EXP-023], [EXP-021, EXP-024], [EXP-022, EXP-025], [EXP-002, EXP-023], [EXP-002, EXP-024], [EXP-002, EXP-025], [EXP-015, EXP-025],
+                                 [EXP-020, EXP-026], [EXP-021, EXP-027], [EXP-022, EXP-028], [EXP-002, EXP-026], [EXP-002, EXP-027], [EXP-002, EXP-028], [EXP-015, EXP-028]]}
+experiments:
+  EXP-000:
+    alias: expert-reference
+    question: "데이터 생성에 쓴 스크립트 전문가(측정 F/T 사용)는 test 초기조건에서 얼마나 성공하는가? (학습 정책의 참조 상한 아님 — 같은 정보 조건의 참조점)"
+    comparison_group: G1-ft-access-bc-mlp
+    intended_axes: {policy_arch: scripted_fsm, algorithm: scripted, policy_force_input: measured_ft}
+  EXP-001:
+    alias: bc-mlp-noft
+    question: "힘 입력 없이(고유수용+구멍 추정 위치만) 별도 학습한 BC-MLP의 성공률·안전 성공률은?"
+    comparison_group: [G1-ft-access-bc-mlp, G2-lead-ablation]
+    intended_axes: {policy_arch: mlp, algorithm: bc, policy_force_input: none, controller_force_input: not_applicable}
+  EXP-002:
+    alias: bc-mlp-measured-ft
+    question: "가상 손목 F/T(노이즈·bias·LPF, 무게보정)를 입력으로 받는 BC-MLP는 No F/T 대비 개선되는가?"
+    comparison_group: [G1-ft-access-bc-mlp, G2-lead-ablation, G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_arch: mlp, algorithm: bc, policy_force_input: measured_ft, controller_force_input: not_applicable}
+  EXP-003:
+    alias: bc-mlp-estimated-ft
+    question: "모터 힘+엔코더 기반 운동량 관측기 추정력이 측정 F/T 를 대체할 수 있는가?"
+    comparison_group: G1-ft-access-bc-mlp
+    intended_axes: {policy_arch: mlp, algorithm: bc, policy_force_input: estimated_ft, controller_force_input: not_applicable}
+  EXP-004:
+    alias: bc-mlp-oracle-force
+    question: "시뮬레이터 정답 접촉력(특권)을 입력으로 줄 때의 참고 상한은?"
+    comparison_group: G1-ft-access-bc-mlp
+    intended_axes: {policy_arch: mlp, algorithm: bc, policy_force_input: privileged_oracle, controller_force_input: not_applicable}
+  # ---------------- G2: setpoint_lead 관측 제거 ablation (G1 노트 가설 1)
+  EXP-005:
+    alias: bc-mlp-noft-nolead
+    question: "힘 입력도 setpoint_lead 도 없는 BC-MLP — lead 가 간접 힘 정보 역할을 했는가?"
+    comparison_group: G2-lead-ablation
+    intended_axes: {policy_arch: mlp, algorithm: bc, policy_force_input: none}
+    obs_exclude: [setpoint_lead]
+  EXP-006:
+    alias: bc-mlp-measured-nolead
+    question: "setpoint_lead 를 빼고 측정 F/T 만 줄 때 — 힘 입력이 lead 를 대체하는가?"
+    comparison_group: G2-lead-ablation
+    intended_axes: {policy_arch: mlp, algorithm: bc, policy_force_input: measured_ft}
+    obs_exclude: [setpoint_lead]
+  # ---------------- G3: 같은 BC-MLP(measured, EXP-002 의 3개 run·같은 checkpoint) + 보정 제어기 (평가 전용, 재학습 없음)
+  EXP-010:
+    alias: measured+lead-limit-25N
+    question: "임피던스 lead 를 축별 25 N 상당으로 제한(힘 센서 미사용)하면 위반·성공은?"
+    comparison_group: G3-safety-filter
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: proprio_impedance_model, cbf: simple_limit}
+  EXP-011:
+    alias: measured+lead-limit-10N
+    question: "lead 제한을 10 N 상당으로 강화하면?"
+    comparison_group: G3-safety-filter
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: proprio_impedance_model, cbf: simple_limit}
+  EXP-012:
+    alias: measured+cbf-meas-25N-g0.3
+    question: "측정 F/T 기반 해석적 이산 CBF (축별 25 N, γ=0.3)"
+    comparison_group: G3-safety-filter
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+  EXP-013:
+    alias: measured+cbf-meas-10N-g0.3
+    question: "측정 F/T 기반 해석적 이산 CBF (축별 10 N, γ=0.3)"
+    comparison_group: G3-safety-filter
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+  EXP-014:
+    alias: measured+cbf-model-10N-g0.3
+    question: "같은 CBF 에 측정 F/T 대신 임피던스 모델 힘(고유수용)을 쓰면?"
+    comparison_group: G3-safety-filter
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: proprio_impedance_model, cbf: analytic_cbf}
+  EXP-015:
+    alias: measured+contact-speed-1mm
+    question: "접촉 중(측정 F_z>1.5 N) 횡 setpoint 증분 ≤1 mm/step, 횡 lead ≤6 mm 제한 (진단 기반 추가 비교군)"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: simple_limit}
+    caution: "EXP-002 test 에피소드의 위반 장면 진단 후 추가한 비교군 — 아이디어 선택에 test split 이 쓰였으므로 결과가 낙관적일 수 있음 (설정값은 test 로 조정하지 않음)"
+  EXP-016:
+    alias: measured+contact-speed-2mm
+    question: "접촉 중 횡 setpoint 증분 ≤2 mm/step (완화)"
+    comparison_group: G3-safety-filter
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: simple_limit}
+    caution: "EXP-015 와 같음"
+  # 속도 CBF (임피던스 동역학 유도, casil/control/filters.py VelocityCBF). 설정은 결과를 보기 전에 고정:
+  # v_max 2 / 3 cm/s 는 EXP-015/016 의 접촉 중 횡 명령 속도 상한(1·2 mm/step = 2·4 cm/s) 및 진단된 위반 속도(3–4 cm/s)에 맞춘 값.
+  EXP-017:
+    alias: measured+vel-cbf-2cm-g0.3
+    question: "접촉 중 횡 속도 CBF (v_max 2 cm/s, γ=0.3) — 속도 제한(EXP-015)보다 성공 손실이 적은가?"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+    caution: "EXP-015 와 같음 (진단 후 추가된 비교군 계열)"
+  EXP-018:
+    alias: measured+vel-cbf-3cm-g0.3
+    question: "속도 CBF (v_max 3 cm/s, γ=0.3)"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+    caution: "EXP-015 와 같음"
+  EXP-019:
+    alias: measured+vel-cbf-2cm-g1.0
+    question: "속도 CBF γ=1.0 (= 다음 스텝 ||v|| ≤ v_max 만 요구, 감쇠 조건 없음) — γ 의 영향"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+    caution: "EXP-015 와 같음"
+  # 마찰 인지 속도 CBF (VelocityCBF mu_min>0). 설정은 결과를 보기 전에 고정: v_max·γ 는 EXP-017..019 와 동일,
+  # μ_min = 0.3 은 환경 마찰 무작위화 범위 (0.3, 0.8) 의 하한 (에피소드별 실제 μ 는 쓰지 않음).
+  EXP-020:
+    alias: measured+vel-cbf-fric-2cm-g0.3
+    question: "Coulomb 마찰(μ_min·F_z,meas)을 유효 lead 로 반영하면 EXP-017 의 교착이 풀리는가, 위반이 재발하는가?"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+    caution: "EXP-015 와 같음 (진단 후 추가된 비교군 계열). EXP-017 진단(교착 원인)에 test 재실행을 사용"
+  EXP-021:
+    alias: measured+vel-cbf-fric-3cm-g0.3
+    question: "마찰 인지 속도 CBF (v_max 3 cm/s, γ=0.3) — EXP-018 과 짝"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+    caution: "EXP-020 과 같음"
+  EXP-022:
+    alias: measured+vel-cbf-fric-2cm-g1.0
+    question: "마찰 인지 속도 CBF (v_max 2 cm/s, γ=1.0) — EXP-019 와 짝"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+    caution: "EXP-020 과 같음"
+  # 적응형 μ 추정 속도 CBF (AdaptiveVelocityCBF). 설정은 val·test 결과를 보기 전에 고정: v_max·γ 는 EXP-020..022 와 동일,
+  # μ̂ 초기 0.3 / 상한 0.8, F_z margin 1.0 N (센서 사양 3σ), 접촉 안정 3 스텝, 표면 판정 tip z ≥ −0.2 mm, 정지 판정 1 mm/s.
+  # (margin 0.5 N 초안은 단위 검증에서 μ̂ > μ 로 실패해 val 실행 전에 수정 — tests/test_filters.py 6, filters.py 개정 이력)
+  # test 진입 조건 (사전 고정, 설정별): val split (init 100 × 학습 seed 3) 에서
+  #   (a) 30 N 위반 에피소드 비율 ≤ 0.03,  (b) 사후 재실행(특권 μ 사용, 제어 미사용)에서 모든 스텝 μ̂ ≤ 실제 μ.
+  #   하나라도 실패하면 그 설정은 test 를 실행하지 않고 결과로 보고한다.
+  EXP-023:
+    alias: measured+vel-cbf-adapt-2cm-g0.3
+    question: "정지 중 μ 를 온라인 추정(정지마찰 하한)해 μ_min 대신 쓰면 μ≥0.55 에피소드의 교착이 풀리는가, 위반은?"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+    caution: "EXP-020 과 같음 (진단 후 추가된 비교군 계열; EXP-020..022 test 의 μ 구간 분석을 보고 설계)"
+  EXP-024:
+    alias: measured+vel-cbf-adapt-3cm-g0.3
+    question: "적응형 μ 속도 CBF (v_max 3 cm/s, γ=0.3) — EXP-021 과 짝"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+    caution: "EXP-023 과 같음"
+  EXP-025:
+    alias: measured+vel-cbf-adapt-2cm-g1.0
+    question: "적응형 μ 속도 CBF (v_max 2 cm/s, γ=1.0) — EXP-022 와 짝"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+    caution: "EXP-023 과 같음"
+  # 적응형 μ 속도 CBF 개정 1: EXP-023..025 와 모든 설정 동일 + μ̂ 갱신을 구멍 추정 위치에서 축별 max(|dx|,|dy|) ≥ 26 mm 인 표면으로 제한
+  # (펙-구멍 정사각 단면 겹침 가능 범위 20.6 mm + 구멍 추정 오차 3σ 4.5 mm). 근거: EXP-023 val 의 μ̂>μ 갱신 77회 중 65회가 펙-구멍 겹침.
+  # 진입 조건은 EXP-023..025 와 동일 (사전 고정): val 에서 (a) 위반 비율 ≤ 0.03, (b) 사후 재실행 모든 스텝 μ̂ ≤ 실제 μ.
+  # 주의: 같은 val split 을 두 번째로 쓰는 개정 — val 기준 통과는 첫 시도보다 낙관적일 수 있다.
+  EXP-026:
+    alias: measured+vel-cbf-adapt-far-2cm-g0.3
+    question: "구멍에서 먼 표면에서만 μ 를 추정하면 μ̂ ≤ μ 가 지켜지는가, 그때 교착 해소·위반은? (EXP-023 개정)"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+    caution: "EXP-023 과 같음 + EXP-023 val 진단을 보고 개정 (val 재사용)"
+  EXP-027:
+    alias: measured+vel-cbf-adapt-far-3cm-g0.3
+    question: "개정 1 (v_max 3 cm/s, γ=0.3) — EXP-024 개정"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+    caution: "EXP-026 과 같음"
+  EXP-028:
+    alias: measured+vel-cbf-adapt-far-2cm-g1.0
+    question: "개정 1 (v_max 2 cm/s, γ=1.0) — EXP-025 개정"
+    comparison_group: [G3-safety-filter, G3b-friction-vel-cbf]
+    intended_axes: {policy_force_input: measured_ft, controller_force_input: measured_ft, cbf: analytic_cbf}
+    caution: "EXP-026 과 같음"
+  DEV-SMOKE:
+    alias: pipeline-smoke
+    question: "학습-중단-재개-평가 파이프라인 검증 (1000 step, 연구 결과 아님)"
+    comparison_group: DEV
+    exclude_from_results: true
+  LEGACY-ENVCHECK:
+    alias: env-check
+    question: "환경 생성·센서 부호·성공 판정·렌더링 검증 (scripts/check_env.py)"
+    comparison_group: DEV
+    exclude_from_results: true

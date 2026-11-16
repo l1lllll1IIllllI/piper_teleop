@@ -1,0 +1,131 @@
+{
+ "expert_vs_policy_test": {
+  "n": 50,
+  "a_success": 27,
+  "b_success": 27,
+  "both": 15,
+  "only_a": 12,
+  "only_b": 12,
+  "neither": 11,
+  "sign_test_p": 1.0,
+  "a": "expert(StatTwist)",
+  "b": "hand-MLP"
+ },
+ "simtime_vs_realtime_test20": {
+  "n": 20,
+  "a_success": 11,
+  "b_success": 4,
+  "both": 4,
+  "only_a": 7,
+  "only_b": 0,
+  "neither": 9,
+  "sign_test_p": 0.015625,
+  "a": "hand-MLP sim-time",
+  "b": "hand-MLP realtime"
+ },
+ "realtime_latency": {
+  "ckpt": "runs\\exp007v2h_hand_mlp_s0\\best.pt",
+  "split": "test",
+  "mode": "realtime",
+  "ddim": null,
+  "device": "cpu",
+  "n": 20,
+  "success": 4,
+  "rate": 0.2,
+  "wilson95": [
+   0.0806563532712,
+   0.41602172202575993
+  ],
+  "tight": 4,
+  "damaged": 0,
+  "t_tight_med": 67.58449999996152,
+  "infer_ms_med_median_over_eps": 5.650200007949024,
+  "infer_ms_p95_median_over_eps": 9.177780040772632,
+  "physics_lag_ms_p95_median_over_eps": 0.8315994002529692,
+  "action_age_frames_med_median_over_eps": 5.0,
+  "action_age_frames_p95_median_over_eps": 18.0,
+  "arm_cmd_gap_ms_max_median_over_eps": 34.76280008908361
+ },
+ "realtime_t_tight": [
+  [
+   820000,
+   null
+  ],
+  [
+   820001,
+   67.79999999996255
+  ],
+  [
+   820002,
+   null
+  ],
+  [
+   820003,
+   null
+  ],
+  [
+   820004,
+   null
+  ],
+  [
+   820005,
+   null
+  ],
+  [
+   820006,
+   null
+  ],
+  [
+   820007,
+   null
+  ],
+  [
+   820008,
+   null
+  ],
+  [
+   820009,
+   63.801999999943455
+  ],
+  [
+   820010,
+   null
+  ],
+  [
+   820011,
+   null
+  ],
+  [
+   820012,
+   null
+  ],
+  [
+   820013,
+   null
+  ],
+  [
+   820014,
+   null
+  ],
+  [
+   820015,
+   null
+  ],
+  [
+   820016,
+   72.3349999999842
+  ],
+  [
+   820017,
+   null
+  ],
+  [
+   820018,
+   null
+  ],
+  [
+   820019,
+   67.3689999999605
+  ]
+ ]
+}

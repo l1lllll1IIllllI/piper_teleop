@@ -1,0 +1,20 @@
+{
+ "v4_base_s0": {
+  "bc_only": 5,
+  "expert_only": 10,
+  "sign_p": 0.3017578125,
+  "fail_not_engaged": 13,
+  "fail_engaged_not_locked": 0
+ },
+ "v4_base_s1": {
+  "bc_only": 6,
+  "expert_only": 7,
+  "sign_p": 1,
+  "fail_not_engaged": 7,
+  "fail_engaged_not_locked": 2
+ },
+ "expert": {
+  "results": "results/t1/full_grip20N_n50_extra6deg_seed100000_20261029-112702",
+  "success": 42
+ }
+}

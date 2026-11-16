@@ -1,0 +1,62 @@
+{
+ "args": {
+  "n": 48,
+  "seed0": 0,
+  "procs": 12,
+  "sequential": false,
+  "expert_kw": "{\"tip_bias_k\": 1.5, \"tip_bias_after\": 6, \"insert_time\": 25}",
+  "tag": "pick_tipbias",
+  "supply": "pick"
+ },
+ "t4config": {
+  "top_center": [
+   0.205,
+   0.0
+  ],
+  "arm_y": 0.37,
+  "top_pos_noise": 0.01,
+  "hole_est_noise": 0.0015,
+  "start_height": 0.012,
+  "leg_time": 40.0,
+  "ctrl_dt": 0.02,
+  "simultaneous": true,
+  "grip_force": 20.0,
+  "tight_extra_deg": 6.0,
+  "supply_time": 2.0,
+  "settle_max": 3.0,
+  "settle_qvel": 0.005,
+  "settle_after": 0.5,
+  "expert_kw": {
+   "tip_bias_k": 1.5,
+   "tip_bias_after": 6,
+   "insert_time": 25
+  },
+  "supply_mode": "pick",
+  "jigs": [
+   [
+    0.06,
+    0.5
+   ],
+   [
+    0.06,
+    -0.5
+   ]
+  ],
+  "leg_slots_y": [
+   0.56,
+   0.46
+  ],
+  "pick_kw": {
+   "open_ctrl": 0.028,
+   "carry_z": 0.44
+  },
+  "carry_fwd_x": 0.25,
+  "use_tip_offset": true,
+  "leg_tip_x": 0.55,
+  "leg_place_noise": 0.01,
+  "leg_est_noise": 0.002,
+  "floor_roll": 0.002
+ },
+ "code_fingerprint": "sha256:985f1a6a7365080f",
+ "note": "스크립트 전문가 기준선. 다리 공급·실패 다리 치우기 = 오라클"
+}

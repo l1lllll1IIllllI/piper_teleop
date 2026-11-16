@@ -1,0 +1,15 @@
+{
+  "eval_id": "EXP-028_s1_20261027-234407_5bed__test__0020000",
+  "run_id": "EXP-028_s1_20261027-234407_5bed",
+  "experiment_id": "EXP-028",
+  "checkpoint_id": "infer_0020000.pt",
+  "checkpoint_step": 20000,
+  "eval_purpose": "final_test",
+  "split": "test",
+  "n_episodes": 100,
+  "success_rate": 0.58,
+  "safe_success_rate": 0.57,
+  "peak_contact_force_p50": 14.5151,
+  "finished": "2026-10-27T23:48:19+09:00",
+  "source": "eval_episodes.csv"
+}

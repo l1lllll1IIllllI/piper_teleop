@@ -1,0 +1,23 @@
+{
+ "mode": "twist",
+ "gripper_force_N": 20.0,
+ "n": 50,
+ "seeds": [
+  100000,
+  100049
+ ],
+ "success": 50,
+ "success_rate": 1.0,
+ "success_wilson95": [
+  0.9286499658256813,
+  1.0
+ ],
+ "damaged": 0,
+ "errors": 0,
+ "t_engaged_mean_s": -0.30000000000000027,
+ "t_locked_mean_s": 13.007399999998063,
+ "regrasps_mean": 3.0,
+ "insert_judgement_accuracy": null,
+ "failure_phases": {},
+ "wall_s": 61.063735485076904
+}

@@ -1,0 +1,22 @@
+{
+ "fixed_at": "2026-11-01 (학습 시작 전, val·dev·held-out 결과 보기 전)",
+ "ablation": "입력 어블레이션 (CASIL 관측 설계): 채택 정책 Diffusion Policy (ablation_protocol.json 의 diffusion 팔) 와 같은 데이터(t4_skill_v1, hist 10 stride 10, chunk 16)·같은 구조·같은 학습 설정·같은 T4 평가·같은 실행 규약에서 관측 열만 뺀다 (casil/policies/skill_bc.py feat_keep_idx; 데이터셋 파일은 그대로, 모델 입력 차원만 줄어듦)",
+ "base_arm": "diffusion (전체 23 열): diffusion_h10st10_c16_s0/s1 — held-out 47·44/48, 재실행 없음",
+ "arms": {
+  "no_tau": {"drop_feats": ["wrist_tau"], "runs": ["diffusion_noTau_h10st10_c16_s0", "diffusion_noTau_h10st10_c16_s1"],
+             "question": "손목 토크 추정(joint6 서보 힘) 없이 조임 완료(tight) 시점을 알 수 있나 — 없으면 '잠그기 전 놓기' 또는 '잠갔는데 안 놓음' 증가 예상"},
+  "no_jig": {"drop_feats": ["tip_off_x", "tip_off_y", "grasp_off"], "runs": ["diffusion_noJig_h10st10_c16_s0", "diffusion_noJig_h10st10_c16_s1"],
+             "question": "지그에서 잰 손 좌표계 다리 치우침 2 + 쥔 길이 1 없이 넣기가 되나",
+             "caveat": "train 분포에서 이 세 열의 표준편차는 0.1·0.4·0.1 mm (시뮬 집기가 거의 일정) — 이 팔의 결과는 '이 시뮬 분포에서의' 기여이며 실로봇의 파지 편차에 대한 결론은 아님"},
+  "no_tau_jig": {"drop_feats": ["wrist_tau", "tip_off_x", "tip_off_y", "grasp_off"], "runs": ["diffusion_noTauJig_h10st10_c16_s0", "diffusion_noTauJig_h10st10_c16_s1"],
+                 "question": "둘 다 없이 — 관절·그리퍼·TCP·추정 구멍·팔·가까운 플래그 (19 열) 만으로"}
+ },
+ "training": "scripts/train_skill_bc.py --arch diffusion --hist 10 --stride 10 --seed {0,1} --drop_feats … (그 외 ablation_protocol.json 의 diffusion 과 동일: 60 epoch, bs 512, lr 3e-4, UNet 64/128/256, DDPM 100)",
+ "execution": {"ens": 0.0, "execute": 8, "grip_modes": [0.0, 0.012, 0.035], "done_lift": 0.015, "infer_kw": {"ddim_steps": 50}},
+ "selection": "없음 — 실행 규약은 기준 Diffusion 팔에서 고른 값을 그대로 쓴다. val 24 (seed 500000) 는 보고용·실패 유형 진단용으로만 실행 (val 로 실행 규약을 다시 고르지 않음). dev 48 (seed 0) 뒤 held-out",
+ "t4_kw": {"near_q6_start": {"R": -0.25}, "near_search_prior": {"R": [0.0026, 0.0032], "L": [0.0024, -0.0079]}, "near_tip_bias_max": {"R": 0.005}},
+ "expert_kw_for_pipeline": {"tip_bias_k": 1.5, "tip_bias_after": 6, "insert_time": 25},
+ "heldout_seeds": [100000, 100047],
+ "report": "팔·학습 seed 마다 1 회. 기준 Diffusion 같은 seed held-out (47·44/48) 및 전문가 held-out 45/48 과 짝 비교 (부호 검정), 구멍별, 실패 유형 (t4_val_summ.py 분류), 손상, 다른 다리 접촉, 상판 이동. 결과와 무관하게 보고. held-out 시드로 값 조정 없음.",
+ "out_of_scope": "MLP·ACT 에 대한 입력 어블레이션, 구멍 추정(hole/rel) 제거, 잡음 주입 — 이번 축에 포함하지 않음"
+}

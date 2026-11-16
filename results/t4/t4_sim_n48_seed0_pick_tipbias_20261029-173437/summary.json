@@ -1,0 +1,71 @@
+{
+ "n": 48,
+ "seeds": [
+  0,
+  47
+ ],
+ "simultaneous": true,
+ "success": 0,
+ "success_rate": 0.0,
+ "success_wilson95": [
+  0.0,
+  0.0741026511527422
+ ],
+ "n_locked_hist": {
+  "0": 8,
+  "1": 27,
+  "2": 13,
+  "3": 0,
+  "4": 0
+ },
+ "per_hole": {
+  "L_far": {
+   "locked": 0,
+   "engaged": 3,
+   "n": 48,
+   "locked_wilson95": [
+    0.0,
+    0.0741026511527422
+   ]
+  },
+  "L_near": {
+   "locked": 9,
+   "engaged": 9,
+   "n": 48,
+   "locked_wilson95": [
+    0.10191276348200173,
+    0.31940139348846214
+   ]
+  },
+  "R_far": {
+   "locked": 16,
+   "engaged": 19,
+   "n": 48,
+   "locked_wilson95": [
+    0.2167660137089678,
+    0.47460153667527943
+   ]
+  },
+  "R_near": {
+   "locked": 28,
+   "engaged": 29,
+   "n": 48,
+   "locked_wilson95": [
+    0.44281082215364653,
+    0.7115054026542299
+   ]
+  }
+ },
+ "supply": "pick",
+ "pick_failed": 24,
+ "damaged": 9,
+ "errors": 0,
+ "t_all_locked_mean_s": null,
+ "sim_time_mean_s": 100.48291666678385,
+ "episodes_with_arm_arm_contact": 0,
+ "episodes_with_arm_top_contact": 0,
+ "episodes_with_arm_other_leg_contact": 23,
+ "top_shift_mm_max": 146.68691345023942,
+ "top_rot_deg_max": 96.6391898186644,
+ "wall_s": 954.9902136325836
+}

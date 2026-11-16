@@ -1,0 +1,52 @@
+{
+  "nq": 3,
+  "nu": 3,
+  "nsensordata": 6,
+  "policy_hz": 20.0,
+  "free_raw_ft": [
+    0.0,
+    0.0,
+    0.9809999999999998
+  ],
+  "free_meas_ft": [
+    0.0,
+    0.0,
+    3.3306690738754696e-16
+  ],
+  "free_est_ft": [
+    0.0,
+    0.0,
+    1.799583775054874e-15
+  ],
+  "free_oracle": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "peg_weight_N": 0.9810000000000001,
+  "press_target_N": 15.0,
+  "press_oracle_mean": [
+    0.0,
+    0.0,
+    14.999999998116715
+  ],
+  "press_meas_mean": [
+    0.0,
+    0.0,
+    14.99718246507462
+  ],
+  "press_est_mean": [
+    0.0,
+    0.0,
+    14.9999999999464
+  ],
+  "press_tipz": 0.029989166206343752,
+  "aligned_descent_success": true,
+  "aligned_descent_steps": 59,
+  "aligned_descent_peak_force": 0.0,
+  "on_wall_success(should be False)": false,
+  "on_wall_depth": 1.5993114405928044e-05,
+  "on_wall_peak_force(lead clip => <= kp*max_lead)": 40.00001215932993,
+  "policy_steps_per_sec": 1281.4343863970098,
+  "render_ok": true
+}

@@ -1,0 +1,17 @@
+{
+  "fixed_at": "2026-11-10, hand-level MLP val 결과 확인 후 · Diffusion val 결과와 test 결과 보기 전",
+  "task": "조이기 (다리가 오른쪽 구멍에 맞물린 채 오른손에 쥔 상태에서 시작 → 완전 체결), 양팔 Piper y=±0.20 m z=0, 왼팔 상판 누르기 고정",
+  "success": "완전 체결(tight) · 손상 없음 · 다리 기울기 < 10° · 상판 이동 < 10 mm, 시뮬 230 s 안",
+  "init": "replay.init_episode + gen_statgen_demos.env_params(seed) — 시연 생성·실행기·정책 공통 (시작 IK 실패도 실패로 셈)",
+  "candidates": [
+    {"name": "hand-mlp-s0", "ckpt": "runs/exp007v2h_hand_mlp_s0/best.pt"},
+    {"name": "hand-diffusion-s0", "ckpt": "runs/exp007v2h_hand_diffusion_s0/best.pt", "ddim_steps": 10}
+  ],
+  "selection": "val 30 seed (810000–810029) 성공 수 최대 → 같으면 손상 적은 것 → 체결 시간 중간값 짧은 것",
+  "test": "선택한 1 개만 test 50 seed (820000–820049) 시뮬 시간 1 회. 비교 기준: 같은 코드(결정적 IK)로 실행기(StatTwist)를 val·test seed 에 1 회",
+  "realtime": "선택한 정책, test seed 820000–820019 (20 개), 벽시계 실시간 (물리 스레드 + 원본 StreamingArm 100 Hz 스레드 + 비동기 추론, CPU 추론 4 스레드), 다른 부하 없이 순차 실행. 같은 20 seed 의 시뮬 시간 결과와 짝 비교",
+  "notes": [
+    "시연·평가 데이터는 공개 G1 데이터(CC-BY-4.0)의 조이기 사이클 통계에서 생성한 시뮬 데이터 — 사용자 데이터 아님",
+    "다리 축·구멍 위치는 시뮬 참값 (실행기의 다리 축 중심 회전) — 실기에서는 인식/추정이 필요"
+  ]
+}

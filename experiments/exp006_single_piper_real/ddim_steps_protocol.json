@@ -1,0 +1,26 @@
+{
+ "at": "2026-11-03 (평가 전 고정)",
+ "question": "추론 지연을 줄이려고 DDIM 스텝을 50 → 30 또는 20 으로 줄이면 기존 T4 기술 정책(exp005 Diffusion s0)의 성공률이 유지되는가",
+ "why": "PC 재측정(results/deploy_latency/pc_20261103): 단일 팔 DDIM50 CPU 1 스레드 중앙 237 ms·p95 278 ms — 실행 감독의 관측 나이 한계 0.25 s(가정)를 p95 가 넘음. DDIM30 142/167 ms, DDIM20 94/110 ms. 같은 잡음 기준 행동 차이 p95: 30 → 0.3 mrad, 20 → 1.1 mrad, 10 → 9 mrad",
+ "existing_evidence": "exp005 README: DDIM 10 val 4/14 (중단), DDIM 50 val 22/24 — 스텝 감소는 성공률을 크게 바꿀 수 있음",
+ "model": "experiments/exp005_t4_skill_bc/diffusion_h10st10_c16_s0/model.pt",
+ "baseline": "t4_sim_n24_seed500000_val_skill_diffs0_ddim50_exec8_snap_lift15_rerun_20261102-080054 (22/24, 안전 필터 없음)",
+ "configs": [
+  {"tag": "val_skill_diffs0_ddim30_exec8_snap_lift15", "ddim": 30},
+  {"tag": "val_skill_diffs0_ddim20_exec8_snap_lift15", "ddim": 20}
+ ],
+ "fixed": "eval_skill.ps1 -Run diffusion_h10st10_c16_s0 -N 24 -Seed0 500000 -TauCap 0 (기준선과 같게 안전 필터 없음), 나머지 실행 규약 동일 (exec 8, 그리퍼 3 값, done_lift 0.015, pick + camera)",
+ "split": "val 만 (seed 500000–500023). held-out 은 이 축에서 쓰지 않음 — 실기용 정책은 단일 팔 데이터로 새로 학습해야 하므로 이 결과는 '스텝 감소의 위험 크기' 근거로만 씀",
+ "decision_rule": "기준선 대비 성공 에피소드 감소가 1 이하이고(≥ 21/24) 손상 증가가 없으면 그 스텝 수를 '지연 예산 후보' 로 기록. 아니면 스텝 감소 대신 비동기 추론(chunk 실행 중 다음 추론)·CPU 스레드 고정을 우선",
+ "claims_not_made": "실기 성공률, 단일 팔 정책 성능, Xavier 지연",
+ "result": {
+  "at": "2026-11-03 00:45",
+  "folders": ["results/t4/t4_sim_n24_seed500000_val_skill_diffs0_ddim30_exec8_snap_lift15_20261103-002221",
+              "results/t4/t4_sim_n24_seed500000_val_skill_diffs0_ddim20_exec8_snap_lift15_20261103-002227"],
+  "ddim50_baseline": "22/24, 손상 0, 실패 500018·500020 (L 가까운 구멍 timeout·미맞물림)",
+  "ddim30": "23/24, 손상 0, 실패 500017 (L 가까운 구멍 맞물린 채 놓음). 짝 비교 vs 50: 30 만 실패 1, 50 만 실패 2, 부호검정 p 1.0 — 차이 구분 안 됨",
+  "ddim20": "16/24, 손상 0. 가까운 구멍 실패 증가 (L 19/23, R 22/24 잠김), 대부분 '맞물린 채 놓음(done engaged)'. 짝 비교 vs 50: 20 만 실패 8, 50 만 실패 2, p 0.11",
+  "decision": "규칙대로 DDIM 30 = 지연 예산 후보 (PC CPU 1 스레드 p95 167 ms). DDIM 20 은 탈락 — 행동 차이 p95 1.1 mrad 로 작아 보여도 성공률이 크게 떨어짐 (행동 차이만으로 스텝 감소를 판단하면 안 된다는 근거)",
+  "caveat": "양팔 T4·이 모델·val 24 에피소드 결과. 단일 팔 실기 정책은 새로 학습한 뒤 같은 방식으로 다시 확인해야 함. held-out 미사용"
+ }
+}

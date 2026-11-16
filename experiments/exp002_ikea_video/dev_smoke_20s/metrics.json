@@ -1,0 +1,24 @@
+{
+ "n_frames": 250,
+ "fps": 12.5,
+ "proxy": {
+  "left": {
+   "coverage": 0.892,
+   "conf_mean": 0.959437971157878,
+   "depth_A_vs_B_median_abs_m": 0.3999065887020179,
+   "reproj_A_median_px": 9.535018536181118,
+   "wrist_acc_median_m_s2": 6.3669754927209405,
+   "label_corrections": 13
+  },
+  "right": {
+   "coverage": 0.944,
+   "conf_mean": 0.9781480105751652,
+   "depth_A_vs_B_median_abs_m": 0.16190329752341825,
+   "reproj_A_median_px": 6.369854296671956,
+   "wrist_acc_median_m_s2": 4.812516426074174,
+   "label_corrections": 13
+  }
+ },
+ "gravity_plane_inlier_frac": 0.14334600000000003,
+ "proxy_note": "정답 없이 계산한 프록시 지표 (정확도 아님)"
+}

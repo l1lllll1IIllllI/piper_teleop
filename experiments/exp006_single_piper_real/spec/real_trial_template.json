@@ -1,0 +1,32 @@
+{
+ "_note": "실기 시험 1 회 = 이 파일 1 개 (사람이 시험 직후 작성). 모르는 값은 null. 판정 절차는 _judging 을 따른다. '//' 키는 설명",
+ "trial_id": "utter_h0_2026xxxx_t01",
+ "date": null,
+ "operator": null,
+ "armed_real_motion": false,
+ "//armed_real_motion": "실제 이동 명령을 보냈으면 true (현재 저장소에는 그 기능이 없음). false 면 dry-run 기록으로만 변환되고 조립 판정을 넣을 수 없다",
+ "split": null,
+ "policy_id": null,
+ "product": "UTTER",
+ "product_number": null,
+ "layout_id": null,
+ "layout_measured": false,
+ "run_log": "run.jsonl",
+ "units": [
+  {"hole": "h0", "inserted": null, "engaged": null, "full_seat": null, "judged_by": null,
+   "regrasps_robot": null, "regrasps_human": null, "t_complete_s": null, "failure_type": null,
+   "damage": null, "overtighten": null, "slip": null, "evidence": {"photos": [], "video": null, "notes": ""}}
+ ],
+ "episode_success": null,
+ "success_rule": "이 시험의 대상 구멍 모두 full_seat & damage 없음",
+ "thread_torque": {"measured_Nm": null, "instrument": null, "//": "토크 렌치·드라이버로 잰 값만. 없으면 null (손목 effort 로 대신하지 않음)"},
+ "_judging": {
+  "inserted": "스터드 끝이 구멍 입구 안으로 들어갔는지 눈으로 확인 (사진 1 장)",
+  "engaged": "손을 뗀 뒤 다리가 스스로 서 있고, 손으로 축 방향으로 가볍게 당겼을 때 빠지지 않음",
+  "full_seat": "다리 어깨와 상판 사이 틈 없음 (틈새 게이지가 있으면 값 기록 → judged_by gauge_or_tool), 손으로 더 돌려 1/8 바퀴 이상 안 들어감",
+  "damage": "나사산 뭉개짐·상판 균열·인서트 헛돎 중 하나라도 있으면 true (사진)",
+  "overtighten": "토크 렌치 값이 제품 권장(미확인)을 넘거나, 체결 뒤 계속 돌려 소리·변형이 있으면 true",
+  "slip": "다리와 그리퍼에 그은 표시선이 회전 중 어긋나면 true (어긋난 각도 기록)",
+  "failure_type": "none | perception | ik_or_collision | not_inserted | not_engaged | cross_thread | partial_seat | released_early | timeout | damage | slip | comm_or_latency | safety_stop | operator_abort | other"
+ }
+}

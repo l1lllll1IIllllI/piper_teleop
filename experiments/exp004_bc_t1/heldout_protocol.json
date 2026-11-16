@@ -1,0 +1,6 @@
+﻿{
+ "frozen_at": "2026-10-29, held-out 실행 전",
+ "chosen": {"execute": 4, "temporal_ens": 0.1, "runs": ["mlp_h3_c16", "mlp_h3_c16_s1"]},
+ "basis": "val seed 400000-400019 롤아웃: execute1 9/20, execute4 10/20, execute8 13/20, ens0.1 18/20 (seed0), ens0.1 18/20 (seed1)",
+ "heldout": "seed 100000-100049, 두 학습 seed 모두 1회씩 평가하고 둘 다 보고 (선택 없음)"
+}

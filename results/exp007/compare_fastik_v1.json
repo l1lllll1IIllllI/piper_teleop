@@ -1,0 +1,81 @@
+{
+ "simtime_refIK_vs_fastIK_test50": {
+  "a": "sim ref-IK",
+  "b": "sim fast-IK",
+  "n": 50,
+  "a_success": 27,
+  "b_success": 23,
+  "only_a": 13,
+  "only_b": 9,
+  "sign_p": 0.5235
+ },
+ "fastIK_simtime_vs_realtime_test20": {
+  "a": "sim fast-IK",
+  "b": "realtime fast-IK",
+  "n": 20,
+  "a_success": 8,
+  "b_success": 8,
+  "only_a": 3,
+  "only_b": 3,
+  "sign_p": 1.0
+ },
+ "realtime_refIK_vs_fastIK_test20": {
+  "a": "realtime ref-IK",
+  "b": "realtime fast-IK",
+  "n": 20,
+  "a_success": 4,
+  "b_success": 8,
+  "only_a": 1,
+  "only_b": 5,
+  "sign_p": 0.2188
+ },
+ "realtime_fastIK_metrics": {
+  "success": 8,
+  "init_fail": 3,
+  "loop_hz_median_success": 29.55,
+  "loop_hz_median_fail": 19.76,
+  "loop_hz_all": [
+   8.8,
+   12.7,
+   14.7,
+   16.7,
+   17.0,
+   19.8,
+   22.5,
+   23.7,
+   25.3,
+   25.5,
+   27.0,
+   29.4,
+   29.5,
+   29.6,
+   29.7,
+   29.9,
+   29.9
+  ],
+  "infer_ms_med": 2.29,
+  "infer_ms_p95_med": 7.32,
+  "physics_lag_ms_p95_med": 0.81,
+  "action_age_frames_med": 5.0,
+  "arm_cmd_gap_ms_max": 28.181400033645332,
+  "t_tight_med_success": 74.2,
+  "fail_turns": [
+   0.19,
+   1.22,
+   1.55,
+   1.58,
+   1.63,
+   1.8,
+   1.88,
+   1.91,
+   1.92
+  ],
+  "fail_tight_but_criteria": [
+   [
+    820005,
+    3.1,
+    0.1
+   ]
+  ]
+ }
+}

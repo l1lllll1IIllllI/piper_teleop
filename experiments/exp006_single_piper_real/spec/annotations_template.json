@@ -1,0 +1,28 @@
+{
+ "_note": "테이크 폴더의 annotations.json 양식 (사람이 영상을 보며 작성). 시각은 테이크 시작 기준 초. 라벨 목록은 casil/single_arm/video_io.py PHASE_LABELS·EVENT_TYPES",
+ "annotator": "A",
+ "outcome": "full_seat",
+ "//outcome": "full_seat / partial / failed / aborted",
+ "turns_to_seat": 3.0,
+ "segments": [
+  {"t0": 0.0, "t1": 5.0, "label": "idle", "source": "human_demo", "note": "기준 마커 보여 주기"},
+  {"t0": 5.0, "t1": 7.5, "label": "grasp_leg", "source": "human_demo"},
+  {"t0": 7.5, "t1": 10.0, "label": "transport", "source": "human_demo"},
+  {"t0": 10.0, "t1": 12.0, "label": "align", "source": "human_demo"},
+  {"t0": 12.0, "t1": 13.0, "label": "insert", "source": "human_demo"},
+  {"t0": 13.0, "t1": 16.0, "label": "twist", "source": "human_demo"},
+  {"t0": 16.0, "t1": 16.8, "label": "regrasp_release", "source": "human_demo"},
+  {"t0": 16.8, "t1": 17.5, "label": "regrasp_grasp", "source": "human_demo"},
+  {"t0": 17.5, "t1": 22.0, "label": "twist", "source": "human_demo"},
+  {"t0": 22.0, "t1": 23.0, "label": "seat_check", "source": "human_demo"},
+  {"t0": 23.0, "t1": 24.0, "label": "release", "source": "human_demo"}
+ ],
+ "events": [
+  {"t": 12.8, "type": "thread_engaged"},
+  {"t": 16.0, "type": "regrasp"},
+  {"t": 14.2, "type": "hand_occluded_start", "note": "몸이 가림"},
+  {"t": 15.1, "type": "hand_occluded_end"},
+  {"t": 21.9, "type": "full_seat"}
+ ],
+ "//source": "human_demo = 사람이 실제로 한 동작. annotator_added = 라벨러가 덧붙인 구간(예: 로봇용 재파지 삽입) — 로봇 실행용으로 추가한 동작은 C 단계 데이터에서 따로 표시"
+}

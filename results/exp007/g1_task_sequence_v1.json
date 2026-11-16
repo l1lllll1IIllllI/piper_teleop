@@ -1,0 +1,248 @@
+{
+ "n_episodes": 533,
+ "episode_sec_median": 378.3,
+ "episode_sec_p10_p90": [
+  317.77333333333337,
+  465.74
+ ],
+ "tasks": {
+  "0": "insert table leg to table base",
+  "1": "move to table",
+  "2": "flip table",
+  "3": "rotate leg to tighten",
+  "4": "pick table leg",
+  "5": "rotate table base",
+  "6": "building children table",
+  "7": "move table base"
+ },
+ "per_label": {
+  "insert table leg to table base": {
+   "segments_per_episode_median": 4.0,
+   "segments_per_episode_p10_p90": [
+    4.0,
+    4.0
+   ],
+   "sec_per_segment_median": 8.133333333333333,
+   "sec_total_share": 0.1593595289561301
+  },
+  "move to table": {
+   "segments_per_episode_median": 1.0,
+   "segments_per_episode_p10_p90": [
+    1.0,
+    4.0
+   ],
+   "sec_per_segment_median": 3.8,
+   "sec_total_share": 0.026434399228990053
+  },
+  "flip table": {
+   "segments_per_episode_median": 1.0,
+   "segments_per_episode_p10_p90": [
+    1.0,
+    1.0
+   ],
+   "sec_per_segment_median": 17.366666666666667,
+   "sec_total_share": 0.046535434162311366
+  },
+  "rotate leg to tighten": {
+   "segments_per_episode_median": 7.0,
+   "segments_per_episode_p10_p90": [
+    7.0,
+    7.0
+   ],
+   "sec_per_segment_median": 25.4,
+   "sec_total_share": 0.49148761487995674
+  },
+  "pick table leg": {
+   "segments_per_episode_median": 4.0,
+   "segments_per_episode_p10_p90": [
+    4.0,
+    4.0
+   ],
+   "sec_per_segment_median": 13.0,
+   "sec_total_share": 0.15539438500437272
+  },
+  "rotate table base": {
+   "segments_per_episode_median": 6.0,
+   "segments_per_episode_p10_p90": [
+    6.0,
+    8.0
+   ],
+   "sec_per_segment_median": 4.933333333333334,
+   "sec_total_share": 0.09928378223143267
+  },
+  "building children table": {
+   "segments_per_episode_median": 1.0,
+   "segments_per_episode_p10_p90": [
+    1.0,
+    1.0
+   ],
+   "sec_per_segment_median": 4.466666666666667,
+   "sec_total_share": 0.013628897769007064
+  },
+  "move table base": {
+   "segments_per_episode_median": 1.0,
+   "segments_per_episode_p10_p90": [
+    0.0,
+    2.0
+   ],
+   "sec_per_segment_median": 3.2,
+   "sec_total_share": 0.007875957767799374
+  }
+ },
+ "first_label": {
+  "building children table": 533
+ },
+ "last_label": {
+  "flip table": 531,
+  "building children table": 2
+ },
+ "transitions": {
+  "rotate leg to tighten -> rotate table base": 3054,
+  "insert table leg to table base -> rotate leg to tighten": 2100,
+  "pick table leg -> insert table leg to table base": 1533,
+  "rotate table base -> rotate leg to tighten": 1507,
+  "rotate table base -> pick table leg": 1393,
+  "building children table -> move to table": 473,
+  "rotate leg to tighten -> flip table": 467,
+  "move to table -> move table base": 355,
+  "move table base -> pick table leg": 338,
+  "move to table -> pick table leg": 316,
+  "rotate table base -> insert table leg to table base": 300,
+  "pick table leg -> move to table": 286,
+  "pick table leg -> rotate table base": 243,
+  "move to table -> insert table leg to table base": 226,
+  "rotate table base -> move to table": 213,
+  "move to table -> rotate table base": 114,
+  "rotate leg to tighten -> move to table": 74,
+  "move table base -> insert table leg to table base": 58,
+  "pick table leg -> move table base": 45,
+  "rotate leg to tighten -> pick table leg": 41,
+  "move to table -> flip table": 39,
+  "move to table -> rotate leg to tighten": 35,
+  "move table base -> move to table": 35,
+  "building children table -> pick table leg": 23,
+  "rotate leg to tighten -> move table base": 21,
+  "building children table -> move table base": 21,
+  "rotate table base -> flip table": 19,
+  "building children table -> rotate table base": 14,
+  "insert table leg to table base -> rotate table base": 10,
+  "move table base -> rotate leg to tighten": 10
+ },
+ "n_distinct_sequences": 305,
+ "top_sequences": [
+  {
+   "n": 56,
+   "seq": "building children table > move to table > move table base > pick table leg > insert table leg to table base > rotate leg to tighten > rotate table base > pick table leg > insert table leg to table base > rotate leg to tighten > rotate table base > pick table leg > insert table leg to table base > rotate leg to tighten > rotate table base > pick table leg > insert table leg to table base > rotate leg to tighten > rotate table base > rotate leg to tighten > rotate table base > rotate leg to tighten > rotate table base > rotate leg to tighten > flip table"
+  },
+  {
+   "n": 24,
+   "seq": "building children table > move to table > pick table leg > insert table leg to table base > rotate leg to tighten > rotate table base > pick table leg > insert table leg to table base > rotate leg to tighten > rotate table base > pick table leg > insert table leg to table base > rotate leg to tighten > rotate table base > pick table leg > insert table leg to table base > rotate leg to tighten > rotate table base > rotate leg to tighten > rotate table base > rotate leg to tighten > rotate table base > rotate leg to tighten > flip table"
+  },
+  {
+   "n": 24,
+   "seq": "building children table > move to table > move table base > pick table leg > insert table leg to table base > rotate leg to tighten > rotate table base > pick table leg > rotate table base > insert table leg to table base > rotate leg to tighten > rotate table base > pick table leg > insert table leg to table base > rotate leg to tighten > rotate table base > pick table leg > rotate table base > insert table leg to table base > rotate leg to tighten > rotate table base > rotate leg to tighten > rotate table base > rotate leg to tighten > rotate table base > rotate leg to tighten > flip table"
+  }
+ ],
+ "episode0": [
+  {
+   "label": "building children table",
+   "t0": 0.0,
+   "sec": 1.2
+  },
+  {
+   "label": "move to table",
+   "t0": 1.2,
+   "sec": 1.4
+  },
+  {
+   "label": "pick table leg",
+   "t0": 2.6,
+   "sec": 11.8
+  },
+  {
+   "label": "insert table leg to table base",
+   "t0": 14.4,
+   "sec": 145.36666666666667
+  },
+  {
+   "label": "rotate leg to tighten",
+   "t0": 159.76666666666668,
+   "sec": 44.03333333333333
+  },
+  {
+   "label": "rotate table base",
+   "t0": 203.8,
+   "sec": 8.6
+  },
+  {
+   "label": "pick table leg",
+   "t0": 212.4,
+   "sec": 9.4
+  },
+  {
+   "label": "insert table leg to table base",
+   "t0": 221.8,
+   "sec": 6.333333333333333
+  },
+  {
+   "label": "rotate leg to tighten",
+   "t0": 228.13333333333333,
+   "sec": 58.63333333333333
+  },
+  {
+   "label": "rotate table base",
+   "t0": 286.76666666666665,
+   "sec": 3.433333333333333
+  },
+  {
+   "label": "move to table",
+   "t0": 290.2,
+   "sec": 2.1
+  },
+  {
+   "label": "pick table leg",
+   "t0": 292.3,
+   "sec": 19.0
+  },
+  {
+   "label": "insert table leg to table base",
+   "t0": 311.3,
+   "sec": 101.56666666666666
+  },
+  {
+   "label": "rotate leg to tighten",
+   "t0": 412.8666666666667,
+   "sec": 53.43333333333333
+  },
+  {
+   "label": "pick table leg",
+   "t0": 466.3,
+   "sec": 11.933333333333334
+  },
+  {
+   "label": "move to table",
+   "t0": 478.23333333333335,
+   "sec": 5.233333333333333
+  },
+  {
+   "label": "rotate table base",
+   "t0": 483.46666666666664,
+   "sec": 6.633333333333334
+  },
+  {
+   "label": "insert table leg to table base",
+   "t0": 490.1,
+   "sec": 245.4
+  },
+  {
+   "label": "rotate leg to tighten",
+   "t0": 735.5,
+   "sec": 52.0
+  },
+  {
+   "label": "flip table",
+   "t0": 787.5,
+   "sec": 28.966666666666665
+  }
+ ]
+}

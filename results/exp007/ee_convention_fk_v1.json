@@ -1,0 +1,53 @@
+{
+  "joint_order_from_g1_xml": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "rot_offset_deviation_deg_median": {
+    "rpy_zyx": {
+      "L": 8.576494914360069,
+      "R": 8.81910569262961
+    },
+    "rpy_xyz": {
+      "L": 16.40030353508856,
+      "R": 14.590179556057741
+    },
+    "rotvec": {
+      "L": 10.802453197171108,
+      "R": 11.242038779718268
+    }
+  },
+  "best": "rpy_zyx",
+  "wrist_frame_position_offset_spread_mm_median": {
+    "L": 16.59256420094593,
+    "R": 17.992962128917327
+  },
+  "note": "dev = |R_fk(t)^T R_ee(t)| 의 t=0 대비 변화 (상수면 0). 손목 body = *_wrist_yaw_link (menagerie g1.xml)."
+}

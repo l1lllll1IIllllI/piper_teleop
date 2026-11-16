@@ -1,0 +1,44 @@
+{
+ "schema": "exp006 rig spec 1.1 (2026-11-03: 손목 D435 확정, 고정 카메라 선택, PC 직접 제어 선택)",
+ "frame": "원점 = Piper 베이스 바닥면 중심 = 작업면 높이 (z=0). x = 베이스 정면, z = 위. 기존 양팔 시뮬의 베이스 +0.35 m 받침대 배치는 쓰지 않음",
+ "robot": {
+  "arm": {"value": "AgileX PiPER 1 대", "status": "confirmed (사용자)"},
+  "base_height_vs_surface_m": {"value": 0.0, "status": "confirmed (사용자: 베이스 바닥면과 작업면이 같은 높이)"},
+  "base_to_hole": {"status": "unconfirmed", "note": "탐색 결과(results/single_arm_reach)로 후보를 고른 뒤 실측"},
+  "firmware": {"status": "unconfirmed"},
+  "control_mode": {"status": "unconfirmed", "note": "위치 제어(MotionCtrl/JointCtrl) 또는 MIT 모드. SDK V3 인터페이스는 펌웨어 1.8-8 이상 (piper_sdk README)"},
+  "joint_limits_rad": {
+   "mjcf": {"value": [[-2.618, 2.618], [0, 3.14], [-2.697, 0], [-1.832, 1.832], [-1.22, 1.22], [-3.14, 3.14]],
+            "source": "third_party/agilex_piper/piper.xml (MuJoCo Menagerie, Piper_ros URDF 유래)"},
+   "sdk": {"value": [[-2.6179, 2.6179], [0, 3.14], [-2.967, 0], [-1.745, 1.745], [-1.22, 1.22], [-2.09439, 2.09439]],
+           "source": "https://github.com/agilexrobotics/piper_sdk piper_sdk/piper_param/piper_param_manager.py (2026-11-02 확인)"},
+   "product_page": {"value": "J5 ±75°", "source": "https://global.agilex.ai/products/piper (J1–J4·J6 범위는 표에 없음)"},
+   "used_default": "conservative = mjcf ∩ sdk",
+   "status": "unconfirmed — 실기 펌웨어 한계, MJCF 와 SDK 의 관절 영점·부호 일치 여부 모두 미확인. J5 는 SDK ±70° 와 제품 페이지 ±75° 가 다름"
+  },
+  "reach_mm": {"value": 626, "source": "https://global.agilex.ai/products/piper"},
+  "gripper": {"stroke_m": {"value": [0, 0.07], "source": "piper_sdk piper_param_manager.py gripper_range"},
+              "force": {"status": "unconfirmed"}, "tcp_offset_m": {"status": "unconfirmed", "sim_value": 0.105}}
+ },
+ "wrist_camera": {
+  "model": {"value": "Intel RealSense D435", "status": "confirmed (사용자, 2026-11-03)"},
+  "d435_official": {"box_mm": [90, 25, 25], "depth_fov_deg": [85.2, 58], "depth_range_m": [0.3, 3.0], "depth_res": "1280x720",
+                    "source": "https://www.intel.com/content/www/us/en/products/sku/128255/intel-realsense-depth-camera-d435/specifications.html (2026-11-03)",
+                    "note": "동작 거리 하한 ~0.3 m → 손목 카메라로 구멍을 30 cm 안에서는 깊이로 못 잼. RGB 시야각은 이 페이지에 없음"},
+  "fixed_camera_option": {"status": "사용자: 원하면 중간(작업 영역 위)에 고정 카메라 1 대 추가 가능 (2026-11-03). 기종·위치 미정"},
+  "mount": {"status": "unconfirmed", "assumed": "link6 좌표 (0.06, 0, 0.06) m 에 상자, 광축 = 접근축(link6 +z). 장착 변환은 손-눈 보정으로 측정해야 함"},
+  "d405_assumed": {"box_mm": [42, 42, 23], "fov_deg": [87, 58], "min_z_m": 0.07,
+                   "source": "store.intelrealsense.com·FRAMOS 판매 페이지 요약 (2026-11-02). 출처 간 FOV 84/87°, 최소 거리 70/100 mm 불일치 — 공식 데이터시트 대조 안 함"},
+  "d435_assumed": {"box_mm": [90, 25, 25], "fov_deg": [87, 58], "min_z_m": 0.28,
+                   "source": "기억에 의존한 값 — 출처 미확인. 실제 기종이 D435 계열이면 데이터시트로 교체"}
+ },
+ "human_video_camera": {"status": "unconfirmed", "note": "로봇 손목 카메라와 별개. 기종·RGB-D 기록 가능 여부 미확정 (B 단계)"},
+ "compute": {
+  "dev_pc": {"python": "3.12.10", "torch": "2.11.0+cu128", "cuda_available": true, "gpu": "RTX 3090", "mujoco": "3.17.0",
+             "checked": "2026-11-02 .venv 직접 실행", "missing": ["onnx", "onnxruntime", "pyrealsense2", "piper_sdk", "python-can"]},
+  "robot_side_option_pc": {"status": "사용자 (2026-11-03): Xavier 를 쓰지 않고 PC 로 직접 제어할 수도 있음",
+                           "note": "piper_sdk 공식 시험 환경은 Ubuntu 18.04/20.04/22.04 + SocketCAN (PyPI·GitHub README). 이 PC 는 Windows 11 — piper-can 도구는 Linux 전용, Windows 지원은 공식 확인 안 됨 (0.6.2 릴리스 노트에 Windows/macOS 버스 처리 언급만). 선택지: Ubuntu PC(또는 이 PC 의 Linux 부팅), 또는 Windows + python-can 비SocketCAN 인터페이스 — 현장 시험 필요"},
+  "robot_side": {"device": "Jetson AGX Xavier (선택 — 사용 안 할 수도 있음)", "l4t": "R35.3.1 (JetPack 5.1.1)", "python": "3.8.10", "torch": "미설치",
+                 "internet": "불가로 파악", "ssh": "없음", "lan_to_pc": "미확정", "status": "사용자 보고 — 직접 확인 안 함"}
+ }
+}

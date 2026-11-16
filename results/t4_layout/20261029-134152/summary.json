@@ -1,0 +1,162 @@
+{
+ "note": "T4(구멍 4 개, 팔마다 2 개) 배치 검사 (2026-10-29): 상판 중심 x 별로 각 구멍에서 '다리를 쥔 자세'가 IK 로 되고 충돌이 없는가.",
+ "tip_dz": [
+  0.05,
+  0.012,
+  -0.018
+ ],
+ "pen_tol_m": 0.001,
+ "wall_s": 20.30836796760559,
+ "table": [
+  {
+   "cx": 0.17,
+   "top_static": 0,
+   "hole0": 10,
+   "hole1": 11,
+   "hole2": 9,
+   "hole3": 9,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 4
+  },
+  {
+   "cx": 0.18,
+   "top_static": 0,
+   "hole0": 10,
+   "hole1": 11,
+   "hole2": 9,
+   "hole3": 10,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 4
+  },
+  {
+   "cx": 0.19,
+   "top_static": 0,
+   "hole0": 10,
+   "hole1": 11,
+   "hole2": 9,
+   "hole3": 10,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 4
+  },
+  {
+   "cx": 0.2,
+   "top_static": 0,
+   "hole0": 9,
+   "hole1": 11,
+   "hole2": 9,
+   "hole3": 11,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 4
+  },
+  {
+   "cx": 0.21,
+   "top_static": 0,
+   "hole0": 10,
+   "hole1": 11,
+   "hole2": 9,
+   "hole3": 11,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 4
+  },
+  {
+   "cx": 0.22,
+   "top_static": 0,
+   "hole0": 10,
+   "hole1": 11,
+   "hole2": 0,
+   "hole3": 0,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 1
+  },
+  {
+   "cx": 0.23,
+   "top_static": 0,
+   "hole0": 10,
+   "hole1": 11,
+   "hole2": 0,
+   "hole3": 0,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 1
+  },
+  {
+   "cx": 0.24,
+   "top_static": 0,
+   "hole0": 10,
+   "hole1": 10,
+   "hole2": 0,
+   "hole3": 0,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 1
+  },
+  {
+   "cx": 0.25,
+   "top_static": 0,
+   "hole0": 10,
+   "hole1": 10,
+   "hole2": 0,
+   "hole3": 0,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 1
+  },
+  {
+   "cx": 0.26,
+   "top_static": 0,
+   "hole0": 9,
+   "hole1": 10,
+   "hole2": 0,
+   "hole3": 0,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 1
+  },
+  {
+   "cx": 0.27,
+   "top_static": 0,
+   "hole0": 9,
+   "hole1": 10,
+   "hole2": 0,
+   "hole3": 0,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 1
+  },
+  {
+   "cx": 0.28,
+   "top_static": 0,
+   "hole0": 9,
+   "hole1": 10,
+   "hole2": 0,
+   "hole3": 0,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 1
+  },
+  {
+   "cx": 0.29,
+   "top_static": 0,
+   "hole0": 10,
+   "hole1": 10,
+   "hole2": 0,
+   "hole3": 0,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 1
+  },
+  {
+   "cx": 0.3,
+   "top_static": 0,
+   "hole0": 10,
+   "hole1": 10,
+   "hole2": 0,
+   "hole3": 0,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 1
+  },
+  {
+   "cx": 0.31,
+   "top_static": 0,
+   "hole0": 10,
+   "hole1": 10,
+   "hole2": 0,
+   "hole3": 0,
+   "both_arms_collisions": 0,
+   "both_arms_pairs": 1
+  }
+ ]
+}

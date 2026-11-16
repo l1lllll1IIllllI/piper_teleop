@@ -1,0 +1,91 @@
+{
+ "experiment_id": "exp001_public_reproduction",
+ "rep": 2,
+ "time": "2026-10-28T21:29:39",
+ "clip": "examples/-QALmP1nHtM_678.2_682.2",
+ "git_commit": null,
+ "note": "git 미설치 — 코드 식별은 third_party/EgoInfinity_src/_download_manifest.json 의 sha256",
+ "env": {
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "mujoco": "3.17.0"
+ },
+ "metrics_meaning": "IK 수렴률·손목 목표 대비 위치/자세 오차(로봇 내부 지표). 사람 손 정답 대비 정확도 아님, 조립 성공 아님.",
+ "runs": {
+  "franka": {
+   "cmd": "C:\\Users\\PC\\Desktop\\Claude\\casil\\.venv\\Scripts\\python.exe scripts/test.py examples/-QALmP1nHtM_678.2_682.2 --robot franka --out C:\\Users\\PC\\Desktop\\Claude\\casil\\experiments\\exp001_public_reproduction\\rep2\\franka --no-preview",
+   "cwd": "third_party\\EgoInfinity_src\\EgoInfinity-main\\retarget",
+   "exit_code": 0,
+   "wall_s": 10.3,
+   "metrics": {
+    "ik_rate": 0.9920634627342224,
+    "ik_rate_l": 1.0,
+    "ik_rate_r": 0.9841269850730896,
+    "pos_err_l_m": 0.0037167309783399105,
+    "pos_err_r_m": 0.0040033916011452675,
+    "ori_err_l_rad": 0.005881973542273045,
+    "ori_err_r_rad": 0.006757987197488546,
+    "roughness": 0.0032369012478739023,
+    "n_frames": 63,
+    "fps": 15.789473533630371
+   }
+  },
+  "g1": {
+   "cmd": "C:\\Users\\PC\\Desktop\\Claude\\casil\\.venv\\Scripts\\python.exe scripts/test.py examples/-QALmP1nHtM_678.2_682.2 --robot g1 --out C:\\Users\\PC\\Desktop\\Claude\\casil\\experiments\\exp001_public_reproduction\\rep2\\g1 --no-preview",
+   "cwd": "third_party\\EgoInfinity_src\\EgoInfinity-main\\retarget",
+   "exit_code": 0,
+   "wall_s": 10.8,
+   "metrics": {
+    "ik_rate": 1.0,
+    "ik_rate_l": 1.0,
+    "ik_rate_r": 1.0,
+    "pos_err_l_m": 0.005348677281290293,
+    "pos_err_r_m": 0.0061087291687726974,
+    "ori_err_l_rad": 0.007914913818240166,
+    "ori_err_r_rad": 0.017066407948732376,
+    "roughness": 0.0007846988155506551,
+    "n_frames": 63,
+    "fps": 15.789473533630371
+   }
+  },
+  "robonaut2": {
+   "cmd": "C:\\Users\\PC\\Desktop\\Claude\\casil\\.venv\\Scripts\\python.exe scripts/test.py examples/-QALmP1nHtM_678.2_682.2 --robot robonaut2 --out C:\\Users\\PC\\Desktop\\Claude\\casil\\experiments\\exp001_public_reproduction\\rep2\\robonaut2 --no-preview",
+   "cwd": "third_party\\EgoInfinity_src\\EgoInfinity-main\\retarget",
+   "exit_code": 0,
+   "wall_s": 10.9,
+   "metrics": {
+    "ik_rate": 0.9841269850730896,
+    "ik_rate_l": 1.0,
+    "ik_rate_r": 0.9682539701461792,
+    "pos_err_l_m": 0.003905976889654994,
+    "pos_err_r_m": 0.007350591942667961,
+    "ori_err_l_rad": 0.00352281192317605,
+    "ori_err_r_rad": 0.023643450811505318,
+    "roughness": 0.00047526691923849285,
+    "n_frames": 63,
+    "fps": 15.789473533630371
+   }
+  },
+  "xlerobot": {
+   "cmd": "C:\\Users\\PC\\Desktop\\Claude\\casil\\.venv\\Scripts\\python.exe scripts/test.py examples/-QALmP1nHtM_678.2_682.2 --robot xlerobot --out C:\\Users\\PC\\Desktop\\Claude\\casil\\experiments\\exp001_public_reproduction\\rep2\\xlerobot --no-preview",
+   "cwd": "third_party\\EgoInfinity_src\\EgoInfinity-main\\retarget",
+   "exit_code": 0,
+   "wall_s": 10.1,
+   "metrics": {
+    "ik_rate": 0.2460317462682724,
+    "ik_rate_l": 0.0,
+    "ik_rate_r": 0.4920634925365448,
+    "pos_err_l_m": 0.20258809626102448,
+    "pos_err_r_m": 0.1093379408121109,
+    "ori_err_l_rad": 0.0569767989218235,
+    "ori_err_r_rad": 0.05106249451637268,
+    "roughness": 0.0026190546341240406,
+    "n_frames": 63,
+    "fps": 15.789473533630371
+   }
+  }
+ }
+}

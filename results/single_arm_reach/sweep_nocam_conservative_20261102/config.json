@@ -1,0 +1,14 @@
+{
+ "args": {
+  "out": "results/single_arm_reach/sweep_nocam_conservative_20261102",
+  "cam": "none",
+  "limits": "conservative",
+  "L_out": "0.40,0.46",
+  "procs": 7,
+  "quick": false
+ },
+ "n_points": 2916,
+ "started": "2026-11-02 22:22:42",
+ "python": "3.12.10",
+ "note": "가정 범위 탐색 — 실측 배치 아님. casil/single_arm/reach.py 의 판정 기준 참조"
+}

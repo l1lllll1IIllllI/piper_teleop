@@ -1,0 +1,17 @@
+{
+ "args": {
+  "out": "results/single_arm_reach/sweep_stool_edge_tilt_d435_20261103",
+  "cam": "d435",
+  "limits": "conservative",
+  "L_out": "0.24,0.28",
+  "procs": 11,
+  "quick": false,
+  "shape": "general",
+  "splay": "0,10,20",
+  "fixture": "top_x=0.26,top_y=0.26,top_t=0.025,inset=0.04"
+ },
+ "n_points": 2916,
+ "started": "2026-11-03 15:21:55",
+ "python": "3.12.10",
+ "note": "가정 범위 탐색 — 실측 배치 아님. casil/single_arm/reach.py 의 판정 기준 참조"
+}

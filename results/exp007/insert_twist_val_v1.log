@@ -1,0 +1,29 @@
+﻿30/420  197 s
+60/420  314 s
+90/420  418 s
+120/420  509 s
+150/420  570 s
+180/420  610 s
+210/420  713 s
+240/420  823 s
+270/420  991 s
+300/420  1107 s
+330/420  1226 s
+360/420  1321 s
+390/420  1356 s
+420/420  1556 s
+wrist None  twist_only None          e 0 : 전체 27/30 | 꽂기 None 조이기 시작 27 성공 27 | 단계 {'twist_start': 3, 'done': 27} | 체결 시각 중앙 74.93399999999662 기울기 중앙 1.07769026332327 | None
+wrist None  chain      funnel_trust  e 0 : 전체 28/30 | 꽂기 28 조이기 시작 28 성공 28 | 단계 {'done': 28, 'insert': 2} | 체결 시각 중앙 76.26650000008027 기울기 중앙 1.3123561656098022 | {'regrasped': 28, 'engaged_after': 28, 'yaw_reached_deg_med': 35.86691627132293, 'tilt_after_deg_med': 2.78632539009738, 't_regrasp_med': 2.2839999999994163}
+wrist None  chain      funnel_trust  e 4 : 전체 21/30 | 꽂기 21 조이기 시작 21 성공 21 | 단계 {'done': 21, 'insert': 9} | 체결 시각 중앙 75.30000000007462 기울기 중앙 1.007941788029894 | {'regrasped': 21, 'engaged_after': 21, 'yaw_reached_deg_med': 36.73305238397436, 'tilt_after_deg_med': 2.794965306702042, 't_regrasp_med': 2.399999999999558}
+wrist None  chain      funnel_trust  e 8 : 전체 13/30 | 꽂기 13 조이기 시작 13 성공 13 | 단계 {'done': 13, 'insert': 17} | 체결 시각 중앙 76.70000000008461 기울기 중앙 1.0520935504644318 | {'regrasped': 13, 'engaged_after': 13, 'yaw_reached_deg_med': 36.67152937548745, 'tilt_after_deg_med': 2.8842329590856526, 't_regrasp_med': 2.233999999999355}
+wrist None  chain      none_careful  e 0 : 전체 24/30 | 꽂기 25 조이기 시작 25 성공 24 | 단계 {'done': 24, 'insert': 5, 'twist': 1} | 체결 시각 중앙 75.59950000007794 기울기 중앙 1.1441142453873143 | {'regrasped': 25, 'engaged_after': 25, 'yaw_reached_deg_med': 36.795722153818296, 'tilt_after_deg_med': 2.839069115130386, 't_regrasp_med': 2.3339999999994774}
+wrist None  chain      none_careful  e 4 : 전체  1/30 | 꽂기 1 조이기 시작 1 성공 1 | 단계 {'insert': 29, 'done': 1} | 체결 시각 중앙 70.73400000005529 기울기 중앙 0.29751952709646384 | {'regrasped': 1, 'engaged_after': 1, 'yaw_reached_deg_med': 36.15528700160769, 'tilt_after_deg_med': 3.0582427927643607, 't_regrasp_med': 2.399999999999558}
+wrist None  direct     funnel_trust  e 0 : 전체  3/30 | 꽂기 5 조이기 시작 5 성공 3 | 단계 {'insert_start': 5, 'insert': 20, 'twist': 2, 'done': 3} | 체결 시각 중앙 76.90000000007284 기울기 중앙 2.5084897336065404 | None
+wrist 0.03  twist_only None          e 0 : 전체 26/30 | 꽂기 None 조이기 시작 27 성공 26 | 단계 {'twist_start': 3, 'done': 26, 'twist': 1} | 체결 시각 중앙 70.55049999997568 기울기 중앙 2.387393620531819 | None
+wrist 0.03  chain      funnel_trust  e 0 : 전체 30/30 | 꽂기 30 조이기 시작 30 성공 30 | 단계 {'done': 30} | 체결 시각 중앙 72.25000000006135 기울기 중앙 0.5844791436560437 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 34.10315055359801, 'tilt_after_deg_med': 1.9951899469129148, 't_regrasp_med': 2.2839999999994163}
+wrist 0.03  chain      funnel_trust  e 4 : 전체 30/30 | 꽂기 30 조이기 시작 30 성공 30 | 단계 {'done': 30} | 체결 시각 중앙 70.53350000005327 기울기 중앙 0.753915660198746 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 34.61099926240016, 'tilt_after_deg_med': 1.9362606549032644, 't_regrasp_med': 2.3504999999994975}
+wrist 0.03  chain      funnel_trust  e 8 : 전체 28/30 | 꽂기 28 조이기 시작 28 성공 28 | 단계 {'done': 28, 'insert': 2} | 체결 시각 중앙 71.85050000006062 기울기 중앙 1.1305481012628729 | {'regrasped': 28, 'engaged_after': 28, 'yaw_reached_deg_med': 35.194665643998306, 'tilt_after_deg_med': 1.9263769159508537, 't_regrasp_med': 2.383499999999538}
+wrist 0.03  chain      none_careful  e 0 : 전체 29/30 | 꽂기 30 조이기 시작 30 성공 29 | 단계 {'done': 29, 'twist': 1} | 체결 시각 중앙 73.16700000006608 기울기 중앙 1.3798988073643996 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 34.550976870709505, 'tilt_after_deg_med': 2.006547316699133, 't_regrasp_med': 2.2499999999993747}
+wrist 0.03  chain      none_careful  e 4 : 전체  0/30 | 꽂기 0 조이기 시작 0 성공 0 | 단계 {'insert': 30} | 체결 시각 중앙 None 기울기 중앙 None | None
+wrist 0.03  direct     funnel_trust  e 0 : 전체 14/30 | 꽂기 15 조이기 시작 15 성공 14 | 단계 {'insert_start': 5, 'done': 14, 'insert': 10, 'twist': 1} | 체결 시각 중앙 72.70050000005278 기울기 중앙 1.7789762741605577 | None
+saved results\exp007\insert_twist_val_v1.json 1557 s

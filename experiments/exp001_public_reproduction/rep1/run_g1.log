@@ -1,0 +1,13 @@
+Clip : C:\Users\PC\Desktop\Claude\casil\third_party\EgoInfinity_src\EgoInfinity-main\retarget\examples\-QALmP1nHtM_678.2_682.2
+Robot: g1
+Out  : C:\Users\PC\Desktop\Claude\casil\experiments\exp001_public_reproduction\rep1\g1
+  Loaded: C:\Users\PC\Desktop\Claude\casil\third_party\EgoInfinity_src\EgoInfinity-main\retarget\ckpts\g1.pt  (epoch 500)
+  3 windows  (window=2.0s/32fr  stride=32fr)
+  anchor cand 0: ik_rate=54.8%  t=[0.028 0.096 1.511]
+  anchor cand 1: ik_rate=24.6%  t=[0.085 0.081 1.315]
+  anchor cand 2: ik_rate=56.3%  t=[0.014 0.073 1.47 ]
+  best anchor: ik_rate=56.3%  t=[0.014 0.073 1.47 ]
+  anchor t=[0.014 0.073 1.47 ]  max_rot_dev=1.850 rad
+  IK L: 55/63 (87.3%)  R: 63/63 (100.0%)  overall: 93.7%
+
+Results saved to: C:\Users\PC\Desktop\Claude\casil\experiments\exp001_public_reproduction\rep1\g1

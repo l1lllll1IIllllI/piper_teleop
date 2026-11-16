@@ -1,0 +1,39 @@
+# 환경
+.venv/
+__pycache__/
+*.pyc
+# 대용량·원본 산출물 (Git 에 자동 커밋 금지 — 배포는 Releases/LFS 수동 업로드, docs/REPRODUCE.md 참고)
+data/**/*.hdf5
+runs/**/checkpoints/
+runs/**/videos/
+runs/**/tb/
+runs/**/heartbeat.json
+runs/**/.*.tmp
+logs/
+logs_batch.txt
+*.mp4
+*.pt
+results/single_arm_demo/**/*.npz
+results/single_arm_demo/**/*.h5
+results/single_arm_reach/**/points.jsonl
+results/deploy_latency/**/*.npz
+# 동시 실행 lock / 테스트 임시
+*.lock
+tests/_tmp/
+# 유지(작은 요약): runs/**/manifest.json, config_resolved.yaml, train_metrics.csv, evals/**, notes.md,
+#                   data/**/data_manifest.json, data/**/episodes.csv, EXPERIMENTS.csv, reports/
+# GitHub 업로드 (2026-11-16): 큰 파일·공개 데이터·외부 코드는 이 PC 에만 (다른 PC 에서는 다시 받거나 다시 만듦)
+datasets/
+models/
+third_party/
+videos/
+dist/
+*.npz
+*.h5
+*.avi
+*.zip
+*.7z
+MUJOCO_LOG.TXT
+logs_batch*.txt
+# 예외: Piper 실측 기록 (사용자 데이터, 작음) 은 올림
+!experiments/exp007_g1_ikea_dual_piper/hw_runs/**/*.npz

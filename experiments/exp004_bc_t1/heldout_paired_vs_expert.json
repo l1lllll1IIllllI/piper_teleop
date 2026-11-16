@@ -1,0 +1,51 @@
+{
+ "mlp_h3_c16": {
+  "both_success": 31,
+  "expert_only": 13,
+  "bc_only": 4,
+  "both_fail": 2,
+  "bc_fail_not_engaged": 11,
+  "bc_fail_engaged_not_locked": 4,
+  "bc_fail_seeds": [
+   100000,
+   100007,
+   100011,
+   100021,
+   100023,
+   100030,
+   100031,
+   100034,
+   100036,
+   100041,
+   100043,
+   100044,
+   100045,
+   100046,
+   100049
+  ],
+  "sign_test_p": 0.049041748046875
+ },
+ "mlp_h3_c16_s1": {
+  "both_success": 33,
+  "expert_only": 11,
+  "bc_only": 5,
+  "both_fail": 1,
+  "bc_fail_not_engaged": 12,
+  "bc_fail_engaged_not_locked": 0,
+  "bc_fail_seeds": [
+   100000,
+   100007,
+   100011,
+   100019,
+   100021,
+   100023,
+   100031,
+   100036,
+   100044,
+   100045,
+   100046,
+   100049
+  ],
+  "sign_test_p": 0.210113525390625
+ }
+}

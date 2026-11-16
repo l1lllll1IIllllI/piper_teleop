@@ -1,0 +1,48 @@
+﻿{"success": false, "tight": false, "turns": -0.096, "damaged": true, "leg_tilt_deg": 9.235, "top_moved_mm": 17.039, "t_tight": null, "sec": 6.767, "n_rejected": 0, "infer_ms_med": 70.492, "mode": "simtime", "seed": 810007, "wall": 18.5}
+{"success": false, "tight": false, "turns": 0.304, "damaged": true, "leg_tilt_deg": 46.008, "top_moved_mm": 56.204, "t_tight": null, "sec": 62.167, "n_rejected": 616, "infer_ms_med": 68.724, "mode": "simtime", "seed": 810004, "wall": 81.3}
+{"success": false, "tight": false, "turns": 0.0, "damaged": false, "leg_tilt_deg": 90.0, "top_moved_mm": 11.387, "t_tight": null, "sec": 210.0, "n_rejected": 2662, "infer_ms_med": 68.906, "mode": "simtime", "seed": 810013, "wall": 157.1}
+{"success": false, "tight": false, "turns": 0.045, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 26.696, "t_tight": null, "sec": 210.0, "n_rejected": 854, "infer_ms_med": 65.527, "mode": "simtime", "seed": 810002, "wall": 212.4}
+{"success": false, "tight": false, "turns": 0.26, "damaged": false, "leg_tilt_deg": 0.0, "top_moved_mm": 2.782, "t_tight": null, "sec": 210.0, "n_rejected": 4867, "infer_ms_med": 65.92, "mode": "simtime", "seed": 810014, "wall": 215.0}
+{"success": false, "tight": false, "turns": 0.263, "damaged": false, "leg_tilt_deg": 0.0, "top_moved_mm": 0.462, "t_tight": null, "sec": 210.0, "n_rejected": 1792, "infer_ms_med": 67.387, "mode": "simtime", "seed": 810010, "wall": 215.2}
+{"success": false, "tight": false, "turns": -0.056, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 4.352, "t_tight": null, "sec": 210.0, "n_rejected": 2737, "infer_ms_med": 66.193, "mode": "simtime", "seed": 810000, "wall": 216.8}
+{"success": false, "tight": false, "turns": 0.024, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 2.878, "t_tight": null, "sec": 210.0, "n_rejected": 5246, "infer_ms_med": 68.466, "mode": "simtime", "seed": 810006, "wall": 216.0}
+{"success": false, "tight": false, "turns": 0.243, "damaged": false, "leg_tilt_deg": 0.0, "top_moved_mm": 17.978, "t_tight": null, "sec": 210.0, "n_rejected": 5347, "infer_ms_med": 66.479, "mode": "simtime", "seed": 810005, "wall": 218.9}
+{"success": false, "tight": false, "turns": 0.063, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 16.187, "t_tight": null, "sec": 210.0, "n_rejected": 4556, "infer_ms_med": 66.766, "mode": "simtime", "seed": 810003, "wall": 220.0}
+{"success": false, "tight": false, "turns": 0.472, "damaged": false, "leg_tilt_deg": 0.0, "top_moved_mm": 0.878, "t_tight": null, "sec": 210.0, "n_rejected": 4519, "infer_ms_med": 66.902, "mode": "simtime", "seed": 810009, "wall": 220.9}
+{"success": false, "tight": false, "turns": 0.034, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 67.973, "t_tight": null, "sec": 210.0, "n_rejected": 4337, "infer_ms_med": 66.801, "mode": "simtime", "seed": 810001, "wall": 222.7}
+{"success": false, "tight": false, "turns": 0.186, "damaged": false, "leg_tilt_deg": 0.0, "top_moved_mm": 19.123, "t_tight": null, "sec": 210.0, "n_rejected": 1228, "infer_ms_med": 66.423, "mode": "simtime", "seed": 810011, "wall": 221.3}
+{"success": false, "tight": false, "turns": 0.112, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 8.547, "t_tight": null, "sec": 210.0, "n_rejected": 2235, "infer_ms_med": 67.571, "mode": "simtime", "seed": 810012, "wall": 221.4}
+{"success": false, "tight": false, "turns": 0.14, "damaged": false, "leg_tilt_deg": 0.062, "top_moved_mm": 303.087, "t_tight": null, "sec": 210.0, "n_rejected": 3812, "infer_ms_med": 67.446, "mode": "simtime", "seed": 810008, "wall": 231.6}
+{"success": false, "tight": false, "turns": 0.312, "damaged": false, "leg_tilt_deg": 0.0, "top_moved_mm": 14.538, "t_tight": null, "sec": 210.0, "n_rejected": 3837, "infer_ms_med": 69.0, "mode": "simtime", "seed": 810022, "wall": 221.4}
+{"success": false, "tight": false, "turns": -0.054, "damaged": true, "leg_tilt_deg": 50.814, "top_moved_mm": 1.984, "t_tight": null, "sec": 25.3, "n_rejected": 130, "infer_ms_med": 63.797, "mode": "simtime", "seed": 810026, "wall": 39.1}
+{"success": false, "tight": false, "turns": 0.307, "damaged": false, "leg_tilt_deg": 0.0, "top_moved_mm": 13.239, "t_tight": null, "sec": 210.0, "n_rejected": 2628, "infer_ms_med": 66.052, "mode": "simtime", "seed": 810019, "wall": 213.8}
+{"success": false, "tight": false, "turns": -0.107, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 9.605, "t_tight": null, "sec": 210.0, "n_rejected": 3074, "infer_ms_med": 59.848, "mode": "simtime", "seed": 810028, "wall": 200.5}
+{"success": false, "tight": false, "turns": 0.053, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 14.58, "t_tight": null, "sec": 210.0, "n_rejected": 4945, "infer_ms_med": 57.934, "mode": "simtime", "seed": 810017, "wall": 191.5}
+{"success": false, "tight": false, "turns": 0.074, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 4.508, "t_tight": null, "sec": 210.0, "n_rejected": 5101, "infer_ms_med": 57.468, "mode": "simtime", "seed": 810020, "wall": 186.5}
+{"success": false, "tight": false, "turns": 0.229, "damaged": false, "leg_tilt_deg": 0.0, "top_moved_mm": 8.384, "t_tight": null, "sec": 210.0, "n_rejected": 961, "infer_ms_med": 58.218, "mode": "simtime", "seed": 810029, "wall": 187.9}
+{"success": false, "tight": false, "turns": 0.044, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 7.719, "t_tight": null, "sec": 210.0, "n_rejected": 1096, "infer_ms_med": 58.115, "mode": "simtime", "seed": 810025, "wall": 188.6}
+{"success": false, "tight": false, "turns": 0.073, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 58.97, "t_tight": null, "sec": 210.0, "n_rejected": 927, "infer_ms_med": 57.332, "mode": "simtime", "seed": 810024, "wall": 186.7}
+{"success": false, "tight": false, "turns": 0.365, "damaged": false, "leg_tilt_deg": 0.0, "top_moved_mm": 15.002, "t_tight": null, "sec": 210.0, "n_rejected": 916, "infer_ms_med": 58.364, "mode": "simtime", "seed": 810018, "wall": 187.8}
+{"success": false, "tight": false, "turns": 0.694, "damaged": false, "leg_tilt_deg": 0.0, "top_moved_mm": 16.626, "t_tight": null, "sec": 210.0, "n_rejected": 3189, "infer_ms_med": 57.824, "mode": "simtime", "seed": 810021, "wall": 191.1}
+{"success": false, "tight": false, "turns": -0.039, "damaged": false, "leg_tilt_deg": 0.0, "top_moved_mm": 72.404, "t_tight": null, "sec": 210.0, "n_rejected": 4752, "infer_ms_med": 57.953, "mode": "simtime", "seed": 810015, "wall": 192.9}
+{"success": false, "tight": false, "turns": 0.103, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 1.781, "t_tight": null, "sec": 210.0, "n_rejected": 4480, "infer_ms_med": 57.15, "mode": "simtime", "seed": 810016, "wall": 191.1}
+{"success": false, "tight": false, "turns": 0.06, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 21.321, "t_tight": null, "sec": 210.0, "n_rejected": 3995, "infer_ms_med": 57.857, "mode": "simtime", "seed": 810027, "wall": 195.3}
+{"success": false, "tight": false, "turns": -0.029, "damaged": false, "leg_tilt_deg": 0.001, "top_moved_mm": 0.141, "t_tight": null, "sec": 210.0, "n_rejected": 4931, "infer_ms_med": 57.079, "mode": "simtime", "seed": 810023, "wall": 186.8}
+{
+ "ckpt": "runs\\exp007v2_twist_diffusion_s0\\best.pt",
+ "split": "val",
+ "mode": "simtime",
+ "ddim": null,
+ "device": "cpu",
+ "n": 30,
+ "success": 0,
+ "rate": 0.0,
+ "wilson95": [
+  -1.3877787807814457e-17,
+  0.113517091390478
+ ],
+ "tight": 0,
+ "damaged": 3,
+ "t_tight_med": null,
+ "infer_ms_med_median_over_eps": 65.9858250292018
+}

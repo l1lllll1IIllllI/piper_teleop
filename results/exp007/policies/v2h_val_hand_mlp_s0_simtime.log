@@ -1,0 +1,48 @@
+﻿{"success": false, "reason": "start IK fail R", "seed": 810000, "wall": 19.6}
+{"success": true, "tight": true, "turns": 1.927, "damaged": false, "leg_tilt_deg": 0.567, "top_moved_mm": 0.511, "t_tight": 72.367, "sec": 72.867, "infer_ms_med": 0.808, "mode": "hand-simtime", "seed": 810010, "wall": 91.1}
+{"success": true, "tight": true, "turns": 1.926, "damaged": false, "leg_tilt_deg": 0.462, "top_moved_mm": 0.253, "t_tight": 71.867, "sec": 72.367, "infer_ms_med": 0.783, "mode": "hand-simtime", "seed": 810013, "wall": 91.5}
+{"success": true, "tight": true, "turns": 1.927, "damaged": false, "leg_tilt_deg": 0.658, "top_moved_mm": 0.223, "t_tight": 77.0, "sec": 77.5, "infer_ms_med": 0.819, "mode": "hand-simtime", "seed": 810011, "wall": 93.9}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 0.731, "top_moved_mm": 0.294, "t_tight": 80.134, "sec": 80.634, "infer_ms_med": 0.815, "mode": "hand-simtime", "seed": 810005, "wall": 96.9}
+{"success": true, "tight": true, "turns": 1.922, "damaged": false, "leg_tilt_deg": 0.64, "top_moved_mm": 0.221, "t_tight": 73.034, "sec": 73.534, "infer_ms_med": 0.82, "mode": "hand-simtime", "seed": 810014, "wall": 80.7}
+{"success": true, "tight": true, "turns": 0.01, "damaged": false, "leg_tilt_deg": 2.692, "top_moved_mm": 0.754, "t_tight": 93.867, "sec": 94.367, "infer_ms_med": 0.809, "mode": "hand-simtime", "seed": 810002, "wall": 112.7}
+{"success": false, "reason": "start IK fail R", "seed": 810027, "wall": 19.1}
+{"success": false, "tight": false, "turns": 0.031, "damaged": false, "leg_tilt_deg": 2.189, "top_moved_mm": 0.506, "t_tight": 120.134, "sec": 120.634, "infer_ms_med": 0.803, "mode": "hand-simtime", "seed": 810009, "wall": 133.6}
+{"success": true, "tight": true, "turns": 1.923, "damaged": false, "leg_tilt_deg": 0.209, "top_moved_mm": 0.619, "t_tight": 118.7, "sec": 119.2, "infer_ms_med": 0.795, "mode": "hand-simtime", "seed": 810012, "wall": 136.6}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 0.474, "top_moved_mm": 0.26, "t_tight": 67.0, "sec": 67.5, "infer_ms_med": 0.787, "mode": "hand-simtime", "seed": 810025, "wall": 93.3}
+{"success": true, "tight": true, "turns": 1.925, "damaged": false, "leg_tilt_deg": 0.215, "top_moved_mm": 0.167, "t_tight": 81.8, "sec": 82.3, "infer_ms_med": 0.779, "mode": "hand-simtime", "seed": 810028, "wall": 93.5}
+{"success": true, "tight": true, "turns": 1.924, "damaged": false, "leg_tilt_deg": 4.501, "top_moved_mm": 1.696, "t_tight": 204.4, "sec": 204.9, "infer_ms_med": 0.787, "mode": "hand-simtime", "seed": 810006, "wall": 198.6}
+{"success": false, "tight": false, "turns": 0.001, "damaged": false, "leg_tilt_deg": 2.716, "top_moved_mm": 0.498, "t_tight": 86.334, "sec": 86.834, "infer_ms_med": 0.799, "mode": "hand-simtime", "seed": 810024, "wall": 107.5}
+{"success": false, "tight": false, "turns": 1.925, "damaged": false, "leg_tilt_deg": 0.037, "top_moved_mm": 2.156, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.776, "mode": "hand-simtime", "seed": 810008, "wall": 200.3}
+{"success": false, "tight": false, "turns": 1.909, "damaged": false, "leg_tilt_deg": 0.592, "top_moved_mm": 2.753, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.77, "mode": "hand-simtime", "seed": 810001, "wall": 207.5}
+{"success": false, "tight": false, "turns": 1.913, "damaged": false, "leg_tilt_deg": 0.458, "top_moved_mm": 2.141, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.773, "mode": "hand-simtime", "seed": 810003, "wall": 207.0}
+{"success": false, "tight": false, "turns": 1.909, "damaged": false, "leg_tilt_deg": 1.099, "top_moved_mm": 2.846, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.791, "mode": "hand-simtime", "seed": 810007, "wall": 206.9}
+{"success": true, "tight": true, "turns": 1.925, "damaged": false, "leg_tilt_deg": 2.919, "top_moved_mm": 0.157, "t_tight": 95.634, "sec": 96.134, "infer_ms_med": 0.795, "mode": "hand-simtime", "seed": 810016, "wall": 100.9}
+{"success": false, "tight": false, "turns": 1.912, "damaged": false, "leg_tilt_deg": 1.043, "top_moved_mm": 1.997, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.784, "mode": "hand-simtime", "seed": 810004, "wall": 211.7}
+{"success": false, "reason": "start IK fail R", "seed": 810021, "wall": 15.4}
+{"success": true, "tight": true, "turns": 1.926, "damaged": false, "leg_tilt_deg": 0.377, "top_moved_mm": 0.688, "t_tight": 74.0, "sec": 74.5, "infer_ms_med": 0.764, "mode": "hand-simtime", "seed": 810026, "wall": 90.6}
+{"success": true, "tight": true, "turns": 1.922, "damaged": false, "leg_tilt_deg": 3.498, "top_moved_mm": 0.177, "t_tight": 111.7, "sec": 112.2, "infer_ms_med": 0.75, "mode": "hand-simtime", "seed": 810023, "wall": 115.7}
+{"success": true, "tight": true, "turns": 1.922, "damaged": false, "leg_tilt_deg": 2.875, "top_moved_mm": 1.363, "t_tight": 199.067, "sec": 199.567, "infer_ms_med": 0.751, "mode": "hand-simtime", "seed": 810019, "wall": 169.1}
+{"success": true, "tight": true, "turns": 0.005, "damaged": false, "leg_tilt_deg": 2.629, "top_moved_mm": 0.95, "t_tight": 88.667, "sec": 89.167, "infer_ms_med": 0.673, "mode": "hand-simtime", "seed": 810015, "wall": 99.0}
+{"success": true, "tight": true, "turns": 1.922, "damaged": false, "leg_tilt_deg": 2.683, "top_moved_mm": 0.602, "t_tight": 137.467, "sec": 137.967, "infer_ms_med": 0.662, "mode": "hand-simtime", "seed": 810017, "wall": 121.3}
+{"success": false, "tight": false, "turns": 0.025, "damaged": false, "leg_tilt_deg": 0.554, "top_moved_mm": 1.022, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.694, "mode": "hand-simtime", "seed": 810020, "wall": 176.9}
+{"success": false, "tight": false, "turns": 1.907, "damaged": false, "leg_tilt_deg": 1.13, "top_moved_mm": 2.453, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.698, "mode": "hand-simtime", "seed": 810022, "wall": 189.7}
+{"success": false, "tight": false, "turns": 1.923, "damaged": false, "leg_tilt_deg": 0.018, "top_moved_mm": 2.641, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.693, "mode": "hand-simtime", "seed": 810018, "wall": 181.7}
+{"success": false, "tight": false, "turns": 1.908, "damaged": false, "leg_tilt_deg": 0.594, "top_moved_mm": 1.594, "t_tight": null, "sec": 230.0, "infer_ms_med": 0.677, "mode": "hand-simtime", "seed": 810029, "wall": 157.3}
+{
+ "ckpt": "runs\\exp007v2h_hand_mlp_s0\\best.pt",
+ "split": "val",
+ "mode": "simtime",
+ "ddim": null,
+ "device": "cpu",
+ "n": 30,
+ "success": 16,
+ "rate": 0.5333333333333333,
+ "wilson95": [
+  0.3614201328152505,
+  0.6976787277587178
+ ],
+ "tight": 16,
+ "damaged": 0,
+ "t_tight_med": 87.50050000005662,
+ "infer_ms_med_median_over_eps": 0.7834499701857567
+}

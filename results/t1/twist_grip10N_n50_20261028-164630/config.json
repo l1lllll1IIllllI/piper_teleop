@@ -1,0 +1,11 @@
+{
+ "args": {
+  "mode": "twist",
+  "grip": 10.0,
+  "n": 50,
+  "seed0": 100000,
+  "procs": 12
+ },
+ "code_fingerprint": "sha256:d897fc9e6889bf7e",
+ "note": "스크립트 전문가 기준선 (특권 정보는 평가에만 사용)"
+}

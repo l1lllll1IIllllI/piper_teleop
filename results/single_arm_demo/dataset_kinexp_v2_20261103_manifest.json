@@ -1,0 +1,237 @@
+{
+ "manifest": [
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s0.npz",
+   "ep_id": "kinexp_s0",
+   "source_type": "kinematic_expert",
+   "split": "train",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s1.npz",
+   "ep_id": "kinexp_s1",
+   "source_type": "kinematic_expert",
+   "split": "train",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s10.npz",
+   "ep_id": "kinexp_s10",
+   "source_type": "kinematic_expert",
+   "split": "train",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s11.npz",
+   "ep_id": "kinexp_s11",
+   "source_type": "kinematic_expert",
+   "split": "train",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s12.npz",
+   "ep_id": "kinexp_s12",
+   "source_type": "kinematic_expert",
+   "split": "train",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s13.npz",
+   "ep_id": "kinexp_s13",
+   "source_type": "kinematic_expert",
+   "split": "train",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s14.npz",
+   "ep_id": "kinexp_s14",
+   "source_type": "kinematic_expert",
+   "split": "train",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s15.npz",
+   "ep_id": "kinexp_s15",
+   "source_type": "kinematic_expert",
+   "split": "val",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s16.npz",
+   "ep_id": "kinexp_s16",
+   "source_type": "kinematic_expert",
+   "split": "val",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s17.npz",
+   "ep_id": "kinexp_s17",
+   "source_type": "kinematic_expert",
+   "split": "val",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s18.npz",
+   "ep_id": "kinexp_s18",
+   "source_type": "kinematic_expert",
+   "split": "val",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s19.npz",
+   "ep_id": "kinexp_s19",
+   "source_type": "kinematic_expert",
+   "split": "val",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s2.npz",
+   "ep_id": "kinexp_s2",
+   "source_type": "kinematic_expert",
+   "split": "train",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s3.npz",
+   "ep_id": "kinexp_s3",
+   "source_type": "kinematic_expert",
+   "split": "train",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s4.npz",
+   "ep_id": "kinexp_s4",
+   "source_type": "kinematic_expert",
+   "split": "train",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s5.npz",
+   "ep_id": "kinexp_s5",
+   "source_type": "kinematic_expert",
+   "split": "test",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s6.npz",
+   "ep_id": "kinexp_s6",
+   "source_type": "kinematic_expert",
+   "split": "test",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s7.npz",
+   "ep_id": "kinexp_s7",
+   "source_type": "kinematic_expert",
+   "split": "test",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s8.npz",
+   "ep_id": "kinexp_s8",
+   "source_type": "kinematic_expert",
+   "split": "test",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\kinexp_candidate_h0_v2_20261103\\ep_kinexp_s9.npz",
+   "ep_id": "kinexp_s9",
+   "source_type": "kinematic_expert",
+   "split": "test",
+   "usable": true,
+   "has_arrays": true,
+   "excluded_reasons": []
+  },
+  {
+   "file": "results\\single_arm_demo\\public_ikea_lack_dev3_qc_20261103\\ep_lack_side_0007_dev3.npz",
+   "ep_id": "lack_side_0007_dev3",
+   "source_type": "human_video",
+   "split": null,
+   "usable": false,
+   "has_arrays": false,
+   "excluded_reasons": [
+    "uncalibrated: 마커 보정 없음 — 로봇 데이터 생성 금지",
+    "no_annotations: 단계·맞물림 라벨 없음 — 다리 궤적을 유도할 수 없음"
+   ]
+  }
+ ],
+ "metrics": {
+  "kinematic_expert/train": {
+   "n": 10,
+   "usable": 10,
+   "frames": 27395,
+   "trainable_frames": 27395,
+   "ik_fail_rows": 0,
+   "collision_rows": 0,
+   "excluded": {},
+   "duration_median": 54.120000000000005,
+   "k_median": 2.8040729321593494,
+   "regrasps_median": 4.0,
+   "robot_added_median": 0.3860162323993468
+  },
+  "kinematic_expert/val": {
+   "n": 5,
+   "usable": 5,
+   "frames": 13680,
+   "trainable_frames": 13680,
+   "ik_fail_rows": 0,
+   "collision_rows": 0,
+   "excluded": {},
+   "duration_median": 54.120000000000005,
+   "k_median": 2.790593231187515,
+   "regrasps_median": 4.0,
+   "robot_added_median": 0.379756187661618
+  },
+  "kinematic_expert/test": {
+   "n": 5,
+   "usable": 5,
+   "frames": 13925,
+   "trainable_frames": 13925,
+   "ik_fail_rows": 0,
+   "collision_rows": 0,
+   "excluded": {},
+   "duration_median": 54.120000000000005,
+   "k_median": 2.8062508059970357,
+   "regrasps_median": 4.0,
+   "robot_added_median": 0.39260098150245376
+  }
+ }
+}

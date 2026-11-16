@@ -1,0 +1,13 @@
+Clip : C:\Users\PC\Desktop\Claude\casil\third_party\EgoInfinity_src\EgoInfinity-main\retarget\examples\-QALmP1nHtM_678.2_682.2
+Robot: franka
+Out  : C:\Users\PC\Desktop\Claude\casil\experiments\exp001_public_reproduction\franka
+  Loaded: C:\Users\PC\Desktop\Claude\casil\third_party\EgoInfinity_src\EgoInfinity-main\retarget\ckpts\franka.pt  (epoch 500)
+  3 windows  (window=2.0s/32fr  stride=32fr)
+  anchor cand 0: ik_rate=95.2%  t=[0.037 0.688 1.617]
+  anchor cand 1: ik_rate=97.6%  t=[0.169 0.524 1.717]
+  anchor cand 2: ik_rate=89.7%  t=[-0.106  0.526  1.799]
+  best anchor: ik_rate=97.6%  t=[0.169 0.524 1.717]
+  anchor t=[0.169 0.524 1.717]  max_rot_dev=0.265 rad
+  IK L: 63/63 (100.0%)  R: 63/63 (100.0%)  overall: 100.0%
+
+Results saved to: C:\Users\PC\Desktop\Claude\casil\experiments\exp001_public_reproduction\franka

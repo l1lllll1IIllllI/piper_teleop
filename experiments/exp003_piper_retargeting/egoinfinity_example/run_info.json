@@ -1,0 +1,22 @@
+{
+ "experiment_id": "exp003_piper_retargeting",
+ "clip": "C:\\Users\\PC\\Desktop\\Claude\\casil\\third_party\\EgoInfinity_src\\EgoInfinity-main\\retarget\\examples\\-QALmP1nHtM_678.2_682.2",
+ "clip_license": "This sample is a derivative work of Action100M and is distributed under FAIR Noncommercial Research License v1. See LICENSE-Action100M for terms.",
+ "action": "Carve turkey",
+ "time": "2026-10-28T21:44:42",
+ "git_commit": null,
+ "ik_wall_s": 6.8,
+ "total_wall_s": 15.5,
+ "env": {
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "torch": "2.11.0+cu128",
+  "mujoco": "3.17.0"
+ },
+ "command": "scripts\\retarget_to_piper.py",
+ "notes": [
+  "카메라→로봇 변환은 '중력 + 사람이 카메라를 마주 봄' 가정 + 작업공간 중심 정렬 (실제 외부 보정 아님)",
+  "물체 정보 없음 → 파지·접촉·조립 지표는 계산하지 않음",
+  "IK 실패 프레임은 직전 성공 자세를 유지(강제 없음)"
+ ]
+}

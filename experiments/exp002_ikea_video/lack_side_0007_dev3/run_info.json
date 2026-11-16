@@ -1,0 +1,39 @@
+{
+ "experiment_id": "exp002_ikea_video",
+ "video": "C:\\Users\\PC\\Desktop\\Claude\\casil\\datasets\\public\\ikea_asm\\ANU_ikea_dataset_video\\Lack_Side_Table\\0007_black_table_02_01_2019_08_16_13_18\\dev3\\images\\scan_video.avi",
+ "intrinsics": "C:\\Users\\PC\\Desktop\\Claude\\casil\\datasets\\public\\ikea_asm\\camera_params\\ANU_ikea_dataset\\Lack_Side_Table\\0007_black_table_02_01_2019_08_16_13_18\\dev3\\ColorIns.txt",
+ "pose_gt": "datasets\\public\\ikea_asm\\pose_annotations\\Lack_Side_Table\\0007_black_table_02_01_2019_08_16_13_18\\dev3",
+ "split": "dev (조정용, held-out 아님)",
+ "time": "2026-10-28T22:19:55",
+ "wall_s": 184.0,
+ "roi": [
+  786,
+  43,
+  1442,
+  916
+ ],
+ "extract_config": {
+  "stride": 2,
+  "roi_margin": 0.3,
+  "roi_upscale_to": 1280,
+  "moge_width": 960,
+  "det_conf": 0.3,
+  "track_conf": 0.3,
+  "depth_patch": 4,
+  "swap_guard_m": 0.1,
+  "handedness_mirrored": false
+ },
+ "models": {
+  "hand": "MediaPipe hand_landmarker.task (float16 latest)",
+  "depth": "MoGe-2 ViT-L Ruicheng/moge-2-vitl-normal"
+ },
+ "env": {
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "torch": "2.11.0+cu128",
+  "mediapipe": "1.2.0",
+  "gpu": "NVIDIA GeForce RTX 3090"
+ },
+ "git_commit": null,
+ "command": "scripts\\process_ikea_video.py --video C:\\Users\\PC\\Desktop\\Claude\\casil\\datasets\\public\\ikea_asm\\ANU_ikea_dataset_video\\Lack_Side_Table\\0007_black_table_02_01_2019_08_16_13_18\\dev3\\images\\scan_video.avi --intrinsics C:\\Users\\PC\\Desktop\\Claude\\casil\\datasets\\public\\ikea_asm\\camera_params\\ANU_ikea_dataset\\Lack_Side_Table\\0007_black_table_02_01_2019_08_16_13_18\\dev3\\ColorIns.txt --pose_gt datasets\\public\\ikea_asm\\pose_annotations\\Lack_Side_Table\\0007_black_table_02_01_2019_08_16_13_18\\dev3 --out experiments\\exp002_ikea_video\\lack_side_0007_dev3"
+}

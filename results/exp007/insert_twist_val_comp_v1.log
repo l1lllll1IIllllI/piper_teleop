@@ -1,0 +1,41 @@
+﻿30/600  136 s
+60/600  303 s
+90/600  429 s
+120/600  565 s
+150/600  704 s
+180/600  862 s
+210/600  1012 s
+240/600  1168 s
+270/600  1325 s
+300/600  1478 s
+330/600  1599 s
+360/600  1749 s
+390/600  1869 s
+420/600  2026 s
+450/600  2166 s
+480/600  2349 s
+510/600  2537 s
+540/600  2716 s
+570/600  2846 s
+600/600  2981 s
+wrist None  twist_only None          e 0 comp both   j6    : 전체 25/30 | 꽂기 None 조이기 시작 27 성공 25 | 단계 {'twist_start': 3, 'done': 25, 'twist': 2} | 체결 시각 중앙 76.63400000000473 기울기 중앙 0.8348114611387069 | None
+wrist None  chain      funnel_trust  e 4 comp None   None  : 전체 21/30 | 꽂기 21 조이기 시작 21 성공 21 | 단계 {'done': 21, 'insert': 9} | 체결 시각 중앙 75.30000000007462 기울기 중앙 1.007941788029894 | {'regrasped': 21, 'engaged_after': 21, 'yaw_reached_deg_med': 36.73305238397436, 'tilt_after_deg_med': 2.794965306702042, 't_regrasp_med': 2.399999999999558}
+wrist None  chain      funnel_trust  e 0 comp insert j6    : 전체 28/30 | 꽂기 28 조이기 시작 28 성공 28 | 단계 {'done': 28, 'insert': 2} | 체결 시각 중앙 75.66650000007758 기울기 중앙 1.4790472930199516 | {'regrasped': 28, 'engaged_after': 28, 'yaw_reached_deg_med': 36.295758637785795, 'tilt_after_deg_med': 2.8932405444118046, 't_regrasp_med': 2.3339999999994774}
+wrist None  chain      funnel_trust  e 4 comp insert j6    : 전체 27/30 | 꽂기 28 조이기 시작 28 성공 27 | 단계 {'done': 27, 'twist': 1, 'insert': 2} | 체결 시각 중앙 75.66600000007861 기울기 중앙 0.8542763770391504 | {'regrasped': 28, 'engaged_after': 28, 'yaw_reached_deg_med': 34.87007301778982, 'tilt_after_deg_med': 2.787581154751218, 't_regrasp_med': 2.3339999999994774}
+wrist None  chain      funnel_trust  e 8 comp insert j6    : 전체 26/30 | 꽂기 26 조이기 시작 26 성공 26 | 단계 {'done': 26, 'insert': 4} | 체결 시각 중앙 76.08350000007971 기울기 중앙 1.156068208675792 | {'regrasped': 26, 'engaged_after': 26, 'yaw_reached_deg_med': 36.416727525555416, 'tilt_after_deg_med': 2.9306847577314263, 't_regrasp_med': 2.3669999999995177}
+wrist None  chain      funnel_trust  e 0 comp both   j6    : 전체 27/30 | 꽂기 28 조이기 시작 28 성공 27 | 단계 {'done': 27, 'twist': 1, 'insert': 2} | 체결 시각 중앙 80.06600000009998 기울기 중앙 0.9325123469766614 | {'regrasped': 28, 'engaged_after': 28, 'yaw_reached_deg_med': 34.333401458460045, 'tilt_after_deg_med': 1.407852354135291, 't_regrasp_med': 2.3339999999994774}
+wrist None  chain      funnel_trust  e 4 comp both   j6    : 전체 26/30 | 꽂기 28 조이기 시작 28 성공 26 | 단계 {'done': 26, 'twist': 2, 'insert': 2} | 체결 시각 중앙 79.24950000009443 기울기 중앙 1.27038134866628 | {'regrasped': 28, 'engaged_after': 28, 'yaw_reached_deg_med': 32.834124909349846, 'tilt_after_deg_med': 1.322009207614051, 't_regrasp_med': 2.3339999999994774}
+wrist None  chain      funnel_trust  e 8 comp both   j6    : 전체 25/30 | 꽂기 26 조이기 시작 26 성공 25 | 단계 {'done': 25, 'insert': 4, 'twist': 1} | 체결 시각 중앙 81.20000000010657 기울기 중앙 1.162164896311555 | {'regrasped': 26, 'engaged_after': 26, 'yaw_reached_deg_med': 34.38505856748463, 'tilt_after_deg_med': 1.4608851616813168, 't_regrasp_med': 2.3669999999995177}
+wrist None  chain      funnel_trust  e 4 comp insert wristp: 전체 29/30 | 꽂기 30 조이기 시작 30 성공 29 | 단계 {'done': 29, 'twist': 1} | 체결 시각 중앙 75.30000000007686 기울기 중앙 1.2977765715512188 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 35.9585354984152, 'tilt_after_deg_med': 2.719705674328411, 't_regrasp_med': 2.3504999999994975}
+wrist None  chain      funnel_trust  e 8 comp insert wristp: 전체 30/30 | 꽂기 30 조이기 시작 30 성공 30 | 단계 {'done': 30} | 체결 시각 중앙 77.40050000008742 기울기 중앙 1.0854772838404974 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 35.66399563526933, 'tilt_after_deg_med': 2.929481398384209, 't_regrasp_med': 2.3669999999995177}
+wrist 0.03  twist_only None          e 0 comp both   j6    : 전체 27/30 | 꽂기 None 조이기 시작 27 성공 27 | 단계 {'twist_start': 3, 'done': 27} | 체결 시각 중앙 70.06699999997338 기울기 중앙 1.3622586056879868 | None
+wrist 0.03  chain      funnel_trust  e 4 comp None   None  : 전체 30/30 | 꽂기 30 조이기 시작 30 성공 30 | 단계 {'done': 30} | 체결 시각 중앙 70.53350000005327 기울기 중앙 0.753915660198746 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 34.61099926240016, 'tilt_after_deg_med': 1.9362606549032644, 't_regrasp_med': 2.3504999999994975}
+wrist 0.03  chain      funnel_trust  e 0 comp insert j6    : 전체 30/30 | 꽂기 30 조이기 시작 30 성공 30 | 단계 {'done': 30} | 체결 시각 중앙 70.18300000005249 기울기 중앙 0.9037071819860031 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 34.07889593628363, 'tilt_after_deg_med': 1.9821444686128868, 't_regrasp_med': 2.2839999999994163}
+wrist 0.03  chain      funnel_trust  e 4 comp insert j6    : 전체 30/30 | 꽂기 30 조이기 시작 30 성공 30 | 단계 {'done': 30} | 체결 시각 중앙 71.26700000005832 기울기 중앙 1.214047176783283 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 34.61918455640529, 'tilt_after_deg_med': 1.9251965585790525, 't_regrasp_med': 2.3504999999994975}
+wrist 0.03  chain      funnel_trust  e 8 comp insert j6    : 전체 28/30 | 꽂기 30 조이기 시작 30 성공 28 | 단계 {'done': 28, 'twist': 2} | 체결 시각 중앙 70.95050000005597 기울기 중앙 1.098739357050159 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 34.30285773835682, 'tilt_after_deg_med': 1.9579779925552483, 't_regrasp_med': 2.3669999999995177}
+wrist 0.03  chain      funnel_trust  e 0 comp both   j6    : 전체 28/30 | 꽂기 30 조이기 시작 30 성공 28 | 단계 {'twist': 2, 'done': 28} | 체결 시각 중앙 75.38300000007666 기울기 중앙 2.286540942684247 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 32.29923256608602, 'tilt_after_deg_med': 0.5620396806165784, 't_regrasp_med': 2.2839999999994163}
+wrist 0.03  chain      funnel_trust  e 4 comp both   j6    : 전체 27/30 | 꽂기 30 조이기 시작 30 성공 27 | 단계 {'done': 27, 'twist': 3} | 체결 시각 중앙 76.16700000008218 기울기 중앙 1.2521973221832663 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 32.787063353271776, 'tilt_after_deg_med': 0.44039445079484596, 't_regrasp_med': 2.3504999999994975}
+wrist 0.03  chain      funnel_trust  e 8 comp both   j6    : 전체 26/30 | 꽂기 30 조이기 시작 30 성공 26 | 단계 {'done': 26, 'twist': 4} | 체결 시각 중앙 75.81650000007794 기울기 중앙 2.392761531522389 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 32.44544311782574, 'tilt_after_deg_med': 0.5958653281120847, 't_regrasp_med': 2.3669999999995177}
+wrist 0.03  chain      funnel_trust  e 4 comp insert wristp: 전체 30/30 | 꽂기 30 조이기 시작 30 성공 30 | 단계 {'done': 30} | 체결 시각 중앙 70.13300000005248 기울기 중앙 0.8590813790280918 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 34.52886259067374, 'tilt_after_deg_med': 1.9194966165700484, 't_regrasp_med': 2.3504999999994975}
+wrist 0.03  chain      funnel_trust  e 8 comp insert wristp: 전체 30/30 | 꽂기 30 조이기 시작 30 성공 30 | 단계 {'done': 30} | 체결 시각 중앙 70.34950000005239 기울기 중앙 0.8337624396297507 | {'regrasped': 30, 'engaged_after': 30, 'yaw_reached_deg_med': 34.99408888463256, 'tilt_after_deg_med': 2.0255277495717396, 't_regrasp_med': 2.3669999999995177}
+saved results\exp007\insert_twist_val_comp_v1.json 2982 s

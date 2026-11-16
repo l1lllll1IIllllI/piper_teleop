@@ -1,0 +1,18 @@
+﻿{
+ "success_rate": 0.9166666666666666,
+ "safe_success": 0.9,
+ "steps_mean": 89.78181818181818,
+ "peak_p50": 17.434043005627238,
+ "peak_max": 31.522968603922113,
+ "fail_modes": {
+  "approach": 0,
+  "descend": 0,
+  "search": 5,
+  "insert": 0
+ }
+}
+{'success': False, 'steps': 200, 'peak': np.float64(9.442677912211442), 'viol': 0, 'depth': 5.9601955895507985e-06, 'last_mode': 'search', 'est_err': 0.0032789655899655144}
+{'success': False, 'steps': 200, 'peak': np.float64(10.489840261342998), 'viol': 0, 'depth': 1.1701480964812494e-06, 'last_mode': 'search', 'est_err': 0.0037563267958419695}
+{'success': False, 'steps': 200, 'peak': np.float64(16.977246977121812), 'viol': 0, 'depth': 7.340302345185123e-07, 'last_mode': 'search', 'est_err': 0.003272306883113839}
+{'success': False, 'steps': 200, 'peak': np.float64(15.62994181667794), 'viol': 0, 'depth': 3.328665478551096e-06, 'last_mode': 'search', 'est_err': 0.004272059699408234}
+{'success': False, 'steps': 200, 'peak': np.float64(9.548721258233629), 'viol': 0, 'depth': 7.354508165455242e-07, 'last_mode': 'search', 'est_err': 0.002834913945696823}

@@ -1,0 +1,19 @@
+{
+ "fixed_at": "2026-11-01 04:40 (held-out 실행 전, dev 48 결과 보기 전)",
+ "ablation": "정책 구조 (CASIL 설계 결정 2 축 중 '정책 구조'): 같은 데이터(t4_skill_v1, 1.8 s 이력 hist 10 stride 10, chunk 16), 같은 T4 평가, 같은 실행 규약 (열린 고리 8 스텝 + 그리퍼 3 값 양자화 + done_lift 15 mm)",
+ "t4_kw": {"near_q6_start": {"R": -0.25}, "near_search_prior": {"R": [0.0026, 0.0032], "L": [0.0024, -0.0079]}, "near_tip_bias_max": {"R": 0.005}},
+ "expert_kw_for_pipeline": {"tip_bias_k": 1.5, "tip_bias_after": 6, "insert_time": 25},
+ "arms": {
+  "mlp": {"runs": ["mlp_h10st10_c16_s0", "mlp_h10st10_c16_s1"], "execution": {"ens": 0.0, "execute": 8, "grip_modes": [0.0, 0.012, 0.035], "done_lift": 0.015},
+          "note": "기준선, held-out 은 heldout_protocol.json 으로 이미 실행 (29·32/48) — 재실행 없음"},
+  "act": {"runs": ["act_h10st10_c16_s0", "act_h10st10_c16_s1"], "execution": {"ens": 0.0, "execute": 8, "grip_modes": [0.0, 0.012, 0.035], "done_lift": 0.015},
+          "arch": "ACTPolicy d_model 128, nhead 4, enc 3, dec 3, z 32, KL 10, L1, 60 epoch (추론 z=0)",
+          "selection_basis": "val 24: seed 0 열린 고리 8 스텝 17 vs temporal ensembling 0.1 11 → 8 스텝. seed 1 (8 스텝) 23. 두 seed 평균 20.0"},
+  "diffusion": {"runs": ["diffusion_h10st10_c16_s0", "diffusion_h10st10_c16_s1"],
+                "execution": {"ens": 0.0, "execute": 8, "grip_modes": [0.0, 0.012, 0.035], "done_lift": 0.015, "infer_kw": {"ddim_steps": 50}},
+                "arch": "DiffusionPolicy ConditionalUnet1D (64,128,256), DDPM 100 squaredcos, 60 epoch; 추론 DDIM eta 0, 학습 cfg 의 10 스텝 대신 50 스텝 (가중치 동일)",
+                "selection_basis": "val 24: DDIM 10 스텝 4·14 → DDIM 50 스텝 22·24 (seed 0·1). 두 seed 평균 23.0"}
+ },
+ "heldout_seeds": [100000, 100047],
+ "report": "구조·학습 seed 마다 1 회, 전문가 held-out 45/48 (t4_sim_n48_seed100000_heldout_pick_cam_nearq6R_priorRL_20261031-134150) 및 MLP 기준선 held-out 과 짝 비교. 결과와 무관하게 보고. held-out 시드로 값 조정 없음."
+}

@@ -1,0 +1,218 @@
+{
+ "model": "experiments/exp005_t4_skill_bc/diffusion_h10st10_c16_s0/model.pt",
+ "host": {
+  "cpu": "AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD",
+  "python": "3.12.10",
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3090"
+ },
+ "latency": {
+  "torch_cpu_t1_ddim50": {
+   "single_arm": {
+    "median_ms": 236.59,
+    "p95_ms": 277.82,
+    "max_ms": 301.36
+   },
+   "bimanual_sequential": {
+    "median_ms": 487.96,
+    "p95_ms": 524.54,
+    "max_ms": 531.43
+   }
+  },
+  "torch_cpu_t1_ddim30": {
+   "single_arm": {
+    "median_ms": 142.03,
+    "p95_ms": 167.37,
+    "max_ms": 180.32
+   },
+   "bimanual_sequential": {
+    "median_ms": 284.98,
+    "p95_ms": 315.46,
+    "max_ms": 317.83
+   }
+  },
+  "torch_cpu_t1_ddim20": {
+   "single_arm": {
+    "median_ms": 93.72,
+    "p95_ms": 109.55,
+    "max_ms": 116.15
+   },
+   "bimanual_sequential": {
+    "median_ms": 188.9,
+    "p95_ms": 217.98,
+    "max_ms": 224.64
+   }
+  },
+  "torch_cpu_t1_ddim10": {
+   "single_arm": {
+    "median_ms": 46.92,
+    "p95_ms": 54.78,
+    "max_ms": 71.48
+   },
+   "bimanual_sequential": {
+    "median_ms": 93.91,
+    "p95_ms": 110.66,
+    "max_ms": 122.7
+   }
+  },
+  "torch_cpu_t4_ddim50": {
+   "single_arm": {
+    "median_ms": 278.2,
+    "p95_ms": 313.02,
+    "max_ms": 329.14
+   },
+   "bimanual_sequential": {
+    "median_ms": 574.7,
+    "p95_ms": 609.62,
+    "max_ms": 617.48
+   }
+  },
+  "torch_cpu_t4_ddim30": {
+   "single_arm": {
+    "median_ms": 176.92,
+    "p95_ms": 194.16,
+    "max_ms": 195.77
+   },
+   "bimanual_sequential": {
+    "median_ms": 345.88,
+    "p95_ms": 384.35,
+    "max_ms": 388.71
+   }
+  },
+  "torch_cpu_t4_ddim20": {
+   "single_arm": {
+    "median_ms": 107.84,
+    "p95_ms": 128.46,
+    "max_ms": 130.7
+   },
+   "bimanual_sequential": {
+    "median_ms": 233.27,
+    "p95_ms": 248.87,
+    "max_ms": 248.88
+   }
+  },
+  "torch_cpu_t4_ddim10": {
+   "single_arm": {
+    "median_ms": 61.51,
+    "p95_ms": 69.5,
+    "max_ms": 72.56
+   },
+   "bimanual_sequential": {
+    "median_ms": 118.52,
+    "p95_ms": 124.9,
+    "max_ms": 126.01
+   }
+  },
+  "torch_cuda_ddim50": {
+   "single_arm": {
+    "median_ms": 395.76,
+    "p95_ms": 420.3,
+    "max_ms": 422.07
+   },
+   "bimanual_sequential": {
+    "median_ms": 800.26,
+    "p95_ms": 816.32,
+    "max_ms": 817.85
+   }
+  },
+  "torch_cuda_ddim30": {
+   "single_arm": {
+    "median_ms": 237.53,
+    "p95_ms": 251.62,
+    "max_ms": 254.01
+   },
+   "bimanual_sequential": {
+    "median_ms": 474.76,
+    "p95_ms": 512.22,
+    "max_ms": 520.81
+   }
+  },
+  "torch_cuda_ddim20": {
+   "single_arm": {
+    "median_ms": 157.83,
+    "p95_ms": 173.51,
+    "max_ms": 206.75
+   },
+   "bimanual_sequential": {
+    "median_ms": 319.49,
+    "p95_ms": 342.15,
+    "max_ms": 349.0
+   }
+  },
+  "torch_cuda_ddim10": {
+   "single_arm": {
+    "median_ms": 78.96,
+    "p95_ms": 85.97,
+    "max_ms": 90.02
+   },
+   "bimanual_sequential": {
+    "median_ms": 156.37,
+    "p95_ms": 160.08,
+    "max_ms": 160.19
+   }
+  },
+  "numpy_cpu_ddim50": {
+   "single_arm": {
+    "median_ms": 560.44,
+    "p95_ms": 582.66,
+    "max_ms": 601.12
+   },
+   "blas_threads": null
+  },
+  "numpy_cpu_ddim30": {
+   "single_arm": {
+    "median_ms": 332.19,
+    "p95_ms": 380.45,
+    "max_ms": 384.5
+   },
+   "blas_threads": null
+  },
+  "numpy_cpu_ddim20": {
+   "single_arm": {
+    "median_ms": 223.29,
+    "p95_ms": 228.8,
+    "max_ms": 232.44
+   },
+   "blas_threads": null
+  },
+  "numpy_cpu_ddim10": {
+   "single_arm": {
+    "median_ms": 111.44,
+    "p95_ms": 120.45,
+    "max_ms": 124.35
+   },
+   "blas_threads": null
+  }
+ },
+ "steps_effect": {
+  "ddim50_vs_50": {
+   "joint_resid_absdiff_rad_median": 0.0,
+   "joint_resid_absdiff_rad_p95": 0.0,
+   "joint_resid_absdiff_rad_max": 0.0,
+   "grip_absdiff_m_p95": 0.0,
+   "ref_joint_resid_abs_median_rad": 0.005091811530292034
+  },
+  "ddim30_vs_50": {
+   "joint_resid_absdiff_rad_median": 1.898384653031826e-05,
+   "joint_resid_absdiff_rad_p95": 0.0003394355298951268,
+   "joint_resid_absdiff_rad_max": 0.012884673662483692,
+   "grip_absdiff_m_p95": 2.2608461222262122e-05,
+   "ref_joint_resid_abs_median_rad": 0.005091811530292034
+  },
+  "ddim20_vs_50": {
+   "joint_resid_absdiff_rad_median": 5.989389319438487e-05,
+   "joint_resid_absdiff_rad_p95": 0.001122748595662415,
+   "joint_resid_absdiff_rad_max": 0.10330057889223099,
+   "grip_absdiff_m_p95": 8.820882067084312e-05,
+   "ref_joint_resid_abs_median_rad": 0.005091811530292034
+  },
+  "ddim10_vs_50": {
+   "joint_resid_absdiff_rad_median": 0.00032562820706516504,
+   "joint_resid_absdiff_rad_p95": 0.009257268160581589,
+   "joint_resid_absdiff_rad_max": 0.5762781500816345,
+   "grip_absdiff_m_p95": 0.0011518209939822555,
+   "ref_joint_resid_abs_median_rad": 0.005091811530292034
+  }
+ },
+ "note": "행동 차이는 같은 초기 잡음 기준 (샘플링 경로 차이). 성공률 영향은 val 평가로만 판단. Xavier 지연은 이 PC 수치로 추정하지 않음 — deploy/tools/np_latency_bench.py 로 현장 측정"
+}

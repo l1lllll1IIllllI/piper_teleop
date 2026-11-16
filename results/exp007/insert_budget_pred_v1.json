@@ -1,0 +1,742 @@
+{
+ "note": "예측은 보정 seed (810030–) 의 mouth0 분포만으로 계산 — 평가 결과로 맞춘 값 없음. 합성 조작자 · 시뮬레이션",
+ "summary": {
+  "mae": 0.143011316872428,
+  "n_conditions": 45,
+  "guaranteed_conditions": 8,
+  "guaranteed_success": 239,
+  "guaranteed_trials": 240,
+  "calib_v_p95_mm": {
+   "None": 2.6576791646651037,
+   "[5]": 2.6151190603069665,
+   "[3, 4, 5]": 1.762660142910014
+  },
+  "calib_v_med_mm": {
+   "None": 1.5003109769597085,
+   "[5]": 1.4033211874522973,
+   "[3, 4, 5]": 1.4452395899887474
+  }
+ },
+ "rows": [
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": null,
+   "delta_mm": 0,
+   "n": 30,
+   "success": 5,
+   "p_pred": 0.06666666666666667,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 5,
+   "tip_lat_at_mouth_med": 2.7678776308785356,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": null,
+   "delta_mm": 1,
+   "n": 30,
+   "success": 6,
+   "p_pred": 0.12796296296296297,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 6,
+   "tip_lat_at_mouth_med": 2.895221167546556,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": null,
+   "delta_mm": 2,
+   "n": 30,
+   "success": 6,
+   "p_pred": 0.05921296296296296,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 6,
+   "tip_lat_at_mouth_med": 3.050841755987186,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": null,
+   "delta_mm": 3,
+   "n": 30,
+   "success": 5,
+   "p_pred": 0.006990740740740741,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 5,
+   "tip_lat_at_mouth_med": 3.6756841348041362,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": null,
+   "delta_mm": 4,
+   "n": 30,
+   "success": 4,
+   "p_pred": 0.0014351851851851852,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 4,
+   "tip_lat_at_mouth_med": 3.891128316821417,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": [
+    5
+   ],
+   "delta_mm": 0,
+   "n": 30,
+   "success": 13,
+   "p_pred": 0.16666666666666666,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 13,
+   "tip_lat_at_mouth_med": 2.4518590310069217,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": [
+    5
+   ],
+   "delta_mm": 1,
+   "n": 30,
+   "success": 9,
+   "p_pred": 0.13592592592592592,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 9,
+   "tip_lat_at_mouth_med": 2.695499451071041,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": [
+    5
+   ],
+   "delta_mm": 2,
+   "n": 30,
+   "success": 4,
+   "p_pred": 0.04949074074074074,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 4,
+   "tip_lat_at_mouth_med": 3.280270691210953,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": [
+    5
+   ],
+   "delta_mm": 3,
+   "n": 30,
+   "success": 1,
+   "p_pred": 0.015092592592592593,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 1,
+   "tip_lat_at_mouth_med": 3.837992285267341,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": [
+    5
+   ],
+   "delta_mm": 4,
+   "n": 30,
+   "success": 0,
+   "p_pred": 0.0,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 0,
+   "tip_lat_at_mouth_med": 4.176938907979429,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 0,
+   "n": 30,
+   "success": 8,
+   "p_pred": 0.0,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": false,
+   "engaged": 8,
+   "tip_lat_at_mouth_med": 2.3418760009382633,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 1,
+   "n": 30,
+   "success": 12,
+   "p_pred": 0.14731481481481482,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": false,
+   "engaged": 12,
+   "tip_lat_at_mouth_med": 2.4673099564373016,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 2,
+   "n": 30,
+   "success": 7,
+   "p_pred": 0.06023148148148148,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": false,
+   "engaged": 7,
+   "tip_lat_at_mouth_med": 2.5876042343324572,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 3,
+   "n": 30,
+   "success": 0,
+   "p_pred": 0.001712962962962963,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": false,
+   "engaged": 0,
+   "tip_lat_at_mouth_med": 2.8767836626871457,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_tight",
+   "w_mm": 0.75,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 4,
+   "n": 30,
+   "success": 0,
+   "p_pred": 0.0,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": false,
+   "engaged": 0,
+   "tip_lat_at_mouth_med": 3.331861767864534,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": null,
+   "delta_mm": 0,
+   "n": 30,
+   "success": 24,
+   "p_pred": 0.7666666666666667,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 24,
+   "tip_lat_at_mouth_med": 2.767905509698998,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": null,
+   "delta_mm": 1,
+   "n": 30,
+   "success": 19,
+   "p_pred": 0.6192129629629629,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 19,
+   "tip_lat_at_mouth_med": 2.895242380487562,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": null,
+   "delta_mm": 2,
+   "n": 30,
+   "success": 17,
+   "p_pred": 0.36949074074074073,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 17,
+   "tip_lat_at_mouth_med": 3.050856374808408,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": null,
+   "delta_mm": 3,
+   "n": 30,
+   "success": 12,
+   "p_pred": 0.15268518518518517,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 12,
+   "tip_lat_at_mouth_med": 3.6755634445787884,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": null,
+   "delta_mm": 4,
+   "n": 30,
+   "success": 10,
+   "p_pred": 0.02347222222222222,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 10,
+   "tip_lat_at_mouth_med": 3.891166580990923,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": [
+    5
+   ],
+   "delta_mm": 0,
+   "n": 30,
+   "success": 29,
+   "p_pred": 0.6333333333333333,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 29,
+   "tip_lat_at_mouth_med": 2.451945120059441,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": [
+    5
+   ],
+   "delta_mm": 1,
+   "n": 30,
+   "success": 25,
+   "p_pred": 0.6375462962962963,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 25,
+   "tip_lat_at_mouth_med": 2.695376565778325,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": [
+    5
+   ],
+   "delta_mm": 2,
+   "n": 30,
+   "success": 17,
+   "p_pred": 0.3705555555555556,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 17,
+   "tip_lat_at_mouth_med": 3.280235057953367,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": [
+    5
+   ],
+   "delta_mm": 3,
+   "n": 30,
+   "success": 10,
+   "p_pred": 0.13689814814814816,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 10,
+   "tip_lat_at_mouth_med": 3.83793527198159,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": [
+    5
+   ],
+   "delta_mm": 4,
+   "n": 30,
+   "success": 3,
+   "p_pred": 0.04138888888888889,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 3,
+   "tip_lat_at_mouth_med": 4.176952535709568,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 0,
+   "n": 30,
+   "success": 30,
+   "p_pred": 0.9666666666666667,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": true,
+   "engaged": 30,
+   "tip_lat_at_mouth_med": 2.341896437075407,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 1,
+   "n": 30,
+   "success": 26,
+   "p_pred": 0.6657407407407407,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": false,
+   "engaged": 26,
+   "tip_lat_at_mouth_med": 2.467375285580365,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 2,
+   "n": 30,
+   "success": 17,
+   "p_pred": 0.38449074074074074,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": false,
+   "engaged": 17,
+   "tip_lat_at_mouth_med": 2.587633664320279,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 3,
+   "n": 30,
+   "success": 13,
+   "p_pred": 0.1565740740740741,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": false,
+   "engaged": 13,
+   "tip_lat_at_mouth_med": 2.876797701236254,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52",
+   "w_mm": 2.0,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 4,
+   "n": 30,
+   "success": 3,
+   "p_pred": 0.004074074074074074,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": false,
+   "engaged": 3,
+   "tip_lat_at_mouth_med": 3.331884544381539,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": null,
+   "delta_mm": 0,
+   "n": 30,
+   "success": 30,
+   "p_pred": 1.0,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": true,
+   "engaged": 30,
+   "tip_lat_at_mouth_med": 2.767910053177004,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": null,
+   "delta_mm": 1,
+   "n": 30,
+   "success": 29,
+   "p_pred": 0.9884722222222222,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": true,
+   "engaged": 29,
+   "tip_lat_at_mouth_med": 2.895195863166527,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": null,
+   "delta_mm": 2,
+   "n": 30,
+   "success": 28,
+   "p_pred": 0.9435185185185185,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 28,
+   "tip_lat_at_mouth_med": 3.0508299055421397,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": null,
+   "delta_mm": 3,
+   "n": 30,
+   "success": 28,
+   "p_pred": 0.7263888888888889,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 28,
+   "tip_lat_at_mouth_med": 3.6755641213396273,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": null,
+   "delta_mm": 4,
+   "n": 30,
+   "success": 28,
+   "p_pred": 0.4375,
+   "v_p95_mm": 2.6576791646651037,
+   "guaranteed": false,
+   "engaged": 28,
+   "tip_lat_at_mouth_med": 3.8911431460586208,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": [
+    5
+   ],
+   "delta_mm": 0,
+   "n": 30,
+   "success": 30,
+   "p_pred": 1.0,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": true,
+   "engaged": 30,
+   "tip_lat_at_mouth_med": 2.451996770392232,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": [
+    5
+   ],
+   "delta_mm": 1,
+   "n": 30,
+   "success": 30,
+   "p_pred": 1.0,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": true,
+   "engaged": 30,
+   "tip_lat_at_mouth_med": 2.6953818692126417,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": [
+    5
+   ],
+   "delta_mm": 2,
+   "n": 30,
+   "success": 29,
+   "p_pred": 0.9063888888888889,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 29,
+   "tip_lat_at_mouth_med": 3.2802576189055928,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": [
+    5
+   ],
+   "delta_mm": 3,
+   "n": 30,
+   "success": 26,
+   "p_pred": 0.7446759259259259,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 26,
+   "tip_lat_at_mouth_med": 3.8379694958496,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": [
+    5
+   ],
+   "delta_mm": 4,
+   "n": 30,
+   "success": 25,
+   "p_pred": 0.4376851851851852,
+   "v_p95_mm": 2.6151190603069665,
+   "guaranteed": false,
+   "engaged": 25,
+   "tip_lat_at_mouth_med": 4.176962668689476,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 0,
+   "n": 30,
+   "success": 30,
+   "p_pred": 1.0,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": true,
+   "engaged": 30,
+   "tip_lat_at_mouth_med": 2.3419135508522952,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 1,
+   "n": 30,
+   "success": 30,
+   "p_pred": 1.0,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": true,
+   "engaged": 30,
+   "tip_lat_at_mouth_med": 2.46740841389125,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 2,
+   "n": 30,
+   "success": 30,
+   "p_pred": 0.9909722222222223,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": true,
+   "engaged": 30,
+   "tip_lat_at_mouth_med": 2.587686006519526,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 3,
+   "n": 30,
+   "success": 30,
+   "p_pred": 0.7453703703703703,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": false,
+   "engaged": 30,
+   "tip_lat_at_mouth_med": 2.876876895254941,
+   "fail_reasons": []
+  },
+  {
+   "geom": "manual52_loose",
+   "w_mm": 4.0,
+   "comp": [
+    3,
+    4,
+    5
+   ],
+   "delta_mm": 4,
+   "n": 30,
+   "success": 27,
+   "p_pred": 0.44342592592592595,
+   "v_p95_mm": 1.762660142910014,
+   "guaranteed": false,
+   "engaged": 27,
+   "tip_lat_at_mouth_med": 3.3319290641425434,
+   "fail_reasons": []
+  }
+ ]
+}

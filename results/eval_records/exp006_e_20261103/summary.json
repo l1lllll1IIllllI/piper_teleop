@@ -1,0 +1,658 @@
+{
+ "human_video/unsplit/-": {
+  "n_episodes": 1,
+  "episode_success": null,
+  "unit_inserted": null,
+  "unit_engaged": null,
+  "unit_full_seat": null,
+  "judged_by": [],
+  "damage": null,
+  "overtighten": null,
+  "slip": null,
+  "failure_types": {},
+  "regrasps_robot": null,
+  "t_complete_s": null,
+  "safety_intervention_rate": null,
+  "safety_corr_max_rad": null,
+  "infer_ms_p95": null,
+  "obs_age_ms_p95": null,
+  "rejected_actions": null,
+  "ik_fail": null,
+  "collision": null,
+  "time_scale_k": null,
+  "hand_valid_frac": {
+   "n": 1,
+   "median": 0.8558,
+   "p95": 0.8558,
+   "max": 0.8558
+  },
+  "hand_constraint_residual_mm": null,
+  "hole_err_mm": null,
+  "part_pose_reference": [],
+  "wrist_tau_max": null,
+  "thread_tau_sim_diag_peak": null,
+  "thread_tau_real_measured": null
+ },
+ "kinematic_expert/unsplit/kinexp_candidate_h0_v2_20261103|layout_template.json:horizontal_0.90m_z0.15": {
+  "n_episodes": 20,
+  "episode_success": null,
+  "unit_inserted": null,
+  "unit_engaged": null,
+  "unit_full_seat": null,
+  "judged_by": [],
+  "damage": null,
+  "overtighten": null,
+  "slip": null,
+  "failure_types": {},
+  "regrasps_robot": null,
+  "t_complete_s": null,
+  "safety_intervention_rate": null,
+  "safety_corr_max_rad": null,
+  "infer_ms_p95": null,
+  "obs_age_ms_p95": null,
+  "rejected_actions": null,
+  "ik_fail": {
+   "n": 20,
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "collision": {
+   "n": 20,
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "time_scale_k": {
+   "n": 20,
+   "median": 2.8041,
+   "p95": 2.8217,
+   "max": 2.8217
+  },
+  "hand_valid_frac": null,
+  "hand_constraint_residual_mm": null,
+  "hole_err_mm": null,
+  "part_pose_reference": [],
+  "wrist_tau_max": null,
+  "thread_tau_sim_diag_peak": null,
+  "thread_tau_real_measured": null
+ },
+ "real_robot_dry_run/unsplit/open_loop_replay": {
+  "n_episodes": 1,
+  "episode_success": null,
+  "unit_inserted": null,
+  "unit_engaged": null,
+  "unit_full_seat": null,
+  "judged_by": [],
+  "damage": null,
+  "overtighten": null,
+  "slip": null,
+  "failure_types": {},
+  "regrasps_robot": null,
+  "t_complete_s": null,
+  "safety_intervention_rate": {
+   "n": 1,
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "safety_corr_max_rad": {
+   "n": 1,
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "infer_ms_p95": {
+   "n": 1,
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "obs_age_ms_p95": {
+   "n": 1,
+   "median": 31.0,
+   "p95": 31.0,
+   "max": 31.0
+  },
+  "rejected_actions": {
+   "n": 1,
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.0
+  },
+  "ik_fail": null,
+  "collision": null,
+  "time_scale_k": null,
+  "hand_valid_frac": null,
+  "hand_constraint_residual_mm": null,
+  "hole_err_mm": null,
+  "part_pose_reference": [],
+  "wrist_tau_max": null,
+  "thread_tau_sim_diag_peak": null,
+  "thread_tau_real_measured": null
+ },
+ "sim_t4/heldout/heldout_skill_diffs0_ddim50_exec8_snap_lift15": {
+  "n_episodes": 48,
+  "episode_success": {
+   "k": 47,
+   "n": 48,
+   "rate": 0.979,
+   "wilson95": [
+    0.891,
+    0.996
+   ],
+   "not_judged": 0
+  },
+  "unit_inserted": {
+   "k": 191,
+   "n": 191,
+   "rate": 1.0,
+   "wilson95": [
+    0.98,
+    1.0
+   ],
+   "not_judged": 1
+  },
+  "unit_engaged": {
+   "k": 191,
+   "n": 192,
+   "rate": 0.995,
+   "wilson95": [
+    0.971,
+    0.999
+   ],
+   "not_judged": 0
+  },
+  "unit_full_seat": {
+   "k": 190,
+   "n": 192,
+   "rate": 0.99,
+   "wilson95": [
+    0.963,
+    0.997
+   ],
+   "not_judged": 0
+  },
+  "judged_by": [
+   "sim_privileged"
+  ],
+  "damage": {
+   "k": 0,
+   "n": 192,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.02
+   ],
+   "not_judged": 0
+  },
+  "overtighten": null,
+  "slip": null,
+  "failure_types": {
+   "timeout": 1,
+   "not_engaged": 1
+  },
+  "regrasps_robot": null,
+  "t_complete_s": {
+   "n": 190,
+   "median": 17.09,
+   "p95": 22.139,
+   "max": 29.18
+  },
+  "safety_intervention_rate": null,
+  "safety_corr_max_rad": null,
+  "infer_ms_p95": null,
+  "obs_age_ms_p95": null,
+  "rejected_actions": null,
+  "ik_fail": null,
+  "collision": null,
+  "time_scale_k": null,
+  "hand_valid_frac": null,
+  "hand_constraint_residual_mm": null,
+  "hole_err_mm": {
+   "n": 192,
+   "median": 1.045,
+   "p95": 2.0105,
+   "max": 2.31
+  },
+  "part_pose_reference": [
+   "sim_privileged_gt"
+  ],
+  "wrist_tau_max": null,
+  "thread_tau_sim_diag_peak": null,
+  "thread_tau_real_measured": null
+ },
+ "sim_t4/heldout/heldout_skill_diffs0_ddim50_exec8_snap_lift15_tcbf12": {
+  "n_episodes": 48,
+  "episode_success": {
+   "k": 46,
+   "n": 48,
+   "rate": 0.958,
+   "wilson95": [
+    0.86,
+    0.988
+   ],
+   "not_judged": 0
+  },
+  "unit_inserted": {
+   "k": 190,
+   "n": 190,
+   "rate": 1.0,
+   "wilson95": [
+    0.98,
+    1.0
+   ],
+   "not_judged": 2
+  },
+  "unit_engaged": {
+   "k": 190,
+   "n": 192,
+   "rate": 0.99,
+   "wilson95": [
+    0.963,
+    0.997
+   ],
+   "not_judged": 0
+  },
+  "unit_full_seat": {
+   "k": 190,
+   "n": 192,
+   "rate": 0.99,
+   "wilson95": [
+    0.963,
+    0.997
+   ],
+   "not_judged": 0
+  },
+  "judged_by": [
+   "sim_privileged"
+  ],
+  "damage": {
+   "k": 0,
+   "n": 192,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.02
+   ],
+   "not_judged": 0
+  },
+  "overtighten": {
+   "k": 0,
+   "n": 191,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.02
+   ],
+   "not_judged": 1
+  },
+  "slip": null,
+  "failure_types": {
+   "not_engaged": 2
+  },
+  "regrasps_robot": null,
+  "t_complete_s": {
+   "n": 190,
+   "median": 16.98,
+   "p95": 22.724,
+   "max": 40.02
+  },
+  "safety_intervention_rate": {
+   "n": 48,
+   "median": 0.009,
+   "p95": 0.0151,
+   "max": 0.0258
+  },
+  "safety_corr_max_rad": {
+   "n": 48,
+   "median": 0.2855,
+   "p95": 0.3307,
+   "max": 0.4173
+  },
+  "infer_ms_p95": null,
+  "obs_age_ms_p95": null,
+  "rejected_actions": null,
+  "ik_fail": null,
+  "collision": null,
+  "time_scale_k": null,
+  "hand_valid_frac": null,
+  "hand_constraint_residual_mm": null,
+  "hole_err_mm": {
+   "n": 192,
+   "median": 1.045,
+   "p95": 2.0105,
+   "max": 2.31
+  },
+  "part_pose_reference": [
+   "sim_privileged_gt"
+  ],
+  "wrist_tau_max": {
+   "n": 48,
+   "median": 0.684,
+   "p95": 0.7149,
+   "max": 1.289
+  },
+  "thread_tau_sim_diag_peak": {
+   "n": 48,
+   "median": 0.52,
+   "p95": 0.9562,
+   "max": 2.421
+  },
+  "thread_tau_real_measured": null
+ },
+ "sim_t4/val/val_skill_diffs0_ddim20_exec8_snap_lift15": {
+  "n_episodes": 24,
+  "episode_success": {
+   "k": 16,
+   "n": 24,
+   "rate": 0.667,
+   "wilson95": [
+    0.467,
+    0.82
+   ],
+   "not_judged": 0
+  },
+  "unit_inserted": {
+   "k": 96,
+   "n": 96,
+   "rate": 1.0,
+   "wilson95": [
+    0.962,
+    1.0
+   ],
+   "not_judged": 0
+  },
+  "unit_engaged": {
+   "k": 96,
+   "n": 96,
+   "rate": 1.0,
+   "wilson95": [
+    0.962,
+    1.0
+   ],
+   "not_judged": 0
+  },
+  "unit_full_seat": {
+   "k": 88,
+   "n": 96,
+   "rate": 0.917,
+   "wilson95": [
+    0.844,
+    0.957
+   ],
+   "not_judged": 0
+  },
+  "judged_by": [
+   "sim_privileged"
+  ],
+  "damage": {
+   "k": 0,
+   "n": 96,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.038
+   ],
+   "not_judged": 0
+  },
+  "overtighten": {
+   "k": 0,
+   "n": 96,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.038
+   ],
+   "not_judged": 0
+  },
+  "slip": null,
+  "failure_types": {
+   "released_early": 7,
+   "timeout": 1
+  },
+  "regrasps_robot": null,
+  "t_complete_s": {
+   "n": 88,
+   "median": 16.12,
+   "p95": 21.18,
+   "max": 34.18
+  },
+  "safety_intervention_rate": null,
+  "safety_corr_max_rad": null,
+  "infer_ms_p95": null,
+  "obs_age_ms_p95": null,
+  "rejected_actions": null,
+  "ik_fail": null,
+  "collision": null,
+  "time_scale_k": null,
+  "hand_valid_frac": null,
+  "hand_constraint_residual_mm": null,
+  "hole_err_mm": {
+   "n": 96,
+   "median": 1.07,
+   "p95": 2.0425,
+   "max": 2.24
+  },
+  "part_pose_reference": [
+   "sim_privileged_gt"
+  ],
+  "wrist_tau_max": null,
+  "thread_tau_sim_diag_peak": {
+   "n": 24,
+   "median": 0.524,
+   "p95": 1.3565,
+   "max": 1.529
+  },
+  "thread_tau_real_measured": null
+ },
+ "sim_t4/val/val_skill_diffs0_ddim30_exec8_snap_lift15": {
+  "n_episodes": 24,
+  "episode_success": {
+   "k": 23,
+   "n": 24,
+   "rate": 0.958,
+   "wilson95": [
+    0.798,
+    0.993
+   ],
+   "not_judged": 0
+  },
+  "unit_inserted": {
+   "k": 96,
+   "n": 96,
+   "rate": 1.0,
+   "wilson95": [
+    0.962,
+    1.0
+   ],
+   "not_judged": 0
+  },
+  "unit_engaged": {
+   "k": 96,
+   "n": 96,
+   "rate": 1.0,
+   "wilson95": [
+    0.962,
+    1.0
+   ],
+   "not_judged": 0
+  },
+  "unit_full_seat": {
+   "k": 95,
+   "n": 96,
+   "rate": 0.99,
+   "wilson95": [
+    0.943,
+    0.998
+   ],
+   "not_judged": 0
+  },
+  "judged_by": [
+   "sim_privileged"
+  ],
+  "damage": {
+   "k": 0,
+   "n": 96,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.038
+   ],
+   "not_judged": 0
+  },
+  "overtighten": {
+   "k": 0,
+   "n": 96,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.038
+   ],
+   "not_judged": 0
+  },
+  "slip": null,
+  "failure_types": {
+   "released_early": 1
+  },
+  "regrasps_robot": null,
+  "t_complete_s": {
+   "n": 95,
+   "median": 16.78,
+   "p95": 22.348,
+   "max": 24.18
+  },
+  "safety_intervention_rate": null,
+  "safety_corr_max_rad": null,
+  "infer_ms_p95": null,
+  "obs_age_ms_p95": null,
+  "rejected_actions": null,
+  "ik_fail": null,
+  "collision": null,
+  "time_scale_k": null,
+  "hand_valid_frac": null,
+  "hand_constraint_residual_mm": null,
+  "hole_err_mm": {
+   "n": 96,
+   "median": 1.07,
+   "p95": 2.0425,
+   "max": 2.24
+  },
+  "part_pose_reference": [
+   "sim_privileged_gt"
+  ],
+  "wrist_tau_max": null,
+  "thread_tau_sim_diag_peak": {
+   "n": 24,
+   "median": 0.5205,
+   "p95": 1.4249,
+   "max": 1.619
+  },
+  "thread_tau_real_measured": null
+ },
+ "sim_t4/val/val_skill_diffs0_ddim50_exec8_snap_lift15_rerun": {
+  "n_episodes": 24,
+  "episode_success": {
+   "k": 22,
+   "n": 24,
+   "rate": 0.917,
+   "wilson95": [
+    0.742,
+    0.977
+   ],
+   "not_judged": 0
+  },
+  "unit_inserted": {
+   "k": 95,
+   "n": 95,
+   "rate": 1.0,
+   "wilson95": [
+    0.961,
+    1.0
+   ],
+   "not_judged": 1
+  },
+  "unit_engaged": {
+   "k": 95,
+   "n": 96,
+   "rate": 0.99,
+   "wilson95": [
+    0.943,
+    0.998
+   ],
+   "not_judged": 0
+  },
+  "unit_full_seat": {
+   "k": 94,
+   "n": 96,
+   "rate": 0.979,
+   "wilson95": [
+    0.927,
+    0.994
+   ],
+   "not_judged": 0
+  },
+  "judged_by": [
+   "sim_privileged"
+  ],
+  "damage": {
+   "k": 0,
+   "n": 96,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.038
+   ],
+   "not_judged": 0
+  },
+  "overtighten": {
+   "k": 0,
+   "n": 96,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.038
+   ],
+   "not_judged": 0
+  },
+  "slip": null,
+  "failure_types": {
+   "timeout": 1,
+   "not_engaged": 1
+  },
+  "regrasps_robot": null,
+  "t_complete_s": {
+   "n": 94,
+   "median": 16.44,
+   "p95": 23.58,
+   "max": 25.98
+  },
+  "safety_intervention_rate": null,
+  "safety_corr_max_rad": null,
+  "infer_ms_p95": null,
+  "obs_age_ms_p95": null,
+  "rejected_actions": null,
+  "ik_fail": null,
+  "collision": null,
+  "time_scale_k": null,
+  "hand_valid_frac": null,
+  "hand_constraint_residual_mm": null,
+  "hole_err_mm": {
+   "n": 96,
+   "median": 1.07,
+   "p95": 2.0425,
+   "max": 2.24
+  },
+  "part_pose_reference": [
+   "sim_privileged_gt"
+  ],
+  "wrist_tau_max": null,
+  "thread_tau_sim_diag_peak": {
+   "n": 24,
+   "median": 0.526,
+   "p95": 0.937,
+   "max": 1.226
+  },
+  "thread_tau_real_measured": null
+ }
+}

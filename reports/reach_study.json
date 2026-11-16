@@ -1,0 +1,68 @@
+[
+ {
+  "arm_z": 0.0,
+  "hole": 0,
+  "hole_xy": [
+   0.216,
+   0.246
+  ],
+  "topdown_arc_deg": 0,
+  "side_h15cm_arc_deg": 0,
+  "side_h30cm_arc_deg": 40
+ },
+ {
+  "arm_z": 0.0,
+  "hole": 2,
+  "hole_xy": [
+   0.544,
+   0.246
+  ],
+  "topdown_arc_deg": 0,
+  "side_h15cm_arc_deg": 95,
+  "side_h30cm_arc_deg": 105
+ },
+ {
+  "arm_z": 0.15,
+  "hole": 0,
+  "hole_xy": [
+   0.216,
+   0.246
+  ],
+  "topdown_arc_deg": 0,
+  "side_h15cm_arc_deg": 0,
+  "side_h30cm_arc_deg": 0
+ },
+ {
+  "arm_z": 0.15,
+  "hole": 2,
+  "hole_xy": [
+   0.544,
+   0.246
+  ],
+  "topdown_arc_deg": 0,
+  "side_h15cm_arc_deg": 55,
+  "side_h30cm_arc_deg": 95
+ },
+ {
+  "arm_z": 0.3,
+  "hole": 0,
+  "hole_xy": [
+   0.216,
+   0.246
+  ],
+  "topdown_arc_deg": 360.0,
+  "side_h15cm_arc_deg": 0,
+  "side_h30cm_arc_deg": 0
+ },
+ {
+  "arm_z": 0.3,
+  "hole": 2,
+  "hole_xy": [
+   0.544,
+   0.246
+  ],
+  "topdown_arc_deg": 0,
+  "side_h15cm_arc_deg": 0,
+  "side_h30cm_arc_deg": 55
+ }
+]

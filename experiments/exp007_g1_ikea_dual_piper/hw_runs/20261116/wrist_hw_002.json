@@ -1,0 +1,84 @@
+{
+ "script": "wrist_response.py",
+ "backend": "hw",
+ "can": "can0",
+ "joints_1based": [
+  4,
+  5,
+  6
+ ],
+ "amps_deg": [
+  2.0,
+  4.0
+ ],
+ "speeds_deg": [
+  5.0,
+  15.0,
+  30.0
+ ],
+ "dwell": 1.5,
+ "cycles": 2,
+ "comp": "none",
+ "abort_err_deg": 8.0,
+ "sim_friction": null,
+ "note": "UTTER 다리 쥠",
+ "goto": "ready",
+ "argv": [
+  "wrist_response.py",
+  "--backend",
+  "hw",
+  "--can",
+  "can0",
+  "--goto",
+  "ready",
+  "--joints",
+  "4,5,6",
+  "--note",
+  "UTTER 다리 쥠",
+  "--out",
+  "runs/wrist_hw_002.npz"
+ ],
+ "q0_deg": [
+  0.0,
+  59.99999999999999,
+  -55.0,
+  0.0,
+  45.0,
+  0.0
+ ],
+ "n_segments": 102,
+ "est_duration_s": 169.80000000000013,
+ "reason": "done",
+ "wall_s": 133.3460714817047,
+ "timing": {
+  "n_filter_err": 0,
+  "n_comp_err": 0,
+  "n_over_budget": 1,
+  "budget_ms": 5.0,
+  "last_err": "",
+  "max_gap_ms": 12.594689993420616,
+  "ticks": 13460,
+  "gap_ms_med": 10.0000920065213,
+  "gap_ms_p99": 10.094169264484663,
+  "gap_ms_max": 12.594689993420616,
+  "gap_over_15ms": 0,
+  "rate_hz": 99.99797520854527,
+  "ms_total": {
+   "med": 0.41520450031384826,
+   "p99": 0.6969486633897758,
+   "max": 12.533818997326307
+  },
+  "ms_filter": {
+   "med": 0.0,
+   "p99": 0.0,
+   "max": 0.0
+  },
+  "ms_comp": {
+   "med": 0.0,
+   "p99": 0.0,
+   "max": 0.0
+  }
+ },
+ "comp_summary": null,
+ "saved_at": "2026-11-16 16:12:36"
+}

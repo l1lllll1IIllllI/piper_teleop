@@ -1,0 +1,1830 @@
+﻿.\.venv\Scripts\python.exe : INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+At line:1 char:430
++ ... S" } else { .\.venv\Scripts\python.exe experiments\exp007_g1_ikea_dua ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: Created T...legate for CPU.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794664215.856955   23248 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664215.866117   20176 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794664216.285853   34304 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664216.294951   36156 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664216.328823   37240 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664216.339157   33724 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664216.384450   34472 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is
+ only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794664216.523045   31392 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664216.533298   34756 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664216.722334   13864 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794664216.739085   22840 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794664216.742022   10036 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664216.756024    7328 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664216.810473   17192 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is
+ only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794664216.864583   34724 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664216.874122   12860 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664216.950505   36888 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664216.958847   31232 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664217.006302   27548 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is
+ only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1794664217.025182   20600 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664217.034333   36300 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664217.085682   34792 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is
+ only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1794664217.317492   12228 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664217.329099   12228 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664217.397702   31064 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is
+ only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1794664217.944108   26876 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664217.961561   33080 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794664218.230292    8588 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664218.247187    5444 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664218.568001    2696 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664218.580357   31228 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664218.691836   30780 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664218.704057   29424 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664218.743421   25184 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664218.758890    7276 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664218.791283    7800 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is
+ only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1794664218.852153   32056 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664218.869043   32056 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664219.469640   10132 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664219.484374   36584 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664220.902072   11960 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664220.911108   15352 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794664225.615867    9820 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664225.641599   34004 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664226.114802   25360 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664226.138949    8420 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794664226.212663    5628 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664226.227886    5628 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794664226.245286   32996 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664226.249288   33736 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is
+ only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1794664226.267743   32996 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794664226.541455   25220 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664226.555798    3608 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664226.683008   12968 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664226.692173   35692 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664226.797797    1936 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664226.802767   33288 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is
+ only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1794664226.825500    4544 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664226.955191   34720 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is
+ only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1794664227.077051   36460 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664227.098910   36460 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664227.214639   36460 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is
+ only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794664228.253534   17192 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664228.280806   35012 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664228.802338    5872 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664228.830697   32764 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664229.000977   20404 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is
+ only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1794664229.232800   31636 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664229.252700   33924 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664230.255185    8876 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664230.258368   32196 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664230.278669   30672 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664230.278931   20272 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664230.429490   20624 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664230.461676   20624 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794664232.030382   10636 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664232.054953   10636 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664232.623440   30396 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664232.648591    2012 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664232.689346   33576 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664232.711258   14448 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664232.763351   36516 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is
+ only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1794664235.764503   19016 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664235.786667   35556 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664277.480892   33616 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664277.503274   33616 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664278.751781   25316 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664278.789657   34432 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664278.955695   10636 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664278.994096   37140 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664280.836632    8732 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664280.870940   34688 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664282.385655   26820 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664282.417026    2092 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664285.873721   25796 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664285.900505   14480 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664295.032134   34508 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664295.066619   35600 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664295.511495   34980 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664295.537440   12460 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664296.329709    7348 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664296.351786   11444 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664299.424582   33884 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664299.444191   32828 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664300.874148   15196 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664300.891950   34280 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664301.734834   30460 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664301.750969   34664 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664343.348683    4760 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664343.376280    4760 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664346.640326    2476 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664346.653513    8544 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664348.166770   16448 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664348.194652    3460 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664348.363037   22840 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664348.384013   32648 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664349.295310   18196 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664349.307580   32232 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664353.413799   33264 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664353.441222   33264 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664407.837579   35280 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664407.848566   35280 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664408.872569   31532 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664408.886750   12504 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664408.919823   37536 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664408.935281   35908 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664409.032545   11488 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664409.044983   24092 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664409.888466   19812 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664409.904325   37004 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664410.985309   12396 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664410.995368   35440 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664419.024640   11348 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664419.048394   29308 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664420.256881    5848 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664420.270142   36464 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664420.429420   35692 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664420.448341   36344 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664421.919418   33264 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664421.935372   33264 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664421.988891   17192 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664422.017251   34712 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664422.736695    1680 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664422.763150    3460 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664467.571832   27856 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664467.593211    9828 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664468.550267   30484 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664468.581169   36932 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664469.227479   20144 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664469.248349   24148 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664471.286714   33576 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664471.311670   35948 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664471.995717   23852 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664472.019785   35576 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664474.688761   10324 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664474.712274   34016 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664486.803367   12628 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664486.833646   10132 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664487.695433   22880 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664487.712690    8748 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664488.374887   26792 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664488.399764   26792 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664491.378854   33556 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664491.403508   34212 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664491.461105    2592 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664491.483152   36744 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664491.911219   36996 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664491.925241   25044 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664537.747305   10488 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664537.779187   35328 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664538.366040    9680 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664538.382964    1464 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664538.989604   35172 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664539.021050   36400 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664541.995054   36584 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664542.015904   36584 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664544.305121   31524 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664544.323010    4000 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664546.374433   24676 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664546.401908   11988 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664555.274496   21876 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664555.297134   34972 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664555.983083    2152 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664556.004137   37544 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664556.477364   33132 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664556.502911   22308 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664557.547694   34280 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664557.570711   20824 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664559.236302   33608 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664559.252638   37344 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664560.647126    1820 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664560.669426    8400 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664604.434420    7348 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664604.459207    9752 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664604.646556   34608 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664604.663262   36888 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664604.680093   36872 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664604.700980   16392 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664608.063961   36140 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664608.077939   11544 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664609.713855   20260 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664609.732578   20260 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664612.471988   23000 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664612.496587   32988 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664613.585784   24956 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664613.602745   25792 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664614.061984   33568 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664614.101374   36712 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664614.726963   34844 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664614.759202   32528 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664615.967171   25428 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664616.002368    4160 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664616.958058   21240 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664616.974578     556 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664620.307399    4420 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664620.325287   29136 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664658.813967   36416 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664658.829452   21184 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664659.714501   22848 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664659.757830   34448 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664659.788695   35480 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664659.810812   33268 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664664.008367   27552 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664664.022703   35196 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664664.814198    2688 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664664.837915    7668 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664665.657839   23852 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664665.675950   29536 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664668.171457    7696 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664668.186470   13000 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664668.503928   20032 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664668.523631   26104 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664669.564286   11988 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664669.585285   11988 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664669.823478   34072 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664669.846456    4400 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664673.908583   17556 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664673.925546   16392 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664679.219380   37580 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664679.240174    3960 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664715.156117   21972 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664715.178806    6492 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664716.410742    2848 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664716.442682   31432 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664716.568406   25260 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664716.607343   17796 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664717.033920   34844 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664717.054537   12344 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664720.545457   33556 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664720.558765   35212 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664720.587356   37576 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664720.602369   33428 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664724.631225   35456 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664724.643031    7784 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664724.740164   10200 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664724.757486   35556 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664725.895247   13744 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664725.913215   27836 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664726.419642   30052 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664726.444149   34888 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664730.835814   33076 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664730.856909   32276 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664736.761511   12436 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664736.795567   34792 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664780.394084    3912 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664780.426450   34088 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664781.997280   22844 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664782.020003   35972 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664783.385596   24652 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664783.424764   12952 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664783.427979   33876 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664783.460297   33876 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664787.957779   32532 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664787.970772   32896 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664789.909870    2160 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664789.944540    3404 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664791.711287   25072 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664791.740972   24128 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664793.453132   33956 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664793.477345   33956 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664794.181244   34508 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664794.201045   21172 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664795.192024   35872 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664795.226260   21692 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664799.051678   22476 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664799.096275   22476 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664804.546574   34832 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664804.575244   23836 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664848.375628   12308 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664848.401685   25184 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664849.866878   25156 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664849.901845   33452 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664852.267886   20800 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664852.282894   24152 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664853.408981   25856 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664853.429674   25856 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664854.868233   23768 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664854.880186   29348 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664858.868524    3840 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664858.901185   36140 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664860.669515    5604 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664860.689737   13812 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664862.307654    8764 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664862.327894   12744 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664863.006359   14340 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664863.034843   31844 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664863.517953   36268 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664863.535930   36268 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664864.848394    7324 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664864.882572    7336 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664872.520208   25440 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664872.560825   36336 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664917.268982   36012 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664917.297683   13120 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664920.217844   18116 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664920.242873   23368 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664921.057468   25792 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664921.093014   25792 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664922.789611   36252 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664922.814770    8392 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664923.575269    7724 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664923.601130    7724 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664928.708996   35704 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664928.727790   20168 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664929.003055   17556 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664929.026045   25352 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664932.029445   37216 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664932.051032   37216 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664933.084122    5436 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664933.120072   25916 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664933.151983   37616 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664933.184166   23972 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664933.952963   32276 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664933.979104   33132 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664943.270261    2020 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664943.284600   13528 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664985.597433   35684 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664985.616659   35684 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664989.980008   26828 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664990.004163   37220 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664990.208314   35220 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664990.230721   35220 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664993.718528   35368 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664993.751190   25044 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664993.775793   25328 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664993.802258   37084 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664995.719443    7484 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664995.735788    4496 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664997.500892   19976 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794664997.518188   32828 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665002.078471    5608 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665002.105496    5608 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665002.246566   26036 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665002.274521   34028 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665002.716420    9152 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665002.749194   35800 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665005.766338    9552 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665005.793344   36016 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665016.352978   31052 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665016.383626   34432 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665055.269047    7144 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665055.309798    7144 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665059.678936    2132 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665059.717585    7704 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665059.986410   19856 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665060.009021   19856 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665060.116513   37544 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665060.140327   37544 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665060.152881   34972 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665060.169028   25668 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665065.157365   33480 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665065.175186   25112 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665065.960442   30788 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665065.995478   25072 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665071.288462   33096 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665071.311753   29752 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665072.175419   34720 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665072.187382   34720 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665072.954083   12980 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665072.975428   25240 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665075.218065   15012 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665075.237353   32552 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665087.244645   25328 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665087.267416    2148 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665123.332070   33376 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665123.363206   10824 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665128.141652    3484 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665128.164051   37772 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665129.232230    5900 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665129.251193   30696 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665131.027069   10820 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665131.053430    3620 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665131.940067   24540 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665131.971119   33084 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665133.665042   31052 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665133.685110   35484 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665136.774326   36140 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665136.788913   36140 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665137.108031   12692 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665137.128285   36832 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665140.568108   11684 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665140.594425    8480 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665142.912632   36680 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665142.936915   36516 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665144.553726   35048 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665144.581875   35048 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665157.253797   15552 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665157.271056   15552 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665191.871929    7472 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665191.888907    7472 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665195.511200   18392 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665195.527077   36268 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665196.071904   33004 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665196.099273    1932 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665200.725732   35732 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665200.747413   34028 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665201.113984   32552 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665201.137298   12880 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665201.636094    7224 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665201.651824   25668 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665204.499379   20336 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665204.518657   25044 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665206.706127   36848 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665206.737916    2848 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665209.654833   26636 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665209.684888    1616 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665211.920587    3104 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665211.950107    3104 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665213.990487   35912 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665214.014688   36520 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665225.738301   35188 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665225.774607   17796 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665261.270873   12692 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665261.293775    9892 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665266.578099   29424 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665266.597260   33308 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665270.122371   37004 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665270.147154   37544 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665270.622577    7668 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665270.649201   30872 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665271.738833   17588 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665271.777309   11068 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665272.482746   35556 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665272.511631   31272 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665272.525496   11464 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665272.566152   36708 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665280.249178   35848 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665280.277274    9896 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665280.678126   33540 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665280.703168   33540 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665281.094298   34472 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665281.135768   34472 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665282.058667    2620 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665282.078512    2620 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665295.712037   14768 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665295.735724   26284 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665330.701762    9252 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665330.740397   36136 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665334.673899   20976 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665334.701853   26636 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665338.260406    2308 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665338.283324   10868 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665340.609704   37000 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665340.612962   32096 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665340.637025   19016 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665340.644938   36188 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665341.401618   36812 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665341.440310   34136 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665344.540737     520 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665344.571896     520 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665347.525754   18260 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665347.545445   25240 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665350.824570   20616 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665350.858007   20616 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665350.972142   20824 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665351.003580   36316 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665351.372820   33444 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665351.390980   33444 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665364.720742    9828 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665364.744210    2372 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665434.799638   10796 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665434.806837   10796 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665437.163722    8768 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665437.172735    8768 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665437.189197    4184 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665437.196365   33636 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665437.998752   33556 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665438.012769   32908 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665438.197030   35724 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665438.210584   33736 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665438.926838   10636 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665438.943439   13800 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665441.048987   20092 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665441.056169   20092 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665441.404189    5612 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665441.414091   33468 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665443.990197   15496 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665444.008292   11532 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665444.559549    8468 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665444.569575   34308 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665445.028360    3136 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665445.058457   33924 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665447.919649   35328 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665447.951861   13188 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665495.287597   26636 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665495.306977    8756 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665498.542708     484 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665498.572219   34588 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665498.888255   36484 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665498.929812   10488 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665503.313076   32096 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665503.331108   32096 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665504.400787   32524 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665504.431300   35368 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665507.066008   11068 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665507.086781   30480 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665507.134597   19528 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665507.169647   19528 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665508.742922   25316 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665508.773389   25316 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665512.233200   36744 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665512.248813    7272 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665514.202174   35064 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665514.223669   34552 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665516.717219   34480 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665516.753104   24836 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665518.361768   37184 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665518.389382   37104 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665563.118431   37568 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665563.134274   37568 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665566.631390   23880 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665566.651414   34496 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665569.357954   11444 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665569.386727    4404 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665570.984670   29452 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665571.006860   23800 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665574.269676    3476 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665574.289402   28648 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665578.105259   31356 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665578.143678   31356 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665625.530125   15496 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665625.539098     564 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665626.080334   35996 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665626.097771   35996 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665626.180074    4000 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665626.187805    2816 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665626.477488   25844 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665626.487945   35872 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665627.128414    2840 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665627.142737   18384 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665629.287942     520 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665629.298733   36264 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665632.156971   26276 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665632.167902   26276 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665634.972280   18056 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665634.990797   25800 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665635.554713   36032 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665635.558887   35908 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665635.578042    3952 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665635.579678   33588 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665636.076953    8880 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665636.100953   22916 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665640.461594   31300 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665640.475292   33032 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665687.143891   37616 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665687.163897   35128 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665687.877502    7876 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665687.908362    7876 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665688.630516   34608 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665688.650200     228 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665689.341240   23880 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665689.364873   35256 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665689.698363   33196 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665689.734439   35704 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665696.040812   35192 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665696.082617   33920 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665697.520434     644 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665697.552546    8656 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665703.397731   31116 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665703.412361   12364 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665704.093404   34044 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665704.121957   18172 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665704.182831   35044 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665704.223822    2872 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665706.634648   22340 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665706.659462   21188 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665710.443552   17976 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665710.459813   34984 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665753.643310   36396 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665753.659932   33400 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665756.167815   33464 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665756.205185   32044 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665756.953021   29688 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665756.992149   23756 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665757.440539   21956 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665757.481178   21956 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665758.433286   21636 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665758.467629   21636 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665767.305215   35072 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665767.339085   36608 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665768.491937   32896 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665768.511577   32896 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665773.174118   11068 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665773.191822   36872 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665774.032342   13232 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665774.053396   30488 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665774.466865   33956 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665774.491388   33956 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665775.394414   33916 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665775.422712   24676 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665778.205736   35628 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665778.224537   35628 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665822.034535   36492 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665822.062794   14428 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665822.167684   17848 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665822.194086   17848 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665823.342986   37416 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665823.362860   37416 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665824.228199   34136 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665824.257415   34136 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665825.345623   32996 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665825.361675   32996 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665827.567586   35896 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665827.595759   24392 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665828.214473   30784 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665828.230051   30784 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665831.302827   34508 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665831.310549   11712 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665831.606933   32916 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665831.617536   14560 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665831.917441   37188 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665831.938316   37188 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665833.012892   36796 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665833.053972    9820 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665837.042750   37192 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665837.055949   34728 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665875.042581   35304 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665875.059377   20132 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665876.951819   36264 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665876.979899   36264 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665878.163872   15404 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665878.182607   33912 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665880.660058    6140 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665880.673601   36216 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665880.673796   17328 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665880.688573   17328 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665880.900105     640 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665880.937692   24532 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665881.841405    7020 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665881.854922    7020 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665886.115035   34428 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665886.136925    3808 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665886.286459   36368 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665886.304624   36368 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665890.972891   37056 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665890.992250   36188 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665892.031879    4776 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665892.051008    9992 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665893.514195    3952 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665893.532140   32760 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665929.637416   13560 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665929.662261   36012 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665931.677745   35692 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665931.691102   25012 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665932.019743    2592 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665932.044370   31232 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665933.805015    8824 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665933.829601   34972 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665934.915791   37112 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665934.930700    6808 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665936.201332   25840 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665936.228332   34728 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665936.642561   24520 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665936.662896   34552 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665940.837841   17500 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665940.867445   32816 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665941.682464   24116 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665941.706355   33376 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665943.140108   10680 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665943.166858   23364 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665945.972403   24676 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665945.986724    6880 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665949.451435   12744 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665949.468910   34048 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665996.614141   33804 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665996.637700   35544 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665996.740013    8400 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665996.752006    1792 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665999.533586   34968 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794665999.552759    2060 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666000.209598    9152 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666000.234718   34156 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666002.574235   25668 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666002.594026   25668 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666004.201324   37548 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666004.219619   36656 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666006.178985   32668 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666006.195403   10784 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666009.243496   33420 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666009.278586   11532 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666009.547280   20036 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666009.570009   36336 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666011.879235   34360 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666011.906675   34360 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666015.015533   36232 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666015.033757   18116 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666017.158171   16416 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666017.179801   35480 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666063.837176   24396 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666063.858207   17500 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666063.914411   33568 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666063.934270   13016 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666066.352130   34016 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666066.375288   15820 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666070.137568   37216 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666070.151822   36136 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666071.086145   24400 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666071.123471   15704 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666074.339598   36212 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666074.360397   29908 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666076.162703   25880 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666076.181605   36192 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666078.938706   11280 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666078.974970   36236 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666079.833829    7408 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666079.855084    7408 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666080.679276   31196 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666080.697453   33996 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666085.195005   37056 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666085.229489   11696 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666085.258947   12292 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666085.280148   19128 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666133.721863   17524 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666133.750728   17524 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666134.191824   12224 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666134.219279   12224 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666134.975554   30492 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666135.002498   36312 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666137.417755   33308 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666137.431952   33308 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666139.146427   36208 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666139.167972   34508 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666143.672496    4012 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666143.686818   36556 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666145.064767   25668 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666145.090615    2648 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666145.376962   34608 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666145.398877   34032 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666148.413741   25088 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666148.423627   17500 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666149.162819   36484 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666149.191748   36484 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666152.839331   37508 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666152.852538   33060 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666155.617494   30524 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666155.640115   32988 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666201.090143   33292 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666201.121528   15248 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666204.981922   34756 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666205.013368   34756 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666205.337371    5960 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666205.357779   33768 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666207.174835   19528 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666207.199072   11696 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666211.346678   34536 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666211.361226   26256 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666213.347686   34528 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666213.381383   12316 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666215.209217   24624 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666215.239907   20372 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666216.360708    7348 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666216.384460   37552 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666216.889343   35420 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666216.932236   35420 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666219.773544   13828 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666219.806911   17324 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666222.643712    7800 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666222.662596   36704 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666228.527681    5876 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666228.563839   13800 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666274.046308   34608 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666274.064511   36040 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666277.763521   34888 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666277.819616   32592 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666278.341457   36224 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666278.362975   17304 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666280.688880   31252 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666280.721722   35628 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666283.731418   32900 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666283.746622   13416 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666284.165577   12552 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666284.176064   35468 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666289.028793   36140 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666289.050876   36140 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666289.831523   35192 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666289.864378    8392 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666290.167452   30996 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666290.182616   30996 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666290.505321   28076 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666290.519993    3308 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666293.594581   10824 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666293.626658   37192 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666300.529324    9152 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666300.567279    8504 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666344.959702   34908 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666344.988414   36048 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666349.567980   24836 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666349.593675   31176 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666351.608808    8284 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666351.649943    1616 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666353.392034   19976 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666353.417517   19976 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666355.353816   14428 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666355.377371   14428 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666355.773332   25644 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666355.810925   14696 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666360.840636   20032 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666360.860854   20032 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666361.931774   14448 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666361.958713   15012 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666363.246863   11716 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666363.276304   24928 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666365.527463   12224 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666365.562553   31196 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666371.872850    9096 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666371.898545    9096 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666377.300366   17556 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666377.328313   34948 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666424.293895   37836 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666424.337620   29136 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666432.758150    5960 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666432.781461   23956 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666434.201203    2208 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666434.228132   19560 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666437.388022   31228 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666437.418299   12932 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666437.590093   14340 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666437.609906   14340 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666439.879844   16476 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666439.927774   31064 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666443.216269   12212 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666443.251075   33444 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666444.719630   36348 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666444.743249   32800 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666445.237215   31640 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666445.262746   29752 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666446.792434    7276 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666446.834965   31436 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666456.986087   29712 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666457.017198   25216 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666459.859722   19924 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666459.894126   20032 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666511.450116   29976 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666511.482739   29976 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666520.797760   25628 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666520.836977   18056 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666521.720696    2216 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666521.757679   35888 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666524.481240   34844 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666524.515285   36576 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666528.178225   34904 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666528.215910   32764 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666528.319826   37232 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666528.352885   33808 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666530.649300   25748 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666530.678952   31292 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666535.824899    7684 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666535.853974    7684 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666536.468725   36272 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666536.494567   34888 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666536.879767   34136 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666536.905527   30692 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666540.961771   35116 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666540.985961   20768 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666547.227141   27820 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666547.261230   23752 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666599.324291   35088 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666599.356595   35088 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666605.994711   35048 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666606.022964   31524 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666607.338883    7472 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666607.377078    6060 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666611.014550   18324 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666611.043447   18324 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666613.925667    2152 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666613.963527    2152 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666615.230073   22096 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666615.264196   23868 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666616.478204   35272 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666616.504073   17304 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666618.922847   32232 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666618.977053    7388 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666621.555456   35900 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666621.575475    5604 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666626.484892   33736 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666626.520377   23252 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666630.148618   13228 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666630.184023   19608 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666636.224386   33448 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794666636.258101   22320 inference_feedback_manager.cc:121] Feedback manager requires a model with a singl
+e signature inference. Disabling support for feedback tensors.

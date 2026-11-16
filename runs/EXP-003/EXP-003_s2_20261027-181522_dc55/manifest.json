@@ -1,0 +1,117 @@
+{
+  "schema_version": "casil-expman/1.0",
+  "kind": "train",
+  "experiment_id": "EXP-003",
+  "run_id": "EXP-003_s2_20261027-181522_dc55",
+  "train_seed": 2,
+  "axes": {
+    "task": "CASIL-PegInsert-Dev",
+    "simulator": "mujoco",
+    "env_version": "peg_insert_dev/1.0",
+    "dataset_id": "peg_dev_v1",
+    "policy_arch": "mlp",
+    "algorithm": "bc",
+    "policy_force_input": "estimated_ft",
+    "controller_force_input": "not_applicable",
+    "cbf": "none",
+    "clf": "none",
+    "recovery": "none"
+  },
+  "status": "completed",
+  "created": "2026-10-27T18:15:22+09:00",
+  "start_time": "2026-10-27T18:15:22+09:00",
+  "end_time": "2026-10-27T18:16:55+09:00",
+  "error": null,
+  "segments": [
+    {
+      "segment": 1,
+      "start": "2026-10-27T18:15:22+09:00",
+      "end": "2026-10-27T18:16:55+09:00",
+      "pid": 34424,
+      "status": "completed",
+      "resumed_from": null,
+      "git": {
+        "available": false,
+        "commit": null,
+        "branch": null,
+        "dirty": null,
+        "note": "git 실행 파일 없음"
+      },
+      "code_fingerprint": "sha256:23b66bbd7aab7eb9",
+      "env": {
+        "python": "3.12.10",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "hostname": "woo",
+        "cpu": "AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD",
+        "cpu_count": 32,
+        "numpy": "2.5.4",
+        "torch": "2.11.0+cu128",
+        "mujoco": "3.17.0",
+        "h5py": "3.16.0",
+        "cuda_available": true,
+        "cuda": "12.8",
+        "gpu": "NVIDIA GeForce RTX 3090"
+      }
+    }
+  ],
+  "paths": {
+    "config": "config_resolved.yaml",
+    "train_metrics": "train_metrics.csv",
+    "tb": "tb",
+    "checkpoints": "checkpoints",
+    "evals": "evals",
+    "videos": "videos"
+  },
+  "data": {
+    "dataset_id": "peg_dev_v1",
+    "sha256": "sha256:21f4f3bde031221ac89c069ba889389eca1802b5b6bfdd123716141a2014dc5b",
+    "path": "data/peg_dev_v1/demos.hdf5",
+    "kind": "generated (scripted expert, NOT public data)"
+  },
+  "definitions_version": "defs/1.0",
+  "counters": {
+    "grad_steps": 20000,
+    "env_interactions": 0,
+    "train_wall_s": 90.3
+  },
+  "best_checkpoint": {
+    "checkpoint": "runs/EXP-003/EXP-003_s2_20261027-181522_dc55/checkpoints/infer_0005000.pt",
+    "grad_step": 5000,
+    "key": [
+      0.8666666666666667,
+      -0.009984515607357025,
+      5000
+    ],
+    "selected_by": "val_rollout_safe_success, -val_loss, step"
+  },
+  "checkpoint_selection_rule": "validation rollout safe_success_rate 최대 (동률 시 val_loss 최소, 이후 최신). test split 은 선택에 사용하지 않음",
+  "synthetic": false,
+  "reproducible_from_commit": false,
+  "data_usage": {
+    "train_traj": 290,
+    "train_transitions": 25607,
+    "val_traj": 77,
+    "val_transitions": 7207,
+    "normalization": "train split only",
+    "pretrained": null,
+    "extra_data": null
+  },
+  "model": {
+    "params": 135939,
+    "in_dim": 13,
+    "obs_keys": [
+      "tip_rel_hole_est",
+      "tip_vel",
+      "setpoint_lead",
+      "t_frac",
+      "force"
+    ],
+    "action": "Δsetpoint/max_delta in [-1,1]^3",
+    "action_chunk": 1,
+    "feedback_hz": 20
+  },
+  "dropped_metric_keys": [
+    "val_action_saturation",
+    "val_loss"
+  ]
+}

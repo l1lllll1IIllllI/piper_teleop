@@ -1,0 +1,57 @@
+{
+ "human_data": "experiments\\exp002_ikea_video\\lack_side_0007_dev3\\human_data.npz",
+ "take": null,
+ "side": "right",
+ "n_frames": 978,
+ "duration_s": 78.16,
+ "hand_missing_fields": [
+  "object_pose",
+  "left_contact",
+  "right_contact"
+ ],
+ "hand_quality": {
+  "valid_frac": 0.8558282208588958,
+  "usable_frac_before_interp": 0.8374233128834356,
+  "usable_frac_after_interp": 0.8548057259713702,
+  "interpolated_frames": 17,
+  "long_gap_frames": 142,
+  "n_gaps": 22,
+  "longest_gap_s": 2.3999999999999915,
+  "depth_ratio_median": 0.10809019872572151,
+  "depth_ratio_p90": 0.23455427936873355,
+  "flags": {
+   "missing": 141,
+   "low_conf": 0,
+   "depth_inconsistent": 73,
+   "jump": 9,
+   "interpolated": 17,
+   "long_gap": 142,
+   "uncalibrated": 978,
+   "constraint_residual": 0,
+   "no_label": 978
+  },
+  "note": "depth_ratio = |깊이A(MoGe) − 깊이B(손 크기)| / 깊이A — 교차 확인용, 정답 아님"
+ },
+ "leg_traj": {
+  "calibration": "uncalibrated",
+  "depth_scale": 1.0,
+  "assumptions": [
+   "강체 파지: 파지 구간 안에서 손→다리 변환 일정",
+   "맞물림 순간 다리 끝 = 구멍 입구, 다리 축 = 결합축",
+   "사람이 손을 고쳐 잡는 동안 다리는 구멍에 정지",
+   "물체 자세 추정 없음 (손으로부터 유도)"
+  ],
+  "excluded_reasons": [
+   "uncalibrated: 마커 보정 없음 — 로봇 데이터 생성 금지",
+   "no_annotations: 단계·맞물림 라벨 없음 — 다리 궤적을 유도할 수 없음"
+  ]
+ },
+ "plan": {
+  "usable": false,
+  "excluded_reasons": [
+   "uncalibrated: 마커 보정 없음 — 로봇 데이터 생성 금지",
+   "no_annotations: 단계·맞물림 라벨 없음 — 다리 궤적을 유도할 수 없음"
+  ],
+  "summary": null
+ }
+}

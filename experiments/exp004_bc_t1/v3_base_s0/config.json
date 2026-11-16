@@ -1,0 +1,22 @@
+{
+ "data": "datasets/processed/bimanual_v3_state.h5",
+ "run": "v3_base_s0",
+ "hist": 3,
+ "stride": 5,
+ "chunk": 16,
+ "width": 512,
+ "depth": 4,
+ "dropout": 0.1,
+ "epochs": 60,
+ "bs": 512,
+ "lr": 0.0003,
+ "seed": 0,
+ "memory": false,
+ "phase": false,
+ "cls_w": 0.5,
+ "obs_dim": 31,
+ "frame_dim": 31,
+ "n_train_episodes": 167,
+ "n_val_episodes": 17,
+ "n_train_samples": 154614
+}

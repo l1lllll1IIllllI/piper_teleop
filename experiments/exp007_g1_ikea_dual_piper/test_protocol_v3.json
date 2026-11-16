@@ -1,0 +1,27 @@
+{
+  "fixed_at": "2026-11-13, 그리퍼 힘 val 민감도·CBF 구간 분리 val 결과 확인 후 · 이 구성의 test 결과 보기 전 (사용자 결정: v3 고정 후 test)",
+  "supersedes": "test_protocol_v2.json 의 과제·성공 기준·초기화·seed·정책은 그대로. 바뀐 것은 (1) 시뮬 그리퍼 매개변수, (2) 실행기에 CBF 명령 필터(쥔 동안만) 2 가지",
+  "task": "조이기 (다리가 오른쪽 구멍에 맞물린 채 오른손에 쥔 상태에서 시작 → 완전 체결), 양팔 Piper y=±0.20 m z=0, 왼팔 상판 누르기 고정",
+  "success": "완전 체결(tight) · 손상 없음 · 다리 기울기 < 10° · 상판 이동 < 10 mm, 시뮬 230 s 안 (v1·v2 와 같음 — 조임 판정은 감쇠항 포함 그대로)",
+  "init": "replay.init_episode + gen_statgen_demos.env_params(seed) — v1·v2 와 같음 (시작 IK 실패도 실패로 셈)",
+  "policy": {"name": "hand-mlp-s0", "ckpt": "runs/exp007v2h_hand_mlp_s0/best.pt", "note": "다시 학습하지 않음 (기존 실행기·기본 그리퍼 값 시연으로 학습됨)"},
+  "sim_params": {"gripper_force": 25.0, "gripper_kp": 1250.0,
+                 "note": "구동기 힘 25 N = 손가락 한쪽 수직력 약 12.2 N (사양 기준 조임력, PiPER 정격 40 N 의 약 31 %). 나머지는 기본값 (tau_tight 0.40 N·m, 패드 마찰 1.0 등 임시값 그대로). 코드 기본값은 20 N · 1000 그대로 두고 평가 인자로 지정",
+                 "basis": "사양: 정격 조임력 40 N · 최대 50 N (판매처 사양표), SDK 토크 명령 0–5 N·m. 실측 아님 — 토크 명령→조임력 환산, 패드 마찰, 필요한 조임 토크는 미측정"},
+  "executor": {"abs_height": true, "recover": false,
+               "cbf": {"active": true, "when": "closed", "r_mm": 3.0, "z_mm": 3.0, "e_deg": 12.0, "gamma": 0.2, "m_mm": null},
+               "note": "casil/teleop_sim/cbf_filter.py — 오른팔 관절 명령의 이산시간 CBF 필터를 손을 쥔 동안만 적용"},
+  "ik": "fast_ik (코드 기본)",
+  "selection": "val 30 seed (810000–810029), 230 s. 후보 = 그리퍼 힘 {20, 25, 40, 80 N} × 필터 {없음, 쥔 동안만, 항상} (+ 놓은 동안만, 추종 장벽 m 5 mm 는 20 N 에서만). 근거: results/exp007/gripper_force_val_v1.json, cbf_val_compare_v1.json, cbf_val_compare_grip25_v1.json. 25 N: 필터 없음 27/30 · 쥔 동안만 27/30 (다리 기울기 중앙 2.68 → 1.08°, 22/27 seed 감소) · 항상 26/27 (손상 1, 계측 실행). 쥔 동안만은 네 힘 조건 모두에서 필터 없음 이상",
+  "test": [
+    "주 구성 (v3): eval_twist_policy.py --split test --n 50 --max_sec 230 --abs_height --cbf on --cbf_when closed --gripper_force 25 --gripper_kp 1250 → results/exp007/policies/TEST_v3_grip25_cbfclosed_hand_mlp_s0_simtime.json (1 회)",
+    "짝 비교 기준 (같은 그리퍼 값, 필터 없음 = 관찰 모드): ... --cbf monitor --gripper_force 25 --gripper_kp 1250 → TEST_v3base_grip25_cbfmonitor_hand_mlp_s0_simtime.json (1 회)"
+  ],
+  "primary_comparison": "성공 수의 짝 부호 검정 (v3 대 같은 그리퍼의 필터 없음). val 에서 성공 수 차이는 없었으므로 (27 대 27) 사전 기대는 '성공 수 비슷 · 다리 기울기 감소'. 보조: 다리 기울기·상판 이동·체결 시간의 seed 별 짝 비교",
+  "not_covered": "실시간(벽시계) 모드 — 필터가 시뮬 시간 tick 에만 연결됨. 실기 미적용",
+  "notes": [
+    "v2 test (41/50) 와는 그리퍼 매개변수가 다른 별개 구성 — 직접 비교하지 말 것 (같은 seed 지만 시뮬 물리가 다름)",
+    "시연·평가 데이터는 공개 G1 데이터(CC-BY-4.0)의 조이기 사이클 통계에서 생성한 시뮬 데이터 — 사용자 데이터 아님",
+    "다리 축·구멍 위치는 시뮬 참값 — 실기에서는 인식/추정이 필요"
+  ]
+}

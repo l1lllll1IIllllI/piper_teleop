@@ -1,0 +1,31 @@
+﻿Clip : C:\Users\PC\Desktop\Claude\casil\third_party\EgoInfinity_src\EgoInfinity-main\retarget\examples\-QALmP1nHtM_678.2_682.2
+Robot: franka
+Out  : C:\Users\PC\Desktop\Claude\casil\experiments\exp001_public_reproduction\franka
+  Loaded: C:\Users\PC\Desktop\Claude\casil\third_party\EgoInfinity_src\EgoInfinity-main\retarget\ckpts\franka.pt  (epoch 500)
+  3 windows  (window=2.0s/32fr  stride=32fr)
+python.exe : Traceback (most recent call last):
+At line:1 char:676
++ ... 0=Get-Date; & $py scripts/test.py "examples/-QALmP1nHtM_678.2_682.2"  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\PC\Desktop\Claude\casil\third_party\EgoInfinity_src\EgoInfinity-main\retarget\scripts\test.py", line 4
+91, in <module>
+    run(_parse())
+  File "C:\Users\PC\Desktop\Claude\casil\third_party\EgoInfinity_src\EgoInfinity-main\retarget\scripts\test.py", line 2
+06, in run
+    opt = RootPoseOptimizer(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\Claude\casil\third_party\EgoInfinity_src\EgoInfinity-main\retarget\models\root_opt.py", lin
+e 357, in __init__
+    self.ik_left  = WristIK("left",  robot=ik_cfg_factory("left"),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\Claude\casil\third_party\EgoInfinity_src\EgoInfinity-main\retarget\kinematics\wrist_ik.py",
+ line 326, in __init__
+    mjcf_str = cfg.mjcf_path.read_text()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'cp949' codec can't decode byte 0xe2 in position 2991: illegal multibyte sequence

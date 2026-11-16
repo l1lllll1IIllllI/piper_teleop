@@ -1,0 +1,15 @@
+{
+  "eval_id": "DEV-SMOKE_s0_20261027-181030_db4e__val__0001000",
+  "run_id": "DEV-SMOKE_s0_20261027-181030_db4e",
+  "experiment_id": "DEV-SMOKE",
+  "checkpoint_id": "infer_0001000.pt",
+  "checkpoint_step": 1000,
+  "eval_purpose": "train_time_val",
+  "split": "val",
+  "n_episodes": 5,
+  "success_rate": 0.6,
+  "safe_success_rate": 0.6,
+  "peak_contact_force_p50": 16.8095,
+  "finished": "2026-10-27T18:11:03+09:00",
+  "source": "eval_episodes.csv"
+}

@@ -1,0 +1,44 @@
+axes:
+  task: CASIL-PegInsert-Dev
+  simulator: mujoco
+  env_version: peg_insert_dev/1.0
+  dataset_id: peg_dev_v1
+  policy_arch: mlp
+  algorithm: bc
+  policy_force_input: measured_ft
+  controller_force_input: not_applicable
+  cbf: none
+  clf: none
+  recovery: none
+data:
+  path: data/peg_dev_v1/demos.hdf5
+  manifest: data/peg_dev_v1/data_manifest.json
+  use_only_success: true
+model:
+  hidden:
+  - 256
+  - 256
+  - 256
+  dropout: 0.0
+train:
+  grad_steps: 20000
+  batch_size: 512
+  lr: 0.0003
+  weight_decay: 0.0001
+  log_every: 200
+  val_loss_every: 1000
+  ckpt_every: 5000
+  rollout_eval_every: 5000
+  rollout_eval_episodes: 30
+  device: cuda
+checkpoint_selection_rule: validation rollout safe_success_rate 최대 (동률 시 val_loss
+  최소, 이후 최신). test split 은 선택에 사용하지 않음
+obs:
+  exclude:
+  - setpoint_lead
+seed: 0
+data_manifest:
+  dataset_id: peg_dev_v1
+  sha256: sha256:21f4f3bde031221ac89c069ba889389eca1802b5b6bfdd123716141a2014dc5b
+  path: data/peg_dev_v1/demos.hdf5
+  kind: generated (scripted expert, NOT public data)

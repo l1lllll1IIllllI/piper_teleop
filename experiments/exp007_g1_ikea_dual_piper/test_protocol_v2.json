@@ -1,0 +1,20 @@
+{
+  "fixed_at": "2026-11-11, 실행기 수정(abs_height) val 결과 확인 후 · 이 구성의 test 결과 보기 전 (사용자 결정: 고정 후 test 실행)",
+  "supersedes": "test_protocol.json (v1) 의 과제·성공 기준·초기화·seed 는 그대로. 바뀐 것은 실행기 구성 1 가지뿐",
+  "task": "조이기 (다리가 오른쪽 구멍에 맞물린 채 오른손에 쥔 상태에서 시작 → 완전 체결), 양팔 Piper y=±0.20 m z=0, 왼팔 상판 누르기 고정",
+  "success": "완전 체결(tight) · 손상 없음 · 다리 기울기 < 10° · 상판 이동 < 10 mm, 시뮬 230 s 안",
+  "init": "replay.init_episode + gen_statgen_demos.env_params(seed) — v1 과 같음 (시작 IK 실패도 실패로 셈)",
+  "policy": {"name": "hand-mlp-s0", "ckpt": "runs/exp007v2h_hand_mlp_s0/best.pt", "note": "v1 에서 val 로 선택한 정책 그대로 — 다시 학습하지 않음 (기존 실행기 시연으로 학습됨)"},
+  "executor": {"abs_height": true, "recover": false,
+               "note": "HandExecutor 선택 인자. recover 는 val 에서 abs_height 와 같이 켜면 한 번도 작동하지 않았고 단독으로는 부작용 2 건이라 제외"},
+  "sim_params": "기본값 그대로 (gripper_kp 1000, gripper_force 20 N, tau_tight 0.40 N·m) — 조임 판정(감쇠항 포함)도 v1 과 같음",
+  "ik": "fast_ik (2026-11-11 이후 코드 기본)",
+  "selection": "val 30 seed (810000–810029), 230 s. 후보 = 실행기 구성 {기존, abs_height, recover, abs_height+recover}. 선택 근거: abs_height 26/30 (기존 16/30 — 150 s 실행 기준, 230 s 기존 실행은 results/exp007/policies/v2h_val_hand_mlp_s0_simtime_fastik_legacy_230s.json)",
+  "test": "선택한 구성 1 개만 test 50 seed (820000–820049) 시뮬 시간 1 회: eval_twist_policy.py --split test --n 50 --max_sec 230 --abs_height → results/exp007/policies/TEST_v2_absheight_hand_mlp_s0_simtime.json. 짝 비교 기준: 같은 코드·같은 seed 의 기존 실행기 결과 TEST_fastik_hand_mlp_s0_simtime.json (23/50)",
+  "not_covered": "실시간(벽시계) 모드는 이 구성으로 돌리지 않음 — 필요하면 v1 의 realtime 항목과 같은 방식으로 별도 1 회",
+  "notes": [
+    "시연·평가 데이터는 공개 G1 데이터(CC-BY-4.0)의 조이기 사이클 통계에서 생성한 시뮬 데이터 — 사용자 데이터 아님",
+    "다리 축·구멍 위치는 시뮬 참값 — 실기에서는 인식/추정이 필요",
+    "v1 test 결과(27/50 기준 IK, 23/50 고속 IK)와는 실행기 구성이 다른 별개 구성의 결과로 기록"
+  ]
+}

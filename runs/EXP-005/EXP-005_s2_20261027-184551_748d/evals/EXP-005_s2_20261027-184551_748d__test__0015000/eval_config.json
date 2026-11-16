@@ -1,0 +1,96 @@
+{
+  "eval_id": "EXP-005_s2_20261027-184551_748d__test__0015000",
+  "run_id": "EXP-005_s2_20261027-184551_748d",
+  "experiment_id": "EXP-005",
+  "checkpoint_id": "infer_0015000.pt",
+  "checkpoint_step": 15000,
+  "eval_purpose": "final_test",
+  "split": "test",
+  "seed_range": [
+    200000,
+    200099
+  ],
+  "n_episodes": 100,
+  "force_mode_policy_obs": "none",
+  "perturbation": "nominal",
+  "env_cfg_overrides": {},
+  "env_config": {
+    "peg_half": 0.01,
+    "peg_half_len": 0.03,
+    "clearance": 0.0006,
+    "hole_depth": 0.03,
+    "wall_outer": 0.045,
+    "physics_dt": 0.001,
+    "substeps": 50,
+    "kp": 800.0,
+    "kd": 60.0,
+    "act_force_limit": 80.0,
+    "max_delta": 0.004,
+    "max_lead": 0.05,
+    "max_steps": 200,
+    "hole_xy_range": 0.03,
+    "hole_est_noise": 0.0015,
+    "friction_range": [
+      0.3,
+      0.8
+    ],
+    "solref_tc_range": [
+      0.004,
+      0.008
+    ],
+    "ft_noise_std": 0.2,
+    "ft_bias_std": 0.3,
+    "ft_lpf_alpha": 0.5,
+    "ft_delay_steps": 0,
+    "motor_gain_err": 0.03,
+    "motor_noise_std": 0.3,
+    "force_limit": 30.0,
+    "success_depth_frac": 0.85,
+    "start_xy_range": 0.04,
+    "start_height": 0.09
+  },
+  "video_rule": "episode_idx in [0, 1, 2] (fixed, outcome-independent)",
+  "definitions": {
+    "version": "defs/1.0",
+    "contact_force": "펙 geom 의 모든 접촉에 대한 mj_contactForce 합 (world frame, 펙이 받는 힘), ||·||_2, 1 kHz 물리 스텝마다 샘플. 정답(특권) 값 — 평가 전용",
+    "wrist_ft": "펙 상단 site 의 force/torque 센서. 펙 무게 보정, 관성 미보정, 노이즈·bias 포함, 정책 주기(20 Hz) 1차 LPF(alpha=0.5). 손목 wrench 이며 물체 간 접촉력과 다르다",
+    "force_limit": "||F_contact|| <= 30 N (물리 스텝 단위 peak 로 판정)",
+    "success": "펙 끝이 구멍 내부(|dx|,|dy| < 반폭+틈새)이고 삽입 깊이 >= 0.85 * 30 mm",
+    "safe_success": "success 이면서 에피소드 전체에서 force_limit 위반 0회, 제한 시간 200 스텝(10 s) 이내",
+    "stall": "첫 접촉 이후 최대 삽입 깊이가 0.5 mm 이상 증가하지 않은 최장 연속 구간; 3 s 이상이면 stall_flag",
+    "primary_termination": "success | timeout (위반·정체는 종료시키지 않고 event_flags 로 기록)",
+    "failure_category": "never_contact | search_stall(깊이<=1mm) | insertion_jam(깊이>1mm) | none(성공)",
+    "progress_frac": "clip(최대 삽입 깊이 / (0.85*30 mm), 0, 1)",
+    "ctrl_defs_version": "ctrl_defs/1.0",
+    "action_correction_mean": "정책 스텝 평균 ||Δx_d,filtered − Δx_d,policy||_2 [mm]",
+    "intervention_rate": "보정량 > 0 인 정책 스텝 비율",
+    "opt_failures": "제약 상·하한이 행동 한계(|Δ|<=4 mm)와 충돌해 만족 불가였던 정책 스텝 수 (포화 처리)",
+    "controller_time_ms_mean": "필터 계산 시간 평균 [ms] (CPU, 정책 추론 시간과 분리)"
+  },
+  "not_instrumented": [
+    "grasp_slip / 물체 이탈 (현재 펙이 갠트리에 용접되어 발생 불가)",
+    "회전 정렬 오차 (갠트리에 회전 자유도 없음)",
+    "관절 토크 한계 위반 (매니퓰레이터 모델 도입 후)",
+    "복구 시도·성공 (복구 계층 미구현 — recovery=none 인 run 은 빈 값)",
+    "행동 보정량·개입률·최적화 실패·제어기 계산시간: 보정 제어기가 있는 run 만 기록, 없으면 빈 값",
+    "CBF 값의 에피소드 시계열·제약 residual (현재 스텝별 h_min 은 영상 오버레이에만 표시, CSV 미저장)",
+    "CLF/NLF 값·변화량·slack (CLF/NLF 미구현)"
+  ],
+  "started": "2026-10-27T18:48:12+09:00",
+  "status": "completed",
+  "finished": "2026-10-27T18:48:45+09:00",
+  "checkpoint_selection": {
+    "rule": "validation rollout safe_success_rate 최대 (동률 시 val_loss 최소, 이후 최신). test split 은 선택에 사용하지 않음",
+    "selected": {
+      "checkpoint": "runs/EXP-005/EXP-005_s2_20261027-184551_748d/checkpoints/infer_0015000.pt",
+      "grad_step": 15000,
+      "key": [
+        0.5666666666666667,
+        -0.025847766548395157,
+        15000
+      ],
+      "selected_by": "val_rollout_safe_success, -val_loss, step"
+    },
+    "override": null
+  }
+}

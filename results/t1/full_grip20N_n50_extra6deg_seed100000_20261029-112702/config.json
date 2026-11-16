@@ -1,0 +1,12 @@
+{
+ "args": {
+  "mode": "full",
+  "grip": 20.0,
+  "n": 50,
+  "seed0": 100000,
+  "procs": 12,
+  "extra_deg": 6.0
+ },
+ "code_fingerprint": "sha256:5fcaa22246cc9f08",
+ "note": "스크립트 전문가 기준선 (특권 정보는 평가에만 사용)"
+}

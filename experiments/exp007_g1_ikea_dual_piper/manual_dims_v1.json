@@ -1,0 +1,42 @@
+{
+ "what": "UTTER 치수 — 실물을 재지 않고 공개 조립 설명서 그림과 제품 페이지 표기만으로 추정 (2026-11-14, 사용자 결정 '1번은 실제 치수없이 매뉴얼만 보고')",
+ "sources": {
+  "manual": "IKEA 조립 설명서 AA-1891969-1 (2 쪽, 2016-04-19) — https://www.ikea.com/us/en/assembly_instructions/utter-childrens-table-indoor-outdoor-white__AA-1891969-1-2.pdf (155,665 bytes, sha256 5BC9014805EB181AF36BA415C032FB6DB95774272E24EFA7B04E6A4CE1145419). 사본: C:/Users/PC/Desktop/Claude/datasets_public/ikea_utter_manual/ (저작권 Inter IKEA Systems B.V. — 재배포하지 않음, git 에 넣지 않음)",
+  "product_page": "https://www.ikea.com/us/en/p/-60357737 (2026-11-14 열람): 길이 22 7/8 in · 폭 16 1/2 in · 높이 16 7/8 in, 재질 강화 폴리프로필렌, 포장 22 3/4 x 16 1/2 x 4 in · 3 lb 9 oz, '공구·나사 없이 조립'"
+ },
+ "method": "설명서를 Windows 내장 PDF 렌더러로 2000 px 폭 PNG 로 바꾼 뒤 선 위치를 픽셀로 읽음. 눈금 = 표지 그림의 가까운 모서리 다리: 상판 윗면 → 다리 발끝 1018 px = 429 mm (제품 페이지 높이), 내려다보는 각 ≈ 17° (보스 윗면 타원의 장단축 비 ≈ 0.3) 보정 → 0.402 mm/px. 확대 그림 (1 단계의 원 안) 은 눈금이 없어 '다리 굵은 쪽 지름' 에 대한 비율로만 씀. 그림은 설계도가 아니라 삽화라서 비율 오차 ± 10–15 % 로 봄 (근거: 같은 다리의 나사부/몸통 비가 확대 그림 1.31, 작은 그림 1.18–1.25 로 다름).",
+ "from_manual": {
+  "n_legs": 4,
+  "assembly": "상판을 뒤집어 놓고 다리 4 개를 모서리 보스에 위에서 돌려 끼움 (설명서 1 단계 — 단계는 이것 하나). 다리의 굵은 쪽 끝이 수나사, 보스 안이 암나사. 화살표 = 위에서 볼 때 시계 방향 (오른나사).",
+  "leg_taper": true,
+  "leg_d_thread_end_mm": {"value": 43, "range": [40, 46], "px": 106, "note": "보스 바로 아래 다리 굵기 (표지)"},
+  "leg_d_foot_mm": {"value": 29, "range": [26, 32], "px": 71, "note": "발끝 쪽 (표지). 작은 그림의 발끝/굵은 쪽 비 0.67 과 일치"},
+  "leg_visible_len_mm": {"value": 385, "range": [370, 395], "px": 914, "note": "보스 아래 → 발끝. 나사부는 보스 안에 있어 안 보임"},
+  "boss_od_mm": {"value": 61, "range": [56, 66], "px": 151, "note": "모서리 보스 바깥 지름 (표지)"},
+  "boss_height_mm": {"value": 42, "range": [36, 46], "px": 99, "note": "상판 윗면 → 보스 아랫면 = 상판 테두리 높이"},
+  "thread_od_mm": {"value": 52, "range": [48, 56], "note": "다리 굵은 쪽 43 mm × 비율 (확대 그림 1.31, 작은 그림 1.18–1.25). 위쪽 한계: 보스 바깥 지름 61 mm − 벽 두께 2 × 2.5 mm"},
+  "thread_len_mm": {"value": 39, "range": [30, 42], "note": "확대 그림: 길이/지름 = 0.75. 보스 높이 42 mm 안에 들어가야 함"},
+  "thread_ridges": {"value": 6.5, "range": [6, 7], "note": "확대 그림에서 보이는 나사산 줄 수"},
+  "thread_ridge_spacing_mm": {"value": 5.6, "range": [4.8, 6.5], "note": "줄 간격/지름 = 0.108. 몇 줄 나사인지는 그림으로 알 수 없음 — 1 줄이면 끝까지 6–7 바퀴, 2 줄이면 3–3.5 바퀴"},
+  "hole_inset_mm": {"value": 30, "range": [27, 35], "note": "보스가 모서리에 있고 바깥으로 살짝 튀어나옴 → 구멍 중심은 모서리에서 보스 반지름쯤 안쪽"}
+ },
+ "from_product_page": {
+  "top_x_mm": 419, "top_y_mm": 581, "total_h_mm": 429,
+  "package_weight_kg": 1.62,
+  "mass_split_assumed": {"top_kg": 1.0, "leg_kg": 0.14, "note": "포장 포함 1.62 kg 이 위쪽 한계. 상판·다리로 나눈 비는 가정 (근거 없음)"}
+ },
+ "not_in_manual": {
+  "hole_clearance_and_lead_in": "구멍과 나사부 사이 틈, 입구 모따기 — 그림으로 못 읽음 (1 mm 아래). 꽂기 성공을 가르는 값 (받는 폭 0.75 mm 에서 4–14 / 30, 2 mm 에서 23–30 / 30). → 범위 (받는 폭 0.75 / 2 / 4 mm) 로 평가하고, 실행 중 카메라·깔때기로 맞추는 쪽으로 감",
+  "thread_starts_and_torque": "나사 줄 수, 조임 토크, 끝까지 필요한 바퀴 수",
+  "friction_stiffness": "재질 마찰·휨"
+ },
+ "compare_previous_assumptions": {
+  "stud16 (지금까지의 시뮬 임시값)": "나사부 지름 16 mm · 다리 지름 40 mm · 구멍 중심 45 mm 안쪽 · 상판 두께 25 mm · 상판 1.2 kg · 다리 0.25 kg — 나사부 지름이 설명서 추정의 1/3",
+  "plug40 (공개 영상에서 잰 값)": "나사부 지름 40 ± 8 mm · 보스 50–60 mm — 설명서 추정 (52 · 61) 보다 작음. 영상 쪽 오차 범위 위쪽 끝과 설명서 범위 아래쪽 끝 (48) 이 맞닿음"
+ },
+ "sim_spec": {
+  "geom_name": "manual52 (eval_insert_funnel.GEOMS)",
+  "values": {"stud_r": 0.026, "leg_r": 0.019, "hole_inset": 0.032, "top_mass": 1.0, "leg_mass": 0.14},
+  "simplifications": "구멍 중심은 32 mm 안쪽 (범위 27–35 안 — 헐거운 수준의 모따기 3 mm 가 상판 가장자리 안에 들어가게), 상판 두께는 기존 25 mm 그대로 (보스 높이 42 mm 미반영 — 왼손 누르는 높이 등 장면 상수가 두께에 묶여 있음), 다리는 원통 (잡는 높이 155 mm 에서의 지름 ≈ 38 mm 로 고정 — 실제는 원뿔), 구멍은 정사각 충돌 구멍, 나사 모델·피치·맞물림 판정은 기존 값 그대로 (설명서의 나사 길이·줄 수는 반영하지 않음)"
+ }
+}
