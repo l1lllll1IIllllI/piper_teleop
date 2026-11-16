@@ -61,6 +61,41 @@
   - 사람 영상 → 교시 알고리즘 → (CBF) → 로봇 시연.
   - 실제 실험에서도 같은 경로를 씁니다(카메라만 RealSense).
 
+## 내려받기 (2026-11-16, `scripts/download_ikea_asm.py`)
+
+zip을 통째로 받지 않습니다. 원격 zip 목차를 읽고, 필요한 파일만 HTTP Range로 받아 바로 풀며 CRC를 확인합니다.
+- 받는 것: 동작 라벨, 자세 주석 zip(풀지 않음), 위 카메라(dev3) 컬러 영상, depth 영상. 가구 4종 모두.
+- 저장 위치: `datasets/public/ikea_asm/` (git 제외). 받은 파일마다 `_download_log.jsonl`에 sha256을 남깁니다.
+
+**Google Drive 다운로드 한도에 걸림.**
+- 첫 영상 두 개(199 MB, 133 MB, 약 25 MB/s)를 받은 직후부터 증상이 나타났습니다.
+  - 통째로 받기와 64 MB 이상의 Range 요청에는 "Quota exceeded" 화면이 옵니다.
+  - 16 MB 이하 요청은 받아집니다.
+- 한도를 우회하지 않습니다(잘게 쪼개 받지 않음).
+  - 대신 60분씩 기다렸다가 같은 파일부터 다시 시도합니다(최대 36번).
+
+**depth 영상은 실제 깊이가 아니라 시각화용입니다** (공식 `toolbox/tb_utils.py`의 `get_relative_depth` / `export_video_par`, 받은 파일로 확인).
+- 만든 방법: 16비트 depth(mm)에 255/4500을 곱해 8비트로 바꾸고, MPEG-4(FMP4, yuv420p) 손실 압축했습니다.
+  - 한 단계가 약 17.6 mm이고, 압축 잡음이 더해집니다.
+  - 되돌리는 공식 함수 `get_absolute_depth`도 `회색값 × 4500/255`일 뿐입니다.
+- 해상도: 512×424, 25 fps. 컬러 영상은 1920×1080, 25 fps이고 프레임 수가 같습니다(예: 2440).
+- 16비트 원본 depth PNG는 `all_depth_frames.tar.gz`(156.12 GB)에만 있습니다.
+- 결론:
+  - 손 3D 위치를 cm 수준으로 보는 데는 이 depth 영상을 쓸 수 있습니다.
+  - 추적기의 depth 잡음과 튐 거부를 원래 조건대로 시험하려면 16비트 원본이 필요합니다.
+
+## 다리 동작 구간 (`scripts/ikea_asm_leg_segments.py` → `results/ikea_asm/leg_segments_v1.json`)
+
+| 가구 | 조립 수 | 다리 나사 맞추기 (개, 중앙값) | 돌려 끼우기 (개, 중앙값, 합계) | 조이기 (개) |
+|---|---|---|---|---|
+| Lack_Side_Table | 95 | 311, 1.64 s | 379, 16.0 s, 106분 | 112 |
+| Lack_Coffee_Table | 95 | 275, 1.80 s | 372, 15.2 s, 99분 | 94 |
+| Lack_TV_Bench | 91 | 305, 1.76 s | 365, 15.1 s, 96분 | 123 |
+
+- 라벨 이름: `align leg screw with table thread`, `spin leg`, `tighten leg`, `pick up leg`, `lay down leg`.
+- 서랍장(Kallax)에는 다리 동작이 없습니다.
+- 우리 과제(다리 꽂기 → 돌려 끼우기)에 맞는 실제 사람 구간이 약 890개(맞추기)와 약 1,100개(돌려 끼우기)입니다.
+
 ## 지켜야 할 것
 - 공개 데이터(IKEA-ASM)에서 나온 결과와 사용자 실측 결과를 섞지 않습니다(폴더·표 분리).
 - CC BY-NC 4.0: 인용 표시를 하고 상업적으로 쓰지 않습니다.
