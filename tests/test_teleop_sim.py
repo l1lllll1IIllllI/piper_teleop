@@ -567,14 +567,6 @@ def test_insert_camera_removes_initial_hole_error_from_funnel_centre():
     assert "camera" not in r0 and np.allclose(keep[-1].delta, 0.0)
 
 
-if __name__ == "__main__":
-    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
-    for t in tests:
-        t()
-        print("ok", t.__name__)
-    print(f"{len(tests)}/{len(tests)} 통과")
-
-
 def test_encoder_compensator_integrates_selected_joints_clamps_and_uses_delayed_reading():
     """엔코더 기준 보정: 고른 관절만 ki·dt·오차 씩 쌓임, 한도에서 멈춤, 오차 부호가 바뀌면 풀림, delay 주기 전의 읽기를 씀, 보내는 값은 관절 한도 안."""
     from casil.teleop_sim.servo_comp import EncoderCompensator
@@ -939,3 +931,10 @@ def test_dual_piper_teleop_builds_two_pipers_and_restores_side_robot():
         a.arm.stop()
     assert all(len(a.arm.rows) >= 10 for a in D.arms)
     assert fingerprint() == fp0
+
+
+if __name__ == "__main__":
+    # 모든 test_* 가 정의된 뒤에 실행되도록 파일 맨 끝에 둠 (예전에는 중간에 있어 그 아래 테스트가 빠졌음)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from run_tests import run_namespace
+    sys.exit(1 if run_namespace(globals()) else 0)

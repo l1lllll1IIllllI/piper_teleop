@@ -213,3 +213,10 @@ def test_teleop_logged_wraps_make_arm_logs_and_restores():
     meta2, _ = H.load_record(p2)
     assert meta2["comp"] == "wrist" and list(meta2["comp_summary"]) == meta2["arms"]
     assert T.make_arm is orig and fingerprint() == fp0
+
+
+if __name__ == "__main__":
+    # 모든 test_* 가 정의된 뒤에 실행되도록 파일 맨 끝에 둠 (예전에는 중간에 있어 그 아래 테스트가 빠졌음)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from run_tests import run_namespace
+    sys.exit(1 if run_namespace(globals()) else 0)
