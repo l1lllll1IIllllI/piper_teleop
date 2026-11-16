@@ -678,7 +678,10 @@ def test_upstream_human_tracker_runs_unmodified_on_virtual_camera_and_tracks_dis
     from casil.teleop_sim.virtual_realsense import R_PALM_TO_CAM, VirtualTracker
     fp0 = fingerprint()
     vt = VirtualTracker(sides=("right",))
-    assert vt.ht.__file__.replace("\\", "/").endswith("piper_teleop-main/human_tracker.py") and "pyrealsense2" not in sys.modules
+    from casil.teleop_sim.upstream import upstream_dir
+    want = os.path.realpath(os.path.join(upstream_dir(), "human_tracker.py"))   # 폴더 이름은 PC 마다 다름 (CASIL_PIPER_TELEOP)
+    assert os.path.realpath(vt.ht.__file__) == want, (vt.ht.__file__, want)
+    assert "pyrealsense2" not in sys.modules, sys.modules["pyrealsense2"]   # 실제 카메라 라이브러리는 불러오지 않음
     w0 = np.array([vt.cam.cam_pos[0] - 0.75, 0.05, vt.cam.cam_pos[2] - 0.12])
     d = np.array([0.0, 0.025, -0.040])
     n = 71

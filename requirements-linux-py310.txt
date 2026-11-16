@@ -1,0 +1,10 @@
+# Linux, Python 3.10 (Ubuntu, 로봇 PC) 에서 시뮬 테스트용 (tests/run_tests.py).
+# 2026-11-16: 이 조합으로 test_teleop_sim 39/40 + test_hw_measure 6/6 통과 확인.
+#   남은 1개는 경로 비교 테스트 문제였고, 고친 뒤 Linux 에서 다시 돌리지는 않음.
+# requirements.txt (Windows, Python 3.12 용 고정 버전) 는 3.10 에서 numpy==2.5.4 가 없어 설치되지 않음.
+mujoco==3.17.0
+numpy==2.2.6
+scipy==1.15.3
+opencv-python-headless==5.0.0.93
+mediapipe   # 버전 미고정 (설치된 버전은 pip show mediapipe 로 확인해 여기에 적을 것)
+# 손 모델 파일은 models/mediapipe/README.md 를 보고 따로 받음
