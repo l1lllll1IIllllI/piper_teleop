@@ -25,7 +25,10 @@ tests/_tmp/
 # GitHub 업로드 (2026-11-16): 큰 파일·공개 데이터·외부 코드는 이 PC 에만 (다른 PC 에서는 다시 받거나 다시 만듦)
 datasets/
 models/
-third_party/
+third_party/*
+# 예외: 시뮬에 꼭 필요한 로봇 모델 (MuJoCo Menagerie, Piper MIT / G1 BSD-3, LICENSE 포함)
+!third_party/agilex_piper/
+!third_party/unitree_g1_menagerie/
 videos/
 dist/
 *.npz

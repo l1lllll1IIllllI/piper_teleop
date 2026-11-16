@@ -1,0 +1,8 @@
+﻿{
+    "files":  [
+                  "g1.xml",
+                  "LICENSE"
+              ],
+    "source":  "https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521/unitree_g1",
+    "note":  "meshes not downloaded; kinematics only"
+}
