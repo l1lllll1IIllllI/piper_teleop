@@ -1,0 +1,18 @@
+<section id="related-a">
+<div class="hd">
+<p class="eyebrow">선행연구 ① · A축: 보장 제어와 가상 고정구</p>
+<h2>보장 이론과 CBF 가상 고정구는 있다. 비어 있는 것은 '실제 다리 끝'과 사람 속도다</h2>
+</div>
+<table class="roomy">
+<tr><th style="width:19%;">논문</th><th style="width:30%;">한 일</th><th style="width:30%;">한계 (우리 관점)</th><th style="width:21%;">우리와의 관계</th></tr>
+<tr><td>Molnar et al., RA-L 2022</td><td>축소 모델 CBF + 추종기 지수 수렴 가정 → 실제 상태가 안전 집합에 머묾</td><td>오차 상계는 Lyapunov 가정. 매니퓰레이터·삽입 없음</td><td>이론 골격 차용 (ISSf 마진)</td></tr>
+<tr><td>Zhang et al., Mechatronics (arXiv 2512.05292)</td><td>고칠 수 없는 내부 루프 외란을 관측기로 추정, 데이터로 상계 Γ → robust CBF 가상벽 (PUMA 500)</td><td>상계가 속도와 무관한 상수, 속도 일정 없음. 원격조작·삽입 없음</td><td>비교 기준선 (상수 마진)</td></tr>
+<tr class="hi"><td>Bloom et al., IEEE ToH 2026</td><td>원격조작 가상 고정구를 CBF-QP 역기구학으로 (Stretch RE2, 햅틱, 사용자 10명)</td><td>1차 기구학 가정: 서보 오차·지연 여유 없음, 실기에서 벽 넘음 보고. 평면 벽만</td><td>주 기준선 (구현·재현 완료)</td></tr>
+<tr><td>Mühlbauer et al., RA-L 2024</td><td>손목 카메라 visual-servoing 가상 고정구로 커넥터를 0.7 mm 이하로 삽입</td><td>형식 보장 없음. 토크 제어 KUKA + 햅틱 (고가)</td><td>손목 카메라 비교 대상</td></tr>
+<tr><td>Singletary et al. CDC 2020 · Breeden et al.</td><td>표본화·입력 지연이 있는 시스템의 CBF 안전 조건</td><td>오차 ≈ 속도 × 지연의 원인만 설명. 측정 기반 예산·삽입 없음</td><td>ε(v) ∝ v의 이론 근거</td></tr>
+<tr><td>ERG / reference governor (Nicotra &amp; Garone)</td><td>안정화된 폐루프 + 기준 관리로 제약을 보장</td><td>원격조작·가상 고정구·실측 오차와 결합한 사례 없음</td><td>프레이밍 차용: '측정 기반 ERG'</td></tr>
+</table>
+<p class="cap">본문 확인: Molnar, Zhang, Bloom(전문, 기관 구독), Mühlbauer. ERG 정본 서지(IEEE CSM 2018)는 원문 확인이 필요하다. 상세: reports/보장형 가상 고정구 교시 선행연구.md</p>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>A축 선행연구. Molnar는 실제 상태를 보장하는 이론 골격을 이미 갖고 있어서, 우리 오차 예산 부등식을 새 이론으로 내세우면 안 됩니다. Zhang은 데이터로 오차 상계를 잡지만 속도와 무관한 상수입니다. Bloom은 우리가 기준선으로 구현해 둔 논문으로, 서보 오차를 무시하고 실기에서 위반이 났다고 스스로 보고했습니다. Mühlbauer는 손목 카메라 가상 고정구를 이미 했으므로 "손목 카메라" 단독은 새롭지 않습니다.</aside>
+</section>

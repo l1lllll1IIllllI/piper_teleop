@@ -1,0 +1,50 @@
+<section id="plan-b" class="alt">
+<div class="hd">
+<p class="eyebrow">실험 계획 ② · B축과 IKEA-ASM</p>
+<h2>보조 데모가 정책을 좋게 하는가: 수집 × 배치 2×2, 입력 장치 비교, 사람 영상 데이터</h2>
+</div>
+<div class="row">
+<div class="card b big" style="width:620px;">
+<h3 class="pu">수집 × 배치 2×2</h3>
+<div class="grid2">
+<p class="gh">수집 \ 배치</p><p class="gh">필터 끔</p><p class="gh">필터 켬</p>
+<p class="gh">보조 없음</p><p class="gc">기준</p><p class="gc">런타임 필터 효과</p>
+<p class="gh">우리 보조</p><p class="gx">데이터 효과</p><p class="gx">둘 다</p>
+</div>
+<ul class="b">
+<li>입력 장치 {카메라, PiPER 리더 암}: 보조 이득이 카메라 쪽에서 크면 '나쁜 입력을 보장이 메운다'</li>
+<li>정책 ACT · DP · MLP, 같은 성공 데모 수 / 같은 수집 시간으로 통제</li>
+<li>지표: 단계별 성공 (정렬·삽입·조이기), 상태 조건부 행동 분산, 시간당 성공 데모</li>
+<li>교란 주입 수집 어블레이션 (recovery 보존)</li>
+</ul>
+</div>
+<div class="card g grow big">
+<h3 class="gr">IKEA-ASM 활용 (다운로드 완료)</h3>
+<p class="t">가구 조립 영상 371개, 3시점 RGB · depth · 사람 자세 · 분할 주석</p>
+<ul class="b">
+<li>GEM-X / MediaPipe로 손 궤적 추출 → 두 번째 사람 데이터로 재생 평가 (우리 teleop 31개와 속도·jerk·멈춤 분포 비교)</li>
+<li>손 궤적으로 정책 사전학습 · 행동 사전분포</li>
+<li>도메인 차이: 맨손 조립(지연·추적 잡음 없음), Lack 등 다른 가구</li>
+</ul>
+<div class="slot"><p>첫 결과 (결과 ④): 손 궤적 475개로 재생 평가, 실측 상태 + 속도 제한 137/180. 정책 학습 결과는 아직 없음</p></div>
+</div>
+<div class="card c big" style="width:520px;">
+<h3 class="bl">진행 순서</h3>
+<ul class="b">
+<li>새 seed 확인 + 엔코더 밖 오차 시뮬</li>
+<li>실물 UTTER 받는 폭 측정</li>
+<li>손목 카메라 장착 · 상대 자세 추정</li>
+<li>보정 켠 실기 teleop의 ε(v) 재측정</li>
+<li>조건별 보조 데모 수집 (시뮬 → 실기)</li>
+<li>ACT · DP 학습, 2×2 평가</li>
+<li>사용자 실험 (n ≥ 12, 초보 포함, 순서 상쇄)</li>
+</ul>
+</div>
+</div>
+<div class="card warn grow">
+<h3 class="or">미리 정한 가설</h3>
+<p class="t"><span class="bd">H1</span> 보조로 모은 데모로 학습한 정책이 보조 없이 모은 데모의 정책보다 낫다 (배치 때 필터를 꺼도). <span class="bd">H2</span> 그 이득은 리더 암보다 카메라 입력에서 크다. <span class="bd">H3</span> 보조 데모는 같은 상태에서 행동 분산이 작고, 그 차이가 정책 성공 차이를 설명한다.</p>
+</div>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>B축 실험 설계입니다. 보조를 켜고 모은 데모로 학습한 정책이 좋아졌을 때, 그것이 데이터가 좋아져서인지 배치 때 필터가 도와서인지를 2×2로 나눕니다. 입력 장치를 카메라와 리더 암으로 바꿔, 보조 이득이 카메라 쪽에서 더 큰지(상호작용 효과)를 보면 Sha'26과 차별화됩니다. IKEA-ASM은 다운로드가 끝났고 압축 해제 전입니다. 손 궤적을 뽑아 두 번째 사람 데이터로 쓰고, 학습 결과는 나오면 이 자리에 넣습니다. 진행 순서에는 날짜를 넣지 않았습니다.</aside>
+</section>

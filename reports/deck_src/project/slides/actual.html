@@ -1,0 +1,32 @@
+<section id="actual" class="alt">
+<div class="hd">
+<p class="eyebrow">방법 ③ · 명령 끝에서 실제 끝으로 (핵심 기여 A)</p>
+<h2>엔코더가 보는 오차는 실측 관절로, 못 보는 오차는 손목 카메라로, 남은 오차는 예산으로</h2>
+</div>
+<div class="row grow">
+<div class="col" style="width:1010px;">
+<div class="fig">
+<img src="/_blob/35a31d6e8908747b0d2cf8cd24e6ae8f" alt="명령 끝에서 실제 끝으로 가는 수식 (9)부터 (13)" style="width:984px; height:396px;">
+</div>
+<div class="card warn grow big">
+<h3 class="or">Bloom'26과의 차이를 정직하게</h3>
+<p class="t">Bloom은 실제 속도 = 명령 속도라는 1차 기구학 가정이라 (10)의 차이를 다루지 않는다. 그런데 우리 시뮬에서 Bloom 기준선을 실측 관절로 바꾸기만 해도 크게 좋아졌다. 그러므로 (11)만으로는 새롭지 않고, <span class="bd">(11) + 카메라 δ + (12) 축소 + (13) 속도 일정의 결합</span>이 기여다.</p>
+</div>
+</div>
+<div class="col grow">
+<div class="fig">
+<img src="/_blob/0a622e1cb04bd146b324f0bbd1214b2f" alt="(a) 명령 수준 인증과 실제 끝 인증 비교, (b) 오차 예산 분해" style="width:680px; height:235px;">
+</div>
+<div class="card a grow big">
+<h3>지금까지 확인한 것 (시뮬)</h3>
+<ul class="b">
+<li><span class="bd">(11)</span> 실측 관절 장벽: 사람 궤적 156/180, 속도 제한 15 mm/s를 더하면 177/180 (조준 2–6 mm, 손목 보정)</li>
+<li><span class="bd">(12)</span> 축소 깔때기: 실현 가능한 4조건 120/120. 보장 경계 δ + p95 ≤ w 안 8조건 239/240</li>
+<li><span class="bd">(13)</span> 속도 일정 유도는 다음 단계. 지금 속도 제한은 고정값 (20 mm 안 15 mm/s → 60 mm에서 300 mm/s)</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>핵심 기여 A. 실제 다리 끝은 명령 끝에 서보 오차와 손 안 오차를 더한 곳에 있고, 그 차이는 속도에 따라 커집니다 (9). 명령 수준 가상 고정구는 명령 끝만 지키므로 실제 끝이 안전하다는 보장이 없습니다 (10). 우리는 엔코더 실측 관절과 손목 카메라 보정 δ로 장벽을 재고 (11), 남은 오차 ε만큼 깔때기를 줄이며 (12), 오차 모델 ε(v) ≈ ε0 + τv에서 속도 상한을 유도합니다 (13). 정직하게 말하면 (11)만으로는 Bloom 원문의 "실제 위치" 해석과 겹치므로, 카메라 δ와 예산·속도 일정까지의 결합으로 기여를 세워야 합니다. (13)은 아직 유도 전이고 지금 속도 제한은 고정값입니다.</aside>
+</section>

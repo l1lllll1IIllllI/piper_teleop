@@ -1,0 +1,32 @@
+<section id="res-table" class="alt">
+<div class="hd">
+<p class="eyebrow">결과 ② · 조준 오차별 성공 (사람 궤적 재생, 성공 / 60)</p>
+<h2>실패는 빠른 접근에 몰리고, 실측 상태 장벽과 구멍 근처 속도 제한이 회복한다</h2>
+</div>
+<div class="row grow">
+<div class="col" style="width:640px;">
+<div class="fig">
+<img src="/_blob/9f1ae4deab2328af097ce35ab6279178" alt="실제 사람 뻗기 31개의 평균 속도와 최고 속도 분포 히스토그램, 합성 조작자 상한 20 mm/s 점선" style="width:612px; height:445px;">
+</div>
+<p class="cap"><span class="bd">그림 3.</span> 실제 teleop 기록에서 자른 뻗기 31개의 다리 끝 속도. 평균 속도 중앙 64 mm/s, 최고 속도 중앙 173 mm/s로 합성 조작자 상한 20 mm/s의 3–9배다.</p>
+<div class="card a">
+<p class="t"><span class="bd or">해석:</span> 속도 제한(구멍 20 mm 안 15 mm/s)은 필터가 있을 때만 효과가 있다. 필터 없이 늦추기만 하면 오히려 떨어진다(16·8·3·0). 속도 제한 자체는 새롭지 않으므로, 보장식에서 유도되는 결과로만 쓴다.</p>
+</div>
+</div>
+<div class="col grow">
+<table class="r24">
+<tr><th style="width:36%;">필터</th><th style="width:22%;">보정 없음 e 0·2·4·6</th><th style="width:22%;">손목 보정 e 0·2·4·6</th><th style="width:20%;">접촉력 (N)</th></tr>
+<tr><td>보조 없음</td><td>10·10·13·9</td><td>11·7·4·3</td><td>15.5–16.1</td></tr>
+<tr><td>보조 없음 + 속도 제한</td><td>–</td><td>16·8·3·0</td><td>15.5–15.9</td></tr>
+<tr><td>명령 끝 깔때기 (ours v1)</td><td>7·10·13·11</td><td>29·25·27·27</td><td>11.4–12.5</td></tr>
+<tr><td>명령 수준 CBF [Bloom]</td><td>13·11·11·12</td><td>36·35·36·32</td><td>9.4–10.9</td></tr>
+<tr><td>실측 상태 깔때기 CBF</td><td>35·38·38·31</td><td>52·54·53·49</td><td>4.7–9.7</td></tr>
+<tr><td>명령 끝 깔때기 + 속도 제한</td><td>–</td><td>59·57·53·56</td><td>3.1–4.0</td></tr>
+<tr><td>명령 수준 CBF + 속도 제한</td><td>–</td><td>59·57·58·57</td><td>2.4–3.3</td></tr>
+<tr class="hi"><td>실측 상태 + 속도 제한</td><td>53·51·53·49</td><td>60·60·58·59</td><td>1.2–2.6</td></tr>
+</table>
+</div>
+</div>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>조준 오차별 전체 표입니다. 사람 궤적 31개를 seed 30개에 2개씩 짝지어 조건마다 60회입니다. 속도 제한 15 mm/s는 30, 60 mm/s보다 좋았습니다(표에는 15만 실음). 접촉력은 손목 보정 켠 조건의 조준별 중앙값 범위입니다. 주의: 실측 상태 변형의 γ는 명령 기준과 같은 값을 그대로 썼고, 시뮬 엔코더에는 잡음이 없습니다.</aside>
+</section>

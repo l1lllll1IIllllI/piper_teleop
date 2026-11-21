@@ -3,3 +3,5 @@ __pycache__/
 # 실행 기록 (손 동작 CSV, Milly SDK 로그)
 teleop_logs/
 logs/
+# 2026-11-21: 보고서 영상은 이 PC 에만 (PNG · 문서만 올림)
+*.webm

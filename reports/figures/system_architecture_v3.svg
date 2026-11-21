@@ -1,0 +1,801 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 1000" width="1460" height="1000" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs>
+<marker id="ah-dark" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L9.6,5 L0,9.4 z" fill="#6B7280"/></marker>
+<marker id="ah-teal" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L9.6,5 L0,9.4 z" fill="#0F766E"/></marker>
+<marker id="ah-orange" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L9.6,5 L0,9.4 z" fill="#C2410C"/></marker>
+<marker id="ah-slate" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L9.6,5 L0,9.4 z" fill="#334155"/></marker>
+<marker id="ah-purple" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L9.6,5 L0,9.4 z" fill="#7E22CE"/></marker>
+<marker id="ah-blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L9.6,5 L0,9.4 z" fill="#1D4ED8"/></marker>
+<marker id="ah-indigo" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L9.6,5 L0,9.4 z" fill="#4338CA"/></marker>
+<marker id="ah-ok" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L9.6,5 L0,9.4 z" fill="#15803D"/></marker>
+<marker id="ah-bad" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L9.6,5 L0,9.4 z" fill="#B91C1C"/></marker>
+<marker id="ah-mute" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L9.6,5 L0,9.4 z" fill="#9CA3AF"/></marker>
+<linearGradient id="fun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDBA8C" stop-opacity="0.12"/><stop offset="1" stop-color="#F97316" stop-opacity="0.38"/></linearGradient>
+<linearGradient id="dep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3F4F6"/><stop offset="1" stop-color="#9CA3AF"/></linearGradient>
+<pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#9CA3AF" stroke-width="1.5"/></pattern>
+</defs>
+<rect x="0.0" y="0.0" width="1460.0" height="1000.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<rect x="10.0" y="8.0" width="1420.0" height="290.0" rx="13" fill="#F8F9FB" stroke="#E2E5EA" stroke-width="1.2" />
+<text x="26.0" y="33.0" font-size="17" font-weight="700" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">(a)  Markerless bimanual teleoperation</tspan></text>
+<text x="385.4" y="33.0" font-size="14.5" font-weight="400" fill="#4B5563" text-anchor="start" font-style="italic" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">one RGB-D camera · no markers · no leader arm</tspan></text>
+<path d="M1062 28 h22" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1090.0" y="33.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">implemented (sim)</tspan></text>
+<path d="M1212 28 h22" fill="none" stroke="#6B7280" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1240.0" y="33.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">planned</tspan></text>
+<rect x="1300.0" y="20.0" width="44.0" height="17.0" rx="8.5" fill="#C2410C" stroke="none" stroke-width="0" />
+<text x="1322.0" y="33.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">★ new</tspan></text>
+<text x="1350.0" y="33.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">our module</tspan></text>
+<path d="M420 96 V82 H800 V94" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#ah-teal)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="561.0" y="75.5" width="158.0" height="17.5" rx="3" fill="#F8F9FB" stroke="none" stroke-width="0" />
+<text x="640.0" y="87.0" font-size="12.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.4" font-style="italic" dy="0.00">u</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="9.2" font-style="italic" dy="-5.00">p</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.4" dy="5.00">∈ℝ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="9.2" dy="-5.00">6×2</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="5.00"> arm keypoints</tspan></text>
+<path d="M176 96 V66 H560 V94" fill="none" stroke="#F8F9FB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M176 96 V66 H560 V94" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#ah-teal)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="293.0" y="59.5" width="154.0" height="17.5" rx="3" fill="#F8F9FB" stroke="none" stroke-width="0" />
+<text x="370.0" y="71.0" font-size="12.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.4" font-style="italic" dy="0.00">D</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="9.2" font-style="italic" dy="3.75">t</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-3.75">: 848×480 depth (m)</tspan></text>
+<path d="M134 96 V50 H900 V94" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#ah-teal)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="631.0" y="43.5" width="138.0" height="17.5" rx="3" fill="#F8F9FB" stroke="none" stroke-width="0" />
+<text x="700.0" y="55.0" font-size="12.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.4" font-style="italic" dy="0.00">a</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="9.2" font-style="italic" dy="3.75">t</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.4" dy="-3.75">∈ℝ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="9.2" dy="-5.00">3</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="5.00"> IMU gravity</tspan></text>
+<clipPath id="c1"><rect x="26" y="96" width="168" height="182" rx="9"/></clipPath>
+<rect x="26.0" y="96.0" width="168.0" height="182.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c1)">
+<rect x="26.0" y="96.0" width="168.0" height="30.0" rx="0" fill="#E1F2EF" stroke="none" stroke-width="0" />
+</g>
+<rect x="26.0" y="96.0" width="168.0" height="182.0" rx="9" fill="none" stroke="#0F766E" stroke-width="1.7" />
+<text x="36.0" y="117.0" font-size="15.5" font-weight="700" fill="#0F766E" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">RGB-D sensing</tspan></text>
+<text x="36.0" y="268.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">RealSense D435i · 30 Hz</tspan></text>
+<rect x="36.0" y="134.0" width="56.0" height="16.0" rx="4" fill="#374151" stroke="#111827" stroke-width="1" />
+<circle cx="45.0" cy="142.0" r="3.6" fill="#111827" stroke="#6B7280" stroke-width="0.9"/>
+<circle cx="58.0" cy="142.0" r="4.6" fill="#111827" stroke="#6B7280" stroke-width="0.9"/>
+<circle cx="72.0" cy="142.0" r="3.6" fill="#111827" stroke="#6B7280" stroke-width="0.9"/>
+<circle cx="84.0" cy="142.0" r="2.8" fill="#111827" stroke="#6B7280" stroke-width="0.9"/>
+<circle cx="58.0" cy="142.0" r="1.8" fill="#60A5FA" stroke="none" stroke-width="1.2"/>
+<rect x="36.0" y="160.0" width="62.0" height="46.0" rx="3" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" />
+<ellipse cx="67" cy="192" rx="8.0" ry="9.0" fill="#F2C9A8" stroke="#C08A64" stroke-width="0.8"/>
+<rect x="60.0" y="175.0" width="3.0" height="11.0" rx="1.4" fill="#F2C9A8" stroke="#C08A64" stroke-width="0.8" />
+<rect x="63.5" y="172.0" width="3.0" height="14.0" rx="1.4" fill="#F2C9A8" stroke="#C08A64" stroke-width="0.8" />
+<rect x="67.3" y="171.5" width="3.0" height="14.5" rx="1.4" fill="#F2C9A8" stroke="#C08A64" stroke-width="0.8" />
+<rect x="70.9" y="174.0" width="3.0" height="12.0" rx="1.4" fill="#F2C9A8" stroke="#C08A64" stroke-width="0.8" />
+<path d="M60.0 191.0 l-6.0 -7.0" stroke="#C08A64" stroke-width="3.2" stroke-linecap="round"/>
+<rect x="106.0" y="160.0" width="62.0" height="46.0" rx="3" fill="#1F2937" stroke="#9CA3AF" stroke-width="1" />
+<ellipse cx="137" cy="192" rx="8.0" ry="9.0" fill="url(#dep)" stroke="#6B7280" stroke-width="0.8"/>
+<rect x="130.0" y="175.0" width="3.0" height="11.0" rx="1.4" fill="url(#dep)" stroke="#6B7280" stroke-width="0.8" />
+<rect x="133.5" y="172.0" width="3.0" height="14.0" rx="1.4" fill="url(#dep)" stroke="#6B7280" stroke-width="0.8" />
+<rect x="137.3" y="171.5" width="3.0" height="14.5" rx="1.4" fill="url(#dep)" stroke="#6B7280" stroke-width="0.8" />
+<rect x="140.9" y="174.0" width="3.0" height="12.0" rx="1.4" fill="url(#dep)" stroke="#6B7280" stroke-width="0.8" />
+<path d="M130.0 191.0 l-6.0 -7.0" stroke="#6B7280" stroke-width="3.2" stroke-linecap="round"/>
+<text x="67.0" y="220.0" font-size="11.5" font-weight="700" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">RGB</tspan></text>
+<text x="137.0" y="220.0" font-size="11.5" font-weight="700" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">depth</tspan></text>
+<rect x="104.0" y="134.0" width="30.0" height="16.0" rx="3" fill="#CCFBF1" stroke="#0F766E" stroke-width="1" />
+<text x="119.0" y="146.0" font-size="10.5" font-weight="700" fill="#0F766E" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">IMU</tspan></text>
+<path d="M146 136 v14" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#ah-teal)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="156.0" y="148.0" font-size="13" font-weight="400" fill="#0F766E" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" font-style="italic" dy="0.00">g</tspan></text>
+<clipPath id="c2"><rect x="270" y="96" width="168" height="182" rx="9"/></clipPath>
+<rect x="270.0" y="96.0" width="168.0" height="182.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c2)">
+<rect x="270.0" y="96.0" width="168.0" height="30.0" rx="0" fill="#E1F2EF" stroke="none" stroke-width="0" />
+</g>
+<rect x="270.0" y="96.0" width="168.0" height="182.0" rx="9" fill="none" stroke="#0F766E" stroke-width="1.7" />
+<text x="280.0" y="117.0" font-size="15.5" font-weight="700" fill="#0F766E" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">2D keypoints</tspan></text>
+<text x="280.0" y="250.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">MediaPipe Hands + Pose</tspan></text>
+<text x="280.0" y="268.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">(swappable, e.g. GEM-X)</tspan></text>
+<path d="M292 142 L308 212 L378 224" fill="none" stroke="#4338CA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="292.0" cy="142.0" r="3.6" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.8"/>
+<circle cx="308.0" cy="212.0" r="3.6" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.8"/>
+<path d="M378.0 224.0 L361.9 217.1" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M361.9 217.1 L350.4 207.9" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M350.4 207.9 L343.5 198.7" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M343.5 198.7 L338.9 190.9" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M378.0 224.0 L366.5 194.1" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M366.5 194.1 L364.2 182.6" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M364.2 182.6 L362.8 175.7" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M362.8 175.7 L361.9 169.7" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M366.5 194.1 L378.0 191.8" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M378.0 191.8 L378.0 178.9" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M378.0 178.9 L378.0 171.1" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M378.0 171.1 L378.0 164.2" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M378.0 191.8 L388.1 194.1" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M388.1 194.1 L389.5 182.6" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M389.5 182.6 L390.4 175.7" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M390.4 175.7 L390.9 170.2" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M388.1 194.1 L396.4 198.7" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M396.4 198.7 L399.6 189.5" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M399.6 189.5 L401.0 183.5" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M401.0 183.5 L401.9 178.9" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M378.0 224.0 L396.4 198.7" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="378.0" cy="224.0" r="3.2" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="361.9" cy="217.1" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="350.4" cy="207.9" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="343.5" cy="198.7" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="338.9" cy="190.9" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="366.5" cy="194.1" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="364.2" cy="182.6" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="362.8" cy="175.7" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="361.9" cy="169.7" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="378.0" cy="191.8" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="378.0" cy="178.9" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="378.0" cy="171.1" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="378.0" cy="164.2" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="388.1" cy="194.1" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="389.5" cy="182.6" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="390.4" cy="175.7" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="390.9" cy="170.2" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="396.4" cy="198.7" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="399.6" cy="189.5" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="401.0" cy="183.5" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="401.9" cy="178.9" r="2.3" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<text x="428.0" y="144.0" font-size="11.5" font-weight="700" fill="#0F766E" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">21 pts</tspan></text>
+<text x="300.0" y="146.0" font-size="10.5" font-weight="400" fill="#4338CA" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">shoulder</tspan></text>
+<text x="306.0" y="227.0" font-size="10.5" font-weight="400" fill="#4338CA" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">elbow</tspan></text>
+<clipPath id="c3"><rect x="514" y="96" width="168" height="182" rx="9"/></clipPath>
+<rect x="514.0" y="96.0" width="168.0" height="182.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c3)">
+<rect x="514.0" y="96.0" width="168.0" height="30.0" rx="0" fill="#E1F2EF" stroke="none" stroke-width="0" />
+</g>
+<rect x="514.0" y="96.0" width="168.0" height="182.0" rx="9" fill="none" stroke="#0F766E" stroke-width="1.7" />
+<text x="524.0" y="117.0" font-size="15.5" font-weight="700" fill="#0F766E" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">3D hand state</tspan></text>
+<text x="524.0" y="250.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">plane fit ∩ keypoint ray</tspan></text>
+<text x="524.0" y="268.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">rot.: landmarks ⊕ normal</tspan></text>
+<rect x="524.0" y="175.0" width="13.0" height="14.0" rx="2" fill="#374151" stroke="#111827" stroke-width="1" />
+<path d="M586.0 150.0 L662.0 138.0 L668.0 202.0 L592.0 218.0 z" fill="#99F6E4" stroke="#0F766E" stroke-width="1.2" fill-opacity="0.45"/>
+<circle cx="590.0" cy="153.0" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="621.8" cy="190.0" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="647.6" cy="159.1" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="603.3" cy="208.1" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="629.1" cy="177.2" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="654.9" cy="146.2" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="610.7" cy="195.2" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="636.5" cy="164.3" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="668.2" cy="201.3" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="618.0" cy="182.4" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="643.8" cy="151.4" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="599.6" cy="200.4" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="625.4" cy="169.5" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="657.1" cy="206.5" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="606.9" cy="187.6" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="632.7" cy="156.6" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="664.5" cy="193.6" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<circle cx="614.3" cy="174.7" r="1.1" fill="#0F766E" stroke="none" stroke-width="1.2"/>
+<path d="M537 182 L626 180" fill="none" stroke="#4B5563" stroke-width="1.2" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M626 180 L604 150" fill="none" stroke="#C2410C" stroke-width="2" marker-end="url(#ah-orange)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="600.0" y="150.0" font-size="13" font-weight="400" fill="#C2410C" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" font-style="italic" dy="0.00">n</tspan></text>
+<circle cx="626.0" cy="180.0" r="3.6" fill="#111827" stroke="none" stroke-width="1.2"/>
+<text x="632.0" y="195.0" font-size="13" font-weight="400" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" font-style="italic" dy="0.00">p</tspan></text>
+<path d="M650 194 L665.8 191.2" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M650 194 L636.1 186.0" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M650 194 L652.8 178.2" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="662.0" y="214.0" font-size="13" font-weight="400" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" font-style="italic" dy="0.00">R</tspan></text>
+<text x="544.0" y="170.0" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">ray</tspan></text>
+<clipPath id="c4"><rect x="758" y="96" width="168" height="182" rx="9"/></clipPath>
+<rect x="758.0" y="96.0" width="168.0" height="182.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c4)">
+<rect x="758.0" y="96.0" width="168.0" height="30.0" rx="0" fill="#E1F2EF" stroke="none" stroke-width="0" />
+</g>
+<rect x="758.0" y="96.0" width="168.0" height="182.0" rx="9" fill="none" stroke="#0F766E" stroke-width="1.7" />
+<text x="768.0" y="117.0" font-size="15.5" font-weight="700" fill="#0F766E" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Body frame &amp; filter</tspan></text>
+<text x="768.0" y="250.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">camera → body frame</tspan></text>
+<text x="768.0" y="268.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">outlier reject · One-Euro</tspan></text>
+<path d="M774 144 H826" fill="none" stroke="#4338CA" stroke-width="1.4" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="774.0" cy="144.0" r="3.2" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.6"/>
+<circle cx="826.0" cy="144.0" r="3.2" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.6"/>
+<text x="800.0" y="158.0" font-size="10.5" font-weight="400" fill="#4338CA" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">shoulders</tspan></text>
+<path d="M800 192 L819.9 201.3" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="823.6" y="207.0" font-size="10.5" font-weight="700" fill="#DC2626" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">X</tspan></text>
+<path d="M800 192 L780.9 203.0" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="777.5" y="209.0" font-size="10.5" font-weight="700" fill="#16A34A" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Y</tspan></text>
+<path d="M800 192 L800.0 170.0" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="800.0" y="170.0" font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Z</tspan></text>
+<path d="M828 172 v26" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#ah-teal)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="834.0" y="190.0" font-size="13" font-weight="400" fill="#0F766E" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" font-style="italic" dy="0.00">g</tspan></text>
+<rect x="850.0" y="140.0" width="66.0" height="66.0" rx="3" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<path d="M853.0 186.0 L856.0 170.5 L859.0 173.4 L862.0 173.7 L865.0 159.9 L868.0 164.9 L871.0 168.0 L874.0 157.3 L877.0 165.6 L880.0 172.0 L883.0 164.2 L886.0 175.1 L889.0 183.5 L892.0 176.9 L895.0 188.3 L898.0 196.3 L901.0 188.6 L904.0 198.1 L907.0 203.6 L910.0 193.0 L913.0 199.3" fill="none" stroke="#9CA3AF" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M853.0 184.5 L854.5 182.2 L856.0 180.0 L857.5 177.8 L859.0 175.5 L860.5 173.4 L862.0 171.4 L863.5 169.5 L865.0 167.7 L866.5 166.2 L868.0 164.9 L869.5 163.8 L871.0 162.9 L872.5 162.3 L874.0 162.0 L875.5 162.0 L877.0 162.3 L878.5 162.8 L880.0 163.6 L881.5 164.7 L883.0 166.0 L884.5 167.5 L886.0 169.2 L887.5 171.1 L889.0 173.1 L890.5 175.3 L892.0 177.5 L893.5 179.7 L895.0 181.9 L896.5 184.2 L898.0 186.3 L899.5 188.4 L901.0 190.3 L902.5 192.0 L904.0 193.6 L905.5 195.0 L907.0 196.1 L908.5 197.0 L910.0 197.6 L911.5 197.9 L913.0 198.0" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="883.0" y="220.0" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">raw → filtered</tspan></text>
+<clipPath id="c5"><rect x="1002" y="96" width="168" height="182" rx="9"/></clipPath>
+<rect x="1002.0" y="96.0" width="168.0" height="182.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c5)">
+<rect x="1002.0" y="96.0" width="168.0" height="30.0" rx="0" fill="#E8E9FB" stroke="none" stroke-width="0" />
+</g>
+<rect x="1002.0" y="96.0" width="168.0" height="182.0" rx="9" fill="none" stroke="#4338CA" stroke-width="1.7" />
+<text x="1012.0" y="117.0" font-size="15.5" font-weight="700" fill="#4338CA" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Retargeting</tspan></text>
+<text x="1012.0" y="250.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">p</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">tool</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">=</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">g</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">v</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">)Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">p</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">hand</tspan></text>
+<text x="1012.0" y="268.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">grip: hysteresis on </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">γ</tspan></text>
+<path d="M1028 196 H1090" fill="none" stroke="#4B5563" stroke-width="1" marker-end="url(#ah-mute)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1028 196 V136" fill="none" stroke="#4B5563" stroke-width="1" marker-end="url(#ah-mute)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1028.0 196.0 L1028.0 173.6 L1035.0 173.6 L1074.4 140.0 L1086.0 140.0 L1086.0 196.0 z" fill="#4338CA" stroke="none" stroke-width="1.0" fill-opacity="0.10"/>
+<path d="M1028 173.6 L1035.0 173.6 L1074.4 140.0 L1086 140.0" fill="none" stroke="#4338CA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1025.0" y="144.0" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">1</tspan></text>
+<text x="1025.0" y="177.6" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">.4</tspan></text>
+<text x="1057.0" y="210.0" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">hand speed </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="11.2" font-style="italic" dy="0.00">v</tspan></text>
+<text x="1032.0" y="144.0" font-size="12" font-weight="400" fill="#4338CA" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">g</tspan></text>
+<path d="M1108 190 H1162" fill="none" stroke="#4B5563" stroke-width="1" marker-end="url(#ah-mute)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1108 146 H1143.0 V188 H1158" fill="none" stroke="#4338CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1158 188 H1130.5 V146 " fill="none" stroke="#4338CA" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1106.0" y="150.0" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">close</tspan></text>
+<text x="1106.0" y="191.0" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">open</tspan></text>
+<text x="1133.0" y="204.0" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">grip ratio </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="11.2" font-style="italic" dy="0.00">γ</tspan></text>
+<clipPath id="c6"><rect x="1246" y="96" width="168" height="182" rx="9"/></clipPath>
+<rect x="1246.0" y="96.0" width="168.0" height="182.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c6)">
+<rect x="1246.0" y="96.0" width="168.0" height="30.0" rx="0" fill="#E8E9FB" stroke="none" stroke-width="0" />
+</g>
+<rect x="1246.0" y="96.0" width="168.0" height="182.0" rx="9" fill="none" stroke="#4338CA" stroke-width="1.7" />
+<text x="1256.0" y="117.0" font-size="15.5" font-weight="700" fill="#4338CA" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">IK &amp; streaming</tspan></text>
+<text x="1256.0" y="250.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">DLS IK + pose safety</tspan></text>
+<text x="1256.0" y="268.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">100 Hz · |</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q̇</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">| ≤ 60°/s</tspan></text>
+<rect x="1259.0" y="218.0" width="18.0" height="10.0" rx="2" fill="#475569" stroke="none" stroke-width="0" />
+<path d="M1268 228 L1270 172" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1268 228 L1270 172" fill="none" stroke="#94A3B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1270 172 L1308 150" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1270 172 L1308 150" fill="none" stroke="#94A3B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1308 150 L1336 178" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1308 150 L1336 178" fill="none" stroke="#94A3B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1270.0" cy="172.0" r="3.8" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+<circle cx="1308.0" cy="150.0" r="3.8" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+<circle cx="1342" cy="186" r="13" fill="none" stroke="#4338CA" stroke-width="1.2" stroke-dasharray="3 2"/>
+<path d="M1342 186 L1354.0 186.0" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1342 186 L1333.5 194.5" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1342 186 L1342.0 174.0" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1358 198 H1408" fill="none" stroke="#4B5563" stroke-width="1" marker-end="url(#ah-mute)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1358 192 H1368 V148 H1404" fill="none" stroke="#9CA3AF" stroke-width="1.4" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1358 192 H1368 L1392 148 H1404" fill="none" stroke="#4338CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1381.0" y="212.0" font-size="11" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="11.8" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="11.8" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="11.8" font-style="italic" dy="0.00">t</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="11.8" dy="0.00">)</tspan></text>
+<text x="1306.0" y="210.0" font-size="11" font-weight="400" fill="#4338CA" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">target </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="11.8" font-style="italic" dy="0.00">T</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="8.1" dy="-4.40">*</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="8.1" dy="7.70">tool</tspan></text>
+<path d="M194 172 H268" fill="none" stroke="#6B7280" stroke-width="2.2" marker-end="url(#ah-dark)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="232.0" y="163.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">I</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" font-style="italic" dy="4.35">t</tspan></text>
+<text x="232.0" y="193.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">848×480×3</tspan></text>
+<path d="M438 172 H512" fill="none" stroke="#6B7280" stroke-width="2.2" marker-end="url(#ah-dark)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="476.0" y="163.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">u</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" font-style="italic" dy="-5.80">h</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" dy="5.80">, </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">P</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" font-style="italic" dy="-5.80">h</tspan></text>
+<text x="476.0" y="193.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">21×2, 21×3</tspan></text>
+<path d="M682 172 H756" fill="none" stroke="#6B7280" stroke-width="2.2" marker-end="url(#ah-dark)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="720.0" y="163.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">p</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" font-style="italic" dy="-5.80">c</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" dy="5.80">, </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">R</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" font-style="italic" dy="-5.80">c</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" dy="5.80">, </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">γ</tspan></text>
+<text x="720.0" y="193.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">3, 3×3, 1</tspan></text>
+<path d="M926 172 H1000" fill="none" stroke="#6B7280" stroke-width="2.2" marker-end="url(#ah-dark)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="964.0" y="163.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">h</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" font-style="italic" dy="4.35">t</tspan></text>
+<text x="964.0" y="193.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.4" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.4" font-style="italic" dy="0.00">p</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.4" dy="0.00">,</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.4" font-style="italic" dy="0.00">R</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.4" dy="0.00">,</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.4" font-style="italic" dy="0.00">γ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.4" dy="0.00">)</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00"> ×2</tspan></text>
+<path d="M1170 172 H1244" fill="none" stroke="#6B7280" stroke-width="2.2" marker-end="url(#ah-dark)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1208.0" y="163.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">T</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" dy="-5.80">*</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" dy="10.15">tool</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" dy="-4.35">, </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">g</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" dy="4.35">cmd</tspan></text>
+<text x="1208.0" y="193.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">SE(3), {0,1}</tspan></text>
+<rect x="10.0" y="306.0" width="1420.0" height="432.0" rx="13" fill="#F8F9FB" stroke="#E2E5EA" stroke-width="1.2" />
+<text x="26.0" y="331.0" font-size="17" font-weight="700" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">(b)  Actual-tip-certified insertion funnel</tspan></text>
+<text x="422.6" y="331.0" font-size="14.5" font-weight="400" fill="#4B5563" text-anchor="start" font-style="italic" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">the guarantee holds on the real leg tip, not on the command</tspan></text>
+<rect x="830.0" y="315.0" width="116.2" height="23.0" rx="11.5" fill="#C2410C" stroke="none" stroke-width="0" />
+<text x="888.1" y="331.0" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Contribution A</tspan></text>
+<path d="M1330 278 V344" fill="none" stroke="#4338CA" stroke-width="2.4" marker-end="url(#ah-indigo)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1320.0" y="338.0" font-size="13.5" font-weight="700" fill="#4338CA" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">command bus  </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">nom</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">, Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">nom</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">∈ℝ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="-5.40">6</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="5.40"> · 100 Hz</tspan></text>
+<clipPath id="c7"><rect x="1224" y="346" width="190" height="186" rx="9"/></clipPath>
+<rect x="1224.0" y="346.0" width="190.0" height="186.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c7)">
+<rect x="1224.0" y="346.0" width="190.0" height="30.0" rx="0" fill="#FDE9DA" stroke="none" stroke-width="0" />
+</g>
+<rect x="1224.0" y="346.0" width="190.0" height="186.0" rx="9" fill="none" stroke="#C2410C" stroke-width="1.7" />
+<text x="1234.0" y="367.0" font-size="15.5" font-weight="700" fill="#C2410C" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Speed governor</tspan></text>
+<rect x="1362.0" y="353.0" width="44.0" height="17.0" rx="8.5" fill="#C2410C" stroke="none" stroke-width="0" />
+<text x="1384.0" y="366.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">★ new</tspan></text>
+<text x="1234.0" y="504.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">κ</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00"> = min(1, </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">v</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">r</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">)dt/‖</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">J</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" font-style="italic" dy="4.05">s</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">nom</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">‖</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">)</tspan></text>
+<text x="1234.0" y="522.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">direction preserved</tspan></text>
+<path d="M1266 468 H1400" fill="none" stroke="#4B5563" stroke-width="1" marker-end="url(#ah-mute)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1266 468 V392" fill="none" stroke="#4B5563" stroke-width="1" marker-end="url(#ah-mute)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1266.0 468.0 L1266.0 464.6 L1298.5 464.6 L1363.5 400.5 L1363.5 468.0 z" fill="#C2410C" stroke="none" stroke-width="1.0" fill-opacity="0.10"/>
+<path d="M1266 464.6 L1298.5 464.6 L1363.5 400.5" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1363.5 400.5 H1396" fill="none" stroke="#C2410C" stroke-width="1.4" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1396.0" y="395.5" font-size="10.5" font-weight="400" fill="#C2410C" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">no limit</tspan></text>
+<path d="M1298.5 468 v4" fill="none" stroke="#4B5563" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1298.5" y="482.0" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">20</tspan></text>
+<path d="M1363.5 468 v4" fill="none" stroke="#4B5563" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1363.5" y="482.0" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">60</tspan></text>
+<text x="1263.0" y="467.6" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">15</tspan></text>
+<text x="1263.0" y="404.5" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">300</tspan></text>
+<text x="1396.0" y="482.0" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="11.2" font-style="italic" dy="0.00">r</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00"> mm</tspan></text>
+<text x="1270.0" y="398.0" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="11.2" font-style="italic" dy="0.00">v</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00"> mm/s</tspan></text>
+<clipPath id="c8"><rect x="897" y="346" width="260" height="186" rx="9"/></clipPath>
+<rect x="897.0" y="346.0" width="260.0" height="186.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c8)">
+<rect x="897.0" y="346.0" width="260.0" height="30.0" rx="0" fill="#FDE9DA" stroke="none" stroke-width="0" />
+</g>
+<rect x="897.0" y="346.0" width="260.0" height="186.0" rx="9" fill="none" stroke="#C2410C" stroke-width="1.7" />
+<text x="907.0" y="367.0" font-size="15.5" font-weight="700" fill="#C2410C" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Funnel CBF-QP</tspan></text>
+<rect x="1105.0" y="353.0" width="44.0" height="17.0" rx="8.5" fill="#C2410C" stroke="none" stroke-width="0" />
+<text x="1127.0" y="366.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">★ new</tspan></text>
+<text x="907.0" y="504.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">min </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">‖</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">W</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">(Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">−Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">gov</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">)‖</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="-5.40">2</tspan></text>
+<text x="907.0" y="522.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">s.t. </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">∇</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">h</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" font-style="italic" dy="4.05">i</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">meas</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">)Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00"> ≥ −</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">γh</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" font-style="italic" dy="4.05">i</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">meas</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">)</tspan></text>
+<path d="M1037.0 384.0 L1055.0 384.0 L1055.0 484.0 L927.0 484.0 z" fill="#C2410C" stroke="none" stroke-width="1.0" fill-opacity="0.13"/>
+<path d="M927 484 L1037 384" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="951" cy="426" r="26.8" fill="none" stroke="#4B5563" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="959.0" y="412.0" width="86.0" height="68.0" rx="2" fill="none" stroke="#4B5563" stroke-width="1" stroke-dasharray="6 4" />
+<path d="M951 426 L969.0 445.8" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#ah-dark)" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="951.0" cy="426.0" r="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+<circle cx="969.0" cy="445.8" r="4.2" fill="#C2410C" stroke="none" stroke-width="1.2"/>
+<text x="1055.0" y="396.0" font-size="12" font-weight="400" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">○ </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" dy="0.00">Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="8.9" dy="3.60">gov</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-3.60"> nominal</tspan></text>
+<text x="1055.0" y="414.0" font-size="12" font-weight="400" fill="#C2410C" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">● </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" dy="0.00">Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="8.9" dy="-4.80">*</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="4.80"> certified</tspan></text>
+<rect x="1055.0" y="422.0" width="11.0" height="9.0" rx="1" fill="#C2410C" stroke="none" stroke-width="0" fill-opacity="0.25"/>
+<text x="1071.0" y="431.0" font-size="12" font-weight="400" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">safe set</tspan></text>
+<rect x="1055.0" y="438.0" width="11.0" height="9.0" rx="1" fill="none" stroke="#4B5563" stroke-width="1" stroke-dasharray="6 4" />
+<text x="1071.0" y="447.0" font-size="12" font-weight="400" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">servo box</tspan></text>
+<text x="1055.0" y="466.0" font-size="12" font-weight="700" fill="#C2410C" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">barriers at </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="8.9" dy="3.60">meas</tspan></text>
+<clipPath id="c9"><rect x="630" y="346" width="200" height="186" rx="9"/></clipPath>
+<rect x="630.0" y="346.0" width="200.0" height="186.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c9)">
+<rect x="630.0" y="346.0" width="200.0" height="30.0" rx="0" fill="#FDE9DA" stroke="none" stroke-width="0" />
+</g>
+<rect x="630.0" y="346.0" width="200.0" height="186.0" rx="9" fill="none" stroke="#C2410C" stroke-width="1.7" />
+<text x="640.0" y="367.0" font-size="15.5" font-weight="700" fill="#C2410C" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Slide &amp; FK check</tspan></text>
+<text x="640.0" y="504.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">slide along the funnel wall</tspan></text>
+<text x="640.0" y="522.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">exact FK, every 10 ms step</tspan></text>
+<path d="M692.0 388.0 L742.0 408.0 L692.0 428.0 L642.0 408.0 z" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.6" />
+<text x="692.0" y="413.0" font-size="11.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" font-style="italic" dy="0.00">h</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="8.5" font-style="italic" dy="3.45">i</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" dy="-3.45">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" dy="0.00">+Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="8.5" dy="-4.60">*</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" dy="4.60">)≥0</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00"> ?</tspan></text>
+<rect x="760.0" y="395.0" width="60.0" height="26.0" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.3" />
+<text x="790.0" y="413.0" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">accept</tspan></text>
+<path d="M742 408 H758" fill="none" stroke="#15803D" stroke-width="1.6" marker-end="url(#ah-ok)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="752.0" y="399.0" font-size="10.5" font-weight="700" fill="#15803D" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">yes</tspan></text>
+<rect x="642.0" y="460.0" width="176.0" height="24.0" rx="5" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.3" />
+<text x="730.0" y="477.0" font-size="11.5" font-weight="700" fill="#C2410C" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">re-solve ×3 → shrink → stop</tspan></text>
+<path d="M692 428 V458" fill="none" stroke="#C2410C" stroke-width="1.6" marker-end="url(#ah-orange)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="698.0" y="444.0" font-size="10.5" font-weight="700" fill="#C2410C" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">no</tspan></text>
+<path d="M790 460 V423" fill="none" stroke="#15803D" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#ah-ok)" stroke-linecap="round" stroke-linejoin="round" />
+<clipPath id="c10"><rect x="363" y="346" width="200" height="186" rx="9"/></clipPath>
+<rect x="363.0" y="346.0" width="200.0" height="186.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c10)">
+<rect x="363.0" y="346.0" width="200.0" height="30.0" rx="0" fill="#FDE9DA" stroke="none" stroke-width="0" />
+</g>
+<rect x="363.0" y="346.0" width="200.0" height="186.0" rx="9" fill="none" stroke="#C2410C" stroke-width="1.7" />
+<text x="373.0" y="367.0" font-size="15.5" font-weight="700" fill="#C2410C" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Servo comp.</tspan></text>
+<rect x="511.0" y="353.0" width="44.0" height="17.0" rx="8.5" fill="#C2410C" stroke="none" stroke-width="0" />
+<text x="533.0" y="366.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">★ new</tspan></text>
+<text x="373.0" y="504.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">e</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">=</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">cmd</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">−</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">meas</tspan></text>
+<text x="373.0" y="522.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">send</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">=</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">cmd</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">+</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">clip</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">k</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" font-style="italic" dy="4.05">p</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="-4.05">e</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">+</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">b</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">)</tspan></text>
+<path d="M373 422 H400" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#ah-dark)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="373.0" y="414.0" font-size="12" font-weight="400" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="8.9" dy="3.60">cmd</tspan></text>
+<path d="M387 422 V388 H521 V413" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#ah-dark)" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="409.0" cy="422.0" r="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.4"/>
+<text x="409.0" y="426.0" font-size="11" font-weight="700" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Σ</tspan></text>
+<circle cx="521.0" cy="422.0" r="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.4"/>
+<text x="521.0" y="426.0" font-size="11" font-weight="700" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Σ</tspan></text>
+<rect x="435.0" y="407.0" width="62.0" height="30.0" rx="4" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.3" />
+<text x="466.0" y="420.0" font-size="12" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">k</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="8.9" font-style="italic" dy="3.60">p</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" dy="-3.60">+</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">k</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="8.9" font-style="italic" dy="3.60">i</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" dy="-3.60">/</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">s</tspan></text>
+<text x="466.0" y="433.0" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">clip</tspan></text>
+<path d="M417 422 H433" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#ah-dark)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="425.0" y="417.0" font-size="12" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">e</tspan></text>
+<path d="M497 422 H512" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#ah-dark)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M529 422 H555" fill="none" stroke="#C2410C" stroke-width="1.8" marker-end="url(#ah-orange)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M409 484 V431" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#ah-slate)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="415.0" y="480.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="8.9" dy="3.60">meas</tspan></text>
+<text x="395.0" y="440.0" font-size="13" font-weight="700" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">−</tspan></text>
+<clipPath id="c11"><rect x="26" y="346" width="270" height="186" rx="9"/></clipPath>
+<rect x="26.0" y="346.0" width="270.0" height="186.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c11)">
+<rect x="26.0" y="346.0" width="270.0" height="30.0" rx="0" fill="#E5E9EF" stroke="none" stroke-width="0" />
+</g>
+<rect x="26.0" y="346.0" width="270.0" height="186.0" rx="9" fill="none" stroke="#334155" stroke-width="1.7" />
+<text x="36.0" y="367.0" font-size="15.5" font-weight="700" fill="#334155" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Bimanual robot · IKEA UTTER</tspan></text>
+<text x="36.0" y="504.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">left: press tabletop · right: insert → screw</tspan></text>
+<text x="36.0" y="522.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">2 × AgileX PiPER · MuJoCo / real</tspan></text>
+<g transform="translate(60 378) scale(0.66)">
+<path d="M0 150 H306" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="92.0" y="118.0" width="132.0" height="18.0" rx="3" fill="#E7D3B5" stroke="#A8875A" stroke-width="1.2" />
+<rect x="98.0" y="136.0" width="10.0" height="14.0" rx="1" fill="#E7D3B5" stroke="#A8875A" stroke-width="1" />
+<rect x="208.0" y="136.0" width="10.0" height="14.0" rx="1" fill="#E7D3B5" stroke="#A8875A" stroke-width="1" />
+<ellipse cx="208" cy="118" rx="7" ry="2.6" fill="#4B5563"/>
+<rect x="18.0" y="128.0" width="30.0" height="22.0" rx="3" fill="#475569" stroke="#334155" stroke-width="1" />
+<path d="M33 128 L33 70" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M33 128 L33 70" fill="none" stroke="#94A3B8" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M33 70 L80 40" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M33 70 L80 40" fill="none" stroke="#94A3B8" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M80 40 L126 88" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M80 40 L126 88" fill="none" stroke="#94A3B8" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M126 88 L126 104" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M126 88 L126 104" fill="none" stroke="#94A3B8" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="33.0" cy="70.0" r="5.4" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<circle cx="80.0" cy="40.0" r="5.4" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<circle cx="126.0" cy="88.0" r="5.4" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<path d="M119 104 v12 M133 104 v12" fill="none" stroke="#1F2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="268.0" y="128.0" width="30.0" height="22.0" rx="3" fill="#475569" stroke="#334155" stroke-width="1" />
+<path d="M283 128 L283 52" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M283 128 L283 52" fill="none" stroke="#94A3B8" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M283 52 L240 16" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M283 52 L240 16" fill="none" stroke="#94A3B8" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M240 16 L208 36" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M240 16 L208 36" fill="none" stroke="#94A3B8" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M208 36 L208 48" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M208 36 L208 48" fill="none" stroke="#94A3B8" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="283.0" cy="52.0" r="5.4" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<circle cx="240.0" cy="16.0" r="5.4" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<circle cx="208.0" cy="36.0" r="5.4" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<path d="M201 48 v12 M215 48 v12" fill="none" stroke="#1F2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="202.0" y="54.0" width="12.0" height="54.0" rx="3" fill="#D9B98A" stroke="#8B6B3F" stroke-width="1.1" />
+<path d="M208 110 v5" fill="none" stroke="#C2410C" stroke-width="1.6" marker-end="url(#ah-orange)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="218.0" y="24.0" width="16.0" height="10.0" rx="2" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.1" stroke-dasharray="6 4" />
+</g>
+<path d="M1224 426 H1159" fill="none" stroke="#C2410C" stroke-width="2.2" marker-end="url(#ah-orange)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1190.5" y="417.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" dy="0.00">Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" dy="4.35">gov</tspan></text>
+<text x="1190.5" y="447.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">ℝ⁶</tspan></text>
+<path d="M897 426 H832" fill="none" stroke="#C2410C" stroke-width="2.2" marker-end="url(#ah-orange)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="863.5" y="417.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" dy="0.00">Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" dy="-5.80">*</tspan></text>
+<text x="863.5" y="447.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">ℝ⁶</tspan></text>
+<path d="M630 426 H565" fill="none" stroke="#C2410C" stroke-width="2.2" marker-end="url(#ah-orange)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="596.5" y="417.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" dy="4.35">cmd</tspan></text>
+<text x="596.5" y="447.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">ℝ⁶</tspan></text>
+<path d="M363 426 H298" fill="none" stroke="#C2410C" stroke-width="2.2" marker-end="url(#ah-orange)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="329.5" y="417.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" dy="4.35">send</tspan></text>
+<text x="329.5" y="447.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">ℝ⁶ ×2 arms</tspan></text>
+<clipPath id="c12"><rect x="26" y="572" width="270" height="154" rx="9"/></clipPath>
+<rect x="26.0" y="572.0" width="270.0" height="154.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c12)">
+<rect x="26.0" y="572.0" width="270.0" height="30.0" rx="0" fill="#E5E9EF" stroke="none" stroke-width="0" />
+</g>
+<rect x="26.0" y="572.0" width="270.0" height="154.0" rx="9" fill="none" stroke="#334155" stroke-width="1.7" />
+<text x="36.0" y="593.0" font-size="15.5" font-weight="700" fill="#334155" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Robot sensors</tspan></text>
+<text x="40.0" y="626.0" font-size="14" font-weight="700" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.0" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.4" dy="4.20">meas</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.0" dy="-4.20">∈ℝ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.4" dy="-5.60">6</tspan></text>
+<text x="152.0" y="626.0" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">joint encoders</tspan></text>
+<text x="40.0" y="651.0" font-size="14" font-weight="700" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.0" font-style="italic" dy="0.00">g</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.4" dy="4.20">meas</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.0" dy="-4.20">∈ℝ</tspan></text>
+<text x="152.0" y="651.0" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">gripper opening</tspan></text>
+<text x="40.0" y="676.0" font-size="14" font-weight="700" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.0" font-style="italic" dy="0.00">τ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.4" font-style="italic" dy="4.20">w</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.0" dy="-4.20">∈ℝ</tspan></text>
+<text x="152.0" y="676.0" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">wrist joint torque</tspan></text>
+<rect x="34.0" y="686.0" width="254.0" height="22.0" rx="4" fill="none" stroke="#0F766E" stroke-width="1.1" stroke-dasharray="6 4" />
+<text x="40.0" y="701.0" font-size="14" font-weight="400" fill="#0F766E" text-anchor="start" font-style="italic" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">wrist RGB</tspan></text>
+<text x="152.0" y="701.0" font-size="13" font-weight="400" fill="#0F766E" text-anchor="start" font-style="italic" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">camera on right arm</tspan></text>
+<path d="M161 532 V570" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ah-slate)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M296 602 H318 V552 H997" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M409 552 V535" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ah-slate)" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="409.0" cy="552.0" r="3.2" fill="#334155" stroke="none" stroke-width="1.2"/>
+<path d="M730 552 V535" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ah-slate)" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="730.0" cy="552.0" r="3.2" fill="#334155" stroke="none" stroke-width="1.2"/>
+<path d="M997 552 V535" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ah-slate)" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="997.0" cy="552.0" r="3.2" fill="#334155" stroke="none" stroke-width="1.2"/>
+<rect x="431.0" y="545.0" width="258.0" height="18.0" rx="3" fill="#F8F9FB" stroke="none" stroke-width="0" />
+<text x="560.0" y="557.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="9.6" dy="3.90">meas</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" dy="-3.90">∈ℝ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="9.6" dy="-5.20">6</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="5.20">  encoder feedback (100 Hz)</tspan></text>
+<clipPath id="c13"><rect x="363" y="572" width="257" height="154" rx="9"/></clipPath>
+<rect x="363.0" y="572.0" width="257.0" height="154.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c13)">
+<rect x="363.0" y="572.0" width="257.0" height="30.0" rx="0" fill="#E1F2EF" stroke="none" stroke-width="0" />
+</g>
+<rect x="363.0" y="572.0" width="257.0" height="154.0" rx="9" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="6 4" />
+<text x="373.0" y="593.0" font-size="15.5" font-weight="700" fill="#0F766E" text-anchor="start" font-style="italic" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Wrist-cam relative pose</tspan></text>
+<rect x="568.0" y="579.0" width="44.0" height="17.0" rx="8.5" fill="#C2410C" stroke="none" stroke-width="0" />
+<text x="590.0" y="592.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">★ new</tspan></text>
+<text x="373.0" y="698.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">sees what encoders cannot:</tspan></text>
+<text x="373.0" y="716.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">in-hand tilt/slip · DH · hole pose</tspan></text>
+<rect x="373.0" y="608.0" width="112.0" height="70.0" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1" />
+<ellipse cx="437" cy="647.0" rx="22" ry="13" fill="#0F172A" stroke="#A8875A" stroke-width="3"/>
+<path d="M437 637.0 v20 M427 647.0 h20" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="407.0" cy="633.0" r="8" fill="#D9B98A" stroke="#8B6B3F" stroke-width="1.2"/>
+<path d="M413 637.0 L433 645.0" fill="none" stroke="#5EEAD4" stroke-width="2" marker-end="url(#ah-teal)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="419.0" y="659.0" font-size="13" font-weight="400" fill="#5EEAD4" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" font-style="italic" dy="0.00">δ</tspan></text>
+<text x="475.0" y="622.0" font-size="13" font-weight="400" fill="#E2E8F0" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" font-style="italic" dy="0.00">ĉ</tspan></text>
+<text x="493.0" y="626.0" font-size="13" font-weight="400" fill="#0F766E" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" font-style="italic" dy="0.00">δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" dy="0.00">∈ℝ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="9.6" dy="-5.20">3</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="5.20">: tip offset</tspan></text>
+<text x="493.0" y="646.0" font-size="13" font-weight="400" fill="#0F766E" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" font-style="italic" dy="0.00">ĉ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" dy="0.00">∈ℝ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="9.6" dy="-5.20">3</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="5.20">: hole axis</tspan></text>
+<text x="493.0" y="666.0" font-size="12" font-weight="400" fill="#4B5563" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">feeds </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">s</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" dy="0.00">)</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00"> in (b)</tspan></text>
+<path d="M296 700 H361" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ah-teal)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="313.0" y="683.5" width="34.0" height="16.5" rx="3" fill="#F8F9FB" stroke="none" stroke-width="0" />
+<text x="330.0" y="694.0" font-size="11.5" font-weight="700" fill="#0F766E" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">RGB</tspan></text>
+<path d="M620 632 H636 V562 H1097 V535" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ah-teal)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="1093.0" y="543.5" width="36.0" height="18.5" rx="3" fill="#F8F9FB" stroke="none" stroke-width="0" />
+<text x="1111.0" y="556.0" font-size="13.5" font-weight="400" fill="#0F766E" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">, </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">ĉ</tspan></text>
+<rect x="652.0" y="572.0" width="762.0" height="154.0" rx="9" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.8" />
+<rect x="652.0" y="572.0" width="92.0" height="26.0" rx="9" fill="#C2410C" stroke="none" stroke-width="0" />
+<rect x="692.0" y="572.0" width="52.0" height="26.0" rx="0" fill="#C2410C" stroke="none" stroke-width="0" />
+<text x="698.0" y="590.0" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Key idea</tspan></text>
+<text x="756.0" y="591.0" font-size="13.5" font-weight="700" fill="#C2410C" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">certify the actual leg tip — command-level barriers miss the servo / in-hand error ε</tspan></text>
+<path d="M668 680 H734 L740 686 V712 H668 z" fill="#E7D3B5" stroke="#A8875A" stroke-width="1"/>
+<path d="M828 680 H762 L756 686 V712 H828 z" fill="#E7D3B5" stroke="#A8875A" stroke-width="1"/>
+<path d="M682.0 626.0 L744.0 680.0 L744.0 712.0 L752.0 712.0 L752.0 680.0 L814.0 626.0 z" fill="url(#fun)" stroke="none" stroke-width="1.0" />
+<path d="M682 626 L744 680 M814 626 L752 680" fill="none" stroke="#C2410C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M744 680 V712 M752 680 V712" fill="none" stroke="#C2410C" stroke-width="1.1" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="744.0" y="628.0" width="9.0" height="50.0" rx="2" fill="none" stroke="#C2410C" stroke-width="1.1" stroke-dasharray="6 4" />
+<circle cx="748.5" cy="678.0" r="3" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.4"/>
+<rect x="758.0" y="632.0" width="9.0" height="44.0" rx="2" fill="#D9B98A" stroke="#8B6B3F" stroke-width="1" transform="rotate(-6 762 680)"/>
+<circle cx="762.0" cy="677.0" r="3" fill="#1F2937" stroke="none" stroke-width="1.2"/>
+<path d="M751 678 L759 677" fill="none" stroke="#111827" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="772.0" y="668.0" font-size="14" font-weight="400" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.0" font-style="italic" dy="0.00">ε</tspan></text>
+<text x="748.0" y="618.0" font-size="12.5" font-weight="700" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">command-level CBF (prior)</tspan></text>
+<text x="812.0" y="708.0" font-size="18" font-weight="700" fill="#B91C1C" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">✗</tspan></text>
+<path d="M852 680 H918 L924 686 V712 H852 z" fill="#E7D3B5" stroke="#A8875A" stroke-width="1"/>
+<path d="M1012 680 H946 L940 686 V712 H1012 z" fill="#E7D3B5" stroke="#A8875A" stroke-width="1"/>
+<path d="M866.0 626.0 L928.0 680.0 L928.0 712.0 L936.0 712.0 L936.0 680.0 L998.0 626.0 z" fill="url(#fun)" stroke="none" stroke-width="1.0" />
+<path d="M866 626 L928 680 M998 626 L936 680" fill="none" stroke="#C2410C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M928 680 V712 M936 680 V712" fill="none" stroke="#C2410C" stroke-width="1.1" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="928.0" y="634.0" width="9.0" height="50.0" rx="2" fill="#D9B98A" stroke="#8B6B3F" stroke-width="1" />
+<circle cx="932.5" cy="684.0" r="3" fill="#1F2937" stroke="none" stroke-width="1.2"/>
+<text x="932.0" y="618.0" font-size="12.5" font-weight="700" fill="#C2410C" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">ours: actual tip</tspan></text>
+<text x="996.0" y="708.0" font-size="18" font-weight="700" fill="#15803D" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">✓</tspan></text>
+<path d="M1030 608 V716" fill="none" stroke="#F1C9AB" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1042.0" y="624.0" font-size="13.5" font-weight="400" fill="#4B5563" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">prior: </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">h</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">s</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">cmd</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">))≥0</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">  ⇏  </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">h</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">s</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">actual</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">)≥0</tspan></text>
+<text x="1042.0" y="648.0" font-size="13.5" font-weight="700" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">ours: </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">s</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">=</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">p</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">meas</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">)+</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">R</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">meas</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">)</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">o</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">tip</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">+</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">δ</tspan></text>
+<text x="1042.0" y="671.0" font-size="13.5" font-weight="400" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">funnel  </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">h</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" font-style="italic" dy="4.05">f</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">=(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">ρ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">a</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">)</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="-5.40">2</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="5.40">−‖</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">s</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">xy</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">−</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">ĉ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">xy</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">‖</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="-5.40">2</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="5.40">)/</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">r</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" font-style="italic" dy="4.05">b</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-4.05">,  </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">ρ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">=</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">r</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" font-style="italic" dy="4.05">b</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="-4.05">+ka</tspan></text>
+<text x="1042.0" y="694.0" font-size="13.5" font-weight="400" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">+ tilt </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">h</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" font-style="italic" dy="4.05">θ</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-4.05"> (≤ 6°) · depth </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">h</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" font-style="italic" dy="4.05">d</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-4.05"> · speed from </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">ε</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">v</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">)</tspan></text>
+<text x="1042.0" y="715.0" font-size="12" font-weight="400" fill="#4B5563" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">o</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="8.9" dy="3.60">tip</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-3.60">: leg tip in tool frame, measured at grasp</tspan></text>
+<rect x="10.0" y="746.0" width="1420.0" height="246.0" rx="13" fill="#F8F9FB" stroke="#E2E5EA" stroke-width="1.2" />
+<text x="62.0" y="771.0" font-size="17" font-weight="700" fill="#111827" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">(c)  Learning from assisted demonstrations</tspan></text>
+<text x="458.6" y="771.0" font-size="14.5" font-weight="400" fill="#4B5563" text-anchor="start" font-style="italic" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">better demonstrations → better policies</tspan></text>
+<rect x="1170.0" y="755.0" width="116.2" height="23.0" rx="11.5" fill="#7E22CE" stroke="none" stroke-width="0" />
+<text x="1228.1" y="771.0" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Contribution B</tspan></text>
+<clipPath id="c14"><rect x="26" y="786" width="210" height="192" rx="9"/></clipPath>
+<rect x="26.0" y="786.0" width="210.0" height="192.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c14)">
+<rect x="26.0" y="786.0" width="210.0" height="30.0" rx="0" fill="#F0E4FB" stroke="none" stroke-width="0" />
+</g>
+<rect x="26.0" y="786.0" width="210.0" height="192.0" rx="9" fill="none" stroke="#7E22CE" stroke-width="1.7" />
+<text x="36.0" y="807.0" font-size="15.5" font-weight="700" fill="#7E22CE" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Demo logger</tspan></text>
+<text x="36.0" y="950.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">m</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" font-style="italic" dy="4.05">t</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-4.05">: assist trace (</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">h</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">min</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-4.05">, ‖</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="-5.40">*</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="5.40">−Δ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.0" dy="4.05">nom</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-4.05">‖)</tspan></text>
+<text x="36.0" y="968.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">30 Hz · same seeds</tspan></text>
+<text x="36.0" y="841.0" font-size="14" font-weight="400" fill="#0F766E" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.0" font-style="italic" dy="0.00">o</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.4" font-style="italic" dy="4.20">t</tspan></text>
+<path d="M62 836 H228" fill="none" stroke="#E5E7EB" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M66.0 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M74.2 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M82.4 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M90.6 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M98.8 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M107.0 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M115.2 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M123.4 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M131.6 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M139.8 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M148.0 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M156.2 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M164.4 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M172.6 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180.8 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M189.0 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M197.2 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M205.4 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M213.6 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M221.8 830 v12" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="36.0" y="868.0" font-size="14" font-weight="400" fill="#1D4ED8" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.0" font-style="italic" dy="0.00">a</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.4" font-style="italic" dy="4.20">t</tspan></text>
+<path d="M62 863 H228" fill="none" stroke="#E5E7EB" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M66.0 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M74.2 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M82.4 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M90.6 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M98.8 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M107.0 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M115.2 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M123.4 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M131.6 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M139.8 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M148.0 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M156.2 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M164.4 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M172.6 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180.8 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M189.0 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M197.2 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M205.4 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M213.6 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M221.8 857 v12" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="36.0" y="895.0" font-size="14" font-weight="400" fill="#C2410C" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.0" font-style="italic" dy="0.00">m</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.4" font-style="italic" dy="4.20">t</tspan></text>
+<path d="M62 890 H228" fill="none" stroke="#E5E7EB" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="174.0" y="824.0" width="54.0" height="102.0" rx="3" fill="#C2410C" stroke="none" stroke-width="0" fill-opacity="0.08"/>
+<path d="M64 890 H174 C182 890 184 878 190 878 C196 878 198 890 204 890 C210 890 212 882 218 882 L228 890" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<clipPath id="c15"><rect x="283" y="786" width="220" height="192" rx="9"/></clipPath>
+<rect x="283.0" y="786.0" width="220.0" height="192.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c15)">
+<rect x="283.0" y="786.0" width="220.0" height="30.0" rx="0" fill="#F0E4FB" stroke="none" stroke-width="0" />
+</g>
+<rect x="283.0" y="786.0" width="220.0" height="192.0" rx="9" fill="none" stroke="#7E22CE" stroke-width="1.7" />
+<text x="293.0" y="807.0" font-size="15.5" font-weight="700" fill="#7E22CE" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Datasets per condition</tspan></text>
+<text x="293.0" y="950.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">quality </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">Q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">(</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" font-style="italic" dy="0.00">τ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="14.4" dy="0.00">)</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">: success · tip error ·</tspan></text>
+<text x="293.0" y="968.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">contact force · jerk · time</tspan></text>
+<rect x="301.0" y="828.0" width="48.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1" />
+<rect x="305.0" y="837.0" width="48.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1" />
+<rect x="309.0" y="846.0" width="48.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1" />
+<rect x="313.0" y="855.0" width="48.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.1" />
+<path d="M323 871 h30" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
+<path d="M323 878 h30" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
+<path d="M323 885 h30" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
+<text x="329.0" y="926.0" font-size="14.5" font-weight="400" fill="#9CA3AF" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">D</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" dy="4.35">none</tspan></text>
+<rect x="371.0" y="828.0" width="48.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#C08457" stroke-width="1.1" />
+<rect x="375.0" y="837.0" width="48.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#C08457" stroke-width="1.1" />
+<rect x="379.0" y="846.0" width="48.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#C08457" stroke-width="1.1" />
+<rect x="383.0" y="855.0" width="48.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#C08457" stroke-width="1.1" />
+<path d="M393 871 h30" fill="none" stroke="#C08457" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
+<path d="M393 878 h30" fill="none" stroke="#C08457" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
+<path d="M393 885 h30" fill="none" stroke="#C08457" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
+<text x="399.0" y="926.0" font-size="14.5" font-weight="400" fill="#C08457" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">D</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" dy="4.35">cmd-CBF</tspan></text>
+<rect x="441.0" y="828.0" width="48.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#7E22CE" stroke-width="1.4" />
+<rect x="445.0" y="837.0" width="48.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#7E22CE" stroke-width="1.4" />
+<rect x="449.0" y="846.0" width="48.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#7E22CE" stroke-width="1.4" />
+<rect x="453.0" y="855.0" width="48.0" height="40.0" rx="3" fill="#FFFFFF" stroke="#7E22CE" stroke-width="1.4" />
+<path d="M463 871 h30" fill="none" stroke="#7E22CE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
+<path d="M463 878 h30" fill="none" stroke="#7E22CE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
+<path d="M463 885 h30" fill="none" stroke="#7E22CE" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
+<text x="469.0" y="926.0" font-size="14.5" font-weight="700" fill="#7E22CE" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">D</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" dy="4.35">ours</tspan></text>
+<clipPath id="c16"><rect x="550" y="786" width="270" height="192" rx="9"/></clipPath>
+<rect x="550.0" y="786.0" width="270.0" height="192.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c16)">
+<rect x="550.0" y="786.0" width="270.0" height="30.0" rx="0" fill="#E2EBFD" stroke="none" stroke-width="0" />
+</g>
+<rect x="550.0" y="786.0" width="270.0" height="192.0" rx="9" fill="none" stroke="#1D4ED8" stroke-width="1.7" />
+<text x="560.0" y="807.0" font-size="15.5" font-weight="700" fill="#1D4ED8" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Observation history</tspan></text>
+<text x="560.0" y="950.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">TCP frame · z-normalized</tspan></text>
+<text x="560.0" y="968.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">4 frames, stride 3 (0.3 s)</tspan></text>
+<text x="625.8" y="832.0" font-size="10.5" font-weight="700" fill="#0F766E" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">q</tspan></text>
+<text x="662.9" y="832.0" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">g</tspan></text>
+<text x="673.5" y="832.0" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">τ</tspan></text>
+<text x="694.7" y="832.0" font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">leg</tspan></text>
+<text x="726.5" y="832.0" font-size="10.5" font-weight="700" fill="#92400E" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">hole</tspan></text>
+<text x="758.3" y="832.0" font-size="10.5" font-weight="700" fill="#F59E0B" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">axis</tspan></text>
+<text x="790.1" y="832.0" font-size="10.5" font-weight="700" fill="#7E22CE" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">grasp</tspan></text>
+<text x="588.0" y="849.0" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" font-style="italic" dy="0.00">t</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" dy="0.00">−9</tspan></text>
+<rect x="594.6" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="605.2" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="615.8" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="626.4" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="637.0" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="647.6" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="658.2" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#64748B" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="668.8" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#334155" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="679.4" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#D97706" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="690.0" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#D97706" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="700.6" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#D97706" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="711.2" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#92400E" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="721.8" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#92400E" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="732.4" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#92400E" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="743.0" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#F59E0B" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="753.6" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#F59E0B" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="764.2" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#F59E0B" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="774.8" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#7E22CE" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="785.4" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#7E22CE" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<rect x="796.0" y="838.0" width="9.4" height="12.0" rx="1.5" fill="#7E22CE" stroke="none" stroke-width="0" fill-opacity="0.45"/>
+<text x="588.0" y="865.0" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" font-style="italic" dy="0.00">t</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" dy="0.00">−6</tspan></text>
+<rect x="594.6" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="605.2" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="615.8" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="626.4" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="637.0" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="647.6" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="658.2" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#64748B" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="668.8" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#334155" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="679.4" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#D97706" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="690.0" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#D97706" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="700.6" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#D97706" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="711.2" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#92400E" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="721.8" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#92400E" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="732.4" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#92400E" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="743.0" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#F59E0B" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="753.6" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#F59E0B" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="764.2" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#F59E0B" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="774.8" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#7E22CE" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="785.4" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#7E22CE" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<rect x="796.0" y="854.0" width="9.4" height="12.0" rx="1.5" fill="#7E22CE" stroke="none" stroke-width="0" fill-opacity="0.63"/>
+<text x="588.0" y="881.0" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" font-style="italic" dy="0.00">t</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" dy="0.00">−3</tspan></text>
+<rect x="594.6" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="605.2" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="615.8" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="626.4" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="637.0" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="647.6" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="658.2" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#64748B" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="668.8" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#334155" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="679.4" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#D97706" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="690.0" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#D97706" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="700.6" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#D97706" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="711.2" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#92400E" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="721.8" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#92400E" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="732.4" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#92400E" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="743.0" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#F59E0B" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="753.6" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#F59E0B" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="764.2" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#F59E0B" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="774.8" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#7E22CE" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="785.4" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#7E22CE" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<rect x="796.0" y="870.0" width="9.4" height="12.0" rx="1.5" fill="#7E22CE" stroke="none" stroke-width="0" fill-opacity="0.81"/>
+<text x="588.0" y="897.0" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.3" font-style="italic" dy="0.00">t</tspan></text>
+<rect x="594.6" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="605.2" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="615.8" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="626.4" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="637.0" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="647.6" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#0F766E" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="658.2" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#64748B" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="668.8" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#334155" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="679.4" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#D97706" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="690.0" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#D97706" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="700.6" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#D97706" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="711.2" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#92400E" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="721.8" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#92400E" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="732.4" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#92400E" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="743.0" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#F59E0B" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="753.6" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#F59E0B" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="764.2" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#F59E0B" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="774.8" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#7E22CE" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="785.4" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#7E22CE" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<rect x="796.0" y="886.0" width="9.4" height="12.0" rx="1.5" fill="#7E22CE" stroke="none" stroke-width="0" fill-opacity="0.99"/>
+<text x="812.0" y="934.0" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">20 dims × 4</tspan></text>
+<clipPath id="c17"><rect x="867" y="786" width="250" height="192" rx="9"/></clipPath>
+<rect x="867.0" y="786.0" width="250.0" height="192.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c17)">
+<rect x="867.0" y="786.0" width="250.0" height="30.0" rx="0" fill="#E2EBFD" stroke="none" stroke-width="0" />
+</g>
+<rect x="867.0" y="786.0" width="250.0" height="192.0" rx="9" fill="none" stroke="#1D4ED8" stroke-width="1.7" />
+<text x="877.0" y="807.0" font-size="15.5" font-weight="700" fill="#1D4ED8" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Policy </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="16.6" font-style="italic" dy="0.00">π</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="11.5" font-style="italic" dy="4.65">θ</tspan></text>
+<text x="877.0" y="950.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">MLP 4×512 (default)</tspan></text>
+<text x="877.0" y="968.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">alt.: 1D U-Net diffusion, DDIM 10</tspan></text>
+<path d="M891.0 859.0 L909.0 839.0 L909.0 905.0 L891.0 885.0 z" fill="#BFDBFE" stroke="none" stroke-width="1.0" fill-opacity="0.55"/>
+<path d="M923.0 839.0 L939.0 839.0 L939.0 905.0 L923.0 905.0 z" fill="#BFDBFE" stroke="none" stroke-width="1.0" fill-opacity="0.55"/>
+<path d="M953.0 839.0 L969.0 839.0 L969.0 905.0 L953.0 905.0 z" fill="#BFDBFE" stroke="none" stroke-width="1.0" fill-opacity="0.55"/>
+<path d="M983.0 839.0 L999.0 839.0 L999.0 905.0 L983.0 905.0 z" fill="#BFDBFE" stroke="none" stroke-width="1.0" fill-opacity="0.55"/>
+<path d="M1013.0 839.0 L1029.0 863.0 L1029.0 881.0 L1013.0 905.0 z" fill="#BFDBFE" stroke="none" stroke-width="1.0" fill-opacity="0.55"/>
+<rect x="879.0" y="859.0" width="12.0" height="26.0" rx="2" fill="#93C5FD" stroke="none" stroke-width="0" />
+<text x="885.0" y="913.0" font-size="10" font-weight="700" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">80</tspan></text>
+<rect x="909.0" y="839.0" width="14.0" height="66.0" rx="2" fill="#1D4ED8" stroke="none" stroke-width="0" />
+<text x="916.0" y="913.0" font-size="10" font-weight="700" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">512</tspan></text>
+<rect x="939.0" y="839.0" width="14.0" height="66.0" rx="2" fill="#1D4ED8" stroke="none" stroke-width="0" />
+<text x="946.0" y="913.0" font-size="10" font-weight="700" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">512</tspan></text>
+<rect x="969.0" y="839.0" width="14.0" height="66.0" rx="2" fill="#1D4ED8" stroke="none" stroke-width="0" />
+<text x="976.0" y="913.0" font-size="10" font-weight="700" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">512</tspan></text>
+<rect x="999.0" y="839.0" width="14.0" height="66.0" rx="2" fill="#1D4ED8" stroke="none" stroke-width="0" />
+<text x="1006.0" y="913.0" font-size="10" font-weight="700" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">512</tspan></text>
+<rect x="1029.0" y="863.0" width="12.0" height="18.0" rx="2" fill="#93C5FD" stroke="none" stroke-width="0" />
+<text x="1035.0" y="913.0" font-size="10" font-weight="700" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">32</tspan></text>
+<path d="M1043 872.0 H1053" fill="none" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#ah-blue)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="1055.0" y="865.0" width="3.4" height="20.0" rx="0.8" fill="#1D4ED8" stroke="none" stroke-width="0" />
+<rect x="1059.6" y="862.0" width="3.4" height="23.0" rx="0.8" fill="#1D4ED8" stroke="none" stroke-width="0" />
+<rect x="1064.2" y="860.0" width="3.4" height="25.0" rx="0.8" fill="#1D4ED8" stroke="none" stroke-width="0" />
+<rect x="1068.8" y="859.0" width="3.4" height="26.0" rx="0.8" fill="#1D4ED8" stroke="none" stroke-width="0" />
+<rect x="1073.4" y="860.0" width="3.4" height="25.0" rx="0.8" fill="#1D4ED8" stroke="none" stroke-width="0" />
+<rect x="1078.0" y="863.0" width="3.4" height="22.0" rx="0.8" fill="#1D4ED8" stroke="none" stroke-width="0" />
+<rect x="1082.6" y="867.0" width="3.4" height="18.0" rx="0.8" fill="#1D4ED8" stroke="none" stroke-width="0" />
+<rect x="1087.2" y="870.0" width="3.4" height="15.0" rx="0.8" fill="#1D4ED8" stroke="none" stroke-width="0" />
+<rect x="1091.8" y="873.0" width="3.4" height="12.0" rx="0.8" fill="#BFDBFE" stroke="none" stroke-width="0" />
+<rect x="1096.4" y="875.0" width="3.4" height="10.0" rx="0.8" fill="#BFDBFE" stroke="none" stroke-width="0" />
+<rect x="1101.0" y="876.0" width="3.4" height="9.0" rx="0.8" fill="#BFDBFE" stroke="none" stroke-width="0" />
+<rect x="1105.6" y="877.0" width="3.4" height="8.0" rx="0.8" fill="#BFDBFE" stroke="none" stroke-width="0" />
+<rect x="1110.2" y="877.0" width="3.4" height="8.0" rx="0.8" fill="#BFDBFE" stroke="none" stroke-width="0" />
+<rect x="1114.8" y="876.0" width="3.4" height="9.0" rx="0.8" fill="#BFDBFE" stroke="none" stroke-width="0" />
+<rect x="1119.4" y="875.0" width="3.4" height="10.0" rx="0.8" fill="#BFDBFE" stroke="none" stroke-width="0" />
+<rect x="1124.0" y="874.0" width="3.4" height="11.0" rx="0.8" fill="#BFDBFE" stroke="none" stroke-width="0" />
+<text x="1092.0" y="900.0" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">16 × 2</tspan></text>
+<clipPath id="c18"><rect x="1164" y="786" width="250" height="192" rx="9"/></clipPath>
+<rect x="1164.0" y="786.0" width="250.0" height="192.0" rx="9" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g clip-path="url(#c18)">
+<rect x="1164.0" y="786.0" width="250.0" height="30.0" rx="0" fill="#E2EBFD" stroke="none" stroke-width="0" />
+</g>
+<rect x="1164.0" y="786.0" width="250.0" height="192.0" rx="9" fill="none" stroke="#1D4ED8" stroke-width="1.7" />
+<text x="1174.0" y="807.0" font-size="15.5" font-weight="700" fill="#1D4ED8" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">Async executor</tspan></text>
+<text x="1174.0" y="950.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">run first 8 of 16 actions, skip stale</tspan></text>
+<text x="1174.0" y="968.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">hand-level → (a) retargeting + IK</tspan></text>
+<text x="1174.0" y="836.0" font-size="11.5" font-weight="700" fill="#0F766E" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">obs</tspan></text>
+<text x="1174.0" y="858.0" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">infer</tspan></text>
+<text x="1174.0" y="880.0" font-size="11.5" font-weight="700" fill="#7E22CE" text-anchor="start" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">exec</tspan></text>
+<path d="M1214.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1224.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1234.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1244.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1254.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1264.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1274.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1284.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1294.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1304.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1314.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1324.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1334.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1344.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1354.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1364.0 826 v12" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="1214.0" y="848.0" width="14.0" height="12.0" rx="2" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.1" />
+<rect x="1228.0" y="870.0" width="78.0" height="13.0" rx="2" fill="#F3E8FF" stroke="#7E22CE" stroke-width="1.1" />
+<rect x="1228.0" y="870.0" width="9.0" height="13.0" rx="1" fill="url(#hatch)" stroke="none" stroke-width="0" />
+<path d="M1221 860 L1230 869" fill="none" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="1294.0" y="848.0" width="14.0" height="12.0" rx="2" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.1" />
+<rect x="1308.0" y="870.0" width="78.0" height="13.0" rx="2" fill="#E9D5FF" stroke="#7E22CE" stroke-width="1.1" />
+<rect x="1308.0" y="870.0" width="9.0" height="13.0" rx="1" fill="url(#hatch)" stroke="none" stroke-width="0" />
+<path d="M1301 860 L1310 869" fill="none" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1214 928 H1406" fill="none" stroke="#4B5563" stroke-width="1" marker-end="url(#ah-mute)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1216.0" y="924.0" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start" font-style="italic" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">stale skipped</tspan></text>
+<text x="1402.0" y="924.0" font-size="12" font-weight="400" fill="#4B5563" text-anchor="end" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="12.8" font-style="italic" dy="0.00">t</tspan></text>
+<path d="M236 868 H281" fill="none" stroke="#7E22CE" stroke-width="2.2" marker-end="url(#ah-purple)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="259.5" y="859.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">τ</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" font-style="italic" dy="4.35">i</tspan></text>
+<text x="259.5" y="889.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">N eps</tspan></text>
+<path d="M503 868 H548" fill="none" stroke="#7E22CE" stroke-width="2.2" marker-end="url(#ah-purple)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="526.5" y="859.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">D</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" font-style="italic" dy="4.35">k</tspan></text>
+<text x="526.5" y="889.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">k = 1..3</tspan></text>
+<path d="M820 868 H865" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#ah-blue)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="843.5" y="859.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">O</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" font-style="italic" dy="4.35">t</tspan></text>
+<text x="843.5" y="889.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">4×20</tspan></text>
+<path d="M1117 868 H1162" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#ah-blue)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1140.5" y="859.0" font-size="14.5" font-weight="400" fill="#111827" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="15.5" font-style="italic" dy="0.00">Â</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="10.7" font-style="italic" dy="4.35">t</tspan></text>
+<text x="1140.5" y="889.0" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="middle" style="white-space:pre" ><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">16×2</tspan></text>
+<path d="M48 726 V784" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ah-slate)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1414 868 H1442 V318 H1336" fill="none" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#ah-blue)" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1330.0" cy="318.0" r="4.6" fill="#4338CA" stroke="none" stroke-width="1.2"/>
+<text x="1452.0" y="600.0" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="middle" style="white-space:pre" transform="rotate(-90 1452 600)"><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-0.00">policy  </tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="13.9" font-style="italic" dy="0.00">q</tspan><tspan font-family="Liberation Serif, Times New Roman, DejaVu Serif, serif" font-size="9.6" dy="3.90">nom</tspan><tspan font-family="Liberation Sans, Arial, Helvetica, sans-serif" dy="-3.90"> (replaces the operator)</tspan></text>
+</svg>

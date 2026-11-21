@@ -1,0 +1,21 @@
+<section id="borrow" class="alt">
+<div class="hd">
+<p class="eyebrow">선행연구 ③ · 위치 정하기</p>
+<h2>무엇을 가져오고, 어떤 한계를 메우며, 누구와 비교하는가</h2>
+</div>
+<table class="xl">
+<tr><th style="width:19%;">출처</th><th style="width:35%;">가져오는 것</th><th style="width:46%;">우리가 메우는 한계</th></tr>
+<tr><td>Bloom'26</td><td>CBF-QP 역기구학 가상 고정구의 틀</td><td>명령만 보장 → <span class="bd or">실제 다리 끝</span> 보장 (실측 관절 + 카메라 δ)</td></tr>
+<tr><td>Molnar'22 · Zhang</td><td>실제 상태 안전과 오차 마진(ISSf), 데이터 기반 오차 상계</td><td>속도 무관 상수 마진 → 속도 함수 ε(v)와 거기서 나온 속도 일정</td></tr>
+<tr><td>ERG</td><td>명령을 관리해 제약을 지키는 구조</td><td>원격조작·삽입과 결합한 '측정 기반 ERG'로 위치</td></tr>
+<tr><td>Mühlbauer'24</td><td>손목 카메라 상대 위치 측정</td><td>soft 안내 → 장벽 안의 보정(δ, ĉ)으로 보장 유지</td></tr>
+<tr><td>Reddy'18 · Sha'26</td><td>합성·대리 조작자로 보조 평가</td><td>합성만 → 실제 사람 궤적 재생 + 반응형 재생 + 사용자 실험</td></tr>
+<tr><td>Belkhale'23 · ACT · DP</td><td>데모 품질 지표, 정책 구조</td><td>보조 데모 효과의 원인 불명 → 수집 × 배치 2×2로 분리</td></tr>
+</table>
+<div class="card c">
+<h3 class="bl">실험 비교 기준선</h3>
+<p class="t">보조 없음 · 균일 속도 제한 · 명령 수준 CBF [Bloom] · 상수 마진 robust CBF [Zhang식] · soft 손목 카메라 고정구 [Mühlbauer식] · PiPER 리더 암으로 모은 데모 · (선택) RL residual copilot [Sha식]</p>
+</div>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>선행연구에서 가져오는 것과 메우는 한계를 한 줄씩 짝지었습니다. 가져오는 요소 하나하나는 새롭지 않다는 점을 인정하고, "실제 다리 끝", "속도 함수 오차 예산", "카메라 입력", "사람 속도 평가", "데이터 효과 분리"의 조합으로 차별화합니다. 아래 기준선은 리뷰어가 요구할 비교를 미리 넣은 목록입니다.</aside>
+</section>

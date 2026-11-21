@@ -1,0 +1,21 @@
+<section id="plan-a">
+<div class="hd">
+<p class="eyebrow">실험 계획 ① · A·C축 어블레이션</p>
+<h2>무엇을 빼고 바꿔 볼지, 어디서, 무엇으로 잴지</h2>
+</div>
+<table class="r24">
+<tr><th style="width:14%;">실험</th><th style="width:36%;">바꾸는 것 (수준)</th><th style="width:26%;">환경</th><th style="width:24%;">지표</th></tr>
+<tr><td>A1 장벽 상태</td><td>명령 q_cmd / 실측 q_meas / 실측 + 카메라 δ</td><td>시뮬 사람 궤적 재생 (새 seed 810060–)</td><td>성공, 입구 옆 오차, 접촉력</td></tr>
+<tr><td>A2 오차 마진</td><td>없음 / 상수 Γ [Zhang식] / 속도 함수 ε(v) 축소</td><td>시뮬 + 실기 PiPER (관찰 모드)</td><td>보장 경계 안 성공, 예측−관측 MAE</td></tr>
+<tr><td>A3 속도 일정</td><td>없음 / 균일 제한 / 거리 기반 / ε(v)에서 유도</td><td>시뮬 사람 궤적 + 실기</td><td>성공 vs 완료 시간 (Pareto)</td></tr>
+<tr><td>A4 서보 보정</td><td>없음 / joint6 P+I / 손목 3관절 P</td><td>시뮬 + 실기</td><td>ε p95, 성공</td></tr>
+<tr class="hi"><td>A5 손목 카메라</td><td>없음 / soft 인력 [Mühlbauer식] / 장벽 보정 δ, ĉ</td><td>시뮬 (잡음·지연·가림) → 실기</td><td>진입 시 실제 옆 오차, 성공</td></tr>
+<tr><td>A6 받는 폭</td><td>0.75 / 2 / 4 mm + 실물 UTTER 실측</td><td>시뮬 + 실물 측정</td><td>성공 vs 받는 폭</td></tr>
+<tr><td>C1 조작자</td><td>합성 (20 → 58 → 130–220 mm/s) / 재생 / 반응형 재생 / 실제 사용자</td><td>시뮬 → 실기 사용자 실험</td><td>합성−사람 격차</td></tr>
+</table>
+<div class="card c">
+<p class="t"><span class="bd bl">통계 규약:</span> 같은 seed 짝 비교(McNemar), Wilson 95 % 구간. 40 %와 70 %를 α 0.05, 검정력 0.8로 가르려면 조건당 약 42회. 설계·탐색은 val seed, 판정은 미리 고정한 test 규약으로 1회만.</p>
+</div>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>A축과 C축 어블레이션 설계입니다. 각 줄은 한 요소만 바꾸고 나머지는 고정합니다. A1이 가장 중요합니다: 장벽을 명령에서 재는지, 실측에서 재는지, 실측에 카메라 보정까지 더하는지. A5에서 손목 카메라를 soft 안내로만 쓰는 Mühlbauer식과 비교해 "장벽 안의 보정"이 다른지를 봅니다. C1은 합성 조작자의 속도를 사람 수준까지 올려 가며 격차가 어디서 생기는지 확인합니다. 지금까지는 val seed로 설계와 평가를 같이 했으므로, 판정용 test 규약을 먼저 고정해야 합니다.</aside>
+</section>

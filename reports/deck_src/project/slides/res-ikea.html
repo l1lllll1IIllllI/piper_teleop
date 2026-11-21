@@ -1,0 +1,32 @@
+<section id="res-ikea" class="alt">
+<div class="hd">
+<p class="eyebrow">결과 ④ · 두 번째 사람 데이터: IKEA-ASM 맨손 조립 (기여 C)</p>
+<h2>독립된 사람 데이터에서도 같은 순서: 실측 상태 장벽 + 속도 제한만 버틴다</h2>
+</div>
+<div class="row">
+<div class="fig video">
+<img src="/_blob/01b2a332f2528b599aa0d867275a8c86" data-video="/_blob/4caa396cee3243931c36bada69283bf8" alt="IKEA-ASM 사람 손 궤적으로 보조 없음, 명령 수준 CBF, 실측 상태 깔때기와 속도 제한을 비교한 다리 꽂기 영상" style="width:1288px; height:322px;">
+</div>
+<div class="card g grow">
+<h3 class="gr">데이터</h3>
+<p class="t">Lack 가구 3종 영상 281개에서 '다리 집기 → 나사 맞춤' 구간 475개. 손목 = 2D 키포인트 × 3D 정답 깊이 (영상 평면 근사)</p>
+<p class="cap"><span class="bd">영상 4.</span> 궤적 #2 · 조준 4 mm: 없음 ✗ · 명령 CBF ✗ · 실측 + 속도 제한 ✓</p>
+</div>
+</div>
+<div class="row grow">
+<div class="fig">
+<img src="/_blob/e127816f2f90d20cbc57bc6b5239b554" alt="합성 조작자, 우리 teleop 궤적, IKEA-ASM 궤적 세 가지에서 일곱 가지 보조 방법의 꽂기 성공률 비교" style="width:1000px; height:409px;">
+</div>
+<div class="card a grow big">
+<h3>결과 (손목 보정, 조준 2–6 mm, /180)</h3>
+<ul class="b">
+<li>명령 기준 필터 42–50 (우리 teleop 79–103)</li>
+<li>실측 상태 장벽 111, + 속도 제한 137 (우리 teleop 177)</li>
+<li>맨손 조립은 마지막 50 mm 평균 164 mm/s로 우리 teleop(58)의 약 3배</li>
+<li>남은 실패는 입구 위에서 시간 초과, 손상 0. 원인 미확인</li>
+</ul>
+</div>
+</div>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>IKEA-ASM 데이터로 한 첫 시뮬레이션입니다. 사람이 맨손으로 Lack 가구 다리를 집어 구멍에 맞추는 구간을 행동 주석으로 찾고, 손목 키포인트를 3D 자세 정답의 깊이로 mm 환산해 손 궤적 475개를 만들었습니다. depth 동영상은 손실 압축 8비트라 거리 복원에 쓸 수 없어서, 카메라 깊이 방향 움직임은 빠진 평면 근사입니다. 같은 꽂기 시뮬에 재생하면 우리 teleop 기록과 같은 순서가 나옵니다: 명령 기준 필터는 무너지고, 실측 상태 장벽이 크게 낫고, 속도 제한이 더 올립니다. 다만 맨손 조립이 훨씬 빠르고 멈춘 뒤 흔들림이 커서 전체 성공률은 낮습니다(최고 76%). 속도 제한을 켠 뒤 남은 실패는 거의 모두 입구 위에서 시간이 다 된 경우이고, 느린 궤적에서 오히려 더 많아 속도만으로는 설명되지 않습니다. 평면 근사와 떨림이 후보지만 아직 확인하지 않았습니다.</aside>
+</section>

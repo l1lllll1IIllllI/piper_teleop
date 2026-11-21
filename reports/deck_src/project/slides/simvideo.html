@@ -1,0 +1,26 @@
+<section id="simvideo" class="alt">
+<div class="hd">
+<p class="eyebrow">시뮬레이션 ② · 같은 사람 궤적, 세 가지 보조</p>
+<h2>명령 끝만 지키면 실제 다리 끝이 입구에 걸린다</h2>
+</div>
+<div class="fig video">
+<img src="/_blob/48c08f35e491a3aef412a7763eafd9e5" data-video="/_blob/e4790c039297d8ebeda7e50e73bc304e" alt="같은 사람 궤적에서 보조 없음, 명령 수준 CBF, 실측 상태 깔때기와 속도 제한을 나란히 비교한 다리 꽂기 확대 영상" style="width:1724px; height:431px;">
+</div>
+<div class="row big">
+<div class="card grow" style="border-top:6px solid #8A909C;">
+<h3>보조 없음</h3>
+<p class="t">사람 손 궤적 그대로. 다리 끝이 옆으로 5.7 mm 어긋난 채 입구에 닿아 걸림 → 실패. 이 조건 60회 중 4회 성공</p>
+</div>
+<div class="card c grow">
+<h3>명령 수준 CBF [Bloom'26]</h3>
+<p class="t">명령 끝은 깔때기 안이지만 서보 지연으로 실제 끝이 3.0 mm 어긋나 입구 위 1.5 mm에서 멈춤 → 실패. 60회 중 36회</p>
+</div>
+<div class="card a grow">
+<h3>실측 상태 깔때기 + 속도 제한</h3>
+<p class="t">장벽을 실측 관절로 재고, 구멍 근처에서 15 mm/s로 늦춤. 옆 오차 0.3 mm로 나사가 맞물림 → 성공. 60회 중 58회</p>
+</div>
+</div>
+<p class="cap"><span class="bd">영상 2.</span> seed 810005 · 실제 사람 뻗기 궤적 #5 · 조준 오차 4 mm · 손목 서보 보정 켬. 화면 아래 숫자는 다리 끝의 실시간 옆 오차와 입구 위 높이(시뮬 참값). 세 화면은 같은 시각으로 맞춰 재생된다.</p>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>같은 사람 손 궤적을 세 조건에 똑같이 넣었습니다. 왼쪽 보조 없음은 다리 끝이 5.7 mm 옆에서 입구에 닿아 걸립니다. 가운데 명령 수준 CBF는 명령상의 다리 끝은 깔때기 안에 있지만, 서보가 늦게 따라와 실제 끝이 3 mm 어긋난 채 입구 위에서 멈춥니다. 이것이 "명령만 보장하면 실제 끝은 보장되지 않는다"의 실제 모습입니다. 오른쪽은 장벽을 실측 관절로 재고 구멍 근처에서 속도를 줄인 조건으로, 0.3 mm 오차로 들어갑니다. 아래 성공 횟수는 같은 조건의 60회 전체 결과입니다.</aside>
+</section>

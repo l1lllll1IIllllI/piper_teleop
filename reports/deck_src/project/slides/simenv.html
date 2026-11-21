@@ -1,0 +1,25 @@
+<section id="simenv">
+<div class="hd">
+<p class="eyebrow">시뮬레이션 ① · 환경과 평가 규약</p>
+<h2>MuJoCo 양팔 PiPER + 뒤집은 UTTER 상판, 같은 seed에서 필터만 바꿔 비교</h2>
+</div>
+<div class="row grow">
+<div class="col" style="width:900px;">
+<div class="fig video">
+<img src="/_blob/97faf8019c712587790a1fbacf9fcb33" data-video="/_blob/61823b6bbc57e2414d695dcd4c2894b6" alt="시뮬레이션 전체 장면 영상: 왼팔이 상판을 누르고 오른팔이 다리를 쥐고 구멍으로 가져가는 장면" style="width:872px; height:654px;">
+</div>
+<p class="cap"><span class="bd">영상 1.</span> 전체 장면 (실측 상태 깔때기 + 속도 제한, 실제 사람 궤적 #5, 조준 오차 4 mm). 왼팔은 고정 자세로 상판을 누르고, 오른팔이 쥔 다리를 구멍에 꽂는다. 시뮬 시간 1배속.</p>
+</div>
+<table class="grow">
+<tr><th style="width:24%;">항목</th><th style="width:76%;">설정</th></tr>
+<tr><td>장면</td><td>PiPER 2대 (base 간격 0.40 m), UTTER 상판 뒤집어 놓음. 왼팔 누르기, 오른팔 다리 쥠 (옆 잡기, 잡는 높이 155 mm)</td></tr>
+<tr><td>치수 manual52</td><td>설명서 기반: 나사부 52 mm, 다리 38 mm. 받는 폭 2 mm (틈 0.5 + 모따기 1.5, 가정), 변형 0.75 · 4 mm</td></tr>
+<tr><td>서보·주기</td><td>명령 100 Hz, 물리 1 ms. 손목 joint6 마찰로 느린 추종 (시정수 ≈ 0.7 s) → 다리 끝 3–4 mm 오차</td></tr>
+<tr><td>조작자</td><td>합성 (0.2 s 지연, ≤ 20 mm/s) · 실제 사람 뻗기 31개 재생 · 가상 D435 + 원본 손 추적기</td></tr>
+<tr><td>seed</td><td>val 810000–029 (설계·탐색), 확인 810060–, test 820000–</td></tr>
+<tr><td>성공 기준</td><td>12 s 안에 나사 맞물림 · 손상 없음 · 기울기 &lt; 10° · 상판 이동 &lt; 10 mm</td></tr>
+</table>
+</div>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>시뮬레이션 환경입니다. 치수는 설명서 그림에서 읽었고, 틈과 모따기는 알 수 없어 가정값을 쓰고 0.75, 2, 4 mm로 범위를 돌렸습니다. 서보는 menagerie 모델 값이라 실기와 다를 수 있습니다. 같은 seed에서 필터만 바꿔 짝 비교하므로 McNemar 검정을 씁니다. 주의: 지금까지의 꽂기 결과는 val seed로 설계와 평가를 같이 했기 때문에 낙관적일 수 있고, test 규약은 아직 고정하지 않았습니다.</aside>
+</section>

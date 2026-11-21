@@ -1,0 +1,30 @@
+<section id="arch">
+<div class="hd">
+<p class="eyebrow">방법 ① · 전체 아키텍처</p>
+<h2>카메라 추적 → 실제 끝 보장 필터 → 로봇 → 데모 → 정책, 하나의 명령 버스</h2>
+</div>
+<div class="row grow">
+<div class="fig">
+<img src="/_blob/076fd13e26ad66dfc1ffe370b34d6dbe" alt="전체 시스템 블록도: (a) 마커 없는 양손 원격조작, (b) 실제 끝 보장 삽입 깔때기, (c) 보조 데모로 학습" style="width:1120px; height:767px;">
+</div>
+<div class="col grow big">
+<div class="card">
+<p class="t"><span class="bd">읽는 법</span> 화살표 위 = 신호, 아래 = 차원·주기. ★ = 이 연구의 새 모듈. 점선 = 계획(미구현).</p>
+</div>
+<div class="card g">
+<h3 class="gr">(a) 교시 앞단</h3>
+<p class="t">RGB-D 30 Hz → 손 키포인트 21점 → 손바닥 3D·손 방향 → 몸 좌표계 → 속도 적응 배율 → IK → 100 Hz 명령 버스</p>
+</div>
+<div class="card a">
+<h3 class="or">(b) 실제 끝 보장 필터</h3>
+<p class="t">속도 제한 → 깔때기 CBF-QP(장벽은 실측 관절 기준) → FK 검사 → 서보 보정 → 로봇. 손목 카메라 δ, ĉ가 엔코더 밖 오차를 보정</p>
+</div>
+<div class="card b">
+<h3 class="pu">(c) 학습</h3>
+<p class="t">30 Hz 기록 → 조건별 데이터셋 → 관측 4×20 → 정책 → 16×2 행동 묶음 → 같은 명령 버스</p>
+</div>
+</div>
+</div>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>전체 구조입니다. 사람 원격조작의 명령과 학습한 정책의 명령이 같은 명령 버스로 들어가므로, 정책도 사람과 같은 안전 필터를 지납니다. (b) 아래쪽 Key idea 상자가 핵심 주장입니다: 기존 명령 수준 가상 고정구는 명령 끝만 지켜서 실제 다리 끝이 ε만큼 벗어나 모따기에 걸리지만, 우리는 실제 끝을 지킵니다. 그림의 숫자는 지금 코드 값입니다. 손목 카메라와 추적 불확실성은 아직 계획입니다.</aside>
+</section>

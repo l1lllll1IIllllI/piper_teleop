@@ -1,0 +1,29 @@
+<section id="il-rl" class="alt">
+<div class="hd">
+<p class="eyebrow">모방학습 ② · 모방학습 vs 강화학습 아키텍처</p>
+<h2>왜 모방학습이 주 축이고, 강화학습은 기준선·확장인가</h2>
+</div>
+<div class="row">
+<div class="fig">
+<img src="/_blob/24f38073c12692f8a5ce94d9a7841373" alt="모방학습, 강화학습, BC 위 residual RL의 세 가지 학습 구조 비교 블록도" style="width:960px; height:456px;">
+</div>
+<div class="card b grow big">
+<h3 class="pu">왜 모방학습인가</h3>
+<ul class="b">
+<li>연구 질문이 '데모 질 → 정책'이라 IL이 직접적인 측정 도구다</li>
+<li>실기 데모로 바로 학습: 보상 설계·sim-to-real이 필요 없다</li>
+<li>안전 필터는 어느 정책 출력에도 같은 명령 버스로 붙는다</li>
+<li>RL은 BC 위 residual로 강한 기준선이 된다 [ResiP, Sha'26]</li>
+</ul>
+</div>
+</div>
+<table>
+<tr><th style="width:16%;">항목</th><th style="width:30%;">모방학습 (주 축)</th><th style="width:26%;">강화학습 (PPO / SAC)</th><th style="width:28%;">Residual RL (BC + RL)</th></tr>
+<tr><td>학습 신호</td><td>시연 행동 (BC·확산 손실)</td><td>보상: 깊이↑ 힘↓ 기울기↓</td><td>시연 + 보상</td></tr>
+<tr><td>데이터</td><td>과제당 시연 50–200개</td><td>시뮬 10⁶–10⁸ 스텝</td><td>시연 + 시뮬 스텝</td></tr>
+<tr><td>정밀 삽입</td><td>데모 질이 상한 (BC 정체 [ResiP])</td><td>접촉 보상 설계가 어려움</td><td>강함 [ResiP, Sha'26]</td></tr>
+<tr class="hi"><td>이 연구에서</td><td>주 축: 보조가 데모 질을 올리는가</td><td>쓰지 않음</td><td>기준선 · 확장 (copilot 비교)</td></tr>
+</table>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>모방학습과 강화학습의 구조 비교입니다. 모방학습은 시연 행동을 그대로 따라 하도록 학습하므로 데모의 질이 정책 성능의 상한이 됩니다. 그래서 "보조가 데모 질을 올리면 정책도 오른다"는 우리 질문을 직접 잴 수 있습니다. 강화학습은 보상과 시뮬레이터가 필요하고, 저가 서보의 지연과 마찰 때문에 sim-to-real 차이가 큽니다. Residual RL은 BC 정책 위에 RL로 보정을 더하는 방식으로, ResiP와 Sha'26 copilot이 정밀 삽입에서 강했습니다. 저장소 설계 문서에도 offline RL(IQL)과 residual PPO는 "미구현·별도 트랙"으로만 있고, 지금 RL 실험은 없습니다.</aside>
+</section>

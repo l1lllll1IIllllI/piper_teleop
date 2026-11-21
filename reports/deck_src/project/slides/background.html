@@ -1,0 +1,37 @@
+<section id="background">
+<div class="hd">
+<p class="eyebrow">배경 · 왜 시작했나</p>
+<h2>싼 교시 장비로는 mm 단위 다리 꽂기가 되지 않는다</h2>
+</div>
+<div class="row grow">
+<div class="col" style="width:990px;">
+<div class="card">
+<h3>목표</h3>
+<p class="t">저가 양팔(PiPER ×2)이 IKEA UTTER 다리를 꽂고 조이도록 사람 시연으로 모방학습한다. 리더 암·VR은 비싸고, 카메라 교시는 싸지만 부정확하다.</p>
+</div>
+<table>
+<tr><th style="width:44%;">교시 방식</th><th style="width:20%;">추가 장비</th><th style="width:36%;">보고된 정확도</th></tr>
+<tr><td>리더 암 (GELLO, PiPER 교시 팔)</td><td>팔 한 쌍</td><td>관절 그대로 → 정확</td></tr>
+<tr><td>VR 손 추적 (Vision Pro)</td><td>고가 헤드셋</td><td>실기 성공 93 % [TeleOpBench]</td></tr>
+<tr><td>모션캡처</td><td>마커·카메라</td><td>실기 성공 98 % [TeleOpBench]</td></tr>
+<tr class="hi"><td>단일 RGB-D 카메라 + 손 추적 (우리)</td><td>카메라 1대</td><td>실기 성공 42 % [TeleOpBench], IK 위치 오차 36.4 mm [Hand Shadowing]</td></tr>
+</table>
+<div class="card warn">
+<h3 class="or">직접 잰 문제</h3>
+<p class="t">실기 PiPER의 명령→실제 다리 끝 오차는 보정 없이 5–8 mm, 원본 teleop은 빠를 때 19.4 mm였다. 구멍이 받아 주는 폭은 약 2 mm(틈 0.5 + 모따기 1.5, 가정)다. 사람이 잘 조준해도 로봇 다리 끝은 구멍 밖에 있다.</p>
+</div>
+</div>
+<div class="col grow">
+<div class="fig">
+<img src="/_blob/4692260cb92b8f433c96480b90ed023c" alt="실기 PiPER 다리 끝 명령에서 실제까지의 오차를 속도 구간별로 비교한 막대그래프, 받는 폭 2 mm 점선" style="width:716px; height:430px;">
+</div>
+<p class="cap"><span class="bd">그림 1.</span> 실기 PiPER 1대에서 엔코더 FK로 잰 다리 끝 명령→실제 오차(편향 뺀 수평 p95). 점선은 가정한 받는 폭 2 mm다. 손목 서보 보정을 켜면 1.2–2.4 mm로 줄지만 여전히 받는 폭과 같은 크기다.</p>
+<div class="card a">
+<h3>그래서 이 연구는</h3>
+<p class="t">보조가 명령 끝이 아니라 <span class="bd or">실제 다리 끝</span>을 지키게 만들고, 그 보조로 모은 데모로 모방학습한다.</p>
+</div>
+</div>
+</div>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>왜 시작했는지. 리더 암이나 VR은 정확하지만 비싸고, 카메라 한 대 교시는 싸지만 TeleOpBench 기준 단안 비전 파이프라인의 실기 성공률이 42%로 낮습니다. 직접 재 보니 저가 PiPER 자체도 명령과 실제 다리 끝이 5–8 mm 어긋나고, 빠르게 움직이면 19 mm까지 벌어집니다. 구멍이 받아 주는 폭은 2 mm 정도로 가정했으니, 사람이 아무리 잘 조준해도 들어가지 않습니다. 실측 수치는 엔코더 기준이라 링크 휨은 빠져 있습니다.</aside>
+</section>

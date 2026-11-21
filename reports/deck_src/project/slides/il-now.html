@@ -1,0 +1,40 @@
+<section id="il-now">
+<div class="hd">
+<p class="eyebrow">모방학습 ① · 지금까지 (조이기 단계)</p>
+<h2>공개 G1 IKEA 데이터 → 통계로 만든 시연 → 손 수준 MLP 정책, 시뮬 test 46/50</h2>
+</div>
+<div class="row grow">
+<div class="col big" style="width:900px;">
+<div class="fig video">
+<img src="/_blob/e1e3a77a3f5bf6516d2206a51be84d9e" data-video="/_blob/d0b4f421735f85ac5cebb52afe9ab5b3" alt="학습 데이터가 되는 조이기 시연 영상: 왼쪽 전체 장면, 오른쪽 다리 확대" style="width:872px; height:327px;">
+</div>
+<p class="cap"><span class="bd">영상 3.</span> 학습 데이터가 되는 조이기 시연 (seed 800008, 완전 체결, 1.93회전 · 깊이 14.2 mm). 8배속. 정책 영상이 아니라 시연 영상이다.</p>
+<div class="card g">
+<h3 class="gr">데이터 파이프라인</h3>
+<p class="t">공개 G1 IKEA 조립 533 에피소드 (58 h, CC-BY-4.0) → 조이기 사이클 4,419개 통계 (−52°, 잡은 1.1 s, 놓은 1.2 s) → 통계로 만든 시연 300개 중 통과 156개 (학습 샘플 47.7만)</p>
+</div>
+<div class="card warn">
+<p class="t"><span class="bd or">주의:</span> 정책은 아직 보조 데모가 아니라 통계로 만든 '전문가' 시연으로 학습했다. 보조 데모 → 정책(B축)은 다음 단계다.</p>
+</div>
+</div>
+<div class="col grow">
+<div class="card b">
+<h3 class="pu">정책 구조</h3>
+<p class="t">관측 20 = 관절 6 · 그리퍼 1 · 손목 토크 1 · 다리 축 점 3 · 구멍 3 · 다리 축 3 · 잡기 상태 3 → 이력 4프레임(3 간격) = 80 → MLP 512×4 → 16×2 행동 묶음(손 yaw, 잡기), 앞 8개 실행 · 30 Hz</p>
+</div>
+<table class="roomy">
+<tr><th style="width:56%;">구성</th><th style="width:44%;">결과 (시뮬)</th></tr>
+<tr><td>MLP · 관절 Δq</td><td>val 2/30 (손상 8)</td></tr>
+<tr><td>Diffusion · 관절 Δq</td><td>val 0/30 (손상 15)</td></tr>
+<tr><td>Diffusion · 손 수준 (DDIM 10)</td><td>val 0/21 (중단)</td></tr>
+<tr><td>MLP · 손 수준</td><td>val 16/30 · test 27/50</td></tr>
+<tr><td>+ 실행기 수정 (절대 높이)</td><td>test 41/50</td></tr>
+<tr class="hi"><td>+ 그리퍼 25 N · 쥔 동안 CBF</td><td>test 46/50 (실패 4 = 시작 IK)</td></tr>
+<tr><td>실시간 (벽시계)</td><td>4/20 → 고속 IK 8/20</td></tr>
+<tr><td>꽂기 → 조이기 연결</td><td>꽂기 성공 206회 중 204회 체결</td></tr>
+</table>
+</div>
+</div>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>모방학습의 현재 상태입니다. G1 휴머노이드 궤적을 그대로 PiPER로 옮기면 실패해서, 조이기 사이클의 통계를 뽑아 원본 teleop을 거쳐 시연을 만들었습니다. 관절 수준 행동은 잘 안 됐고, 정책이 사람 자리에서 손 yaw와 잡기만 내는 손 수준 MLP가 가장 좋았습니다. 41/50과 46/50의 개선은 실행기와 그리퍼 설정 덕분이지 정책 구조 개선이 아닙니다. 실시간에서 떨어지는 원인은 추론이 아니라 파이썬 IK 계산 시간입니다. 가장 중요한 주의: 아직 보조 데모로 학습한 것이 아닙니다.</aside>
+</section>

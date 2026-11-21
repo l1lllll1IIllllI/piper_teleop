@@ -1,0 +1,20 @@
+<section id="related-bc">
+<div class="hd">
+<p class="eyebrow">선행연구 ② · B·C축: 보조 데모, 학습, 평가</p>
+<h2>"보조 데모 → 더 나은 정책"은 선점됐다. 남은 축은 나쁜 입력, 보장, 조립 전체다</h2>
+</div>
+<table>
+<tr><th style="width:19%;">논문</th><th style="width:30%;">한 일</th><th style="width:30%;">한계 (우리 관점)</th><th style="width:21%;">우리와의 관계</th></tr>
+<tr class="hi"><td>Sha et al., arXiv 2603.17016 (2026)</td><td>PPO residual copilot이 teleop을 보조 → 보조 데모로 DP 기어 삽입 0/20 → 9/20</td><td>정확한 리더 암(GELLO) 입력, 보장 없음, 시뮬 학습·물체 자세 추정·F/T 필요</td><td>B 명제 선점 → 입력 품질·보장·조이기로 차별화</td></tr>
+<tr><td>Van Haastregt et al., TAP (arXiv 2512.04960)</td><td>보조 primitive로 수집하고 정책이 보조를 트리거 → DP Square 0.372 → 0.531</td><td>트리거 채널을 빼면 0.297로 오히려 하락</td><td>경고: 보조가 데모 분포를 바꾼다</td></tr>
+<tr><td>Li et al., Data Inoculation (arXiv 2610.39054)</td><td>일부러 교란하는 보조로 recovery 데이터 → USB-C 삽입 BC 0.37 → 0.66</td><td>반대 방향의 보조</td><td>'보조가 recovery를 지운다' 위험 대비</td></tr>
+<tr><td>Belkhale, Cui, Sadigh, NeurIPS 2023</td><td>데이터 품질을 action divergence · transition diversity로 정의</td><td>보조 데모에 적용한 적 없음</td><td>데모 품질 지표 차용</td></tr>
+<tr><td>Reddy, Dragan, Levine, RSS 2018</td><td>합성 조작자(Laggy/Noisy)로 shared autonomy 평가</td><td>합성과 사람을 같은 기법에서 직접 대비하지 않음</td><td>합성 조작자 기준선</td></tr>
+<tr><td>ACT (RSS 2023) · Diffusion Policy (RSS 2023)</td><td>저가 양팔 시연 약 50개로 80–90 % (ACT), 확산 기반 행동 생성 (DP)</td><td>정밀 삽입에서 BC가 정체 [ResiP]</td><td>B축 정책 구조 차용</td></tr>
+</table>
+<div class="card warn">
+<p class="t"><span class="bd or">빈자리:</span> 마커 없는 카메라 teleop으로 모은 접촉 조립 데모의 질을 정량화하거나, 안전 필터를 켜고/끄고 모은 데모로 각각 정책을 학습해 비교한 연구는 찾지 못했다.</p>
+</div>
+<div class="foot"><p>실제 끝 보장 깔때기 · 연구 진행 보고</p><p class="pnum"></p></div>
+<aside>B·C축 선행연구. Sha et al.이 보조 데모로 Diffusion Policy 성능이 오른다는 것을 이미 보였으므로 그 명제를 헤드라인으로 쓰면 신규성이 없습니다. 차별화는 입력 품질(카메라 손 추적), 보조 형식(학습형이 아닌 보장형), 하드웨어(저가 서보), 과제(꽂기에 이어 조이기)입니다. TAP와 Data Inoculation은 보조가 오히려 정책을 해칠 수 있다는 경고라서, 실험 설계에 수집×배치 2×2와 교란 주입 어블레이션을 넣었습니다. 검증 수준: Sha, TAP, Inoculation, Reddy는 본문 확인, Belkhale은 요약 확인입니다.</aside>
+</section>
