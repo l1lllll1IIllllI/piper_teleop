@@ -44,3 +44,9 @@ MUJOCO_LOG.TXT
 logs_batch*.txt
 # 예외: Piper 실측 기록 (사용자 데이터, 작음) 은 올림
 !experiments/exp007_g1_ikea_dual_piper/hw_runs/**/*.npz
+# 2026-11-21: 결과 영상 · 학습 진행 막대가 쌓인 큰 기록 (이 PC 에만)
+*.webm
+results/exp007/stage3*_train*.log
+results/exp007/stage5_chain.log
+results/exp007/stage6_eqfix.log
+results/exp007/run_g1lat10.log

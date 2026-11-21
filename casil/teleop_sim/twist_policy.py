@@ -36,7 +36,14 @@ class Policy:
         if ddim_steps is not None:
             self.cfg["ddim_steps"] = ddim_steps
         self.st = {k: np.asarray(v, np.float32) for k, v in z["stats"].items()}
-        self.model = build_model(self.cfg, self.cfg["obs_dim"], self.cfg["act_dim"]).to(device)
+        # cfg["impl"] == "insert_arch": 꽂기 정책 구조 비교용 ACT / Diffusion Policy (casil/policies/insert_arch.py, 2026-11-18).
+        # impl 없음 = 예전 체크포인트 (skill_arch 의 mlp / diffusion) 그대로.
+        self.impl = self.cfg.get("impl")
+        if self.impl == "insert_arch":
+            from casil.policies.insert_arch import build_model as build_insert
+            self.model = build_insert(self.cfg).to(device)
+        else:
+            self.model = build_model(self.cfg, self.cfg["obs_dim"], self.cfg["act_dim"]).to(device)
         self.model.load_state_dict(z["model"])
         if self.cfg.get("arch") == "diffusion" and ddim_steps is not None:
             self.model.n_ddim = ddim_steps
@@ -61,7 +68,9 @@ class Policy:
     @torch.no_grad()
     def predict(self, x=None):
         x = self.x() if x is None else x
-        if self.cfg.get("arch") == "diffusion":
+        if self.impl == "insert_arch":          # act: z = 0, dp: DDIM (reset 때 seed 0 으로 맞춘 generator)
+            y = self.model.predict(x, generator=self.gen)[0].cpu().numpy()
+        elif self.cfg.get("arch") == "diffusion":
             y = self.model(x, generator=self.gen)[0].cpu().numpy()
         else:
             y = self.model(x)[0].cpu().numpy().reshape(self.cfg["chunk"], -1)

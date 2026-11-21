@@ -164,7 +164,7 @@ class InsertExecutor:
     SETTLE_SEC = 1.5
     FB_TAU = 1.0        # s, tip_feedback 의 다리 끝 보정 시정수
 
-    def __init__(self, sim, seed, env_kw, funnel=None, axis_err=(0.0, 0.0), tip_feedback=False, camera=None, servo_comp=None, tracker=None):
+    def __init__(self, sim, seed, env_kw, funnel=None, axis_err=(0.0, 0.0), tip_feedback=False, camera=None, servo_comp=None, tracker=None, disturb=None):
         """funnel: None 또는 FunnelCommandFilter 인자 dict. axis_err: 깔때기 중심(추정 구멍 축)의 오차 xy (m) — 참값에 더함.
         tip_feedback: False = 다리 끝 위치를 쥘 때 한 번 재고 그 뒤로는 명령 관절각에서 계산 (다리가 손에 고정이라는 가정).
                       True = 매 프레임(30 Hz) 실제 다리 끝을 재서 그 차이의 느린 평균(FB_TAU)으로 보정 (시뮬 참값 — 실기는 다리 끝과 구멍을
@@ -183,7 +183,9 @@ class InsertExecutor:
             엔코더 기준 적분 보정을 더한다 (필터 유무와 무관). 자리 잡는 동안 (SETTLE_SEC) 부터 켜므로 쥔 뒤 다리 끝을 잴 때 정지 오차가 이미 줄어 있다.
         tracker: None (기본) = 손 변위를 그대로 teleop 에 넘김 (추적 오차 없음). virtual_realsense.VirtualHandInput 을 주면 손 변위만큼 가상 손을 옮겨 그리고
             원본 HumanTracker 가 추적한 손바닥 위치를 teleop 에 넘긴다 (손 방향·그립은 고정). 추적이 끊긴 프레임은 hand_valid=False 로 넘어가
-            원본 teleop 의 끊김 처리 (0.3 s 넘으면 정지, 1 s 넘으면 추종 해제) 가 그대로 돈다."""
+            원본 teleop 의 끊김 처리 (0.3 s 넘으면 정지, 1 s 넘으면 추종 해제) 가 그대로 돈다.
+        disturb: None (기본) 또는 dict — track_disturb.G1TrackDisturb 인자 (scale, rot, ramp …). 실제 로봇 (G1) 에서 잰 '명령 vs 실제' 손끝 어긋남 기록을
+            오른팔 서보 목표에 더한다 (엔코더에는 보이고 명령에는 안 보임). 자리 잡기 (SETTLE_SEC) 시작부터 재생 → 쥔 뒤 다리 끝을 잴 때의 어긋남은 보정에 들어감."""
         up = load()
         self.T = teleop_setup(up)
         self.K = mj_kin.make(up)
@@ -218,6 +220,10 @@ class InsertExecutor:
             self.comp = EncoderCompensator(dt=self.arms["R"].command_dt, seed=seed, q_min=self.K.JOINT_MIN, q_max=self.K.JOINT_MAX, **servo_comp)
             self.arms["R"].send_comp = self.comp
         self.k, self.next_tick = 0, sim.time
+        self.dist = None
+        if disturb is not None:
+            from casil.teleop_sim.track_disturb import G1TrackDisturb
+            self.dist, self.t_dist0 = G1TrackDisturb(seed, **disturb), sim.time
         for _ in range(int(self.SETTLE_SEC * FPS)):     # 서보 적분·손 안 다리가 자리 잡을 때까지 제자리 (처음 1 s 동안 TCP 가 6 mm 올라옴, 2026-11-14)
             self.step(np.zeros(3))
         # 다리 끝·다리 축을 '명령한' 툴 좌표 기준으로 잼 (쥔 뒤 한 번 보정하는 것에 해당 — 이때의 서보 정상 오차까지 들어감)
@@ -232,12 +238,20 @@ class InsertExecutor:
             from casil.teleop_sim.funnel_filter import FunnelCommandFilter
             kw = dict(funnel)
             kind = kw.pop("kind", None)          # None (기본) = 우리 필터. 'bloom' = bloom_baseline.BloomBaselineFilter (Bloom 외 2026 형 기준선, 2026-11-15)
+            gov = kw.pop("gov", None)            # None (기본) = 기존 동작. dict = speed_governor.SpeedGovernor 인자 (구멍 근처 속도 제한, 2026-11-17)
+            att = kw.pop("attract", None)        # None (기본) = 기존 동작. dict = attract_filter.AttractFilter 인자 (카메라 끌어당김 비교 대상, 2026-11-18)
             if kind == "bloom":
                 from casil.teleop_sim.bloom_baseline import BloomBaselineFilter
                 self.funnel = BloomBaselineFilter(self.K, mj_kin.TCP_OFFSET, dt=self.arms["R"].command_dt, **kw)
             else:
                 assert kind is None, kind
                 self.funnel = FunnelCommandFilter(self.K, mj_kin.TCP_OFFSET, **kw)
+            if att is not None:
+                from casil.teleop_sim.attract_filter import AttractFilter
+                self.funnel = AttractFilter(self.funnel, dt=self.arms["R"].command_dt, **att)
+            if gov is not None:
+                from casil.teleop_sim.speed_governor import SpeedGovernor
+                self.funnel = SpeedGovernor(self.funnel, dt=self.arms["R"].command_dt, **gov)
             c = self.hole - sim.base["R"]
             self.funnel.set_task(c[:2] + np.asarray(axis_err, float), c[2], self.o_tip, self.axis_tool)
             self.arms["R"].cmd_filter = self.funnel
@@ -290,6 +304,8 @@ class InsertExecutor:
         sim, arm = self.sim, self.arms["R"]
         while sim.time < self.k / FPS - 1e-9:
             if sim.time >= self.next_tick - 1e-9:
+                if self.dist is not None:
+                    sim.q_bias["R"] = self.dist.bias(sim.time - self.t_dist0, sim.q("R"), self.K, mj_kin.TCP_OFFSET)
                 for a in ARMS:
                     self.arms[a].tick()
                 self.next_tick += arm.command_dt
@@ -300,7 +316,7 @@ SUCCESS = dict(max_tilt_deg=10.0, max_top_moved_mm=10.0)       # 조이기 평�
 
 
 def rollout_insert(sim, seed, env_kw, aim_xy=(0.0, 0.0), depth=0.006, op_kw=None, funnel=None, axis_err=(0.0, 0.0), tip_feedback=False, record=False,
-                   ex_out=None, camera=None, servo_comp=None, tracker=None, realtime=None):
+                   ex_out=None, camera=None, servo_comp=None, tracker=None, realtime=None, operator=None, disturb=None):
     """한 에피소드. aim_xy: 조작자 조준점의 옆 오차 (실제 구멍 축 기준, m), depth: 조준 깊이 (입구 아래, m).
     realtime: None (기본) = 시뮬 시간 (기존). dict 를 주면 벽시계 실시간 (2026-11-15): 자리 잡기 (SETTLE_SEC) 까지는 시뮬 시간으로 같게 한 뒤
         양팔을 rt_hooks.HookedMujocoPiperArm 으로 바꿔 100 Hz 스레드로 돌리고 (필터·보정은 그 스레드 안), 물리는 벽시계 스레드, 조작자·teleop 은
@@ -311,7 +327,8 @@ def rollout_insert(sim, seed, env_kw, aim_xy=(0.0, 0.0), depth=0.006, op_kw=None
     ex_out: 리스트를 주면 실행기 (InsertExecutor) 를 거기에 담아 돌려줌 — 꽂은 뒤 조이기로 이어받을 때 끝 명령 관절각을 읽는 용도.
     camera: InsertExecutor 의 camera (손목 카메라 흉내로 깔때기 중심 보정). funnel 이 있을 때만.
     servo_comp: InsertExecutor 의 servo_comp (엔코더 기준 서보 보정). tracker: InsertExecutor 의 tracker (가상 카메라 손 추적)."""
-    ex = InsertExecutor(sim, seed, env_kw, funnel=funnel, axis_err=axis_err, tip_feedback=tip_feedback, camera=camera, servo_comp=servo_comp, tracker=tracker)
+    ex = InsertExecutor(sim, seed, env_kw, funnel=funnel, axis_err=axis_err, tip_feedback=tip_feedback, camera=camera, servo_comp=servo_comp, tracker=tracker,
+                        disturb=disturb)
     if ex_out is not None:
         ex_out.append(ex)
     if not ex.ok:
@@ -319,8 +336,10 @@ def rollout_insert(sim, seed, env_kw, aim_xy=(0.0, 0.0), depth=0.006, op_kw=None
     th, hole = sim.threads[0], ex.hole
     tip, ax, _ = sim.leg_pose()
     start = tip - hole
-    op = VisualOperator(seed, np.array([aim_xy[0], aim_xy[1], -depth]), **(op_kw or {}))
-    keys = ("t", "tip", "tilt", "engaged", "f_axial", "depth", "f_contact", "tcp", "hole", "qR", "cmdR")
+    aim3 = np.array([aim_xy[0], aim_xy[1], -depth])
+    # operator: None = 합성 조작자 (VisualOperator, 기존). 함수 (seed, aim3) → 조작자 를 주면 그것을 씀 (human_operator.ReplayOperator 등, 2026-11-16)
+    op = VisualOperator(seed, aim3, **(op_kw or {})) if operator is None else operator(seed, aim3)
+    keys = ("t", "tip", "tilt", "engaged", "f_axial", "depth", "f_contact", "tcp", "hole", "qR", "cmdR", "tgtR")
     rec = {k: [] for k in keys}
     o_tip0 = ex.o_tip_meas0.copy()
     t_start = sim.time
@@ -339,6 +358,7 @@ def rollout_insert(sim, seed, env_kw, aim_xy=(0.0, 0.0), depth=0.006, op_kw=None
                 rec["engaged"].append(bool(st.get("engaged", False))); rec["f_axial"].append(float(st.get("f_axial", 0.0))); rec["depth"].append(float(st.get("depth", np.nan)))
                 rec["f_contact"].append(leg_top_force(sim)); rec["tcp"].append(sim.tcp_world("R")[0]); rec["hole"].append(sim.hole_world(sim.hole_R))
                 rec["qR"].append(sim.q("R")); q_cmd = ex.arms["R"].q_cmd; rec["cmdR"].append(q_cmd)
+                rec["tgtR"].append(ex.arms["R"].q_target.copy())     # 필터 앞 teleop 목표 (사람 원 명령 — 행동 라벨 비교용, 2026-11-18)
                 if ex.funnel is not None:                      # 명령 상태의 기구학 다리 끝 (구멍 입구 기준) — 실제 다리 끝과 견주는 용도
                     rec.setdefault("tip_cmd", []).append(ex.tip_kin(q_cmd) + sim.base["R"] - sim.hole_world(sim.hole_R))
     finally:
@@ -380,6 +400,12 @@ def rollout_insert(sim, seed, env_kw, aim_xy=(0.0, 0.0), depth=0.006, op_kw=None
         if "tip_cmd" in R:      # 명령 상태의 기구학 다리 끝과 실제 다리 끝의 옆 차이 (쥔 뒤 잰 시점의 차이를 0 으로 본 값)
             de = 1000 * np.hypot(*(R["tip_cmd"][air, :2] - R["tip"][air, :2]).T)
             out["tip_cmd_err_mm_med"], out["tip_cmd_err_mm_max"] = float(np.median(de)), float(de.max())
+    # 명령 관절의 기구학 TCP 와 실제 TCP 의 거리 (mm) — 실제로 생긴 '명령 vs 실제' 어긋남 (G1 에서 잰 값과 견주는 용도, 2026-11-18)
+    tcp_cmd = np.array([ex.K.fk(qc, mj_kin.TCP_OFFSET)[:3, 3] for qc in R["cmdR"]]) + sim.base["R"]
+    g = 1000 * np.linalg.norm(tcp_cmd - R["tcp"], axis=1)
+    out["tcp_gap_mm_med"], out["tcp_gap_mm_p90"] = float(np.median(g)), float(np.percentile(g, 90))
+    if ex.dist is not None:
+        out["disturb"] = ex.dist.summary()
     if ex.comp is not None:
         out["servo_comp"] = ex.comp.summary()
     if ex.tracker is not None:

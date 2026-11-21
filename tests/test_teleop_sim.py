@@ -847,6 +847,39 @@ def test_bloom_baseline_linear_cbf_qp_constraints_and_plane_cutout():
     assert len(h) == 1 and abs(h[0] - (s0[2] - hole[2])) < 1e-12
 
 
+def test_bloom_baseline_meas_state_uses_measured_joints():
+    """Bloom 형 기준선 state='meas' (2026-11-17): (1) q_meas = q 이면 'cmd' 와 같은 걸음, (2) q_meas ≠ q 이면 고친 걸음이
+    실측 상태의 선형 CBF 조건 ∇h(q_meas)·dq ≥ −γ_c·dt·h(q_meas) 를 지키고 'cmd' 와 다른 걸음을 냄, (3) 요약에 state 가 남음."""
+    from casil.teleop_sim import mj_kin
+    from casil.teleop_sim.bloom_baseline import BloomBaselineFilter
+    K, tcp = mj_kin.make(up), mj_kin.TCP_OFFSET
+    q0, qt, o, hole, ax = _funnel_case(K, tcp)
+    geo = dict(rb_mm=2.0, slope=0.5, height_mm=25.0, slope_top=3.0, depth_mm=4.0, tilt_deg=6.0)
+    step = np.deg2rad(60) * 0.01
+    C = BloomBaselineFilter(K, tcp, gamma_c=20.0, mode="funnel", state="cmd", **geo)
+    M = BloomBaselineFilter(K, tcp, gamma_c=20.0, mode="funnel", state="meas", **geo)
+    for F in (C, M):
+        F.set_task(hole[:2], hole[2], o, ax)
+    q, n_diff, n_act = q0.copy(), 0, 0
+    lag = np.zeros(6)
+    for _ in range(600):
+        dq_nom = qt - q
+        m = np.max(np.abs(dq_nom))
+        if m > step:
+            dq_nom = dq_nom * step / m
+        assert np.allclose(C(q, dq_nom, q, step), M(q, dq_nom, q, step), atol=1e-12)
+        qm = q - lag                                                  # 서보가 늦게 따라오는 실측 상태
+        h, A = M._rows(qm)
+        dq = M(q, dq_nom, qm, step)
+        assert np.all(A @ dq >= -20.0 * 0.01 * h - 1e-9) and np.all(np.abs(dq) <= step + 1e-12)
+        n_act += int(np.max(np.abs(dq - dq_nom)) > 1e-9)
+        n_diff += int(np.max(np.abs(dq - C(q, dq_nom, qm, step))) > 1e-9)
+        lag = 0.8 * lag + dq                                         # 대략 지연 몇 주기
+        q = q + dq
+    assert n_act > 0 and n_diff > 0
+    assert M.summary()["state"] == "meas" and C.summary()["state"] == "cmd"
+
+
 def test_funnel_filter_task_objective_and_no_verify_options():
     """원인 가리기 2 차 선택 (2026-11-16): objective='task' · verify=False 일 때 (1) 고친 명령이 선형 조건 ∇h·dq ≥ rhs 와 상자를 지키고,
     (2) 같은 입력에서 관절 가중 목적의 해보다 ‖J(dq − dq_nom)‖² + λ‖·‖² 가 크지 않음 (같은 제약 집합의 최적), (3) 기본값은 objective='joint', verify=True."""
@@ -935,6 +968,55 @@ def test_dual_piper_teleop_builds_two_pipers_and_restores_side_robot():
     assert all(len(a.arm.rows) >= 10 for a in D.arms)
     assert fingerprint() == fp0
 
+
+
+def test_replay_operator_ends_at_aim_and_keeps_human_scale():
+    """사람 궤적 재생 (human_operator.ReplayOperator): 끝점 = 조준점, 마지막 D 구간만 쓰고 크기는 거의 그대로 (2026-11-16)."""
+    from casil.teleop_sim.human_operator import ReplayOperator
+    rng = np.random.default_rng(0)
+    t = np.linspace(0, 1, 60)[:, None]
+    traj = (1 - t) * np.array([0.10, 0.02, 0.05]) + 0.001 * rng.normal(size=(60, 3))     # 끝점 근처로 오는 손 (10 cm 넘게 뻗음)
+    traj = np.vstack([traj - traj[-1], np.zeros((12, 3)), np.full((20, 3), 0.05)])       # 멈춘 뒤 HOLD, 그 뒤 다시 움직인 꼬리 (잘려야 함)
+    start, aim = np.array([0.02, -0.01, 0.04]), np.array([0.003, 0.0, -0.006])
+    op = ReplayOperator(traj, aim, i_stop=59)
+    d = [op.step(start) for _ in range(op.n)]
+    assert np.linalg.norm(start + d[-1] - aim) < 1e-9
+    assert len(op.path) == op.info["frames"] < 72 and not op.info["scaled"]
+    assert 0.85 < op.info["scale"] <= 1.0                                                   # 크기를 바꾸지 않음 (한 프레임 걸음 이내)
+    step_h = np.linalg.norm(np.diff(traj[:60], axis=0), axis=1).mean()
+    step_p = np.linalg.norm(np.diff(op.path, axis=0), axis=1)[:-12].mean()
+    assert abs(step_p / step_h - 1) < 0.2                                                   # 사람 속도 유지
+    short = ReplayOperator(traj[50:] - traj[71], aim, i_stop=9)                            # D 보다 짧은 궤적 → 늘림 표시
+    short._plan(start)
+    assert short.info["scaled"] and np.linalg.norm(start + short.path[-1] - aim) < 1e-9
+
+
+def test_speed_governor_caps_tip_speed_near_hole_only():
+    """구멍 근처 속도 제한 (speed_governor.SpeedGovernor, 2026-11-17): 입구 가까이에서 다리 끝 명령 속도 ≤ 상한, 멀면 그대로, 방향은 유지."""
+    from casil.teleop_sim import mj_kin
+    from casil.teleop_sim.cbf_filter import _skew
+    from casil.teleop_sim.funnel_filter import FunnelCommandFilter
+    from casil.teleop_sim.speed_governor import SpeedGovernor
+    K = mj_kin.make(load())
+    q = np.deg2rad([0.0, 60.0, -55.0, 0.0, 45.0, 0.0])
+    o = np.array([0.0, 0.0, 0.155])
+    inner = FunnelCommandFilter(K, mj_kin.TCP_OFFSET, active=False)
+    T = K.fk(q, mj_kin.TCP_OFFSET)
+    tip = T[:3, 3] + T[:3, :3] @ o
+    dq = np.deg2rad([0.3, 0.3, -0.3, 0.2, 0.2, 0.2])            # 한 주기 걸음 (다리 끝 수 mm)
+    J, T = K.jacobian(q, mj_kin.TCP_OFFSET)
+    Js = J[:3] - _skew(T[:3, :3] @ o) @ J[3:]
+    for dist, capped in ((0.010, True), (0.200, False)):
+        inner.set_task(tip[:2] + [dist, 0.0], tip[2] - 0.001, o)
+        g = SpeedGovernor(inner, v_near_mm_s=30.0, dt=0.01)
+        out = g(q, dq, q, step=1.0)
+        v = np.linalg.norm(Js @ out) / 0.01
+        if capped:
+            assert v <= 0.030 + 1e-9 and g.n_gov == 1
+            assert abs(np.dot(out, dq) / (np.linalg.norm(out) * np.linalg.norm(dq)) - 1) < 1e-12
+        else:
+            assert np.allclose(out, dq) and g.n_gov == 0
+    assert "governor" in g.summary() and g.o is inner.o           # 안쪽 필터 속성은 그대로 보임
 
 if __name__ == "__main__":
     # 모든 test_* 가 정의된 뒤에 실행되도록 파일 맨 끝에 둠 (예전에는 중간에 있어 그 아래 테스트가 빠졌음)

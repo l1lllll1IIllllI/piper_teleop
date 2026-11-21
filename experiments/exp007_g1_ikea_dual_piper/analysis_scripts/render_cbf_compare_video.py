@@ -19,8 +19,16 @@ sys.path.insert(0, ROOT); sys.path.insert(0, HERE)
 
 COLORS = [(240, 138, 60), (78, 156, 255)]               # 어두운 바탕 위 주황(필터 없음)/파랑(필터)
 BG, INK, MUTED, GRID, MEAS = (18, 20, 24), (236, 238, 242), (150, 156, 166), (52, 56, 64), (214, 218, 226)
-FONT = r"C:\Windows\Fonts\malgun.ttf"
-FONT_B = r"C:\Windows\Fonts\malgunbd.ttf"
+def _first_font(*paths):
+    """Windows 맑은 고딕이 없으면 (Linux 로봇 PC) Noto Sans CJK 로 대신함."""
+    for p in paths:
+        if os.path.exists(p):
+            return p
+    return paths[0]
+
+
+FONT = _first_font(r"C:\Windows\Fonts\malgun.ttf", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")
+FONT_B = _first_font(r"C:\Windows\Fonts\malgunbd.ttf", "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc")
 
 
 def parse_config(s):

@@ -1,0 +1,32 @@
+{
+ "none": {
+  "success": "78/600",
+  "tip_lat_mm_at_mouth_med": 3.2465872795538813,
+  "f_contact_max_med": 16.953147931033882,
+  "cmd_jerk_deg_med": 0.20744707435369492,
+  "t_engage_med": 0.6454999999999289,
+  "n_eq": 78,
+  "action_sd_deg_near": 0.5046393275260925,
+  "n_query": 1302
+ },
+ "cmd_cbf": {
+  "success": "185/600",
+  "tip_lat_mm_at_mouth_med": 1.9583699801944796,
+  "f_contact_max_med": 5.575966353375292,
+  "cmd_jerk_deg_med": 0.1982254534959793,
+  "t_engage_med": 0.9749999999998926,
+  "n_eq": 78,
+  "action_sd_deg_near": 0.25200873613357544,
+  "n_query": 1474
+ },
+ "ours": {
+  "success": "440/600",
+  "tip_lat_mm_at_mouth_med": 2.020113119402447,
+  "f_contact_max_med": 3.2851479140780357,
+  "cmd_jerk_deg_med": 0.08940910547971725,
+  "t_engage_med": 2.535500000000003,
+  "n_eq": 78,
+  "action_sd_deg_near": 0.15630677342414856,
+  "n_query": 2775
+ }
+}

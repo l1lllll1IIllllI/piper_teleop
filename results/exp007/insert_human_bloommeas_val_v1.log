@@ -1,0 +1,42 @@
+조건 40 × 에피소드 60 = 2400 (궤적 31 개)
+comp none  e 0 bloom_funnel_g20 :  13/60 접촉력 중앙 10.435924087161698 맞물림 2.250999999999908
+comp none  e 0 bloom_funnel_g20_meas:  35/60 접촉력 중앙 11.124136464731361 맞물림 1.4879999999998361
+comp none  e 0 bloom_plane_g20  :   6/60 접촉력 중앙 11.756584297995799 맞물림 1.9634999999998952
+comp none  e 0 bloom_plane_g20_meas:  18/60 접촉력 중앙 12.92538974171672 맞물림 3.9200000000004653
+comp none  e 0 bloom_funnel_g20_meas+gov15:  53/60 접촉력 중앙 1.5922915173622745 맞물림 2.4859999999999864
+comp none  e 2 bloom_funnel_g20 :  11/60 접촉력 중앙 10.591289788999841 맞물림 2.433999999999969
+comp none  e 2 bloom_funnel_g20_meas:  38/60 접촉력 중앙 9.682517979260766 맞물림 1.4849999999998365
+comp none  e 2 bloom_plane_g20  :  15/60 접촉력 중앙 5.722458138727583 맞물림 3.4060000000002937
+comp none  e 2 bloom_plane_g20_meas:  16/60 접촉력 중앙 15.314136172970294 맞물림 2.6770000000000502
+comp none  e 2 bloom_funnel_g20_meas+gov15:  51/60 접촉력 중앙 1.6994237823306126 맞물림 2.507999999999994
+comp none  e 4 bloom_funnel_g20 :  11/60 접촉력 중앙 10.624002418926231 맞물림 2.551000000000008
+comp none  e 4 bloom_funnel_g20_meas:  38/60 접촉력 중앙 11.36902593239438 맞물림 1.4664999999998385
+comp none  e 4 bloom_plane_g20  :   7/60 접촉력 중앙 6.249400475031451 맞물림 6.110000000001009
+comp none  e 4 bloom_plane_g20_meas:  14/60 접촉력 중앙 16.1140677677341 맞물림 3.7075000000003944
+comp none  e 4 bloom_funnel_g20_meas+gov15:  53/60 접촉력 중앙 2.1333751400558767 맞물림 2.928000000000134
+comp none  e 6 bloom_funnel_g20 :  12/60 접촉력 중앙 10.531972725544843 맞물림 1.825999999999852
+comp none  e 6 bloom_funnel_g20_meas:  31/60 접촉력 중앙 12.132648555379355 맞물림 1.6199999999998216
+comp none  e 6 bloom_plane_g20  :   1/60 접촉력 중앙 6.890467198812199 맞물림 3.416000000000297
+comp none  e 6 bloom_plane_g20_meas:   9/60 접촉력 중앙 14.107866721716215 맞물림 4.289000000000589
+comp none  e 6 bloom_funnel_g20_meas+gov15:  49/60 접촉력 중앙 3.3371193519530165 맞물림 3.4890000000003214
+comp wrist e 0 bloom_funnel_g20 :  36/60 접촉력 중앙 9.430680989506154 맞물림 1.4999999999998348
+comp wrist e 0 bloom_funnel_g20_meas:  52/60 접촉력 중앙 4.6988287803972515 맞물림 1.2784999999998592
+comp wrist e 0 bloom_plane_g20  :  18/60 접촉력 중앙 14.639047938859836 맞물림 1.3764999999998484
+comp wrist e 0 bloom_plane_g20_meas:  16/60 접촉력 중앙 12.361042080845337 맞물림 1.18049999999987
+comp wrist e 0 bloom_funnel_g20_meas+gov15:  60/60 접촉력 중앙 1.1837125572643312 맞물림 2.299499999999924
+comp wrist e 2 bloom_funnel_g20 :  35/60 접촉력 중앙 10.089421692792834 맞물림 1.4569999999998395
+comp wrist e 2 bloom_funnel_g20_meas:  54/60 접촉력 중앙 5.195145133482518 맞물림 1.2594999999998613
+comp wrist e 2 bloom_plane_g20  :  14/60 접촉력 중앙 5.352721325608801 맞물림 1.3819999999998478
+comp wrist e 2 bloom_plane_g20_meas:  12/60 접촉력 중앙 26.19500115557421 맞물림 1.2594999999998613
+comp wrist e 2 bloom_funnel_g20_meas+gov15:  60/60 접촉력 중앙 1.9425506517432138 맞물림 2.4739999999999824
+comp wrist e 4 bloom_funnel_g20 :  36/60 접촉력 중앙 9.633111423013721 맞물림 1.4599999999998392
+comp wrist e 4 bloom_funnel_g20_meas:  53/60 접촉력 중앙 7.59027813441114 맞물림 1.3269999999998539
+comp wrist e 4 bloom_plane_g20  :   7/60 접촉력 중앙 5.3671390485861155 맞물림 0.7099999999999218
+comp wrist e 4 bloom_plane_g20_meas:   4/60 접촉력 중앙 27.01766089750905 맞물림 1.1124999999998775
+comp wrist e 4 bloom_funnel_g20_meas+gov15:  58/60 접촉력 중앙 2.2661243279825958 맞물림 2.700500000000058
+comp wrist e 6 bloom_funnel_g20 :  32/60 접촉력 중앙 10.85736626744411 맞물림 1.8019999999998015
+comp wrist e 6 bloom_funnel_g20_meas:  49/60 접촉력 중앙 9.700740078400038 맞물림 1.4089999999998448
+comp wrist e 6 bloom_plane_g20  :   2/60 접촉력 중앙 5.427561191876489 맞물림 1.4599999999999087
+comp wrist e 6 bloom_plane_g20_meas:   4/60 접촉력 중앙 27.822002777993944 맞물림 4.6720000000007165
+comp wrist e 6 bloom_funnel_g20_meas+gov15:  59/60 접촉력 중앙 2.637973051512704 맞물림 3.195000000000223
+saved /home/robot/casil/results/exp007/insert_human_bloommeas_val_v1.json 2456 s

@@ -1,0 +1,1 @@
+{"seed": 810004, "deploy": "off", "runs": [{"policy": "none_eq", "success": false, "frames": 360}, {"policy": "cmd_cbf_eq", "success": false, "frames": 360}, {"policy": "ours_eq", "success": true, "frames": 104}]}

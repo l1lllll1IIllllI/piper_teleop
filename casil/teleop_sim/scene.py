@@ -183,6 +183,7 @@ class DualPiperSim:
                         for i in (self.hole_R, self.hole_L)]
         self.q_ref = {a: np.zeros(6) for a in ARMS}
         self.integ = {a: np.zeros(6) for a in ARMS}
+        self.q_bias = {a: np.zeros(6) for a in ARMS}       # 서보 목표에 더하는 숨은 어긋남 (track_disturb, 2026-11-18). 엔코더 (q) 에는 보이고 명령 (q_ref) 에는 안 보임
         self.t0 = 0.0
 
     # ---------------- reset
@@ -205,6 +206,7 @@ class DualPiperSim:
             t.reset()
         self.q_ref = {a: np.array(q_init[a], float) for a in ARMS}
         self.integ = {a: np.zeros(6) for a in ARMS}
+        self.q_bias = {a: np.zeros(6) for a in ARMS}       # 서보 목표에 더하는 숨은 어긋남 (track_disturb, 2026-11-18). 엔코더 (q) 에는 보이고 명령 (q_ref) 에는 안 보임
         mujoco.mj_forward(m, d)
         if close_R:
             # 다리를 손 안에 고정한 채 손가락만 닫음 (중력으로 떨어지지 않게 다리 자유관절을 매 스텝 되돌림)
@@ -276,9 +278,10 @@ class DualPiperSim:
         with self.lock:
             for _ in range(n):
                 for a in ARMS:
-                    err = self.q_ref[a] - d.qpos[self.qadr[a]]
+                    tgt = self.q_ref[a] + self.q_bias[a]
+                    err = tgt - d.qpos[self.qadr[a]]
                     self.integ[a][:5] = np.clip(self.integ[a][:5] + sc.servo_ki * err[:5] * dt, -sc.servo_integ_lim, sc.servo_integ_lim)
-                    d.ctrl[self.act[a]] = self.q_ref[a] + self.integ[a]
+                    d.ctrl[self.act[a]] = tgt + self.integ[a]
                 d.xfrc_applied[:] = 0
                 for t in self.threads:
                     t.apply(dt)
