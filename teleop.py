@@ -1191,15 +1191,30 @@ class DualTeleop:
         return f"other arm {c_new * 100:.0f} cm"
 
     def setup_sim(self):
-        """MuJoCo 화면 준비 (sim_view.py). 팔이 하나면 그 팔만 그림"""
+        """
+        MuJoCo 화면 준비. 공식 PiPER 모델을 받아 두었으면 동역학 시뮬레이션 (sim_mujoco.py: 실제 외형, Gripper, 물체),
+        없거나 --sim-simple 이면 막대 모델 (sim_view.py: 명령 관절각을 그대로 그림)
+        """
+
+        import sim_mujoco
 
         base_T = self.base_T or {a.side: np.eye(4) for a in self.arms}
-        self.sim = sim_view.SimView([(a.side, a.K, a.spec.tcp_offset) for a in self.arms], base_T)
+        arms = [(a.side, a.K, a.spec.tcp_offset) for a in self.arms]
+        all_piper = all(a.spec.name == "PiPER" for a in self.arms)
+
+        if not self.args.sim_simple and all_piper and sim_mujoco.available():
+            self.sim = sim_mujoco.SimProcess(arms, base_T, {a.side: a.arm.q_cmd for a in self.arms})
+            print("[sim] MuJoCo 동역학 시뮬레이션 (공식 PiPER 모델). 제어기 이득과 마찰은 모델의 값이며 실제 로봇에서 잰 값이 아닙니다.")
+        else:
+            if not self.args.sim_simple and all_piper:
+                print("[sim] 공식 모델이 없어 막대 모델로 표시합니다. 받으려면: bash scripts/fetch_piper_mujoco_model.sh")
+            self.sim = sim_view.SimView(arms, base_T)
+            print("[sim] 막대 모델: 명령 관절각을 그대로 그립니다 (동역학/추종 오차 없음).")
         try:
             self.sim.open()
         except Exception as exc:                     # 화면이 없는 환경 등
             print(f"[!] MuJoCo 창을 열 수 없음 ({str(exc)[:80]}) → 창 없이 계속")
-        print("[sim] MuJoCo 화면: 명령 관절각을 그대로 그립니다 (동역학/추종 오차 없음). 로봇에는 연결하지 않습니다.")
+        print("[sim] 로봇에는 연결하지 않습니다.")
 
     def update_sim(self):
 
@@ -1211,6 +1226,15 @@ class DualTeleop:
             print("[sim] MuJoCo 창이 닫힘 → 화면 없이 계속")
             self.sim.close()
             self.sim = None
+
+    def sim_text(self):
+        """화면 표시용: 시뮬레이션 팔이 명령을 얼마나 못 따라가고 있는지 (deg)"""
+
+        fn = getattr(self.sim, "tracking_error_deg", None)
+        if fn is None:
+            return ""
+        errs = [fn(a.side) for a in self.arms]
+        return "  sim err " + "/".join("-" if e is None else f"{e:.1f}" for e in errs) + " deg"
 
     # ---------------- 양팔 묶음 모드 ----------------
 
@@ -1403,7 +1427,8 @@ class DualTeleop:
                 f"{'  MIRROR' if self.args.mirror else ''}")
         head2 = (f"cam {tr.width}x{tr.height} tilt {tr.camera_pitch_deg:.0f}/{tr.camera_roll_deg:.0f} ({tr.tilt_source})"
                  f"  body yaw {tr.body_yaw_deg:+.0f}  depth {tr.palm_method}"
-                 + (f"  arms {self.clearance * 100:.0f} cm" if self.clearance is not None else ""))
+                 + (f"  arms {self.clearance * 100:.0f} cm" if self.clearance is not None else "")
+                 + self.sim_text())
         cv2.putText(img, head, (8, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
         cv2.putText(img, head2, (8, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (200, 200, 200), 1, cv2.LINE_AA)
         if self.msg:
@@ -1636,6 +1661,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="로봇 연결 없이 실행")
     ap.add_argument("--demo", action="store_true",
                     help="카메라 없이 정해진 가짜 손 궤적으로 실행 (--sim 포함). 손 인식과는 무관")
+    ap.add_argument("--sim-simple", action="store_true",
+                    help="--sim 에서 공식 모델 대신 막대 모델 사용 (명령 관절각만 그림)")
     ap.add_argument("--frames", type=int, default=0, help="이 프레임 수만큼 돌고 종료 (0 = 계속). 자동 점검용")
     ap.add_argument("--auto-engage", action="store_true",
                     help="시작 직후 추종을 자동으로 시작 (--dry-run / --sim / --demo 에서만 허용)")
@@ -1699,8 +1726,9 @@ def main():
     if args.demo:                                  # 카메라 없이: 정해진 궤적의 가짜 손 + MuJoCo 화면
         from demo_tracker import DemoTracker
         args.sim = True
+        args.auto_engage = True                    # 궤적이 추종 시작 시점에 맞춰져 있어 자동으로 시작
         tracker = DemoTracker(["left", "right"] if args.arms == "both" else [args.arms])
-        print("[demo] 카메라 없이 가짜 손 궤적으로 실행합니다. 영상 창에서 SPACE 를 누르면 추종을 시작합니다.")
+        print("[demo] 카메라 없이 가짜 손 궤적으로 실행합니다 (추종은 자동으로 시작).")
 
     DualTeleop(args, tracker=tracker).run()
 

@@ -7,3 +7,6 @@ logs/
 # 이 PC 의 환경 조사 로그 (장치 정보 포함)
 docs/env_logs/
 .pytest_cache/
+
+# 외부에서 받은 모델 (scripts/fetch_piper_mujoco_model.sh)
+third_party/
