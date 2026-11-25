@@ -45,8 +45,8 @@ def available():
     return os.path.exists(MODEL_XML)
 
 
-def build_spec(sides, base_T):
-    """두 팔 + 작업대 + 물체가 있는 장면 (mujoco.MjSpec). 팔의 이름은 '<side>_' 접두어"""
+def build_spec(sides, base_T, scene="blocks"):
+    """두 팔 + 작업대 + 물체가 있는 장면 (mujoco.MjSpec). 팔의 이름은 '<side>_' 접두어. scene: blocks | table (가구 조립)"""
 
     import mujoco
 
@@ -66,11 +66,15 @@ def build_spec(sides, base_T):
                 rgba=[0.78, 0.78, 0.74, 1], friction=[1.0, 0.005, 0.0001])
     wb.add_camera(name="front", pos=[cx + 1.25, cy, 0.75], xyaxes=[0, 1, 0, -0.45, 0, 0.9])
 
-    for name, half, pos, rgba in OBJECTS:
-        b = wb.add_body(name=name, pos=pos)
-        b.add_freejoint(name=name)
-        b.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=half, rgba=rgba, mass=0.05,
-                   friction=[1.5, 0.01, 0.0005], condim=4)
+    if scene == "table":
+        import sim_furniture
+        sim_furniture.add_to_spec(spec)
+    else:
+        for name, half, pos, rgba in OBJECTS:
+            b = wb.add_body(name=name, pos=pos)
+            b.add_freejoint(name=name)
+            b.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=half, rgba=rgba, mass=0.05,
+                       friction=[1.5, 0.01, 0.0005], condim=4)
 
     for side in sides:
         T = base_T[side]
@@ -95,14 +99,19 @@ class PiperSim:
     관절각은 모두 우리 코드의 정의 (신형 DH) 로 주고받는다.
     """
 
-    def __init__(self, sides, base_T, q_init=None):
+    def __init__(self, sides, base_T, q_init=None, scene="blocks"):
 
         import mujoco
 
         self.mj = mujoco
         self.sides = list(sides)
-        self.model = build_spec(self.sides, base_T).compile()
+        self.scene = scene
+        self.model = build_spec(self.sides, base_T, scene).compile()
         self.data = mujoco.MjData(self.model)
+        self.assembly = None
+        if scene == "table":
+            import sim_furniture
+            self.assembly = sim_furniture.Assembly(self.model, self.data)
         m = self.model
         self.qadr = {s: [m.joint(f"{s}_joint{i}").qposadr[0] for i in range(1, 7)] for s in self.sides}
         self.vadr = {s: [m.joint(f"{s}_joint{i}").dofadr[0] for i in range(1, 7)] for s in self.sides}
@@ -131,7 +140,28 @@ class PiperSim:
         """seconds 만큼 시뮬레이션 시간을 진행"""
 
         for _ in range(max(1, int(round(seconds / self.model.opt.timestep)))):
-            self.mj.mj_step(self.model, self.data)
+            self.step_once()
+
+    def step_once(self):
+        self.mj.mj_step(self.model, self.data)
+        if self.assembly is not None:
+            self.assembly.update()
+
+    def snapshot(self, tcp_offset=0.13):
+        """조작자 (또는 시연 스크립트) 가 화면에서 보는 것에 해당하는 상태"""
+
+        out = dict(t=float(self.data.time), joints={s: self.joints(s).copy() for s in self.sides},
+                   tcp={s: self.tcp(s, tcp_offset) for s in self.sides},
+                   gap={s: self.finger_gap(s) for s in self.sides}, connected=[], legs={}, sockets={})
+        if self.assembly is not None:
+            import sim_furniture
+            out["connected"] = list(self.assembly.connected)
+            for i, n in enumerate(sim_furniture.LEGS):
+                pb, R = self.assembly.leg_bottom(n)
+                out["legs"][n] = dict(bottom=pb.copy(), center=self.data.body(n).xpos.copy(), axis=R[:, 2].copy())
+                out["sockets"][n] = self.assembly.socket(i)[0].copy()
+            out["assembly"] = sim_furniture.check(self)
+        return out
 
     def joints(self, side):
         """시뮬레이션 팔의 실제 관절각 (rad, 우리 정의)"""
@@ -184,8 +214,10 @@ class SimProcess:
     (영상 창과 같은 프로세스에서 MuJoCo 창을 열면 종료할 때 프로그램이 죽는 것을 확인해 프로세스를 나눔)
     """
 
-    def __init__(self, arms, base_T, q_init):
+    def __init__(self, arms, base_T, q_init, scene="blocks"):
         """arms: [(side, 기구학 모듈, tcp_offset)]"""
+
+        self.scene = scene
 
         self.sides = [a[0] for a in arms]
         self.base_T = {s: np.array(base_T[s]) for s in self.sides}
@@ -200,7 +232,7 @@ class SimProcess:
 
         ctx = mp.get_context("spawn")
         self._conn, child = ctx.Pipe()
-        self.viewer = ctx.Process(target=_sim_process, args=(self.sides, self.base_T, self.q_init, child), daemon=True)
+        self.viewer = ctx.Process(target=_sim_process, args=(self.sides, self.base_T, self.q_init, child, self.scene), daemon=True)
         self.viewer.start()
         child.close()
 
@@ -226,9 +258,14 @@ class SimProcess:
     def tracking_error_deg(self, side):
         """명령 관절각과 시뮬레이션 관절각의 최대 차이 (deg). 아직 상태를 못 받았으면 None"""
 
-        if side not in self.state:
+        if side not in self.state.get("joints", {}):
             return None
-        return float(np.max(np.abs(np.rad2deg(self.cmd[side][0] - self.state[side]))))
+        return float(np.max(np.abs(np.rad2deg(self.cmd[side][0] - self.state["joints"][side]))))
+
+    def snapshot(self):
+        """화면 프로세스가 보낸 가장 최근 상태 (아직 없으면 None)"""
+
+        return self.state or None
 
     def close(self):
         if self.viewer is not None:
@@ -243,23 +280,27 @@ class SimProcess:
             self.viewer = None
 
 
-def _sim_process(sides, base_T, q_init, conn):
+def _sim_process(sides, base_T, q_init, conn, scene="blocks"):
 
     import time
 
     import mujoco
     import mujoco.viewer
 
-    sim = PiperSim(sides, base_T, q_init)
+    sim = PiperSim(sides, base_T, q_init, scene)
     dt = sim.model.opt.timestep
     cy = float(np.mean([base_T[s][1, 3] for s in sides]))
 
-    with mujoco.viewer.launch_passive(sim.model, sim.data, show_left_ui=False, show_right_ui=False) as v:
+    show = os.environ.get("TELEOP_SIM_HEADLESS") != "1"       # 1 이면 창 없이 같은 실시간 루프만 (점검용)
+    v = None
+    if show:
+        v = mujoco.viewer.launch_passive(sim.model, sim.data, show_left_ui=False, show_right_ui=False)
         v.cam.lookat[:] = [0.3, cy, 0.2]
         v.cam.distance, v.cam.azimuth, v.cam.elevation = 1.6, 180.0, -25.0
+    try:
         t_wall = time.perf_counter()
         t_view = 0.0
-        while v.is_running():
+        while v is None or v.is_running():
             try:
                 cmd = "none"
                 while conn.poll():
@@ -277,29 +318,42 @@ def _sim_process(sides, base_T, q_init, conn):
             lag = min(now - t_wall, 0.05)
             n = int(lag / dt)
             for _ in range(n):
-                mujoco.mj_step(sim.model, sim.data)
+                sim.step_once()
             t_wall = now - (lag - n * dt)
 
             if now - t_view > 1.0 / 60.0:
                 t_view = now
-                v.sync()
+                if v is not None:
+                    v.sync()
                 try:
-                    conn.send({s: sim.joints(s).copy() for s in sides})
+                    conn.send(sim.snapshot())
                 except (BrokenPipeError, OSError):
                     break
             time.sleep(0.001)
-
+    finally:
+        if v is not None:
+            v.close()
 
 class InlineSim:
     """창 없이 같은 프로세스에서 도는 시뮬레이션 (테스트용). sync() 한 번에 frame_dt 만큼 진행"""
 
-    def __init__(self, arms, base_T, q_init, frame_dt=1.0 / 30.0):
-        self.sim = PiperSim([a[0] for a in arms], base_T, q_init)
+    def __init__(self, arms, base_T, q_init, frame_dt=1.0 / 30.0, scene="blocks"):
+        self.sim = PiperSim([a[0] for a in arms], base_T, q_init, scene)
         self.frame_dt = frame_dt
         self.cmd = {}
 
+        self.viewer = None
+
     def open(self):
-        pass
+        """같은 프로세스에서 MuJoCo 창을 연다. OpenCV 창과 함께 쓰면 종료할 때 죽으므로 영상 창이 없는 시연 모드에서만 쓴다"""
+
+        import mujoco.viewer
+
+        m = self.sim
+        self.viewer = mujoco.viewer.launch_passive(m.model, m.data, show_left_ui=False, show_right_ui=False)
+        cy = float(np.mean([m.model.body(f"{s}_base_link").pos[1] for s in m.sides])) if False else -0.25
+        self.viewer.cam.lookat[:] = [0.3, cy, 0.2]
+        self.viewer.cam.distance, self.viewer.cam.azimuth, self.viewer.cam.elevation = 1.6, 180.0, -25.0
 
     def set(self, side, q, grip_ratio=None):
         self.cmd[side] = np.array(q, dtype=float)
@@ -307,6 +361,10 @@ class InlineSim:
 
     def sync(self):
         self.sim.step(self.frame_dt)
+        if self.viewer is not None:
+            if not self.viewer.is_running():
+                return False
+            self.viewer.sync()
         return True
 
     def tracking_error_deg(self, side):
@@ -314,5 +372,10 @@ class InlineSim:
             return None
         return float(np.max(np.abs(np.rad2deg(self.cmd[side] - self.sim.joints(side)))))
 
+    def snapshot(self):
+        return self.sim.snapshot()
+
     def close(self):
-        pass
+        if self.viewer is not None:
+            self.viewer.close()
+            self.viewer = None

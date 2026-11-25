@@ -76,3 +76,62 @@ def test_demo_grasps_lifts_twists_and_places_the_block():
     assert end["gap"] > 0.065                                # 손가락 열림
     assert min(r["clear"] for r in log if r["clear"] is not None) > 0.02    # 접근 구간에서 충돌 검사가 멈춤
     assert max(r["err"] for r in log) < 10.0                 # 시뮬레이션 팔이 명령을 따라감 (모델의 제어기 기준)
+
+
+# ------------------------------------------------------------ 가구 조립 (소형 탁자)
+
+def run_assembly(seconds=120.0):
+    import sim_furniture as F
+    from demo_assembly import AssemblyOperator
+
+    d = T.make_dual("--base-sep", "0.5", "--rot", "full")
+    op = AssemblyOperator(realtime=False)
+    d.tracker = op
+    ready = np.deg2rad(teleop.ROBOTS["piper"].ready_deg)
+    for a in d.arms:
+        a.arm._q_cmd = ready.copy()
+        a.arm._q_target = ready.copy()
+    d.sim = SM.InlineSim([(a.side, a.K, a.spec.tcp_offset) for a in d.arms], d.base_T, {a.side: ready for a in d.arms},
+                         scene="table")
+    op.feedback = d.sim.snapshot
+    for n in range(1, int(seconds * 30)):
+        _, st = op.read()
+        d.prestep(st)
+        if n == 15:
+            for a in d.arms:
+                a.engage(st[a.side])
+        for a in d.arms:
+            a.step(st[a.side])
+            for _ in range(3):
+                a.arm._advance()
+        d.update_sim()
+        if op.done:
+            break
+    return d, op, n / 30, F.check(d.sim.sim)
+
+
+def test_snap_rule_needs_alignment_and_release():
+    import sim_furniture as F
+
+    sim = SM.PiperSim(["left"], {"left": np.eye(4)}, scene="table")
+
+    def drop(name, idx, dx):
+        j = sim.model.joint(name)
+        p = F.socket_world(idx) + [dx, 0.0, F.LEG_HALF + 0.03]
+        sim.data.qpos[j.qposadr[0]:j.qposadr[0] + 7] = [*p, 1, 0, 0, 0]
+        sim.data.qvel[j.dofadr[0]:j.dofadr[0] + 6] = 0
+        sim.step(1.5)
+        return name in sim.assembly.connected
+
+    assert drop("leg1", 0, 0.0)                              # 맞게 내려오면 체결
+    assert not drop("leg3", 2, 0.012)                        # 12 mm 어긋나면 벽에 걸려 체결되지 않음
+
+
+def test_assembly_demo_seats_all_four_legs():
+    """판정은 체결 표시가 아니라 실제 자세로 한다 (표시만 믿었다가 상판이 튕겨 나간 결과를 성공으로 본 적이 있음)"""
+    d, op, t, res = run_assembly()
+    assert op.done and t < 110.0
+    assert res["ok"], res
+    assert res["top_shift_mm"] < 10.0 and res["top_tilt_deg"] < 1.0
+    for leg in res["legs"].values():
+        assert leg["xy_mm"] < 2.0 and abs(leg["z_mm"]) < 1.0 and leg["tilt_deg"] < 1.0

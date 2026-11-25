@@ -1203,7 +1203,9 @@ class DualTeleop:
         all_piper = all(a.spec.name == "PiPER" for a in self.arms)
 
         if not self.args.sim_simple and all_piper and sim_mujoco.available():
-            self.sim = sim_mujoco.SimProcess(arms, base_T, {a.side: a.arm.q_cmd for a in self.arms})
+            self.sim = sim_mujoco.SimProcess(arms, base_T, {a.side: a.arm.q_cmd for a in self.arms}, scene=self.args.scene)
+            if hasattr(self.tracker, "feedback"):       # 시연용 가짜 조작자가 시뮬레이션 화면을 "보도록"
+                self.tracker.feedback = self.sim.snapshot
             print("[sim] MuJoCo 동역학 시뮬레이션 (공식 PiPER 모델). 제어기 이득과 마찰은 모델의 값이며 실제 로봇에서 잰 값이 아닙니다.")
         else:
             if not self.args.sim_simple and all_piper:
@@ -1601,7 +1603,16 @@ class DualTeleop:
             if self.rgbd is not None:
                 self.toggle_rgbd()
             if self.sim is not None:
+                snap = self.sim.snapshot() if hasattr(self.sim, "snapshot") else None
+                if snap and snap.get("assembly"):
+                    r = snap["assembly"]
+                    legs = ", ".join(f"{n} {'OK' if v['ok'] else 'X'} ({v['xy_mm']:.1f} mm, {v['tilt_deg']:.1f} deg)"
+                                     for n, v in r["legs"].items())
+                    print(f"[sim] 조립 판정 (실제 자세 기준): {'성공' if r['ok'] else '미완성'} — {legs}; "
+                          f"상판 밀림 {r['top_shift_mm']:.1f} mm")
                 self.sim.close()
+            if getattr(self.tracker, "log", None):       # 시연용 가짜 조작자의 단계 기록
+                print("[demo] 단계 기록 (s, 부품, 단계):", self.tracker.log)
             self.tracker.close()
             cv2.destroyAllWindows()
             print("종료 (PiPER 는 마지막 위치 유지)")
@@ -1659,8 +1670,10 @@ def main():
     ap.add_argument("--arms", choices=["both", "left", "right"], default="both",
                     help="both: 양팔 / left: 왼손→왼팔만 / right: 오른손→오른팔만")
     ap.add_argument("--dry-run", action="store_true", help="로봇 연결 없이 실행")
-    ap.add_argument("--demo", action="store_true",
-                    help="카메라 없이 정해진 가짜 손 궤적으로 실행 (--sim 포함). 손 인식과는 무관")
+    ap.add_argument("--demo", nargs="?", const="blocks", default=None, choices=["blocks", "assembly"],
+                    help="카메라 없이 가짜 손으로 실행 (--sim 포함). blocks: 상자 집기 (기본), assembly: 소형 탁자 조립. 손 인식과는 무관")
+    ap.add_argument("--scene", choices=["blocks", "table"], default="blocks",
+                    help="--sim 의 작업대 위 물체. table: 조립용 소형 탁자 부품 (상판 + 다리 4)")
     ap.add_argument("--sim-simple", action="store_true",
                     help="--sim 에서 공식 모델 대신 막대 모델 사용 (명령 관절각만 그림)")
     ap.add_argument("--frames", type=int, default=0, help="이 프레임 수만큼 돌고 종료 (0 = 계속). 자동 점검용")
@@ -1723,14 +1736,100 @@ def main():
         ap.error("--auto-engage 는 실제 로봇에서는 쓸 수 없습니다 (--dry-run, --sim, --demo 와 함께만)")
 
     tracker = None
-    if args.demo:                                  # 카메라 없이: 정해진 궤적의 가짜 손 + MuJoCo 화면
-        from demo_tracker import DemoTracker
+    if args.demo:                                  # 카메라 없이: 가짜 손 + MuJoCo 시뮬레이션
         args.sim = True
         args.auto_engage = True                    # 궤적이 추종 시작 시점에 맞춰져 있어 자동으로 시작
-        tracker = DemoTracker(["left", "right"] if args.arms == "both" else [args.arms])
-        print("[demo] 카메라 없이 가짜 손 궤적으로 실행합니다 (추종은 자동으로 시작).")
+        sides = ["left", "right"] if args.arms == "both" else [args.arms]
+        if args.demo == "assembly":
+            from demo_assembly import AssemblyOperator
+            args.scene = "table"
+            args.rot = "full"                      # 잡은 다리의 기울기를 손목 회전으로 바로잡으려면 회전 3자유도가 필요
+            tracker = AssemblyOperator(sides)
+            print("[demo] 소형 탁자 조립 시연 (가짜 조작자, 회전 모드 full). 카메라와 손 인식은 쓰지 않습니다.")
+        else:
+            from demo_tracker import DemoTracker
+            tracker = DemoTracker(sides)
+            print("[demo] 카메라 없이 가짜 손 궤적으로 실행합니다 (추종은 자동으로 시작).")
+
+    if args.demo:
+        run_demo(args, tracker)
+        return
 
     DualTeleop(args, tracker=tracker).run()
+
+
+def run_demo(args, tracker):
+    """
+    시연 모드 전용 루프. 영상 창 없이 MuJoCo 창 하나만 띄우고, 시뮬레이션을 교시 루프와 같은 프로세스에서
+    한 프레임 (1/30 s) 씩 맞춰 진행한다 → 테스트에서 검증한 것과 같은 결과가 재현된다.
+    (시뮬레이션을 별도 프로세스에서 실시간으로 돌리면 가짜 조작자와의 시간 어긋남 때문에 조립 시연이 3 번 중 1 번만 성공했다.)
+    """
+
+    import sim_mujoco
+
+    if not sim_mujoco.available():
+        raise SystemExit("공식 PiPER 모델이 필요합니다: bash scripts/fetch_piper_mujoco_model.sh")
+
+    args.sim = False                               # DualTeleop 이 별도 프로세스 시뮬레이션을 만들지 않게
+    args.dry_run = True
+    if args.base_sep is None and args.right_base is None:
+        args.base_sep = SIM_BASE_SEP
+    d = DualTeleop(args, tracker=tracker)
+    frame_dt = tracker.dt
+    for a in d.arms:                               # 가상 팔을 준비 자세에서 시작 (실제에서는 r 키로 이동하는 자세)
+        q = np.deg2rad(a.spec.ready_deg)
+        a.arm._q_cmd, a.arm._q_target = q.copy(), q.copy()
+    d.sim = sim_mujoco.InlineSim([(a.side, a.K, a.spec.tcp_offset) for a in d.arms], d.base_T,
+                                 {a.side: a.arm.q_cmd for a in d.arms}, frame_dt=frame_dt, scene=args.scene)
+    if hasattr(tracker, "feedback"):
+        tracker.feedback = d.sim.snapshot
+    try:
+        d.sim.open()
+    except Exception as exc:
+        print(f"[!] MuJoCo 창을 열 수 없음 ({str(exc)[:80]}) → 창 없이 계속")
+    print("[demo] MuJoCo 창을 닫으면 끝납니다. 팔과 물체의 움직임은 시뮬레이션 계산 결과입니다 (로봇 연결 없음).")
+
+    n, n_sub, shown, done_at = 0, max(1, int(round(frame_dt / d.arms[0].arm.command_dt))), 0, None
+    last_warn = {a.side: "" for a in d.arms}
+    try:
+        while d.sim is not None:
+            _, states = tracker.read()             # 실제 시간에 맞춰 기다림
+            n += 1
+            d.prestep(states)
+            if n == 15:
+                for a in d.arms:
+                    a.engage(states[a.side])
+            for a in d.arms:
+                a.step(states[a.side])
+                for _ in range(n_sub):             # 100 Hz 명령 스레드가 하는 일을 프레임에 맞춰 직접 진행
+                    a.arm._advance()
+                if a.warn and a.warn != last_warn[a.side]:
+                    print(f"[!] {a.label}: {a.warn}")
+                last_warn[a.side] = a.warn
+            d.update_sim()
+
+            log = getattr(tracker, "log", [])
+            for t, part, phase in log[shown:]:
+                print(f"[demo] {t:6.1f} s  {part:5s} {phase}")
+            shown = len(log)
+            if getattr(tracker, "done", False) and done_at is None:
+                done_at = n
+                snap = d.sim.snapshot() if d.sim is not None else None
+                if snap and snap.get("assembly"):
+                    r = snap["assembly"]
+                    legs = ", ".join(f"{k} {'OK' if v['ok'] else 'X'} ({v['xy_mm']:.1f} mm, {v['tilt_deg']:.1f} deg)"
+                                     for k, v in r["legs"].items())
+                    print(f"[sim] 조립 판정 (실제 자세 기준): {'성공' if r['ok'] else '미완성'} — {legs}; "
+                          f"상판 밀림 {r['top_shift_mm']:.1f} mm")
+            if args.frames and n >= args.frames:
+                break
+    except KeyboardInterrupt:
+        pass
+    finally:
+        print("[demo] 종료", flush=True)
+        # MuJoCo 창을 연 프로세스는 정리 과정에서 죽는 경우가 있어 (그래픽 라이브러리 종료 순서 문제) 바로 끝낸다.
+        # 저장할 상태가 없는 시연 모드에서만 쓰는 방법이다.
+        os._exit(0)
 
 
 if __name__ == "__main__":
