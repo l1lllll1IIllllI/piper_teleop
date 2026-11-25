@@ -67,6 +67,10 @@ FILTER_SHOULDER = (0.8, 0.3)      # 어깨는 천천히 움직임 → 손보다 
 SHOULDER_HOLD_SEC = 1.0           # 어깨가 잠깐 안 보여도 마지막 값 사용
 FOREARM_MIN_LEN = 0.12            # Pose world 팔꿈치→손목 길이가 이보다 짧으면 (추정 실패) 아래팔 방향 안 씀 (m)
 FILTER_WRIST_ANG = (1.0, 0.3)
+# 아래팔 방향: 평소에는 Depth 로 올린 팔꿈치·손목 점 (조용함: 멈춘 손에서 0.9 deg), 그 값이 Pose 모델의 3D 추정과
+# 이보다 크게 다르면 Depth 가 튄 것으로 보고 Pose 추정을 쓴다 (실측: Depth 방식은 일부 구간에서 10~19 deg 로 튐)
+FOREARM_DEPTH_MAX_DEV_DEG = 25.0
+FILTER_FOREARM = (1.0, 0.3)
 BODY_YAW_MAX_DEG = 45.0           # 어깨 선 보정 한계 (이보다 크면 사람이 옆으로 선 것 → 거부)
 
 # 팔 길이 (어깨 → 손바닥): absolute 매핑 scale = 로봇 도달 거리 / 사람 팔 길이
@@ -216,6 +220,20 @@ class OneEuroSO3:
         return R_hat
 
 
+def fuse_forearm(f_depth, f_world, max_dev_deg=None):
+    """
+    아래팔 방향 두 추정을 하나로: Depth 값이 있고 Pose 추정과 max_dev_deg 이내면 Depth, 아니면 Pose 추정.
+    return: (단위벡터 또는 None, "depth" | "pose" | "")
+    """
+
+    max_dev_deg = FOREARM_DEPTH_MAX_DEV_DEG if max_dev_deg is None else max_dev_deg
+    if f_depth is not None and (f_world is None or f_depth @ f_world >= np.cos(np.deg2rad(max_dev_deg))):
+        return f_depth, "depth"
+    if f_world is not None:
+        return f_world, "pose"
+    return None, ""
+
+
 def orthonormalize(M):
 
     U, _, Vt = np.linalg.svd(M)
@@ -253,6 +271,7 @@ class HumanState:
     elbow: np.ndarray = None
     wrist: np.ndarray = None
     hand_vec: np.ndarray = None      # 손바닥 - 어깨 (body frame, m), 어깨를 모르면 None
+    forearm: np.ndarray = None       # 아래팔 방향 (팔꿈치 → 손목) 단위벡터, body frame. 모르면 None
     wrist_ang: np.ndarray = None     # 아래팔 기준 손 [꺾기 (손 옆축 회전), 좌우 (손바닥 법선축 회전)] rad, 모르면 None
 
     # 화면 표시용
@@ -449,13 +468,14 @@ class _Side:
         self.f_sh = OneEuro(*FILTER_SHOULDER)
         self.f_el, self.f_wr = mk(), mk()
         self.f_ang = OneEuro(*FILTER_WRIST_ANG)
+        self.f_fa = OneEuro(*FILTER_FOREARM)
         self.arm_len_depth = collections.deque(maxlen=90)   # 최근 약 3초 팔 길이 측정 (depth 3D)
         self.arm_len_world = collections.deque(maxlen=90)   # (MediaPipe Pose world, 모델 추정)
         self.reset()
 
     def reset(self):
 
-        for f in (self.f_palm, self.f_R, self.f_grip, self.f_sh, self.f_el, self.f_wr, self.f_ang):
+        for f in (self.f_palm, self.f_R, self.f_grip, self.f_sh, self.f_el, self.f_wr, self.f_ang, self.f_fa):
             f.reset()
         self.last_palm_cam = None
         self.jump_count = 0
@@ -804,6 +824,15 @@ class HumanTracker:
             st.elbow = s.f_el(pts["elbow"], t)
             st.wrist = s.f_wr(pts["wrist"], t)
             st.arm_valid = True
+
+        fd = unit(pts["wrist"] - pts["elbow"]) if pts["elbow"] is not None and pts["wrist"] is not None else None
+        fw = self.C @ s.forearm_cam if s.forearm_cam is not None else None
+        f, src = fuse_forearm(fd, fw)
+        if f is not None:
+            st.forearm = unit(s.f_fa(f, t))
+            st.extra["forearm_src"] = src
+        else:
+            s.f_fa.reset()
 
         return wrist_px
 

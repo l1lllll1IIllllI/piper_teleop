@@ -21,7 +21,7 @@
     r     : READY 자세로 천천히 이동 (추종 정지 상태인 팔만)
     z     : ZERO(접힘) 자세로 천천히 이동 (추종 정지 상태인 팔만)
     g     : 그리퍼 추종 ON/OFF (OFF 이면 현재 그리퍼 유지)
-    o     : 손 회전 추종 모드 전환 twist(비틀기만, 기본) → yaw → full → off → wrist(비틀기+꺾기+좌우)
+    o     : 손 회전 추종 모드 전환 twist(비틀기만, 기본) → arm(아래팔 방향으로 접근 축 + 비틀기) → yaw → full → off → wrist
     t     : 비틀기 boost ON/OFF (x1.5 + 50° 이상 비튼 채로 있으면 계속 회전 — 나사 돌리기용, 기본 OFF)
     m     : 위치 매핑 전환 camera(카메라 기준 상대) → shoulder(어깨 기준 상대) → absolute(어깨 기준 절대)
     k     : 보정 (추종 정지 상태에서) — 양 어깨 선으로 정면 방향 보정 + [absolute] 팔 길이로 scale, 지금 손 자세 = 지금 툴 자세
@@ -117,9 +117,15 @@ ADAPTIVE_SPEED_WINDOW = 0.15      # 손 속도 계산 구간 (s) — 프레임 �
 #   wrist: 손목 비틀기 → 툴 비틀기 (J6), 손목 꺾기 → 툴 위아래, 손목 좌우 → 툴 좌우
 #          꺾기/좌우는 아래팔 기준 손 각도 → 팔을 옮길 때 저절로 같이 돌아가는 손 방향은 빠짐
 #   twist: 비틀기만 (이전 wrist 기본) | yaw: base 수직축 회전만 | off: 툴 방향 고정
+#   arm  : 접근 축 (Gripper 가 향하는 방향) 은 아래팔 방향을 따르고, 축 둘레 회전은 손 비틀기를 따름.
+#          손바닥 방향 추정은 자주 튀고 (실측 85 초에 219 번) 멈춘 손에서도 8 deg 흔들리지만 아래팔은 0.9 deg 였음
 #   full : 손 회전 3자유도 전부. 툴 회전 = 기준 대비 손 회전 (같은 축, 같은 각). deadband 와 방위각 따라가기를 쓰지 않음
 ROT_MODE = "twist"                # 기본 = 이전과 같은 비틀기만 (꺾기/좌우는 o 로 wrist)
 ROT_DEADBAND_DEG = 3.0            # 이보다 작은 손 회전은 무시 (손 추정 떨림 → 손목 관절 비틀림 방지)
+ARM_DIR_GAIN = 1.5                # [arm] 아래팔이 기준에서 기운 각 × 이 값 = 툴 축이 기우는 각 (팔을 30 deg 내리면 툴은 45 deg)
+ARM_DIR_MAX_RATE_DEG_S = 120.0    # [arm] 툴 축이 도는 속도 한계 (신호가 튀거나 출처가 바뀔 때 휙 돌지 않게)
+ARM_SNAP_DEG = 8.0                # [arm] 툴 축이 수직 아래 / 수평에서 이 각 안이면 정확히 그 방향으로 (그 밖 8 deg 에 걸쳐 원래 각으로 복귀)
+TOOL_TILT_WARN_DEG = 6.0          # 로봇이 낼 수 있는 툴 방향이 목표와 이보다 다르면 화면에 알림
 ROT_DEADBAND_FULL_DEG = 0.0       # [full] deadband (--rot-deadband). 0 = 작은 회전도 그대로 전달, 떨림은 SO(3) 필터에 맡김
 FOLLOW_AZIMUTH_FULL = False       # [full] 에서는 끔: 켜면 손을 옆으로 옮기기만 해도 툴이 돌아 손 회전과 1:1 대응이 깨짐
 # 비틀기: 사람 손목은 ±60~80° 정도라 부족 → 배율 + 한계 근처에서 계속 회전 (위치 + 속도 혼합)
@@ -294,6 +300,26 @@ def rot_z(a):
     return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
 
 
+def snap_axis(z, snap_deg):
+    """
+    방향 z 의 내림각 (수평 0, 수직 아래 90 deg) 이 0 또는 90 에서 snap_deg 안이면 정확히 그 각으로.
+    그 밖 snap_deg 에 걸쳐서는 원래 각으로 부드럽게 돌아간다 (연속). 방위각은 그대로.
+    """
+
+    h = np.hypot(z[0], z[1])
+    pitch = np.degrees(np.arctan2(-z[2], h))
+    for target in (0.0, 90.0):
+        d = pitch - target
+        if abs(d) < snap_deg:
+            pitch = target
+        elif abs(d) < 2 * snap_deg:
+            pitch = target + np.sign(d) * (abs(d) - snap_deg) * 2.0
+    p = np.deg2rad(pitch)
+    if h < 1e-6:                                     # 이미 수직: 방위각이 없음
+        return np.array([0.0, 0.0, -np.sin(p)]) if abs(pitch) > 89.9 else z
+    return np.array([np.cos(p) * z[0] / h, np.cos(p) * z[1] / h, -np.sin(p)])
+
+
 def soft_deadband_vec(v, deadband_deg):
     """크기가 deadband 이하이면 0, 넘으면 넘은 만큼만 (연속, 튀지 않음)"""
 
@@ -320,6 +346,9 @@ class ArmTeleop:
         self.arm = arm
         self.o = opts                   # 양팔 공통 옵션 (DualTeleop: pos_scale, rot_mode, adaptive, grip_mode, grip_follow, mirror, dry_run)
 
+        self.arm_axis = None            # [arm] 지금 명령 중인 툴 축 (base 좌표 단위벡터)
+        self.tool_tilt_short = 0.0      # 요청한 툴 방향과 실제의 차이 (deg)
+        self.t_arm = None
         self.pair_check = None          # 양팔 충돌 검사 (DualTeleop 이 넣음): q → 문제 문자열 또는 ""
         self.delta_fn = None            # 상대 정밀 모드: (arm, h) → 기준 대비 로봇 이동량 (스케일 적용 후)
         self.commit_fn = None           # 강체 연결: (arm, q) → 문제 문자열 또는 "" (성공하면 두 팔 목표를 함께 적용)
@@ -460,7 +489,11 @@ class ArmTeleop:
             palm=h.copy(),
             R=st.R_hand.copy(),
             ang=None if st.wrist_ang is None else st.wrist_ang.copy(),
+            forearm=None if st.forearm is None else st.forearm.copy(),
         )
+        self.ref["arm_axis0"] = self.ref["T"][:3, 2].copy()      # [arm] 기준 때의 툴 축
+        self.arm_axis = None
+        self.t_arm = None
         self.q_ik = q.copy()
         self.last_good_p = self.ref["T"][:3, 3].copy()
 
@@ -571,6 +604,7 @@ class ArmTeleop:
             R = K.matrix_from_rotvec(k_rot * self.blend_rot) @ R
         T[:3, :3] = R
 
+        R_req = T[:3, :3].copy()                    # 조작자가 요청한 툴 방향 (안전 보정과 관절 한계 적용 전)
         T[:3, :3] = adapt_tool_pitch(spec, T[:3, :3], p)
         self.last_target = T
 
@@ -608,8 +642,14 @@ class ArmTeleop:
         self.q_ik = q
         self.last_good_p = p.copy()
 
+        # 요청한 툴 방향과 로봇이 실제로 내는 방향의 차이 (base 근처 안전 보정, J5 한계 등으로 생김)
+        R_act = K.fk(q, spec.tcp_offset)[:3, :3]
+        self.tool_tilt_short = float(np.degrees(np.linalg.norm(K.rotvec_from_matrix(R_req @ R_act.T))))
+
         if pe > IK_REACH_WARN_M:
             self.warn = f"도달 한계 (위치 오차 {pe * 1000:.0f} mm)"
+        elif self.tool_tilt_short > TOOL_TILT_WARN_DEG:
+            self.warn = f"tool direction limit: {self.tool_tilt_short:.0f} deg short at this height/distance"
         else:
             self.warn = ""
 
@@ -647,11 +687,14 @@ class ArmTeleop:
 
         # 기준 툴 방향: TCP 가 base 축 둘레로 돈 만큼 같이 돌림 (팔이 옆으로 가도 툴은 바깥쪽을 향함)
         R_ref = rr["T"][:3, :3]
-        if FOLLOW_AZIMUTH and (self.o.rot_mode != "full" or FOLLOW_AZIMUTH_FULL):
+        if FOLLOW_AZIMUTH and (self.o.rot_mode not in ("full", "arm") or FOLLOW_AZIMUTH_FULL):
             p0 = rr["T"][:3, 3]
             R_ref = rot_z(np.arctan2(p[1], p[0]) - np.arctan2(p0[1], p0[0])) @ R_ref
 
         dR = mirror @ (st.R_hand @ rr["R"].T) @ mirror
+
+        if self.o.rot_mode == "arm":
+            return self.orient_arm(st, rr, R_ref, dR)
 
         if self.o.rot_mode in ("wrist", "twist"):
             # base 기준 회전벡터 → 기준 손 좌표축 성분 [손가락 축 (비틀기), 손 옆 축 (꺾기), 손바닥 법선 (좌우)]
@@ -681,6 +724,57 @@ class ArmTeleop:
             return rot_z(yaw) @ R_ref
 
         return R_ref
+
+    def orient_arm(self, st, rr, R_ref, dR):
+        """
+        [arm] 툴 방향 = (아래팔이 기준에서 기운 회전 × ARM_DIR_GAIN) · 기준 툴 방향 · (툴 축 둘레 비틀기)
+
+          f0, f   기준 때와 지금의 아래팔 방향 (단위벡터, 로봇 좌표)
+          swing   f0 를 f 로 옮기는 가장 짧은 회전 (회전벡터 = (f0 × f) 방향, 크기 = 사이 각)
+          툴 축   = exp(GAIN · swing) · 기준 툴 축 → 수직 아래 / 수평 근처면 그쪽으로 맞춤 (snap)
+          비틀기  손 회전 dR 에서 "기준 손가락 축 둘레" 성분만 뽑은 각 (swing-twist 분해) → 툴 축 둘레 회전
+        아래팔을 모르면 마지막 툴 축을 유지한다.
+        """
+
+        K = self.K
+        mirror = self.o.mirror
+        z_ref = R_ref[:, 2]
+        dt = 0.0 if self.t_arm is None else min(max(st.t - self.t_arm, 0.0), 0.1)
+        self.t_arm = st.t
+
+        z_des = self.arm_axis if self.arm_axis is not None else z_ref
+        if st.forearm is not None:
+            if rr.get("forearm") is None:                 # 기준 잡을 때 아래팔을 몰랐으면 지금을 기준으로 (툴은 그대로)
+                rr["forearm"] = st.forearm.copy()
+                rr["arm_axis0"] = z_des.copy()
+            f0, f = mirror @ rr["forearm"], mirror @ st.forearm
+            c = np.cross(f0, f)
+            n = np.linalg.norm(c)
+            angle = np.arctan2(n, float(f0 @ f))
+            swing = K.matrix_from_rotvec(c / n * angle * ARM_DIR_GAIN) if n > 1e-6 else np.eye(3)
+            z_des = snap_axis(swing @ rr.get("arm_axis0", z_ref), ARM_SNAP_DEG)
+
+        # 속도 제한을 두고 목표 축으로
+        z_now = self.arm_axis if self.arm_axis is not None else z_ref
+        c = np.cross(z_now, z_des)
+        n = np.linalg.norm(c)
+        ang = np.arctan2(n, float(z_now @ z_des))
+        step = min(ang, np.deg2rad(ARM_DIR_MAX_RATE_DEG_S) * dt) if self.arm_axis is not None else ang
+        self.arm_axis = K.matrix_from_rotvec(c / n * step) @ z_now if n > 1e-6 else z_now
+
+        # 기준 툴 방향을 "기준 축 → 지금 축" 의 가장 짧은 회전으로 옮김 (축 둘레로는 돌리지 않음)
+        c = np.cross(z_ref, self.arm_axis)
+        n = np.linalg.norm(c)
+        R_axis = K.matrix_from_rotvec(c / n * np.arctan2(n, float(z_ref @ self.arm_axis))) if n > 1e-6 else np.eye(3)
+
+        # 손 비틀기: dR 의 기준 손가락 축 둘레 성분
+        a = (mirror @ rr["R"])[:, 0]
+        rv = K.rotvec_from_matrix(dR)
+        th = np.linalg.norm(rv)
+        twist = 2.0 * np.arctan2(np.sin(th / 2) * float(rv @ a) / th, np.cos(th / 2)) if th > 1e-6 else 0.0
+        twist = soft_deadband_vec(np.array([twist]), ROT_DEADBAND_DEG)[0]
+
+        return R_axis @ R_ref @ K.matrix_from_rotvec(np.array([0.0, 0.0, twist]))
 
     def twist_cmd(self, st, tw):
         """
@@ -1541,7 +1635,7 @@ class DualTeleop:
                     self.o.grip_follow = not self.o.grip_follow
 
                 elif key == ord("o"):
-                    modes = ["twist", "yaw", "full", "off", "wrist"]
+                    modes = ["twist", "arm", "yaw", "full", "off", "wrist"]
                     self.o.rot_mode = modes[(modes.index(self.o.rot_mode) + 1) % len(modes)]
                     self.reanchor_engaged(states)    # 기준 재설정 (튀지 않게)
 
@@ -1720,8 +1814,8 @@ def main():
                     help="[absolute] 사람 어깨 높이에 대응하는 로봇 z (m, base 바닥 = 0, 기본 0.3). 0 이면 손이 어깨보다 아래 = 작업대 아래")
     ap.add_argument("--piper-ctrl", choices=["follow", "movej"], default=PIPER_CTRL,
                     help="PiPER 제어: follow(MIT 고속 추종, Milly 와 같은 방식) / movej(이전 방식)")
-    ap.add_argument("--rot", choices=["wrist", "twist", "yaw", "full", "off"], default=ROT_MODE,
-                    help="손 회전 추종: twist(비틀기만, 기본) / wrist(비틀기+꺾기+좌우) / yaw(수직축만) / full(base 3축) / off(고정)")
+    ap.add_argument("--rot", choices=["wrist", "twist", "arm", "yaw", "full", "off"], default=ROT_MODE,
+                    help="손 회전 추종: twist(비틀기만, 기본) / arm(아래팔 방향 = 접근 축, 손 비틀기 = 축 둘레) / wrist / yaw / full(손 방향 3축) / off")
     ap.add_argument("--rot-deadband", type=float, default=ROT_DEADBAND_FULL_DEG,
                     help="[--rot full] 이보다 작은 손 회전(deg)은 무시. 기본 0")
     ap.add_argument("--grip", choices=["binary", "proportional"], default=GRIP_MODE)

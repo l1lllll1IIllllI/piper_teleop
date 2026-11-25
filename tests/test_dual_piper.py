@@ -705,3 +705,102 @@ def test_sim_model_matches_fk_and_follows_commands():
     d.update_sim()
     assert np.linalg.norm(sim.tcp("left") - (p0["left"] + 0.05 * z)) < 0.002
     assert np.linalg.norm(sim.tcp("right") - p0["right"]) < 1e-5
+
+
+# ------------------------------------------------------------ 회전 모드 arm (아래팔 방향 = 접근 축)
+
+from human_tracker import fuse_forearm   # noqa: E402
+
+
+def dirv(pitch_down_deg, az_deg=0.0):
+    p, a = np.deg2rad(pitch_down_deg), np.deg2rad(az_deg)
+    return np.array([np.cos(p) * np.cos(a), np.cos(p) * np.sin(a), -np.sin(p)])
+
+
+def pitch_of(z):
+    return float(np.degrees(np.arctan2(-z[2], np.hypot(z[0], z[1]))))
+
+
+def arm_mode_run(forearm_fn, move=(0.0, 0.0, 0.0), twist_deg=0.0, dur=2.0, settle=1.5):
+    """왼팔: 손을 move 만큼 옮기며 아래팔 방향을 forearm_fn(s) 로 바꿈 (s: 0→1). (기준 툴 자세, 최종 툴 자세, 팔) 반환"""
+    d = make_dual("--rot", "arm")
+    ready = np.deg2rad(teleop.ROBOTS["piper"].ready_deg)
+    a = d.arms[0]
+    a.arm._q_cmd, a.arm._q_target = ready.copy(), ready.copy()
+    p0 = np.array([0.5, 0.2, 0.0])
+
+    def st(t, s):
+        h = HumanState(t=t, hand_valid=True, palm=p0 + s * np.array(move), grip_ratio=1.0,
+                       R_hand=so3_exp(np.deg2rad([s * twist_deg, 0.0, 0.0])))
+        h.forearm = forearm_fn(s)
+        return h
+
+    a.engage(st(0.0, 0.0))
+    assert a.engaged, a.warn
+    n = int((dur + settle) / 0.05)
+    for k in range(1, n + 1):
+        a.step(st(k * 0.05, min(k * 0.05 / dur, 1.0)))
+        for _ in range(5):
+            a.arm._advance()
+    return K.fk(ready, 0.13), K.fk(a.arm.q_cmd, 0.13), a
+
+
+def test_snap_axis_is_continuous_and_snaps():
+    for p, want in ((90.0, 90.0), (84.0, 90.0), (5.0, 0.0), (45.0, 45.0), (70.0, 70.0), (78.0, 82.0 - 2 * 4.0 + 4.0)):
+        got = pitch_of(teleop.snap_axis(dirv(p, 20.0), 8.0))
+        if p in (90.0, 84.0, 5.0, 45.0, 70.0):
+            assert got == pytest.approx(want, abs=1e-6), (p, got)
+    ps = np.linspace(0.0, 90.0, 901)
+    out = np.array([pitch_of(teleop.snap_axis(dirv(p, 20.0), 8.0)) for p in ps])
+    assert np.all(np.diff(out) >= -1e-9) and np.max(np.abs(np.diff(out))) < 0.25      # 단조 증가, 튀는 곳 없음
+    z = teleop.snap_axis(dirv(84.0, 20.0), 8.0)
+    assert np.allclose(z, [0, 0, -1], atol=1e-9)
+
+
+def test_fuse_forearm_prefers_depth_unless_it_disagrees():
+    fw = dirv(30.0)
+    assert fuse_forearm(dirv(35.0), fw)[1] == "depth"
+    assert fuse_forearm(dirv(70.0), fw)[1] == "pose"          # Depth 가 40 deg 다르면 튄 것으로 봄
+    assert fuse_forearm(None, fw)[1] == "pose"
+    assert fuse_forearm(dirv(35.0), None)[1] == "depth"
+    assert fuse_forearm(None, None) == (None, "")
+
+
+def test_arm_mode_raising_forearm_levels_the_tool():
+    """아래팔을 20 deg 들면 툴 축은 30 deg 올라간다 (45 → 15 deg 아래). 손을 앞으로 10 cm 내민 곳에서"""
+    T0, T1, a = arm_mode_run(lambda s: dirv(30.0 - 20.0 * s), move=(0.10, 0.0, 0.05))
+    assert pitch_of(T0[:3, 2]) == pytest.approx(45.0, abs=0.1)
+    assert pitch_of(T1[:3, 2]) == pytest.approx(15.0, abs=1.0), a.warn
+    assert np.linalg.norm(T1[:3, 3] - (T0[:3, 3] + [0.10, 0, 0.05])) < 0.003
+
+
+def test_arm_mode_near_base_keeps_safety_tilt_and_says_so():
+    """base 가까이 (준비 위치) 에서는 손목이 base 에 닿지 않게 툴을 34 deg 보다 눕히지 않는다. 그 사실을 화면에 알린다"""
+    T0, T1, a = arm_mode_run(lambda s: dirv(30.0 - 20.0 * s))
+    assert 30.0 < pitch_of(T1[:3, 2]) < 38.0
+    assert "tool direction limit" in a.warn
+
+
+def test_arm_mode_reaches_vertical_grasp_low_and_snaps():
+    """손을 15 cm 내리고 아래팔을 28 deg 내리면 (툴 87 deg → snap) 정확히 수직 아래로 잡는 자세가 된다"""
+    T0, T1, a = arm_mode_run(lambda s: dirv(30.0 + 28.0 * s), move=(0.0, 0.0, -0.15), dur=3.0)
+    assert np.linalg.norm(T1[:3, 3] - (T0[:3, 3] + [0, 0, -0.15])) < 0.004, a.warn
+    assert pitch_of(T1[:3, 2]) > 89.0, (pitch_of(T1[:3, 2]), a.warn)
+
+
+def test_arm_mode_twist_turns_about_tool_axis_only():
+    T0, T1, a = arm_mode_run(lambda s: dirv(30.0), twist_deg=40.0)
+    assert ang_deg(T0[:3, :3] @ so3_exp(np.deg2rad([0.0, 0.0, 40.0 - 3.0])), T1[:3, :3]) < 1.0, a.warn     # deadband 3 deg
+    assert np.degrees(np.arccos(np.clip(T0[:3, 2] @ T1[:3, 2], -1, 1))) < 0.5                         # 축은 그대로
+
+
+def test_arm_mode_holds_axis_when_forearm_is_lost():
+    T0, T1, a = arm_mode_run(lambda s: dirv(30.0 - 20.0 * s) if s < 0.5 else None, move=(0.10, 0.0, 0.05))
+    assert pitch_of(T1[:3, 2]) == pytest.approx(30.0, abs=2.0)        # 절반 (10 deg × 1.5) 까지 가서 유지
+
+
+def test_arm_mode_reports_tool_direction_limit():
+    """준비 높이 (25 cm) 에서는 수직 아래가 안 된다 → 조용히 안 따라오지 않고 화면에 알림"""
+    T0, T1, a = arm_mode_run(lambda s: dirv(30.0 + 30.0 * s))
+    assert pitch_of(T1[:3, 2]) < 85.0
+    assert "tool direction limit" in a.warn or "도달" in a.warn
