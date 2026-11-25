@@ -72,7 +72,8 @@ def main():
                 img, states = fr.color, {}
             else:
                 img, states = tracker.process(fr)
-                img = tracker.draw(img.copy(), states)
+                img = img.copy()
+                tracker.draw(img, states)              # 영상 위에 직접 그림 (돌려주는 값 없음)
 
             label = "REC" if rec is not None else "SPACE: record   k: body yaw   q: quit"
             cv2.putText(img, label, (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.6,

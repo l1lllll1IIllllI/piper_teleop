@@ -122,7 +122,9 @@ def run(rec_dir, tag="baseline", palm="region", show=False, limit=0):
                                   st.extra.get("n_pts", ""), st.msg])
 
                 if show:
-                    cv2.imshow("replay_rgbd", tracker.draw(img.copy(), states))
+                    view = img.copy()
+                    tracker.draw(view, states)
+                    cv2.imshow("replay_rgbd", view)
                     if cv2.waitKey(1) & 0xFF in (ord("q"), 27):
                         break
         finally:
