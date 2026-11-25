@@ -394,3 +394,99 @@ def test_connect_sends_nothing_when_user_declines(monkeypatch):
         arm.connect()
     assert FakePiper.last.calls == ["ConnectPort", "DisconnectPort"]                # 모드 전환, enable, disable 없음
     assert arm.piper is None
+
+
+# ------------------------------------------------------------ 양팔 충돌 검사
+
+import collision   # noqa: E402
+
+
+def test_segment_distance_known_cases():
+    P = lambda *v: np.array(v, dtype=float)
+    assert collision.segment_distance(P(0, 0, 0), P(1, 0, 0), P(0, 1, 0), P(1, 1, 0)) == pytest.approx(1.0)    # 평행
+    assert collision.segment_distance(P(0, 0, 0), P(1, 0, 0), P(0.5, -1, 0.3), P(0.5, 1, 0.3)) == pytest.approx(0.3)  # 엇갈림
+    assert collision.segment_distance(P(0, 0, 0), P(1, 0, 0), P(2, 0, 0), P(3, 0, 0)) == pytest.approx(1.0)    # 일직선
+    assert collision.segment_distance(P(0, 0, 0), P(0, 0, 0), P(0, 3, 4), P(0, 3, 4)) == pytest.approx(5.0)    # 점과 점
+    rng = np.random.default_rng(0)
+    for _ in range(200):                                     # 촘촘한 표본과 비교
+        a, b, c, d = rng.uniform(-1, 1, (4, 3))
+        s = np.linspace(0, 1, 201)
+        A = a + s[:, None] * (b - a)
+        B = c + s[:, None] * (d - c)
+        brute = np.min(np.linalg.norm(A[:, None] - B[None], axis=2))
+        got = collision.segment_distance(a, b, c, d)
+        assert got <= brute + 1e-9 and brute - got < 0.01
+
+
+def test_clearance_changes_with_base_separation():
+    ready = np.deg2rad(teleop.ROBOTS["piper"].ready_deg)
+    c = {}
+    for sep in (0.17, 0.5, 0.8):
+        A = collision.arm_capsules(K, ready, 0.13)
+        B = collision.arm_capsules(K, ready, 0.13, collision.base_transform(y=-sep))
+        c[sep] = collision.clearance(A, B)
+    assert c[0.5] == pytest.approx(0.5 - 2 * collision.TOOL_RADIUS, abs=0.03)      # 같은 자세로 나란히: 간격 − 지름
+    assert c[0.8] - c[0.5] == pytest.approx(0.3, abs=1e-6)
+    assert c[0.17] < teleop.ARM_CLEARANCE_M
+
+
+def test_arm_stops_before_reaching_other_arm():
+    d = make_dual("--rot", "off", "--base-sep", "0.5")
+    ready = np.deg2rad(teleop.ROBOTS["piper"].ready_deg)
+    for a in d.arms:
+        a.arm._q_cmd = ready.copy()
+        a.arm._q_target = ready.copy()
+    p0 = {"left": np.array([0.5, 0.2, 0.0]), "right": np.array([0.5, -0.2, 0.0])}
+    for a in d.arms:
+        a.engage(hand(0.0, p0[a.side]))
+    left, right = d.arms
+    c0 = d.pair_clearance(left, left.arm.q_target)
+
+    # 왼손을 오른쪽 (−Y) 으로 45 cm: 막지 않으면 오른팔을 지나침
+    for k in range(1, 201):
+        t = k * 0.05
+        y = -min(t / 6.0, 1.0) * 0.45
+        left.step(hand(t, p0["left"] + [0, y, 0]))
+        right.step(hand(t, p0["right"]))
+        for a in d.arms:
+            for _ in range(5):
+                a.arm._advance()
+
+    c_end = d.pair_clearance(left, left.arm.q_cmd)
+    moved = (K.fk(left.arm.q_cmd, 0.13)[:3, 3] - K.fk(ready, 0.13)[:3, 3])[1]
+    assert c0 > 0.2
+    assert c_end >= teleop.ARM_CLEARANCE_M - 1e-3                    # 최소 거리 밖에서 멈춤
+    assert c_end < teleop.ARM_CLEARANCE_M + 0.03                     # 그 직전까지는 따라감
+    assert -0.45 < moved < -0.15
+    assert "other arm" in left.warn
+    assert np.allclose(right.arm.q_cmd, ready, atol=1e-6)            # 오른팔은 그대로
+
+    # 손을 되돌리면 다시 따라옴 (막힌 채로 남지 않음)
+    for k in range(1, 81):
+        t = 10.0 + k * 0.05
+        left.step(hand(t, p0["left"] + [0, -0.45 * (1 - min(k / 60.0, 1.0)), 0]))
+        for _ in range(5):
+            left.arm._advance()
+    assert d.pair_clearance(left, left.arm.q_cmd) > 0.15
+
+
+def test_moving_away_is_allowed_when_already_close():
+    d = make_dual("--rot", "off", "--base-sep", "0.17")              # 준비 자세에서 이미 최소 거리 안쪽
+    ready = np.deg2rad(teleop.ROBOTS["piper"].ready_deg)
+    for a in d.arms:
+        a.arm._q_cmd = ready.copy()
+        a.arm._q_target = ready.copy()
+    left = d.arms[0]
+    assert d.pair_clearance(left, ready) < teleop.ARM_CLEARANCE_M
+    q_away = ready.copy(); q_away[0] += np.deg2rad(10)               # 왼팔이 왼쪽으로
+    q_toward = ready.copy(); q_toward[0] -= np.deg2rad(10)
+    assert d.pair_problem(left, q_away) == ""
+    assert "other arm" in d.pair_problem(left, q_toward)
+
+
+def test_real_bimanual_requires_base_layout(monkeypatch):
+    args = make_dual().args
+    args.dry_run, args.base_sep, args.right_base, args.no_arm_collision = False, None, None, False
+    d = make_dual()
+    with pytest.raises(SystemExit):
+        d.setup_pair_check(args)

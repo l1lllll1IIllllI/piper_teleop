@@ -44,6 +44,7 @@ from dataclasses import dataclass, field
 import cv2
 import numpy as np
 
+import collision
 import milly_kin
 from rgbd_io import RgbdRecorder
 import piper_kin
@@ -128,6 +129,7 @@ WORKSPACE_MIN = np.array([0.10, -0.40, 0.05])   # TCP 허용 범위 (각 로봇 
 #   z 최소값 = 그리퍼 끝이 내려갈 수 있는 최저 높이 (--table-z 로 변경). 부품이 base 와 같은 면에 있으면 0.01 정도,
 #   단 로봇별 tcp_offset 이 실제 그리퍼 길이와 맞아야 함 (길이가 더 길면 그만큼 바닥에 부딪힘)
 WORKSPACE_MAX = np.array([0.55, 0.40, 0.55])
+ARM_CLEARANCE_M = 0.03            # 두 팔 모델 표면 사이 최소 거리. 이보다 가까워지는 목표는 버림 (--arm-clearance)
 MIN_RADIUS = 0.12                 # base 축에서 TCP 최소 수평 거리 (자기 충돌 방지)
 IK_REACH_WARN_M = 0.02
 IK_REJECT_M = 0.04                # IK 위치 오차가 이 이상이면 (팔이 못 닿는 곳) 해를 버리고 직전 목표 유지
@@ -301,6 +303,7 @@ class ArmTeleop:
         self.arm = arm
         self.o = opts                   # 양팔 공통 옵션 (DualTeleop: pos_scale, rot_mode, adaptive, grip_mode, grip_follow, mirror, dry_run)
 
+        self.pair_check = None          # 양팔 충돌 검사 (DualTeleop 이 넣음): q → 문제 문자열 또는 ""
         self.gain = 0.0
         self.grip_closed = False
         self.grip_hist = collections.deque(maxlen=4)     # (t, grip_ratio)
@@ -758,6 +761,8 @@ class ArmTeleop:
         # 바닥/자기 충돌 체크
         # 범위를 벗어난 목표는 버리고 직전 목표 유지 (멈췄다 움직였다 반복하지 않게)
         problem = pose_problem(self.spec, q)
+        if not problem and self.pair_check is not None:
+            problem = self.pair_check(self, q)
         if problem:
             self.warn = f"작업 공간 밖 ({problem}) → 목표 무시"
             self.q_ik = self.arm.q_target.copy()     # IK 시작점을 마지막 정상 목표로 되돌림
@@ -1062,6 +1067,7 @@ class DualTeleop:
         )
         for a in self.arms:
             a.arm_len_fn = self.tracker.arm_length
+        self.setup_pair_check(args)
         self.recording = False
         self.rgbd = None                # RgbdRecorder (v 키)
         self.cal_pending = 0            # k: 어깨 선 보정 뒤 필터가 다시 안정될 때까지 기다렸다가 손 위치 저장
@@ -1069,6 +1075,65 @@ class DualTeleop:
         self.msg = ""
 
     # --------------------------------------------------------
+
+    def setup_pair_check(self, args):
+        """
+        양팔 충돌 검사 준비. 두 base 의 배치를 알아야 하므로 --base-sep 또는 --right-base 가 필요하다.
+        실제 로봇 두 대를 쓰는데 배치를 주지 않으면 시작하지 않는다 (--no-arm-collision 으로만 끌 수 있음).
+        """
+
+        self.base_T = None
+        self.clearance = None            # 가장 최근에 계산한 두 팔 사이 거리 (m)
+
+        if len(self.arms) < 2:
+            return
+        if args.no_arm_collision:
+            print("[!] 양팔 충돌 검사를 껐습니다 (--no-arm-collision). 두 팔의 작업 공간이 겹치지 않게 직접 관리해야 합니다.")
+            return
+
+        if args.right_base is not None:
+            x, y, z, yaw = args.right_base
+        elif args.base_sep is not None:
+            x, y, z, yaw = 0.0, -abs(args.base_sep), 0.0, 0.0      # 오른팔 base 는 왼팔 base 의 오른쪽 (−Y), 같은 방향
+        elif args.dry_run:
+            print("[!] dry-run: base 배치 (--base-sep) 가 없어 양팔 충돌 검사 없이 실행합니다.")
+            return
+        else:
+            raise SystemExit(
+                "양팔을 실제로 움직이려면 두 base 의 배치가 필요합니다.\n"
+                "  나란히 같은 방향: --base-sep <두 base 중심 사이 거리 m>\n"
+                "  그 밖의 배치:     --right-base <x> <y> <z> <yaw_deg>  (왼팔 base 좌표계에서 본 오른팔 base)\n"
+                "  검사 없이 실행:   --no-arm-collision  (권장하지 않음)")
+
+        self.base_T = {"left": np.eye(4), "right": collision.base_transform(x, y, z, yaw)}
+        self.arm_clearance = args.arm_clearance
+        for a in self.arms:
+            a.pair_check = self.pair_problem
+        print(f"양팔 충돌 검사: 오른팔 base = 왼팔 base 기준 ({x:.3f}, {y:.3f}, {z:.3f}) m, yaw {yaw:.1f}°, "
+              f"최소 거리 {self.arm_clearance * 100:.0f} cm")
+
+    def pair_clearance(self, arm, q):
+        """arm 이 q 로 갔을 때 다른 팔 (지금 명령 위치와 목표 위치 모두) 과의 최소 거리 (m)"""
+
+        other = next(a for a in self.arms if a is not arm)
+        mine = collision.arm_capsules(arm.K, q, arm.spec.tcp_offset, self.base_T[arm.side])
+        return min(
+            collision.clearance(mine, collision.arm_capsules(other.K, qo, other.spec.tcp_offset, self.base_T[other.side]))
+            for qo in (other.arm.q_cmd, other.arm.q_target))
+
+    def pair_problem(self, arm, q):
+        """새 목표가 다른 팔에 너무 가까우면 이유 문자열. 이미 가까운 상태에서 멀어지는 목표는 허용 (빠져나올 수 있게)"""
+
+        c_new = self.pair_clearance(arm, q)
+        if c_new >= self.arm_clearance:
+            self.clearance = c_new
+            return ""
+        c_now = self.pair_clearance(arm, arm.arm.q_target)
+        if c_new > c_now + 1e-4:
+            self.clearance = c_new
+            return ""
+        self.clearance = c_now
+        return f"other arm {c_new * 100:.0f} cm"
 
     def connect(self):
         """PiPER 먼저 (종료해도 자세 유지), Milly 나중. 하나라도 실패하면 이미 연결된 팔 정리 후 종료"""
@@ -1130,7 +1195,8 @@ class DualTeleop:
                 f"{'fixed' if self.o.mapping == 'absolute' else f'PRECISION x{self.o.precision_scale:.2f}' if self.o.precision else 'adaptive' if self.o.adaptive else 'fixed'}"
                 f"{'  MIRROR' if self.args.mirror else ''}")
         head2 = (f"cam {tr.width}x{tr.height} tilt {tr.camera_pitch_deg:.0f}/{tr.camera_roll_deg:.0f} ({tr.tilt_source})"
-                 f"  body yaw {tr.body_yaw_deg:+.0f}  depth {tr.palm_method}")
+                 f"  body yaw {tr.body_yaw_deg:+.0f}  depth {tr.palm_method}"
+                 + (f"  arms {self.clearance * 100:.0f} cm" if self.clearance is not None else ""))
         cv2.putText(img, head, (8, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
         cv2.putText(img, head2, (8, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (200, 200, 200), 1, cv2.LINE_AA)
         if self.msg:
@@ -1348,6 +1414,12 @@ def main():
                     help="왼팔 PiPER CAN 이름 (auto: candleLight 어댑터, 둘이면 USB 포트 순 또는 PIPER_USB_PORT)")
     ap.add_argument("--right-can", "--milly-can", dest="right_can", default="auto",
                     help="오른팔 CAN 이름 (PiPER: auto = 남은 candleLight 어댑터 / Milly: auto = usctocan)")
+    ap.add_argument("--base-sep", type=float, default=None,
+                    help="두 로봇 base 중심 사이 거리 (m). 나란히 같은 방향으로 놓았을 때. 양팔 충돌 검사에 사용")
+    ap.add_argument("--right-base", type=float, nargs=4, default=None, metavar=("X", "Y", "Z", "YAW_DEG"),
+                    help="왼팔 base 좌표계에서 본 오른팔 base 위치 (m) 와 수직축 회전 (deg). --base-sep 대신")
+    ap.add_argument("--arm-clearance", type=float, default=ARM_CLEARANCE_M, help="두 팔 모델 사이 최소 거리 (m)")
+    ap.add_argument("--no-arm-collision", action="store_true", help="양팔 충돌 검사 끄기 (권장하지 않음)")
     ap.add_argument("--no-interp", action="store_true",
                     help="100 Hz 명령의 목표 보간 끄기 (이전 동작: 느린 동작에서 비전 주기 계단 명령)")
     ap.add_argument("--milly-id", default=MILLY_PRODUCT_ID, help="Milly 제품 ID (팔에 각인, 예: MILLY_6TG5)")
