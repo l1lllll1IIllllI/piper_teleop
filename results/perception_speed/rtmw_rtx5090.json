@@ -1,0 +1,77 @@
+{
+  "onnxruntime": "1.23.2",
+  "device": "cuda",
+  "input": "848x480 random",
+  "lightweight": {
+    "providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "keypoints_shape": [
+      1,
+      133,
+      2
+    ],
+    "pose_input": [
+      192,
+      256
+    ],
+    "detector": {
+      "median_ms": 3.98270499863429,
+      "p95_ms": 4.038589350238908
+    },
+    "pose_one_person": {
+      "median_ms": 3.265459501562873,
+      "p95_ms": 3.321886451158207
+    },
+    "total_median_ms": 7.248164500197163
+  },
+  "balanced": {
+    "providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "keypoints_shape": [
+      1,
+      133,
+      2
+    ],
+    "pose_input": [
+      192,
+      256
+    ],
+    "detector": {
+      "median_ms": 8.358826498806593,
+      "p95_ms": 8.56320165003126
+    },
+    "pose_one_person": {
+      "median_ms": 3.870508498948766,
+      "p95_ms": 3.9312929488005466
+    },
+    "total_median_ms": 12.229334997755359
+  },
+  "performance": {
+    "providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "keypoints_shape": [
+      1,
+      133,
+      2
+    ],
+    "pose_input": [
+      288,
+      384
+    ],
+    "detector": {
+      "median_ms": 8.301017000121647,
+      "p95_ms": 8.54004500197334
+    },
+    "pose_one_person": {
+      "median_ms": 5.073901500509237,
+      "p95_ms": 5.143718552244536
+    },
+    "total_median_ms": 13.374918500630883
+  }
+}

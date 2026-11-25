@@ -1,0 +1,65 @@
+{
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "input": "848x480 random",
+  "float16": {
+    "output_keys": [
+      "betas",
+      "global_orient",
+      "hand_pose",
+      "pred_cam",
+      "pred_cam_t_full",
+      "pred_keypoints_2d",
+      "pred_keypoints_3d",
+      "pred_vertices",
+      "scaled_focal_length"
+    ],
+    "global_orient_shape": [
+      1,
+      1,
+      3
+    ],
+    "detector": {
+      "median_ms": 3.351334500621306,
+      "p95_ms": 3.394173447850335
+    },
+    "recon_1": {
+      "median_ms": 15.801966501385323,
+      "p95_ms": 19.427259202711866
+    },
+    "recon_2": {
+      "median_ms": 16.97630550006579,
+      "p95_ms": 20.99110659873986
+    }
+  },
+  "float32": {
+    "output_keys": [
+      "betas",
+      "global_orient",
+      "hand_pose",
+      "pred_cam",
+      "pred_cam_t_full",
+      "pred_keypoints_2d",
+      "pred_keypoints_3d",
+      "pred_vertices",
+      "scaled_focal_length"
+    ],
+    "global_orient_shape": [
+      1,
+      1,
+      3
+    ],
+    "detector": {
+      "median_ms": 3.3690545005811146,
+      "p95_ms": 3.3910932010257966
+    },
+    "recon_1": {
+      "median_ms": 22.515856499012443,
+      "p95_ms": 25.181450299896824
+    },
+    "recon_2": {
+      "median_ms": 29.95585949975066,
+      "p95_ms": 34.00931275173207
+    }
+  }
+}

@@ -27,7 +27,7 @@
 |---|---|---|---|---|---|---|---|---|
 | MediaPipe Pose + Hands | CVPR 2020 workshop | 33점 + 손당 21점 | 출력 없음 (Landmark에서 계산) | 상대 좌표 (m 단위 추정) | N/A | Hands 12.27 ms GPU (Pixel 6) | Apache-2.0 | 쉬움 |
 | RTMW-l 384×288 | arXiv | 2D 133점 (몸, 손 42점 포함) | 출력 없음 (Depth로 올린 점에서 계산) | Depth 필요 | 70.1 AP (COCO-WholeBody) | N/A | Apache-2.0 코드 | rtmlib로 쉬움 (torch 불필요) |
-| WiLoR | CVPR 2025 | MANO 손 mesh | **직접 출력** | weak perspective, Depth 정렬 필요 | PA-MPJPE 5.5 mm (FreiHAND), 7.5 mm (HO3D-v2). HO3D Jitter 5.92 (HaMeR 20.43) | 복원 단계 N/A | 가중치 CC BY-NC-ND 4.0, MANO 비상업 | 중간 (버전 고정 해제 필요) |
+| WiLoR | CVPR 2025 | MANO 손 mesh | **직접 출력** | weak perspective, Depth 정렬 필요 | PA-MPJPE 5.5 mm (FreiHAND), 7.5 mm (HO3D-v2). HO3D Jitter 5.92 (HaMeR 20.43) | 논문 N/A. 이 PC 실측: 손 2 개 복원 17 ms (float16) | 가중치 CC BY-NC-ND 4.0, MANO 비상업 | 중간 (버전 고정 해제 필요) |
 | HaMeR | CVPR 2024 | MANO 손 mesh | MANO 파라미터에 포함 | Depth 정렬 필요 | PA-MPJPE 6.0 mm (FreiHAND), 7.7 mm (HO3D-v2) | N/A | 코드 MIT, MANO 비상업 | 어려움 (`mmcv==1.3.9`) |
 | Fast SAM 3D Body | arXiv 2026 | 몸 + 손 mesh | 포함 (품질 미검증) | Depth 보정 필요 | 3DPW MPJPE 59.5, FreiHAND PA-MPJPE 5.67 mm | 교시 65 ms (RTX 5090) | 코드 MIT, 가중치 SAM License | 중간 (가이드는 Python 3.11) |
 
