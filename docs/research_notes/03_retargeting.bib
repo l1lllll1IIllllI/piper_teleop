@@ -1,0 +1,1029 @@
+% 03_retargeting.bib
+% 조사 기준일: 2026-11-25. note 필드에 peer-reviewed / arXiv-only 분류와 확인 범위를 적었다.
+% 주의: Rakita2017HRI 와 rakita2017motion 은 같은 논문이다 (3절과 4절에서 각각 다른 key 로 인용).
+
+% ---------- 2절: 핵심 논문 ----------
+
+@misc{Kong2026SEWMimic,
+  title         = {A Closed-Form Geometric Retargeting Solver for Upper Body Humanoid Robot Teleoperation},
+  author        = {Kong, Chuizheng and Cho, Yunho and Jung, Wonsuhk and Wibowo, Idris and Shinde, Parth and Vinodh-Sangeetha, Sundhar and Chung, Long Kiu and Chen, Zhenyang and Mattei, Andrew and Nidumukkala, Advaith and Elias, Alexander and Xu, Danfei and Higgins, Taylor and Kousik, Shreyas},
+  year          = {2026},
+  eprint        = {2602.01632},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2602.01632},
+  note          = {arXiv-only (v1, 2026-02-02). Method name: SEW-Mimic. Project page: https://sew-mimic.com/. Full text read.}
+}
+
+@misc{Tan2026HumanLike,
+  title         = {Human-Like Redundancy Resolution for Real-Time Bimanual Humanoid Teleoperation},
+  author        = {Tan, Chao and Sung, Ming Shin Cindy and Liang, Shuxian and Wan, Chaoqun and Huang, Zhen and Hua, Xian-Sheng},
+  year          = {2026},
+  eprint        = {2610.16855},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2610.16855},
+  note          = {arXiv-only (v1, 2026-10-12). Project page: https://human-like-redundancy.github.io/. Code: https://github.com/IAIE-PhysicalAI/Bimanual-Teleoperation (MIT per GitHub API). Full text read.}
+}
+
+@misc{Lai2026ObjRetarget,
+  title         = {{ObjRetarget}: An Object-Aware Motion Retargeting Framework with Anthropomorphic Arm Constraints and Polyhedral Hand Modeling},
+  author        = {Lai, Yuanchuan and Gao, Qing and Liang, Ziyan and Hu, Junjie and Ju, Zhaojie},
+  year          = {2026},
+  eprint        = {2607.03828},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2607.03828},
+  note          = {arXiv-only (v1, 2026-07-04). Claimed IROS 2026 acceptance could not be verified. Full text read.}
+}
+
+@misc{Yang2026GeometryPreserving,
+  title         = {Geometry-Preserving Human-to-Robot Upper-Body Motion Retargeting from Monocular Video},
+  author        = {Yang, Xiaoyu and Han, Sen and Li, Da and Wu, Nan},
+  year          = {2026},
+  eprint        = {2609.37776},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2609.37776},
+  note          = {arXiv-only (v1, 2026-09-29). No code or project page found. Full text read.}
+}
+
+% ---------- 3절: arm-configuration imitation, SEW angle, geometric, object-centric ----------
+
+% partA_geo.bib -- Part A (arm-configuration imitation / SEW angle & closed-form IK / geometric retargeting / object-centric)
+% Verified 2026-11-25 against Crossref, arXiv abs pages, publisher pages, IROS 2025 papercept program, official repos.
+% note = classification + what was actually read.
+
+@inproceedings{Xiang2025IROS,
+  author    = {Xiang, Jindong and Pan, Zhijie and Wang, Baichuan and Xiang, Ruiqi and Liu, Han and Li, Mengtang},
+  title     = {A Monocular Vision-based Robotic Arm Teleoperation Method for Human Arm Configuration Imitation},
+  booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {15517--15524},
+  year      = {2025},
+  doi       = {10.1109/IROS60139.2025.11246483},
+  url       = {https://doi.org/10.1109/IROS60139.2025.11246483},
+  note      = {peer-reviewed (conference). Abstract only read (IROS 2025 program, session ThAT15.7); no preprint/code/project page found}
+}
+
+@inproceedings{Xiang2025FRSE,
+  author    = {Xiang, Jindong and Xiang, Ruiqi and Wang, Jiangnan and Wang, Baichuan and Ye, Yongyin and Wang, Xiyu and Li, Mengtang},
+  title     = {Vision-Based Non-anthropomorphic Robot Teleoperation Considering Human Arm Configuration},
+  booktitle = {Proceedings of the 2nd International Conference on the Frontiers of Robotics and Software Engineering (FRSE 2024)},
+  series    = {Lecture Notes in Networks and Systems},
+  volume    = {1271},
+  pages     = {343--353},
+  publisher = {Springer, Singapore},
+  year      = {2025},
+  doi       = {10.1007/978-981-96-3013-4_33},
+  url       = {https://doi.org/10.1007/978-981-96-3013-4_33},
+  note      = {peer-reviewed (conference). Full text read. Precursor of Xiang2025IROS by the same first/corresponding author}
+}
+
+@inproceedings{Lopez2023TAICHI,
+  author    = {Lopez, Blanca and Prados, Adrian and Moreno, Luis and Barber, Ramon},
+  title     = {{TAICHI} algorithm: Human-Like Arm Data Generation applied on Non-Anthropomorphic Robotic Manipulators for Demonstration},
+  booktitle = {2023 European Conference on Mobile Robots (ECMR)},
+  pages     = {1--7},
+  year      = {2023},
+  doi       = {10.1109/ECMR59166.2023.10256343},
+  url       = {https://github.com/AdrianPrados/TAICHI},
+  note      = {peer-reviewed (conference). Abstract + GitHub README read; repository has no LICENSE file found. Page range 1--7 taken from the BibTeX entry in the authors' README (Crossref gives no pages)}
+}
+
+@article{Zhao2023DEP,
+  author  = {Zhao, Jing and Wang, Xin and Xie, Biyun and Zhang, Ziqiang},
+  title   = {Human-robot kinematics mapping method based on dynamic equivalent points},
+  journal = {Industrial Robot: the international journal of robotics research and application},
+  volume  = {50},
+  number  = {2},
+  pages   = {219--233},
+  year    = {2023},
+  doi     = {10.1108/IR-02-2022-0056},
+  url     = {https://doi.org/10.1108/IR-02-2022-0056},
+  note    = {peer-reviewed (journal). Abstract only read. Published online 2022-09-14}
+}
+
+@inproceedings{Yang2024IROS,
+  author    = {Yang, Zhelin and Bien, Seongjin and Nertinger, Simone and Naceri, Abdeldjallil and Haddadin, Sami},
+  title     = {An Optimization-based Scheme for Real-time Transfer of Human Arm Motion to Robot Arm},
+  booktitle = {2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {12220--12225},
+  year      = {2024},
+  doi       = {10.1109/IROS58592.2024.10802348},
+  url       = {https://doi.org/10.1109/IROS58592.2024.10802348},
+  note      = {peer-reviewed (conference). Abstract only read}
+}
+
+@article{Li2023REMTC,
+  author  = {Li, Shengjie and Wang, Jin and Zhang, Haiyun and Fu, Jianhui and Lu, Guodong and Chen, Jianhui and Yuan, Pei},
+  title   = {A real-time explicit mapping and teleoperation control method for humanoid robots with posture constraints},
+  journal = {Mechatronics},
+  volume  = {90},
+  pages   = {102937},
+  year    = {2023},
+  doi     = {10.1016/j.mechatronics.2022.102937},
+  url     = {https://doi.org/10.1016/j.mechatronics.2022.102937},
+  note    = {peer-reviewed (journal). Bibliographic metadata verified via Crossref; abstract seen only as fragments in a library catalogue (low confidence); full text not read}
+}
+
+@misc{Chen2025HLIK,
+  author        = {Chen, Bingjie and Wang, Zihan and Han, Zhe and Pan, Guoping and Cheng, Yi and Han, Chenxi and Liu, Houde},
+  title         = {{HL-IK}: A Lightweight Implementation of Human-Like Inverse Kinematics in Humanoid Arms},
+  year          = {2025},
+  eprint        = {2509.20263},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2509.20263},
+  note          = {arXiv-only. Full text (v3, 2026-02-20) read. Author list follows the v3 HTML (7 authors); the arXiv listing metadata shows 6 authors (without Chenxi Han)}
+}
+
+@article{Shi2026HybridIK,
+  author  = {Shi, Yapeng and Chen, Zhen and Mokiets, Ivan and Piao, Songhao and Zhang, Teng and Zhang, Lianzhao},
+  title   = {A Hybrid Inverse Kinematics Framework for Biomimetic Redundancy Resolution in 7-{DoF} Humanoid Arms},
+  journal = {Biomimetics},
+  volume  = {11},
+  number  = {6},
+  pages   = {408},
+  year    = {2026},
+  doi     = {10.3390/biomimetics11060408},
+  url     = {https://doi.org/10.3390/biomimetics11060408},
+  note    = {peer-reviewed (journal, open access). Abstract only read}
+}
+
+@article{Zhou2026SingAvoid,
+  author  = {Zhou, Jianshu and Liang, Boyuan and Huang, Junda and Zhang, Hanyu and Zhang, Ian and Wang, Yixiao and Abbeel, Pieter and Tomizuka, Masayoshi},
+  title   = {Singularity-Avoidant Motion Mappings for Pose-Tracking Teleoperation With Operational Jacobian Analysis},
+  journal = {IEEE/ASME Transactions on Mechatronics},
+  year    = {2026},
+  doi     = {10.1109/TMECH.2026.3682948},
+  url     = {https://doi.org/10.1109/TMECH.2026.3682948},
+  note    = {peer-reviewed (journal). Abstract only read. Crossref lists pages 1--11 without volume/issue (early access); no arXiv version with this title found}
+}
+
+@inproceedings{Parfaite2024RAAD,
+  author    = {Parfaite, Bernard and Petrovi{\'c}, Luka and {\v{S}}tironja, Vlaho-Josip and Markovi{\'c}, Ivan and Petrovi{\'c}, Ivan},
+  title     = {Cost-Effective Robot Arm Teleoperation Via Human Pose Tracking with Monocular Camera},
+  booktitle = {Advances in Service and Industrial Robotics (RAAD 2024)},
+  series    = {Mechanisms and Machine Science},
+  volume    = {157},
+  pages     = {65--73},
+  publisher = {Springer, Cham},
+  year      = {2024},
+  doi       = {10.1007/978-3-031-59257-7_7},
+  url       = {https://doi.org/10.1007/978-3-031-59257-7_7},
+  note      = {peer-reviewed (conference). Full text read}
+}
+
+@article{ChasiPesantez2026Retrofit,
+  author  = {Chasi-Pesantez, Pa{\'u}l A. and Astudillo-Flores, Eduardo J. and Due{\~n}as-L{\'o}pez, Valeria A. and Ordo{\~n}ez-Ordo{\~n}ez, Jorge O. and Holdengreber, Eldad and Guerrero-V{\'a}squez, Luis Fernando},
+  title   = {Retrofitting a Legacy Industrial Robot Through Monocular Computer Vision-Based Human-Arm Posture Tracking and 3-{DoF} Robot-Axis Control ({A1}--{A3})},
+  journal = {Robotics},
+  volume  = {15},
+  number  = {4},
+  pages   = {82},
+  year    = {2026},
+  doi     = {10.3390/robotics15040082},
+  url     = {https://doi.org/10.3390/robotics15040082},
+  note    = {peer-reviewed (journal, open access). Abstract only read}
+}
+
+@misc{Li2025RMG,
+  author        = {Li, Jiansheng and Song, Haotian and Zhou, Jinni and Nie, Qiang and Cai, Yi},
+  title         = {{RMG}: Real-Time Expressive Motion Generation with Self-collision Avoidance for 6-{DOF} Companion Robotic Arms},
+  year          = {2025},
+  eprint        = {2503.09959},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2503.09959},
+  note          = {arXiv-only. Mapping sections of full text read}
+}
+
+@inproceedings{Rakita2017HRI,
+  author    = {Rakita, Daniel and Mutlu, Bilge and Gleicher, Michael},
+  title     = {A Motion Retargeting Method for Effective Mimicry-based Teleoperation of Robot Arms},
+  booktitle = {Proceedings of the 2017 ACM/IEEE International Conference on Human-Robot Interaction (HRI)},
+  pages     = {361--370},
+  year      = {2017},
+  doi       = {10.1145/2909824.3020254},
+  url       = {https://doi.org/10.1145/2909824.3020254},
+  note      = {peer-reviewed (conference). Parts of the author preprint read}
+}
+
+@misc{Vuong2021RGBD,
+  author        = {Vuong, Quan and Qin, Yuzhe and Guo, Runlin and Wang, Xiaolong and Su, Hao and Christensen, Henrik},
+  title         = {Single {RGB-D} Camera Teleoperation for General Robotic Manipulation},
+  year          = {2021},
+  eprint        = {2106.14396},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2106.14396},
+  note          = {arXiv-only (no venue confirmed). Parts of full text read}
+}
+
+@misc{Ihnatovich2026NICO,
+  author        = {Ihnatovich, Anastasiya and Farka{\v{s}}, Igor},
+  title         = {Imitation of Arm Gestures by the Semi-Humanoid Robot {NICO}},
+  year          = {2026},
+  eprint        = {2607.18197},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2607.18197},
+  note          = {workshop (arXiv comment: presented at Human-Friendly Robotics workshop 2026, Trento). Abstract only read}
+}
+
+@article{Dragoi2026HandTeleop,
+  author  = {Dr{\u{a}}goi, Marius-Valentin and Frimu, Aurel-Viorel and Postelnicu, Andrei and Puiu, Roxana-Adriana and Petrea, Gabriel and Hank, Alexandru},
+  title   = {Interactive Teleoperation of an Articulated Robotic Arm Using Vision-Based Human Hand Tracking},
+  journal = {Biomimetics},
+  volume  = {11},
+  number  = {2},
+  pages   = {151},
+  year    = {2026},
+  doi     = {10.3390/biomimetics11020151},
+  url     = {https://doi.org/10.3390/biomimetics11020151},
+  note    = {peer-reviewed (journal, open access). Bibliographic metadata verified; content known only from a search-result summary}
+}
+
+@misc{Shi2025VAE,
+  author        = {Shi, Haoyi and Su, Mingxi and Morris, Ted and Morellas, Vassilios and Papanikolopoulos, Nikolaos},
+  title         = {From Human Hands to Robotic Limbs: A Study in Motor Skill Embodiment for Telemanipulation},
+  year          = {2025},
+  eprint        = {2502.02036},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2502.02036},
+  note          = {arXiv-only. Abstract only read}
+}
+
+@article{Kofman2005,
+  author  = {Kofman, J. and Wu, Xianghai and Luu, T. J. and Verma, S.},
+  title   = {Teleoperation of a robot manipulator using a vision-based human-robot interface},
+  journal = {IEEE Transactions on Industrial Electronics},
+  volume  = {52},
+  number  = {5},
+  pages   = {1206--1219},
+  year    = {2005},
+  doi     = {10.1109/TIE.2005.855696},
+  url     = {https://doi.org/10.1109/TIE.2005.855696},
+  note    = {peer-reviewed (journal). Bibliographic metadata only; full text not read}
+}
+
+@article{KreutzDelgado1992,
+  author  = {Kreutz-Delgado, Kenneth and Long, Mark and Seraji, Homayoun},
+  title   = {Kinematic Analysis of 7-{DOF} Manipulators},
+  journal = {The International Journal of Robotics Research},
+  volume  = {11},
+  number  = {5},
+  pages   = {469--481},
+  year    = {1992},
+  doi     = {10.1177/027836499201100504},
+  url     = {https://doi.org/10.1177/027836499201100504},
+  note    = {peer-reviewed (journal). Bibliographic metadata only; technical content taken from the account in Elias2024SEW}
+}
+
+@article{Shimizu2008,
+  author  = {Shimizu, Masayuki and Kakuya, Hiromu and Yoon, Woo-Keun and Kitagaki, Kosei and Kosuge, Kazuhiro},
+  title   = {Analytical Inverse Kinematic Computation for 7-{DOF} Redundant Manipulators With Joint Limits and Its Application to Redundancy Resolution},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {24},
+  number  = {5},
+  pages   = {1131--1142},
+  year    = {2008},
+  doi     = {10.1109/TRO.2008.2003266},
+  url     = {https://doi.org/10.1109/TRO.2008.2003266},
+  note    = {peer-reviewed (journal). Bibliographic metadata only (Crossref gives initials M. Shimizu, H. Kakuya, W.-K. Yoon, K. Kitagaki, K. Kosuge; first names of Kakuya and Kosuge not verified); full text not read}
+}
+
+@article{Elias2024SEW,
+  author        = {Elias, Alexander J. and Wen, John T.},
+  title         = {Redundancy parameterization and inverse kinematics of 7-{DOF} revolute manipulators},
+  journal       = {Mechanism and Machine Theory},
+  volume        = {204},
+  pages         = {105824},
+  year          = {2024},
+  doi           = {10.1016/j.mechmachtheory.2024.105824},
+  eprint        = {2307.13122},
+  archivePrefix = {arXiv},
+  url           = {https://github.com/rpiRobotics/stereo-sew},
+  note          = {peer-reviewed (journal). arXiv full text read. Code BSD-3-Clause}
+}
+
+@article{Elias2025IKGeo,
+  author        = {Elias, Alexander J. and Wen, John T.},
+  title         = {{IK-Geo}: Unified robot inverse kinematics using subproblem decomposition},
+  journal       = {Mechanism and Machine Theory},
+  volume        = {209},
+  pages         = {105971},
+  year          = {2025},
+  doi           = {10.1016/j.mechmachtheory.2025.105971},
+  eprint        = {2211.05737},
+  archivePrefix = {arXiv},
+  url           = {https://github.com/rpiRobotics/ik-geo},
+  note          = {peer-reviewed (journal). arXiv full text (main sections) read. Code BSD-3-Clause}
+}
+
+@article{Ostermeier2025EAIK,
+  author        = {Ostermeier, Daniel and K{\"u}lz, Jonathan and Althoff, Matthias},
+  title         = {Automatic Geometric Decomposition for Analytical Inverse Kinematics},
+  journal       = {IEEE Robotics and Automation Letters},
+  volume        = {10},
+  number        = {10},
+  pages         = {9964--9971},
+  year          = {2025},
+  doi           = {10.1109/LRA.2025.3597897},
+  eprint        = {2409.14815},
+  archivePrefix = {arXiv},
+  url           = {https://github.com/OstermD/EAIK},
+  note          = {peer-reviewed (journal). arXiv full text (main sections) + README read. Code BSD-3-Clause}
+}
+
+@inproceedings{Darvish2019WBGR,
+  author        = {Darvish, Kourosh and Tirupachuri, Yeshasvi and Romualdi, Giulio and Rapetti, Lorenzo and Ferigo, Diego and Chavez, Francisco Javier Andrade and Pucci, Daniele},
+  title         = {Whole-Body Geometric Retargeting for Humanoid Robots},
+  booktitle     = {2019 IEEE-RAS 19th International Conference on Humanoid Robots (Humanoids)},
+  pages         = {679--686},
+  year          = {2019},
+  doi           = {10.1109/Humanoids43949.2019.9035059},
+  eprint        = {1909.10080},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1909.10080},
+  note          = {peer-reviewed (conference). Full text (ar5iv) read}
+}
+
+@misc{Yang2025OmniRetarget,
+  author        = {Yang, Lujie and Huang, Xiaoyu and Wu, Zhen and Kanazawa, Angjoo and Abbeel, Pieter and Sferrazza, Carmelo and Liu, C. Karen and Duan, Rocky and Shi, Guanya},
+  title         = {{OmniRetarget}: Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction},
+  year          = {2025},
+  eprint        = {2509.26633},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://omniretarget.github.io},
+  note          = {arXiv-only (no journal-ref on arXiv page; publication venue not verified). Method sections of full text read. Project page links code at github.com/amazon-far/holosoma (Apache-2.0)}
+}
+
+@misc{Spinola2026DexOAK,
+  author        = {Spinola, Federica and Katzschmann, Robert and Schmid, Cordelia},
+  title         = {{DexOAK}: Object-Aware Kinematic Retargeting},
+  year          = {2026},
+  eprint        = {2610.26762},
+  archivePrefix = {arXiv},
+  url           = {https://fspinola.github.io/dexoak/},
+  note          = {arXiv-only. Method/results sections of full text read}
+}
+
+@misc{Besset2026OTRetarget,
+  author        = {Besset, Guillaume and Carn, Erwann and Carecchio, Timoth{\'e}e and Tordjman-Levavasseur, Valentin and Schramm, Fabian and de Mont-Marin, Yann and Carpentier, Justin and Sathya, Ajay Suresha},
+  title         = {{OTRetarget}: Joint Robot and Object Motion Retargeting via Optimal Transport},
+  year          = {2026},
+  eprint        = {2609.36602},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2609.36602},
+  note          = {arXiv-only. Method/experiment sections of full text read}
+}
+
+@misc{Kallakuri2026ObjectNotHand,
+  author        = {Kallakuri, Nagasrikanth},
+  title         = {Human Demonstrations as Post-Training Data for Any Robot Body: Retargeting the Object, Not the Hand},
+  year          = {2026},
+  eprint        = {2610.20351},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2610.20351},
+  note          = {arXiv-only (single-author company technical paper, Dxtr AI Co.). Main sections of full text read; supplement not read}
+}
+
+@misc{Qin2022DexMV,
+  author        = {Qin, Yuzhe and Wu, Yueh-Hua and Liu, Shaowei and Jiang, Hanwen and Yang, Ruihan and Fu, Yang and Wang, Xiaolong},
+  title         = {{DexMV}: Imitation Learning for Dexterous Manipulation from Human Videos},
+  year          = {2021},
+  eprint        = {2108.05877},
+  archivePrefix = {arXiv},
+  url           = {https://yzqin.github.io/dexmv},
+  note          = {Verified on arXiv only (publication venue not verified in this survey). Abstract only read}
+}
+
+% ---------- 4절: 최적화 기반 retargeting / IK, bimanual, 정밀 teleoperation 보조 ----------
+
+% partA_opt.bib -- verified 2026-11-25 against arXiv abs pages, Crossref API, PMLR proceedings pages, PubMed, official GitHub README/LICENSE, PyPI.
+% note field: classification + what was actually checked.
+
+@inproceedings{qin2023anyteleop,
+  title     = {{AnyTeleop}: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System},
+  author    = {Qin, Yuzhe and Yang, Wei and Huang, Binghao and Van Wyk, Karl and Su, Hao and Wang, Xiaolong and Chao, Yu-Wei and Fox, Dieter},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  year      = {2023},
+  eprint    = {2307.04577},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2307.04577},
+  note      = {peer-reviewed conference (RSS 2023); verified via arXiv abs comment and dex-retargeting README BibTeX; full text read (arXiv HTML)}
+}
+
+@misc{dexretargeting2023,
+  title        = {dex-retargeting: Various retargeting optimizers to translate human hand motion to robot hand motion},
+  author       = {Qin, Yuzhe and others},
+  year         = {2023},
+  howpublished = {GitHub repository, dexsuite/dex-retargeting},
+  url          = {https://github.com/dexsuite/dex-retargeting},
+  note         = {software, MIT License (LICENSE read); PyPI dex-retargeting 0.5.0 uploaded 2025-04-05; README and src/dex_retargeting/optimizer.py read}
+}
+
+@inproceedings{handa2020dexpilot,
+  title     = {{DexPilot}: Vision-Based Teleoperation of Dexterous Robotic Hand-Arm System},
+  author    = {Handa, Ankur and Van Wyk, Karl and Yang, Wei and Liang, Jacky and Chao, Yu-Wei and Wan, Qian and Birchfield, Stan and Ratliff, Nathan and Fox, Dieter},
+  booktitle = {2020 IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {9164--9170},
+  year      = {2020},
+  doi       = {10.1109/ICRA40945.2020.9197124},
+  url       = {https://doi.org/10.1109/ICRA40945.2020.9197124},
+  note      = {peer-reviewed conference; bibliographic data verified via Crossref; body not read in this survey}
+}
+
+@inproceedings{araujo2026gmr,
+  title     = {Retargeting Matters: General Motion Retargeting for Humanoid Motion Tracking},
+  author    = {Ara{\'u}jo, Jo{\~a}o Pedro and Ze, Yanjie and Xu, Pei and Wu, Jiajun and Liu, C. Karen},
+  booktitle = {2026 IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {6097--6104},
+  year      = {2026},
+  doi       = {10.1109/ICRA57385.2026.11697263},
+  eprint    = {2510.02252},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2510.02252},
+  note      = {peer-reviewed conference (ICRA 2026 confirmed by Crossref DOI record; arXiv abs page and repo README still list it as arXiv preprint); full text read (arXiv HTML v1); code https://github.com/YanjieZe/GMR (MIT)}
+}
+
+@inproceedings{luo2023phc,
+  title     = {Perpetual Humanoid Control for Real-time Simulated Avatars},
+  author    = {Luo, Zhengyi and Cao, Jinkun and Winkler, Alexander and Kitani, Kris and Xu, Weipeng},
+  booktitle = {2023 IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {10861--10870},
+  year      = {2023},
+  doi       = {10.1109/ICCV51070.2023.01000},
+  eprint    = {2305.06456},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2305.06456},
+  note      = {peer-reviewed conference; verified via Crossref and arXiv comment; code https://github.com/ZhengyiLuo/PHC (BSD 3-Clause Clear License, LICENSE read); only abstract/intro excerpts read}
+}
+
+@inproceedings{he2024h2o,
+  title     = {Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation},
+  author    = {He, Tairan and Luo, Zhengyi and Xiao, Wenli and Zhang, Chong and Kitani, Kris and Liu, Changliu and Shi, Guanya},
+  booktitle = {2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {8944--8951},
+  year      = {2024},
+  doi       = {10.1109/IROS58592.2024.10801984},
+  eprint    = {2403.04436},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2403.04436},
+  note      = {peer-reviewed conference; verified via Crossref; retargeting section read (arXiv HTML)}
+}
+
+@inproceedings{he2024omnih2o,
+  title     = {{OmniH2O}: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning},
+  author    = {He, Tairan and Luo, Zhengyi and He, Xialin and Xiao, Wenli and Zhang, Chong and Zhang, Weinan and Kitani, Kris M. and Liu, Changliu and Shi, Guanya},
+  booktitle = {Proceedings of The 8th Conference on Robot Learning (CoRL 2024)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {270},
+  pages     = {1516--1540},
+  year      = {2025},
+  publisher = {PMLR},
+  eprint    = {2406.08858},
+  archivePrefix = {arXiv},
+  url       = {https://proceedings.mlr.press/v270/he25b.html},
+  note      = {peer-reviewed conference (CoRL 2024, PMLR v270 published 2025); verified via PMLR page; retargeting paragraphs read (arXiv HTML)}
+}
+
+@software{zakka2026mink,
+  title   = {Mink: Python inverse kinematics based on {MuJoCo}},
+  author  = {Zakka, Kevin},
+  year    = {2026},
+  month   = oct,
+  version = {1.4.0},
+  url     = {https://github.com/kevinzakka/mink},
+  note    = {software (no peer-reviewed paper found); Apache-2.0 (LICENSE read); citation block copied from README; PyPI mink 1.4.0 uploaded 2026-11-01}
+}
+
+@software{caron2026pink,
+  title   = {Pink: Python inverse kinematics based on {Pinocchio}},
+  author  = {Caron, St{\'e}phane and De Mont-Marin, Yann and Budhiraja, Rohan and Bang, Seung Hyeon and Domrachev, Ivan and Nedelchev, Simeon and Du, Peter and Escande, Adrien and Vaillant, Joris and Wingo, Bruce and Patapati, Santosh and San Jos{\'e} Pro, Daniel and Marticorena Vidal, Nicolas Guillermo},
+  year    = {2026},
+  version = {4.4.0},
+  url     = {https://github.com/stephane-caron/pink},
+  note    = {software (no peer-reviewed paper); Apache-2.0 (LICENSE read); citation block copied from README (canonical repo shown there as pink-kinematics/pink); PyPI pin-pink 4.4.0 uploaded 2026-09-09}
+}
+
+@inproceedings{carpentier2019pinocchio,
+  title     = {The {Pinocchio} {C++} library: A fast and flexible implementation of rigid body dynamics algorithms and their analytical derivatives},
+  author    = {Carpentier, Justin and Saurel, Guilhem and Buondonno, Gabriele and Mirabel, Joseph and Lamiraux, Florent and Stasse, Olivier and Mansard, Nicolas},
+  booktitle = {2019 IEEE/SICE International Symposium on System Integration (SII)},
+  pages     = {614--619},
+  year      = {2019},
+  doi       = {10.1109/SII.2019.8700380},
+  url       = {https://github.com/stack-of-tasks/pinocchio},
+  note      = {peer-reviewed conference; verified via Crossref and repo README; library BSD 2-Clause (LICENSE read); PyPI pin 4.1.0 uploaded 2026-07-08; paper body not read}
+}
+
+@article{kanoun2011kinematic,
+  title   = {Kinematic Control of Redundant Manipulators: Generalizing the Task-Priority Framework to Inequality Task},
+  author  = {Kanoun, Oussama and Lamiraux, Florent and Wieber, Pierre-Brice},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {27},
+  number  = {4},
+  pages   = {785--792},
+  year    = {2011},
+  doi     = {10.1109/TRO.2011.2142450},
+  url     = {https://doi.org/10.1109/TRO.2011.2142450},
+  note    = {peer-reviewed journal; bibliographic data verified via Crossref; body not read in this survey}
+}
+
+@article{escande2014hqp,
+  title   = {Hierarchical quadratic programming: Fast online humanoid-robot motion generation},
+  author  = {Escande, Adrien and Mansard, Nicolas and Wieber, Pierre-Brice},
+  journal = {The International Journal of Robotics Research},
+  volume  = {33},
+  number  = {7},
+  pages   = {1006--1028},
+  year    = {2014},
+  doi     = {10.1177/0278364914521306},
+  url     = {https://doi.org/10.1177/0278364914521306},
+  note    = {peer-reviewed journal; bibliographic data verified via Crossref; body not read in this survey}
+}
+
+@article{nakamura1986dls,
+  title   = {Inverse Kinematic Solutions With Singularity Robustness for Robot Manipulator Control},
+  author  = {Nakamura, Yoshihiko and Hanafusa, Hideo},
+  journal = {Journal of Dynamic Systems, Measurement, and Control},
+  volume  = {108},
+  number  = {3},
+  pages   = {163--171},
+  year    = {1986},
+  doi     = {10.1115/1.3143764},
+  url     = {https://doi.org/10.1115/1.3143764},
+  note    = {peer-reviewed journal; bibliographic data verified via Crossref; body not read in this survey}
+}
+
+@inproceedings{kim2025pyroki,
+  title     = {{PyRoki}: A Modular Toolkit for Robot Kinematic Optimization},
+  author    = {Kim, Chung Min and Yi, Brent and Choi, Hongsuk and Ma, Yi and Goldberg, Ken and Kanazawa, Angjoo},
+  booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {1312--1319},
+  year      = {2025},
+  doi       = {10.1109/IROS60139.2025.11246651},
+  eprint    = {2505.03728},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2505.03728},
+  note      = {peer-reviewed conference; verified via Crossref and repo README; code https://github.com/chungmin99/pyroki (MIT, LICENSE read); abstract/intro read}
+}
+
+@misc{sundaralingam2023curobo,
+  title  = {{cuRobo}: Parallelized Collision-Free Minimum-Jerk Robot Motion Generation},
+  author = {Sundaralingam, Balakumar and Hari, Siva Kumar Sastry and Fishman, Adam and Garrett, Caelan and Van Wyk, Karl and Blukis, Valts and Millane, Alexander and Oleynikova, Helen and Handa, Ankur and Ramos, Fabio and Ratliff, Nathan and Fox, Dieter},
+  year   = {2023},
+  eprint = {2310.17274},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2310.17274},
+  note   = {arXiv-only technical report (62 pages); conference version is sundaralingam2023curoboicra; abstract, kinematics/collision and limitations sections read}
+}
+
+@inproceedings{sundaralingam2023curoboicra,
+  title     = {{CuRobo}: Parallelized Collision-Free Robot Motion Generation},
+  author    = {Sundaralingam, Balakumar and Hari, Siva Kumar Sastry and Fishman, Adam and Garrett, Caelan and Van Wyk, Karl and Blukis, Valts and Millane, Alexander and Oleynikova, Helen and Handa, Ankur and Ramos, Fabio and Ratliff, Nathan and Fox, Dieter},
+  booktitle = {2023 IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {8112--8119},
+  year      = {2023},
+  doi       = {10.1109/ICRA48891.2023.10160765},
+  url       = {https://doi.org/10.1109/ICRA48891.2023.10160765},
+  note      = {peer-reviewed conference; bibliographic data verified via Crossref}
+}
+
+@misc{sundaralingam2026curobov2,
+  title  = {{cuRoboV2-Fast}: Fast Torque-Limited Collision-Free Motion Planning},
+  author = {Sundaralingam, Balakumar and Murali, Adithyavairavan and Birchfield, Stan},
+  year   = {2026},
+  eprint = {2611.06913},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2611.06913},
+  note   = {arXiv-only (submitted 2026-11-04); cited by the current NVlabs/curobo README; repository license Apache-2.0 per README and LICENSE file; paper body not read}
+}
+
+@inproceedings{rakita2018relaxedik,
+  title     = {{RelaxedIK}: Real-time Synthesis of Accurate and Feasible Robot Arm Motion},
+  author    = {Rakita, Daniel and Mutlu, Bilge and Gleicher, Michael},
+  booktitle = {Proceedings of Robotics: Science and Systems (RSS)},
+  address   = {Pittsburgh, Pennsylvania},
+  month     = jun,
+  year      = {2018},
+  doi       = {10.15607/RSS.2018.XIV.043},
+  url       = {http://www.roboticsproceedings.org/rss14/p43.html},
+  note      = {peer-reviewed conference; full text read (proceedings PDF); code https://github.com/uwgraphics/relaxed_ik_core (MIT, LICENSE read)}
+}
+
+@inproceedings{rakita2021collisionik,
+  title     = {{CollisionIK}: A Per-Instant Pose Optimization Method for Generating Robot Motions with Environment Collision Avoidance},
+  author    = {Rakita, Daniel and Shi, Haochen and Mutlu, Bilge and Gleicher, Michael},
+  booktitle = {2021 IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {9995--10001},
+  year      = {2021},
+  doi       = {10.1109/ICRA48506.2021.9561505},
+  eprint    = {2102.13187},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2102.13187},
+  note      = {peer-reviewed conference; verified via Crossref; full text read (arXiv HTML); code in uwgraphics/relaxed_ik_core master branch (MIT)}
+}
+
+@inproceedings{wang2023rangedik,
+  title     = {{RangedIK}: An Optimization-based Robot Motion Generation Method for Ranged-Goal Tasks},
+  author    = {Wang, Yeping and Praveena, Pragathi and Rakita, Daniel and Gleicher, Michael},
+  booktitle = {2023 IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {9700--9706},
+  year      = {2023},
+  doi       = {10.1109/ICRA48891.2023.10161311},
+  eprint    = {2302.13935},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2302.13935},
+  note      = {peer-reviewed conference; verified via Crossref and arXiv comment; full text read (arXiv HTML); code https://github.com/uwgraphics/relaxed_ik_core/tree/ranged-ik (MIT, branch LICENSE read)}
+}
+
+@inproceedings{rakita2017motion,
+  title     = {A Motion Retargeting Method for Effective Mimicry-based Teleoperation of Robot Arms},
+  author    = {Rakita, Daniel and Mutlu, Bilge and Gleicher, Michael},
+  booktitle = {Proceedings of the 2017 ACM/IEEE International Conference on Human-Robot Interaction (HRI)},
+  pages     = {361--370},
+  year      = {2017},
+  doi       = {10.1145/2909824.3020254},
+  url       = {https://doi.org/10.1145/2909824.3020254},
+  note      = {peer-reviewed conference; verified via Crossref; full text read (author preprint https://graphics.cs.wisc.edu/Papers/2017/RMG17/hri17-preprint.pdf)}
+}
+
+@article{rakita2019shared,
+  title   = {Shared control--based bimanual robot manipulation},
+  author  = {Rakita, Daniel and Mutlu, Bilge and Gleicher, Michael and Hiatt, Laura M.},
+  journal = {Science Robotics},
+  volume  = {4},
+  number  = {30},
+  pages   = {eaaw0955},
+  year    = {2019},
+  doi     = {10.1126/scirobotics.aaw0955},
+  url     = {https://doi.org/10.1126/scirobotics.aaw0955},
+  note    = {peer-reviewed journal; verified via Crossref; main text read from author preprint (https://graphics.cs.wisc.edu/Papers/2019/RMGH19/); Supplementary Materials (assistance-mode equations) not read}
+}
+
+@inproceedings{cheng2024opentelevision,
+  title     = {{Open-TeleVision}: Teleoperation with Immersive Active Visual Feedback},
+  author    = {Cheng, Xuxin and Li, Jialong and Yang, Shiqi and Yang, Ge and Wang, Xiaolong},
+  booktitle = {Proceedings of The 8th Conference on Robot Learning (CoRL 2024)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {270},
+  pages     = {2729--2749},
+  year      = {2025},
+  publisher = {PMLR},
+  eprint    = {2407.01512},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2407.01512},
+  note      = {peer-reviewed conference (CoRL 2024, PMLR v270); verified via PMLR volume index; arm/hand control sections read (arXiv HTML); code https://github.com/OpenTeleVision/TeleVision (Apache-2.0, LICENSE read)}
+}
+
+@inproceedings{ding2025bunny,
+  title     = {{Bunny-VisionPro}: Real-Time Bimanual Dexterous Teleoperation for Imitation Learning},
+  author    = {Ding, Runyu and Qin, Yuzhe and Zhu, Jiyue and Jia, Chengzhe and Yang, Shiqi and Yang, Ruihan and Qi, Xiaojuan and Wang, Xiaolong},
+  booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {12248--12255},
+  year      = {2025},
+  doi       = {10.1109/IROS60139.2025.11247017},
+  eprint    = {2407.03162},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2407.03162},
+  note      = {peer-reviewed conference; verified via Crossref; arm control section, appendix A and tables read (arXiv HTML); code https://github.com/Dingry/BunnyVisionPro (MIT, LICENSE read)}
+}
+
+@misc{unitree2025xrteleoperate,
+  title        = {xr\_teleoperate: Teleoperation of {Unitree} humanoid robots using {XR} devices},
+  author       = {{Unitree Robotics}},
+  year         = {2025},
+  howpublished = {GitHub repository, unitreerobotics/xr\_teleoperate},
+  url          = {https://github.com/unitreerobotics/xr_teleoperate},
+  note         = {software (not a paper); Apache-2.0 (LICENSE read, copyright 2025 HangZhou YuShu Technology); README and teleop/robot_control/robot_arm_ik.py read on main branch 2026-11-25; release version number not determined}
+}
+
+@article{chiacchio1996direct,
+  title   = {Direct and Inverse Kinematics for Coordinated Motion Tasks of a Two-Manipulator System},
+  author  = {Chiacchio, P. and Chiaverini, S. and Siciliano, B.},
+  journal = {Journal of Dynamic Systems, Measurement, and Control},
+  volume  = {118},
+  number  = {4},
+  pages   = {691--697},
+  year    = {1996},
+  doi     = {10.1115/1.2802344},
+  url     = {https://doi.org/10.1115/1.2802344},
+  note    = {peer-reviewed journal; bibliographic data verified via Crossref; original text NOT read -- equations taken from the restatement in almeida2019asymmetric}
+}
+
+@misc{almeida2019asymmetric,
+  title  = {Asymmetric Dual-Arm Task Execution using an Extended Relative Jacobian},
+  author = {Almeida, Diogo and Karayiannidis, Yiannis},
+  year   = {2019},
+  eprint = {1905.01248},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/1905.01248},
+  note   = {arXiv; author comment says accepted for presentation at ISRR 2019 (proceedings record not checked); Sec. 3 read (arXiv PDF v3)}
+}
+
+@inproceedings{lewis1996trajectory,
+  title     = {Trajectory generation for two robots cooperating to perform a task},
+  author    = {Lewis, C. L.},
+  booktitle = {Proceedings of IEEE International Conference on Robotics and Automation (ICRA)},
+  volume    = {2},
+  pages     = {1626--1631},
+  year      = {1996},
+  doi       = {10.1109/ROBOT.1996.506945},
+  url       = {https://doi.org/10.1109/ROBOT.1996.506945},
+  note      = {peer-reviewed conference; bibliographic data verified via Crossref (year from DOI/proceedings title; Crossref issued-date field empty); body not read}
+}
+
+@article{jamisola2015relative,
+  title   = {A more compact expression of relative {Jacobian} based on individual manipulator {Jacobians}},
+  author  = {Jamisola, Rodrigo S. and Roberts, Rodney G.},
+  journal = {Robotics and Autonomous Systems},
+  volume  = {63},
+  pages   = {158--164},
+  year    = {2015},
+  doi     = {10.1016/j.robot.2014.08.011},
+  url     = {https://doi.org/10.1016/j.robot.2014.08.011},
+  note    = {peer-reviewed journal; bibliographic data verified via Crossref; body not read}
+}
+
+@inproceedings{adorno2010dual,
+  title     = {Dual position control strategies using the cooperative dual task-space framework},
+  author    = {Adorno, Bruno Vilhena and Fraisse, Philippe and Druon, S{\'e}bastien},
+  booktitle = {2010 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {3955--3960},
+  year      = {2010},
+  doi       = {10.1109/IROS.2010.5650218},
+  url       = {https://hal-lirmm.ccsd.cnrs.fr/lirmm-00535889v1},
+  note      = {peer-reviewed conference; verified via Crossref; full text read (HAL open-access copy)}
+}
+
+@article{smith2012dualarm,
+  title   = {Dual arm manipulation---A survey},
+  author  = {Smith, Christian and Karayiannidis, Yiannis and Nalpantidis, Lazaros and Gratal, Xavi and Qi, Peng and Dimarogonas, Dimos V. and Kragic, Danica},
+  journal = {Robotics and Autonomous Systems},
+  volume  = {60},
+  number  = {10},
+  pages   = {1340--1353},
+  year    = {2012},
+  doi     = {10.1016/j.robot.2012.07.005},
+  url     = {https://doi.org/10.1016/j.robot.2012.07.005},
+  note    = {peer-reviewed journal (survey); bibliographic data verified via Crossref; body not read}
+}
+
+@incollection{caccavale2016cooperative,
+  title     = {Cooperative Manipulation},
+  author    = {Caccavale, Fabrizio and Uchiyama, Masaru},
+  booktitle = {Springer Handbook of Robotics},
+  edition   = {2nd},
+  pages     = {989--1006},
+  year      = {2016},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-319-32552-1_39},
+  url       = {https://doi.org/10.1007/978-3-319-32552-1_39},
+  note      = {book chapter; bibliographic data verified via Crossref; body not read}
+}
+
+@misc{li2026mirror,
+  title  = {{MIRROR}: Visual Motion Imitation via Real-time Retargeting and Teleoperation with Parallel Differential Inverse Kinematics},
+  author = {Li, Junheng and Yang, Lizhi and Ames, Aaron D.},
+  year   = {2026},
+  eprint = {2603.23995},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2603.23995},
+  note   = {arXiv-only (submitted 2026-03-25; no venue on abs page); full text read (arXiv HTML)}
+}
+
+@misc{li2026unibidex,
+  title  = {{UniBiDex}: A Unified Teleoperation Framework for Robotic Bimanual Dexterous Manipulation},
+  author = {Li, Zhongxuan and Guo, Zeliang and Hu, Jun and Navarro-Alarcon, David and Pan, Jia and Wu, Hongmin and Zhou, Peng},
+  year   = {2026},
+  eprint = {2601.04629},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2601.04629},
+  note   = {arXiv-only (submitted 2026-01-08); method and experiment sections read (arXiv HTML); code repository/license not verified}
+}
+
+@misc{duan2026mr,
+  title  = {Scalable, Intuitive, Mixed Reality-Based Semi-Autonomous Robotic Telemanipulation for the Execution of a Fine-Grained Bimanual Task},
+  author = {Duan, Shifei and Wang, Zhe and De Pace, Francesco and Liarokapis, Minas},
+  year   = {2026},
+  eprint = {2610.25006},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2610.25006},
+  note   = {arXiv-only as verified (submitted 2026-10-18); authors' arXiv comment states "Accepted to IEEE/RSJ IROS 2026" but no proceedings record was checked; method and results read (arXiv HTML)}
+}
+
+@inproceedings{mandi2026dexmachina,
+  title     = {{DexMachina}: Functional Retargeting for Bimanual Dexterous Manipulation},
+  author    = {Mandi, Zhao and Hou, Yifan and Fox, Dieter and Narang, Yashraj and Mandlekar, Ajay and Song, Shuran},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML 2026)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {306},
+  pages     = {86198--86213},
+  year      = {2026},
+  publisher = {PMLR},
+  eprint    = {2505.24853},
+  archivePrefix = {arXiv},
+  url       = {https://proceedings.mlr.press/v306/mandi26a.html},
+  note      = {peer-reviewed conference (ICML 2026, PMLR v306; verified via PMLR page metadata); only abstract read}
+}
+
+@inproceedings{li2025maniptrans,
+  title     = {{ManipTrans}: Efficient Dexterous Bimanual Manipulation Transfer via Residual Learning},
+  author    = {Li, Kailin and Li, Puhao and Liu, Tengyu and Li, Yuyang and Huang, Siyuan},
+  booktitle = {2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {6991--7003},
+  year      = {2025},
+  doi       = {10.1109/CVPR52734.2025.00656},
+  eprint    = {2503.21860},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2503.21860},
+  note      = {peer-reviewed conference; verified via Crossref and arXiv comment; only abstract read}
+}
+
+@inproceedings{casiez2012oneeuro,
+  title     = {1 {\texteuro} Filter: A Simple Speed-based Low-pass Filter for Noisy Input in Interactive Systems},
+  author    = {Casiez, G{\'e}ry and Roussel, Nicolas and Vogel, Daniel},
+  booktitle = {Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '12)},
+  pages     = {2527--2530},
+  year      = {2012},
+  doi       = {10.1145/2207676.2208639},
+  url       = {https://gery.casiez.net/1euro/},
+  note      = {peer-reviewed conference; verified via Crossref; full text read (HAL hal-00670496)}
+}
+
+@article{prasad2004motionscaling,
+  title   = {Surgical robotics: impact of motion scaling on task performance},
+  author  = {Prasad, Sunil M. and Prasad, Sandip M. and Maniar, Hersh S. and Chu, Celeste and Schuessler, Richard B. and Damiano, Jr., Ralph J.},
+  journal = {Journal of the American College of Surgeons},
+  volume  = {199},
+  number  = {6},
+  pages   = {863--868},
+  year    = {2004},
+  doi     = {10.1016/j.jamcollsurg.2004.08.027},
+  url     = {https://pubmed.ncbi.nlm.nih.gov/15555968/},
+  note    = {peer-reviewed journal; verified via Crossref and PubMed (PMID 15555968); abstract read, full text not read}
+}
+
+@article{cassilly2004optimizing,
+  title   = {Optimizing motion scaling and magnification in robotic surgery},
+  author  = {Cassilly, Ryan and Diodato, Michael D. and Bottros, Michael and Damiano, Jr., Ralph J.},
+  journal = {Surgery},
+  volume  = {136},
+  number  = {2},
+  pages   = {291--294},
+  year    = {2004},
+  doi     = {10.1016/j.surg.2004.05.002},
+  url     = {https://pubmed.ncbi.nlm.nih.gov/15300193/},
+  note    = {peer-reviewed journal; verified via Crossref and PubMed (PMID 15300193); abstract read, full text not read}
+}
+
+@inproceedings{guthart2000intuitive,
+  title     = {The {Intuitive} telesurgery system: overview and application},
+  author    = {Guthart, G. S. and Salisbury, J. K.},
+  booktitle = {Proceedings 2000 ICRA. IEEE International Conference on Robotics and Automation},
+  volume    = {1},
+  pages     = {618--621},
+  year      = {2000},
+  doi       = {10.1109/ROBOT.2000.844121},
+  url       = {https://doi.org/10.1109/ROBOT.2000.844121},
+  note      = {peer-reviewed conference; bibliographic data verified via Crossref; body not read (cited as canonical reference for master clutch/scaling in da Vinci-type systems)}
+}
+
+@incollection{niemeyer2016telerobotics,
+  title     = {Telerobotics},
+  author    = {Niemeyer, G{\"u}nter and Preusche, Carsten and Stramigioli, Stefano and Lee, Dongjun},
+  booktitle = {Springer Handbook of Robotics},
+  edition   = {2nd},
+  pages     = {1085--1108},
+  year      = {2016},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-319-32552-1_43},
+  url       = {https://doi.org/10.1007/978-3-319-32552-1_43},
+  note      = {book chapter; bibliographic data verified via Crossref; body not read}
+}
+
+@article{frees2007prism,
+  title   = {{PRISM} interaction for enhancing control in immersive virtual environments},
+  author  = {Frees, Scott and Kessler, G. Drew and Kay, Edwin},
+  journal = {ACM Transactions on Computer-Human Interaction},
+  volume  = {14},
+  number  = {1},
+  pages   = {2},
+  year    = {2007},
+  doi     = {10.1145/1229855.1229857},
+  url     = {https://doi.org/10.1145/1229855.1229857},
+  note    = {peer-reviewed journal; verified via Crossref; abstract read, full text not read}
+}
+
+@misc{yoon2025sims,
+  title  = {{SIMS}: Surgeon-Intention-driven Motion Scaling for Efficient and Precise Teleoperation},
+  author = {Yoon, Jeonghyeon and Park, Sanghyeok and Park, Hyojae and Kim, Cholin and Yip, Michael C. and Hwang, Minho},
+  year   = {2025},
+  eprint = {2503.01216},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2503.01216},
+  note   = {arXiv-only (v1 2025-03-03, v2 2025-10-13; no venue on abs page); abstract, method and experiment sections read (arXiv HTML v2)}
+}
+
+@inproceedings{lum2009latency,
+  title     = {Teleoperation in surgical robotics -- network latency effects on surgical performance},
+  author    = {Lum, M. J. H. and Rosen, J. and King, H. and Friedman, D. C. W. and Lendvay, T. S. and Wright, A. S. and Sinanan, M. N. and Hannaford, B.},
+  booktitle = {2009 Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)},
+  pages     = {6860--6863},
+  year      = {2009},
+  doi       = {10.1109/IEMBS.2009.5333120},
+  url       = {https://pubmed.ncbi.nlm.nih.gov/19964184/},
+  note      = {peer-reviewed conference; verified via Crossref and PubMed (PMID 19964184; author names kept as initials exactly as listed by Crossref/PubMed); abstract read}
+}
+
+@article{xu2014latency,
+  title   = {Determination of the latency effects on surgical performance and the acceptable latency levels in telesurgery using the {dV-Trainer} simulator},
+  author  = {Xu, Song and Perez, Manuela and Yang, Kun and Perrenot, Cyril and Felblinger, Jacques and Hubert, Jacques},
+  journal = {Surgical Endoscopy},
+  volume  = {28},
+  number  = {9},
+  pages   = {2569--2576},
+  year    = {2014},
+  doi     = {10.1007/s00464-014-3504-z},
+  url     = {https://pubmed.ncbi.nlm.nih.gov/24671353/},
+  note    = {peer-reviewed journal; verified via Crossref and PubMed (PMID 24671353); abstract read}
+}
+
+@article{anvari2005latency,
+  title   = {The impact of latency on surgical precision and task completion during robotic-assisted remote telepresence surgery},
+  author  = {Anvari, Mehran and Broderick, Tim and Stein, Harvey and Chapman, Trevor and Ghodoussi, Moji and Birch, Daniel W. and McKinley, Craig and Trudeau, Patrick and Dutta, Sanjeev and Goldsmith, Charles H.},
+  journal = {Computer Aided Surgery},
+  volume  = {10},
+  number  = {2},
+  pages   = {93--99},
+  year    = {2005},
+  doi     = {10.3109/10929080500228654},
+  url     = {https://pubmed.ncbi.nlm.nih.gov/16298920/},
+  note    = {peer-reviewed journal; verified via Crossref and PubMed (PMID 16298920); abstract read}
+}
+
+@article{sheridan1963delay,
+  title   = {Remote Manipulative Control with Transmission Delay},
+  author  = {Sheridan, T. B. and Ferrell, W. R.},
+  journal = {IEEE Transactions on Human Factors in Electronics},
+  volume  = {HFE-4},
+  number  = {1},
+  pages   = {25--29},
+  year    = {1963},
+  doi     = {10.1109/THFE.1963.231283},
+  url     = {https://doi.org/10.1109/THFE.1963.231283},
+  note    = {peer-reviewed journal; bibliographic data verified via Crossref; body not read}
+}
+
+@article{sheridan1993space,
+  title   = {Space teleoperation through time delay: review and prognosis},
+  author  = {Sheridan, T. B.},
+  journal = {IEEE Transactions on Robotics and Automation},
+  volume  = {9},
+  number  = {5},
+  pages   = {592--606},
+  year    = {1993},
+  doi     = {10.1109/70.258052},
+  url     = {https://doi.org/10.1109/70.258052},
+  note    = {peer-reviewed journal; bibliographic data verified via Crossref; body not read}
+}
+
+@inproceedings{iyer2024openteach,
+  title     = {{OPEN TEACH}: A Versatile Teleoperation System for Robotic Manipulation},
+  author    = {Iyer, Aadhithya and Peng, Zhuoran and Dai, Yinlong and Guzey, Irmak and Haldar, Siddhant and Chintala, Soumith and Pinto, Lerrel},
+  booktitle = {Proceedings of The 8th Conference on Robot Learning (CoRL 2024)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {270},
+  pages     = {2372--2395},
+  year      = {2025},
+  publisher = {PMLR},
+  eprint    = {2403.07870},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2403.07870},
+  note      = {peer-reviewed conference (CoRL 2024, PMLR v270; verified via PMLR volume index); main text read (arXiv HTML), Appendix A details on pause/resolution adjustment not found in the HTML; code https://github.com/aadhithya14/Open-Teach (MIT, LICENSE read)}
+}
+
+@article{shi2025scaling,
+  title   = {Exploring the Synergistic Effects of Teleoperation Scaling Ratio and Learning From Demonstration},
+  author  = {Shi, Donghao and Jin, Sihan and Yang, Chenguang and Lu, Zhenyu and Li, Qinchuan},
+  journal = {IEEE Transactions on Automation Science and Engineering},
+  volume  = {22},
+  pages   = {15106--15115},
+  year    = {2025},
+  doi     = {10.1109/TASE.2025.3565317},
+  url     = {https://doi.org/10.1109/TASE.2025.3565317},
+  note    = {peer-reviewed journal; bibliographic data verified via Crossref ONLY; abstract and body not obtained -- content not verified}
+}
+
+@misc{yan2026copilot,
+  title  = {Human-Robot Copilot for Data-Efficient Imitation Learning},
+  author = {Yan, Rui and Gongye, Zaitian and Paulsen, Lars and Cheng, Xuxin and Wang, Xiaolong},
+  year   = {2026},
+  eprint = {2604.03613},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2604.03613},
+  note   = {arXiv-only (submitted 2026-04-04); abstract and introduction read (arXiv HTML)}
+}

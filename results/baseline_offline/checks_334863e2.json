@@ -1,0 +1,92 @@
+{
+  "fk_vs_sdk": {
+    "n": 2000,
+    "max_pos_mm": 6.12222357532858e-13,
+    "max_rpy_deg": 8.526512829121202e-14,
+    "note": "rpy 는 pitch=±90° 근처 표현 특이점 때문에 99 백분위"
+  },
+  "ik_near_seed": {
+    "n": 2000,
+    "success_pct": 100.0,
+    "time_ms_median": 0.4357749999144289,
+    "time_ms_p95": 1.5027653999823052,
+    "pos_err_mm_p95": 0.09859388080988175,
+    "rot_err_deg_p95": 0.03799257606041597,
+    "criterion": "위치 1 mm, 자세 0.5 deg 이내, 초기값 = 정답 + 5 deg 노이즈"
+  },
+  "control_thread_waveform": [
+    {
+      "target_vel_deg_s": 2.0,
+      "cmd_vel_min": 0.0,
+      "cmd_vel_max": 10.000000000000098,
+      "zero_vel_ticks_pct": 80.42328042328042,
+      "lag_deg": 0.10000000000000009
+    },
+    {
+      "target_vel_deg_s": 5.0,
+      "cmd_vel_min": 0.0,
+      "cmd_vel_max": 25.000000000000355,
+      "zero_vel_ticks_pct": 80.42328042328042,
+      "lag_deg": 0.24999999999999822
+    },
+    {
+      "target_vel_deg_s": 10.0,
+      "cmd_vel_min": 0.0,
+      "cmd_vel_max": 50.00000000000071,
+      "zero_vel_ticks_pct": 80.42328042328042,
+      "lag_deg": 0.49999999999999645
+    },
+    {
+      "target_vel_deg_s": 30.0,
+      "cmd_vel_min": 0.0,
+      "cmd_vel_max": 60.00000000000014,
+      "zero_vel_ticks_pct": 40.21164021164021,
+      "lag_deg": 1.5
+    },
+    {
+      "target_vel_deg_s": 59.0,
+      "cmd_vel_min": 54.999999999998295,
+      "cmd_vel_max": 60.00000000000085,
+      "zero_vel_ticks_pct": 0.0,
+      "lag_deg": 2.9499999999999744
+    },
+    {
+      "target_vel_deg_s": 90.0,
+      "cmd_vel_min": 59.99999999999801,
+      "cmd_vel_max": 60.00000000000085,
+      "zero_vel_ticks_pct": 0.0,
+      "lag_deg": 62.99999999999993
+    }
+  ],
+  "one_euro_pos_(1.5,0.4)_20fps": {
+    "static_sigma_1mm": {
+      "out_std_mm": 0.4412576839164567
+    },
+    "static_sigma_3mm": {
+      "out_std_mm": 1.3333774299855554
+    },
+    "ramp_0.01m_s": {
+      "lag_ms": 105.23207442346971,
+      "lag_mm": 1.0523207442346971
+    },
+    "ramp_0.03m_s": {
+      "lag_ms": 103.55891236292584,
+      "lag_mm": 3.106767370887775
+    },
+    "ramp_0.1m_s": {
+      "lag_ms": 98.32511700320845,
+      "lag_mm": 9.832511700320845
+    },
+    "ramp_0.3m_s": {
+      "lag_ms": 87.02421558919464,
+      "lag_mm": 26.10726467675839
+    },
+    "step_5mm_t90_ms": 250.0
+  },
+  "adaptive_gain_path_dependence": {
+    "fast_out_slow_back_mm": 119.57647058823665,
+    "slow_out_fast_back_mm": -114.26470588235277,
+    "same_speed_mm": 2.4117647058823235,
+    "note": "손 20 cm 왕복 후 로봇 TCP 가 출발점에서 벗어난 거리"
+  }
+}
