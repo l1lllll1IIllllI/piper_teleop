@@ -26,6 +26,8 @@
     b     : 그리퍼 binary(열림/닫힘) ↔ proportional 전환
     p     : 정밀 모드 ON/OFF — 위치 스케일 × PRECISION_SCALE (기준 재설정 → 로봇은 그 자리, 같은 손 위치 = 같은 로봇 위치)
     a     : 속도 적응 스케일 ON/OFF (기본 OFF: 손을 왕복하면 로봇이 제자리로 돌아오지 않음)
+    f     : 상대 정밀 모드 ON/OFF (양팔) — 두 손이 같이 움직인 양은 그대로, 두 손 사이가 변한 양만 × REL_SCALE
+    l     : 강체 연결 ON/OFF (양팔) — 두 TCP 의 상대 자세를 지금 값으로 고정, 왼손이 한 쌍을 통째로 움직임 (오른손은 그리퍼만)
     d     : 손바닥 depth 방식 region(기본) → plane(평면 교점) → patch (화면 jitter 비교용)
     [ / ] : 위치 스케일 감소/증가 (정밀 조립 시 작게)
     c     : CSV 기록 시작/정지 (teleop_logs/, 팔마다 파일 하나)
@@ -97,6 +99,13 @@ ROT_SCALE = 1.0
 ADAPTIVE_GAIN = False
 # 정밀 모드 (p 키): 로봇 이동 = 기준 + (손 − 기준 손) × POS_SCALE × PRECISION_SCALE. 전환할 때 기준을 다시 잡음 (Vuong et al. 2021 의 dynamic motion scaling)
 PRECISION_SCALE = 0.2
+# 상대 정밀 모드 (f 키, 양팔): 손 이동을 공통 성분 c = (ΔL + ΔR)/2 와 차이 성분 d = (ΔR − ΔL)/2 로 나눠
+#   로봇 왼팔 = s·c − s·REL_SCALE·d,  오른팔 = s·c + s·REL_SCALE·d   (s = 위치 스케일)
+#   → 두 부품을 같이 옮기는 동작은 그대로, 서로 맞추는 동작만 정밀하게
+REL_SCALE = 0.2
+# 강체 연결 (l 키, 양팔): 오른팔 목표 = 왼팔 목표 · (연결 순간의 상대 자세). 한쪽이라도 갈 수 없으면 둘 다 멈춤
+LOCK_MAX_POS_ERR_M = 0.001        # 따라가는 팔의 IK 오차가 이보다 크면 그 목표는 둘 다 버림
+LOCK_MAX_ROT_ERR_DEG = 0.5
 ADAPTIVE_V_SLOW = 0.03            # m/s 이하 → 최소 gain (정밀)
 ADAPTIVE_V_FAST = 0.20            # m/s 이상 → gain 1 (그대로)
 ADAPTIVE_G_MIN = 0.4               # 기록 분석: 0.25 면 추종 시간 절반 이상이 최소 gain → 손을 너무 크게 움직여야 함
@@ -304,6 +313,11 @@ class ArmTeleop:
         self.o = opts                   # 양팔 공통 옵션 (DualTeleop: pos_scale, rot_mode, adaptive, grip_mode, grip_follow, mirror, dry_run)
 
         self.pair_check = None          # 양팔 충돌 검사 (DualTeleop 이 넣음): q → 문제 문자열 또는 ""
+        self.delta_fn = None            # 상대 정밀 모드: (arm, h) → 기준 대비 로봇 이동량 (스케일 적용 후)
+        self.commit_fn = None           # 강체 연결: (arm, q) → 문제 문자열 또는 "" (성공하면 두 팔 목표를 함께 적용)
+        self.on_reanchor = None         # 기준을 다시 잡았을 때 알림 (상대 정밀 모드에서 두 팔 기준을 같이 잡기 위해)
+        self.follower = False           # 강체 연결에서 따라가는 팔: 손 위치로 목표를 만들지 않음
+        self.h_now = None               # 이번 프레임의 손 위치 (DualTeleop.prestep 이 넣음)
         self.gain = 0.0
         self.grip_closed = False
         self.grip_hist = collections.deque(maxlen=4)     # (t, grip_ratio)
@@ -471,6 +485,9 @@ class ArmTeleop:
             self.blend_rot_decay = not keep_rot_offset
             self.blend_t0 = st.t
 
+        if self.on_reanchor is not None:
+            self.on_reanchor(self)
+
     def update_speed(self, st):
         """최근 ADAPTIVE_SPEED_WINDOW 동안의 손바닥 이동 속도 (m/s)"""
 
@@ -499,7 +516,8 @@ class ArmTeleop:
         spec = self.spec
         mirror = self.o.mirror
         h = self.pos(st)
-        relative_adaptive = self.o.adaptive and not self.o.precision and self.o.mapping != "absolute"
+        relative_adaptive = (self.o.adaptive and not self.o.precision and self.delta_fn is None
+                             and self.o.mapping != "absolute")
 
         absolute = self.o.mapping == "absolute"
         k_blend = max(0.0, 1.0 - (st.t - self.blend_t0) / ABS_BLEND_SEC)
@@ -517,7 +535,8 @@ class ArmTeleop:
         else:
             # 고정 스케일: 기준 대비 손 위치만으로 결정 (경로와 속도에 무관)
             self.gain = self.o.scale
-            p = r["T"][:3, 3] + mirror @ (h - r["palm"]) * self.o.scale
+            delta = (h - r["palm"]) * self.o.scale if self.delta_fn is None else self.delta_fn(self, h)
+            p = r["T"][:3, 3] + mirror @ delta
 
         p = np.clip(p, spec.ws_min, spec.ws_max)
         rad = np.hypot(p[0], p[1])
@@ -692,6 +711,7 @@ class ArmTeleop:
     def step(self, st):
 
         now = st.t
+        self.last_st = st
         h = self.pos(st)
         self.track_hist.append("" if h is not None else self.lost_msg(st))
         if h is not None:
@@ -710,6 +730,11 @@ class ArmTeleop:
                 self.arm.set_gripper(g)
 
         if not self.engaged:
+            return
+
+        if self.follower:                # 강체 연결에서 따라가는 팔: 목표는 이끄는 팔이 정함
+            self.lost_since = None
+            self.check_robot(now)
             return
 
         # ---------------- 추적 끊김 ----------------
@@ -768,9 +793,20 @@ class ArmTeleop:
             self.q_ik = self.arm.q_target.copy()     # IK 시작점을 마지막 정상 목표로 되돌림
             return
 
-        self.arm.set_target(q)
+        if self.commit_fn is not None:
+            problem = self.commit_fn(self, q)
+            if problem:
+                self.warn = f"연결 유지 불가 ({problem}) → 목표 무시"
+                self.q_ik = self.arm.q_target.copy()
+                return
+        else:
+            self.arm.set_target(q)
 
-        # ---------------- 모터 오류 / 명령-실제 오차 (실제 로봇만) ----------------
+        self.check_robot(now)
+
+    def check_robot(self, now):
+        """모터 오류 / 명령-실제 오차 (실제 로봇만)"""
+
         if not self.o.dry_run:
             if now - self.fault_check_t > FAULT_CHECK_SEC:
                 self.fault_check_t = now
@@ -989,6 +1025,9 @@ class Options:
         self.precision = False
         self.rot_deadband_full = args.rot_deadband
         self.precision_scale = args.precision_scale
+        self.rel_fine = False            # 상대 정밀 모드 (f)
+        self.rel_scale = args.rel_scale
+        self.lock = False                # 강체 연결 (l)
         self.grip_mode = args.grip
         self.grip_follow = True
         self.mirror = np.diag([1.0, -1.0, 1.0]) if args.mirror else np.eye(3)
@@ -1082,6 +1121,7 @@ class DualTeleop:
         실제 로봇 두 대를 쓰는데 배치를 주지 않으면 시작하지 않는다 (--no-arm-collision 으로만 끌 수 있음).
         """
 
+        self._in_sync = False
         self.base_T = None
         self.clearance = None            # 가장 최근에 계산한 두 팔 사이 거리 (m)
 
@@ -1124,6 +1164,9 @@ class DualTeleop:
     def pair_problem(self, arm, q):
         """새 목표가 다른 팔에 너무 가까우면 이유 문자열. 이미 가까운 상태에서 멀어지는 목표는 허용 (빠져나올 수 있게)"""
 
+        if self.o.lock:                  # 강체 연결 중에는 두 팔의 새 목표끼리 lock_commit 에서 검사
+            return ""
+
         c_new = self.pair_clearance(arm, q)
         if c_new >= self.arm_clearance:
             self.clearance = c_new
@@ -1134,6 +1177,135 @@ class DualTeleop:
             return ""
         self.clearance = c_now
         return f"other arm {c_new * 100:.0f} cm"
+
+    # ---------------- 양팔 묶음 모드 ----------------
+
+    def prestep(self, states):
+        """이번 프레임의 손 위치를 두 팔 모두에 먼저 넣는다 (상대 정밀 모드가 같은 프레임의 두 손을 쓰도록). 연결이 깨질 조건도 확인"""
+
+        for a in self.arms:
+            h = a.pos(states[a.side])
+            if h is not None:
+                a.h_now = h.copy()
+        if self.o.lock and not all(a.engaged for a in self.arms):
+            self.set_lock(False, states, reason="한쪽 팔 추종 해제")
+
+    def rel_delta(self, arm, h):
+        """
+        상대 정밀 모드의 로봇 이동량 (기준 대비, m).
+          Δ_self, Δ_other : 각 손이 자기 기준에서 움직인 양
+          공통 c = (Δ_self + Δ_other)/2 → × s,   차이 d = (Δ_self − Δ_other)/2 → × s·rel_scale
+        상대 팔이 추종 중이 아니면 보통의 고정 스케일
+        """
+
+        other = next(a for a in self.arms if a is not arm)
+        d_self = h - arm.ref["palm"]
+        if not other.engaged or other.h_now is None or getattr(other, "ref", None) is None:
+            return d_self * self.o.scale
+        d_other = other.h_now - other.ref["palm"]
+        c, d = 0.5 * (d_self + d_other), 0.5 * (d_self - d_other)
+        return self.o.scale * (c + self.o.rel_scale * d)
+
+    def sync_reanchor(self, arm):
+        """상대 정밀 모드에서 한 팔이 기준을 다시 잡으면 다른 팔도 같은 순간에 잡는다 (안 그러면 공통/차이 분해가 어긋나 로봇이 튐)"""
+
+        if self._in_sync:
+            return
+        other = next(a for a in self.arms if a is not arm)
+        st = getattr(other, "last_st", None)
+        if other.engaged and st is not None and other.pos(st) is not None:
+            self._in_sync = True
+            try:
+                other.reanchor(st)
+            finally:
+                self._in_sync = False
+
+    def set_rel_fine(self, on, states):
+
+        if on and (len(self.arms) < 2 or self.o.mapping == "absolute"):
+            self.msg = "relative-fine mode: needs both arms and a relative mapping"
+            return
+        if on and self.o.lock:
+            self.set_lock(False, states)
+        self.o.rel_fine = on
+        for a in self.arms:
+            a.delta_fn = self.rel_delta if on else None
+            a.on_reanchor = self.sync_reanchor if on else None
+        self._in_sync = True             # 아래에서 두 팔을 모두 직접 다시 잡으므로 알림은 막음
+        try:
+            self.reanchor_engaged(states)
+        finally:
+            self._in_sync = False
+        print(f"상대 정밀 모드: {'ON (차이 성분 x' + format(self.o.rel_scale, '.2f') + ')' if on else 'OFF'}")
+
+    def world_tcp(self, arm, q):
+        """공통 좌표계 (왼팔 base) 에서 본 TCP 4x4"""
+
+        return self.base_T[arm.side] @ arm.K.fk(q, arm.spec.tcp_offset)
+
+    def set_lock(self, on, states, reason=""):
+        """강체 연결: 지금 두 TCP 의 상대 자세 T_rel = T_L⁻¹ · T_R 을 고정. 이끄는 팔 = 왼팔"""
+
+        if on:
+            if len(self.arms) < 2 or self.base_T is None:
+                self.msg = "lock: needs both arms and base layout (--base-sep)"
+                return
+            if not all(a.engaged for a in self.arms):
+                self.msg = "lock: engage both arms first"
+                return
+            if self.o.rel_fine:
+                self.set_rel_fine(False, states)
+            lead, fol = self.arms[0], self.arms[1]
+            self.lock_rel = np.linalg.inv(self.world_tcp(lead, lead.arm.q_target)) @ self.world_tcp(fol, fol.arm.q_target)
+            # 연결 순간의 거리보다 더 가까워지지만 않으면 허용 (두 Gripper 가 같은 부품을 잡고 있으면 이미 가까움)
+            c0 = self.pair_clearance_q(lead, lead.arm.q_target, fol, fol.arm.q_target)
+            self.lock_clear = min(self.arm_clearance, c0 - 0.005)
+            fol.q_ik = fol.arm.q_target.copy()
+            fol.follower, lead.commit_fn = True, self.lock_commit
+            self.o.lock = True
+            d = np.linalg.norm(self.lock_rel[:3, 3])
+            print(f"강체 연결 ON: 두 TCP 사이 {d * 100:.1f} cm 고정, 왼손이 한 쌍을 움직임")
+            return
+
+        if not self.o.lock:
+            return
+        self.o.lock = False
+        for a in self.arms:
+            a.follower, a.commit_fn = False, None
+        self.reanchor_engaged(states)    # 따라가던 팔의 기준을 지금 손 ↔ 지금 로봇으로 (풀 때 튀지 않게)
+        print("강체 연결 OFF" + (f" ({reason})" if reason else ""))
+
+    def pair_clearance_q(self, a, qa, b, qb):
+
+        return collision.clearance(
+            collision.arm_capsules(a.K, qa, a.spec.tcp_offset, self.base_T[a.side]),
+            collision.arm_capsules(b.K, qb, b.spec.tcp_offset, self.base_T[b.side]))
+
+    def lock_commit(self, lead, q_lead):
+        """
+        이끄는 팔의 새 목표 q_lead 에 맞는 따라가는 팔의 목표를 구해 둘 다 적용. 따라가는 팔이 갈 수 없으면 둘 다 적용하지 않음.
+            T_follow = T_base_follow⁻¹ · (T_base_lead · FK(q_lead)) · T_rel
+        6-DoF 두 대는 12 관절로 12 자유도 (절대 6 + 상대 6) 를 정하므로 여유가 없다. 그래서 통합 IK 를 따로 풀지 않고
+        팔마다 IK 를 풀되, 상대 자세가 깨지는 해는 버리는 방식으로 상대 자세를 우선한다.
+        """
+
+        fol = self.arms[1]
+        T = np.linalg.inv(self.base_T[fol.side]) @ self.world_tcp(lead, q_lead) @ self.lock_rel
+        q, pe, re = fol.K.ik(T, fol.q_ik, fol.spec.tcp_offset)       # rest 항과 방향 양보 없이: 상대 자세가 목적
+        if pe > LOCK_MAX_POS_ERR_M or np.rad2deg(re) > LOCK_MAX_ROT_ERR_DEG:
+            return f"follower IK {pe * 1000:.1f} mm / {np.rad2deg(re):.1f} deg"
+        problem = pose_problem(fol.spec, q)
+        if problem:
+            return f"follower {problem}"
+        c = self.pair_clearance_q(lead, q_lead, fol, q)
+        if c < self.lock_clear:
+            return f"arms {c * 100:.0f} cm"
+
+        self.clearance = c
+        fol.q_ik = q
+        lead.arm.set_target(q_lead)
+        fol.arm.set_target(q)
+        return ""
 
     def connect(self):
         """PiPER 먼저 (종료해도 자세 유지), Milly 나중. 하나라도 실패하면 이미 연결된 팔 정리 후 종료"""
@@ -1193,6 +1365,7 @@ class DualTeleop:
         head = (f"{'DRY-RUN  ' if self.args.dry_run else ''}fps {fps:4.1f}  scale {self.o.pos_scale:.2f}  "
                 f"map {self.o.mapping.upper()}  rot {self.o.rot_mode.upper()}{'+BOOST' if self.o.twist_boost else ''}  "
                 f"{'fixed' if self.o.mapping == 'absolute' else f'PRECISION x{self.o.precision_scale:.2f}' if self.o.precision else 'adaptive' if self.o.adaptive else 'fixed'}"
+                f"{'  REL x' + format(self.o.rel_scale, '.2f') if self.o.rel_fine else ''}{'  LOCK' if self.o.lock else ''}"
                 f"{'  MIRROR' if self.args.mirror else ''}")
         head2 = (f"cam {tr.width}x{tr.height} tilt {tr.camera_pitch_deg:.0f}/{tr.camera_roll_deg:.0f} ({tr.tilt_source})"
                  f"  body yaw {tr.body_yaw_deg:+.0f}  depth {tr.palm_method}"
@@ -1227,6 +1400,7 @@ class DualTeleop:
                     break
                 if self.rgbd is not None:
                     self.rgbd.write(self.tracker.last_frame, C=self.tracker.C)
+                self.prestep(states)
                 for a in self.arms:
                     a.step(states[a.side])
                     a.record(states[a.side])
@@ -1310,6 +1484,12 @@ class DualTeleop:
 
                 elif key == ord("p"):
                     self.set_precision(not self.o.precision, states)
+
+                elif key == ord("f"):
+                    self.set_rel_fine(not self.o.rel_fine, states)
+
+                elif key == ord("l"):
+                    self.set_lock(not self.o.lock, states)
 
                 elif key == ord("d"):
                     methods = ["region", "plane", "patch"]
@@ -1443,6 +1623,8 @@ def main():
     ap.add_argument("--grip", choices=["binary", "proportional"], default=GRIP_MODE)
     ap.add_argument("--adaptive", action="store_true", help="속도 적응 스케일 켜기 (경로 의존, 기본 OFF)")
     ap.add_argument("--no-adaptive", action="store_true", help="속도 적응 스케일 끄기 (지금은 기본값, 이전 명령 호환용)")
+    ap.add_argument("--rel-scale", type=float, default=REL_SCALE,
+                    help="상대 정밀 모드(f 키)에서 두 손 사이가 변한 양에 곱하는 배율")
     ap.add_argument("--precision-scale", type=float, default=PRECISION_SCALE,
                     help="정밀 모드(p 키)에서 pos-scale 에 곱하는 배율")
     ap.add_argument("--palm", choices=["region", "plane", "patch"], default="region",

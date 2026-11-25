@@ -490,3 +490,193 @@ def test_real_bimanual_requires_base_layout(monkeypatch):
     d = make_dual()
     with pytest.raises(SystemExit):
         d.setup_pair_check(args)
+
+
+# ------------------------------------------------------------ 양팔 묶음 모드 (상대 정밀, 강체 연결)
+
+P0 = {"left": np.array([0.5, 0.2, 0.0]), "right": np.array([0.5, -0.2, 0.0])}
+
+
+def start_both(*extra):
+    d = make_dual("--base-sep", "0.5", *extra)
+    ready = np.deg2rad(teleop.ROBOTS["piper"].ready_deg)
+    for a in d.arms:
+        a.arm._q_cmd = ready.copy()
+        a.arm._q_target = ready.copy()
+        a.engage(hand(0.0, P0[a.side]))
+        assert a.engaged, a.warn
+    return d, K.fk(ready, 0.13)
+
+
+def run_both(d, t0, traj, dur, settle=1.0, R=None, on_tick=None):
+    """traj(s) → {side: 손 위치 변화}, s 는 0→1. 끝 시각과 마지막 states 를 돌려줌"""
+    n = int(round((dur + settle) / 0.05))
+    states = None
+    for k in range(1, n + 1):
+        s = min(k * 0.05 / dur, 1.0)
+        off = traj(s)
+        Rk = np.eye(3) if R is None else R(s)
+        states = {sd: HumanState(t=t0 + k * 0.05, hand_valid=True, palm=P0[sd] + off[sd],
+                                 R_hand=Rk if sd == "left" else np.eye(3), grip_ratio=1.0) for sd in P0}
+        d.prestep(states)
+        for a in d.arms:
+            a.step(states[a.side])
+        for _ in range(5):
+            for a in d.arms:
+                a.arm._advance()
+            if on_tick:
+                on_tick()
+    return t0 + n * 0.05, states
+
+
+def tcps(d):
+    return {a.side: K.fk(a.arm.q_cmd, 0.13)[:3, 3] for a in d.arms}
+
+
+def still(d):
+    return {sd: HumanState(t=0.0, hand_valid=True, palm=P0[sd].copy(), R_hand=np.eye(3), grip_ratio=1.0) for sd in P0}
+
+
+def test_rel_fine_separates_common_and_relative_motion():
+    d, T0 = start_both()
+    d.set_rel_fine(True, still(d))
+    y = np.array([0.0, 1.0, 0.0]); z = np.array([0.0, 0.0, 1.0])
+
+    # 두 손이 같이 위로 4 cm → 두 TCP 도 4 cm (공통 성분은 그대로)
+    t, _ = run_both(d, 0.0, lambda s: {"left": 0.04 * s * z, "right": 0.04 * s * z}, 1.0)
+    p = tcps(d)
+    for sd in P0:
+        assert np.linalg.norm(p[sd] - (T0[:3, 3] + 0.04 * z)) < 0.002
+
+    # 이어서 두 손을 서로 5 cm 씩 가까이 (사이 거리 10 cm 감소) → 두 TCP 사이는 2 cm 만 감소 (x0.2), 가운데는 그대로
+    base = {sd: 0.04 * z for sd in P0}
+    t, _ = run_both(d, t, lambda s: {"left": base["left"] - 0.05 * s * y, "right": base["right"] + 0.05 * s * y}, 1.0)
+    q = tcps(d)
+    assert (q["left"] - p["left"])[1] == pytest.approx(-0.01, abs=0.001)
+    assert (q["right"] - p["right"])[1] == pytest.approx(+0.01, abs=0.001)
+    assert np.linalg.norm((q["left"] + q["right"]) / 2 - (p["left"] + p["right"]) / 2) < 0.001
+
+    # 한 손만 6 cm 움직이면: 공통 3 cm + 차이 3 cm·0.2 → 움직인 쪽 3.6 cm, 가만히 있던 쪽 2.4 cm
+    b2 = {"left": base["left"] - 0.05 * y, "right": base["right"] + 0.05 * y}
+    run_both(d, t, lambda s: {"left": b2["left"] + 0.06 * s * z, "right": b2["right"]}, 1.0)
+    r = tcps(d)
+    assert (r["left"] - q["left"])[2] == pytest.approx(0.036, abs=0.001)
+    assert (r["right"] - q["right"])[2] == pytest.approx(0.024, abs=0.001)
+
+
+def rel_noise_std(fine):
+    """두 손에 서로 무관한 3 mm 노이즈 → 두 TCP 사이 벡터의 흔들림 (mm)"""
+    d, _ = start_both()
+    if fine:
+        d.set_rel_fine(True, still(d))
+    rng = np.random.default_rng(3)
+    rel = []
+    for k in range(1, 201):
+        states = {sd: HumanState(t=k * 0.05, hand_valid=True, palm=P0[sd] + rng.normal(0, 0.003, 3),
+                                 R_hand=np.eye(3), grip_ratio=1.0) for sd in P0}
+        d.prestep(states)
+        for a in d.arms:
+            a.step(states[a.side])
+            for _ in range(5):
+                a.arm._advance()
+        p = tcps(d)
+        rel.append(p["right"] - p["left"])
+    return float(np.linalg.norm(np.std(rel[20:], axis=0)) * 1e3)
+
+
+def test_rel_fine_reduces_relative_jitter():
+    plain, fine = rel_noise_std(False), rel_noise_std(True)
+    assert fine < 0.3 * plain, (plain, fine)                 # 차이 성분 x0.2 → 상대 흔들림도 약 1/5
+
+
+def test_rel_fine_toggle_and_single_reanchor_do_not_jump():
+    d, _ = start_both()
+    z = np.array([0.0, 0.0, 1.0])
+    t, st = run_both(d, 0.0, lambda s: {"left": 0.05 * s * z, "right": np.zeros(3)}, 1.0)
+    p = tcps(d)
+    d.set_rel_fine(True, st)                                  # 켜는 순간
+    off = {"left": 0.05 * z, "right": np.zeros(3)}
+    t, st = run_both(d, t, lambda s: off, 0.2, settle=0.5)
+    assert all(np.linalg.norm(tcps(d)[sd] - p[sd]) < 1e-4 for sd in P0)
+
+    t, st = run_both(d, t, lambda s: {"left": off["left"], "right": 0.04 * s * z}, 1.0)
+    p = tcps(d)
+    d.arms[0].reanchor(st["left"])                            # 한 팔만 기준을 다시 잡아도 (손가락 동작 뒤 등)
+    off2 = {"left": off["left"], "right": 0.04 * z}
+    t, st = run_both(d, t, lambda s: off2, 0.2, settle=0.5)
+    assert all(np.linalg.norm(tcps(d)[sd] - p[sd]) < 1e-4 for sd in P0)
+
+    d.set_rel_fine(False, st)                                 # 끄는 순간
+    run_both(d, t, lambda s: off2, 0.2, settle=0.5)
+    assert all(np.linalg.norm(tcps(d)[sd] - p[sd]) < 1e-4 for sd in P0)
+
+
+def rel_pose(d):
+    L, R = d.arms
+    return np.linalg.inv(d.world_tcp(L, L.arm.q_cmd)) @ d.world_tcp(R, R.arm.q_cmd)
+
+
+def lock_tracking_errors():
+    d, T0 = start_both("--rot", "full")
+    d.set_lock(True, still(d))
+    assert d.o.lock and d.arms[1].follower
+    rel0 = d.lock_rel.copy()
+    err = dict(pos=0.0, rot=0.0)
+
+    def on_tick():
+        E = np.linalg.inv(rel0) @ rel_pose(d)
+        err["pos"] = max(err["pos"], np.linalg.norm(E[:3, 3]))
+        err["rot"] = max(err["rot"], ang_deg(np.eye(3), E[:3, :3]))
+
+    # 왼손: 위로 5 cm, 앞으로 −3 cm, 수직축 15° 회전. 오른손은 제멋대로 10 cm 움직임 (무시되어야 함)
+    move = np.array([-0.03, 0.0, 0.05])
+    run_both(d, 0.0, lambda s: {"left": s * move, "right": np.array([0.0, 0.10 * s, -0.05 * s])}, 2.0,
+             R=lambda s: so3_exp(np.deg2rad([0.0, 0.0, 15.0 * s])), on_tick=on_tick)
+
+    L = d.arms[0]
+    assert np.linalg.norm(K.fk(L.arm.q_cmd, 0.13)[:3, 3] - (T0[:3, 3] + move)) < 0.002      # 이끄는 팔은 손을 따라감
+    E = np.linalg.inv(rel0) @ rel_pose(d)
+    assert np.linalg.norm(E[:3, 3]) < 2e-4 and ang_deg(np.eye(3), E[:3, :3]) < 0.05          # 멈춘 뒤 상대 자세 오차
+    assert err["pos"] < 0.003 and err["rot"] < 0.5, err                                      # 움직이는 동안 (100 Hz 마다)
+    return err
+
+
+def test_lock_keeps_relative_pose_while_leader_moves_and_rotates():
+    lock_tracking_errors()
+
+
+def test_lock_stops_both_arms_when_follower_cannot_follow():
+    d, _ = start_both()
+    d.set_lock(True, still(d))
+    L, R = d.arms
+    z = np.array([0.0, 0.0, 1.0])
+    t, _ = run_both(d, 0.0, lambda s: {"left": 0.02 * s * z, "right": np.zeros(3)}, 0.5)
+    qL, qR = L.arm.q_target.copy(), R.arm.q_target.copy()
+
+    R.K = type("BadK", (), dict(vars(K), ik=staticmethod(lambda T, q, tcp, **kw: (q, 0.05, 0.0))))   # 따라가는 팔 IK 가 5 cm 못 미침
+    run_both(d, t, lambda s: {"left": (0.02 + 0.05 * s) * z, "right": np.zeros(3)}, 1.0)
+    assert np.allclose(L.arm.q_target, qL) and np.allclose(R.arm.q_target, qR)               # 둘 다 그대로
+    assert "연결 유지 불가" in L.warn
+
+
+def test_unlock_does_not_jump_and_disengage_unlocks():
+    d, _ = start_both()
+    d.set_lock(True, still(d))
+    z = np.array([0.0, 0.0, 1.0])
+    t, st = run_both(d, 0.0, lambda s: {"left": 0.04 * s * z, "right": 0.08 * s * z}, 1.0)
+    p = tcps(d)
+    d.set_lock(False, st)
+    off = {"left": 0.04 * z, "right": 0.08 * z}
+    t, st = run_both(d, t, lambda s: off, 0.2, settle=0.5)
+    assert all(np.linalg.norm(tcps(d)[sd] - p[sd]) < 1e-4 for sd in P0)                      # 풀 때 그 자리
+
+    d.set_lock(True, st)
+    d.arms[1].disengage("test")
+    d.prestep(st)
+    assert d.o.lock is False and d.arms[0].commit_fn is None
+
+
+def test_lock_requires_base_layout():
+    d = make_dual()
+    d.set_lock(True, {})
+    assert d.o.lock is False
