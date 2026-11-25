@@ -114,7 +114,7 @@ def make_dual(*extra):
         class Stop(Exception):
             pass
 
-        def fake_dual(args):
+        def fake_dual(args, tracker=None):
             captured["args"] = args
             raise Stop
 
