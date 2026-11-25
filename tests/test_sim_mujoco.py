@@ -135,3 +135,69 @@ def test_assembly_demo_seats_all_four_legs():
     assert res["top_shift_mm"] < 10.0 and res["top_tilt_deg"] < 1.0
     for leg in res["legs"].values():
         assert leg["xy_mm"] < 2.0 and abs(leg["z_mm"]) < 1.0 and leg["tilt_deg"] < 1.0
+
+
+# ------------------------------------------------------------ IKEA UTTER (돌려 끼우는 다리)
+
+def test_utter_thread_needs_turning_not_pushing():
+    """나사 관절: 맞물린 다리는 20 N 으로 밀어도 들어가지 않고, 돌리면 1.5 바퀴에 15 mm 들어가 조여진다. 저절로 풀리지 않는다"""
+    import mujoco
+    import sim_utter as U
+
+    sim = SM.PiperSim(["left"], {"left": np.eye(4)}, scene="utter")
+    m, d = sim.model, sim.data
+    p, a = sim.utter.socket(0)
+    j = m.joint("leg1")
+    d.qpos[j.qposadr[0]:j.qposadr[0] + 7] = [*(p - a * U.LEG_LEN / 2), *U._quat(sim.utter.top_R())]
+    mujoco.mj_forward(m, d)
+    sim.step(0.3)
+    assert "leg1" in sim.utter.engaged
+    b = m.body("leg1").id
+
+    for _ in range(500):                                   # 1 초 동안 축 방향 20 N
+        d.xfrc_applied[b, :3] = 20 * a
+        sim.step_once()
+    _, tip, _ = sim.utter.leg_ends("leg1")
+    assert abs(sim.utter.turns("leg1")) < 0.01 and (tip - p) @ a < 0.002
+
+    d.xfrc_applied[b] = 0
+    for _ in range(2500):                                  # 축 둘레 0.3 N·m
+        d.xfrc_applied[b, 3:] = 0.3 * a
+        sim.step_once()
+    d.xfrc_applied[b] = 0
+    sim.step(2.0)
+    r = U.check(sim)["legs"]["leg1"]
+    assert r["ok"] and r["turns"] == pytest.approx(U.TURNS, abs=0.01) and abs(r["depth_mm"]) < 0.5
+
+
+def test_utter_demo_screws_in_first_leg():
+    """가짜 조작자가 teleop 경로로 다리 하나를 집어 소켓에 물리고, J6 로 여러 번 나눠 돌려 끝까지 조인다"""
+    import sim_utter as U
+    from demo_utter import UtterOperator
+
+    d = T.make_dual("--base-sep", "0.5", "--rot", "full")
+    op = UtterOperator(realtime=False, n_jobs=1)
+    d.tracker = op
+    ready = np.deg2rad(teleop.ROBOTS["piper"].ready_deg)
+    for a in d.arms:
+        a.arm._q_cmd = ready.copy()
+        a.arm._q_target = ready.copy()
+    d.sim = SM.InlineSim([(a.side, a.K, a.spec.tcp_offset) for a in d.arms], d.base_T, {a.side: ready for a in d.arms},
+                         scene="utter")
+    op.feedback = d.sim.snapshot
+    for n in range(1, 90 * 30):
+        _, st = op.read()
+        d.prestep(st)
+        if n == 15:
+            for a in d.arms:
+                a.engage(st[a.side])
+        for a in d.arms:
+            a.step(st[a.side])
+            for _ in range(3):
+                a.arm._advance()
+        d.update_sim()
+        if op.job >= 1:
+            break
+    r = U.check(d.sim.sim)["legs"]["leg1"]
+    assert r["ok"], r
+    assert [p for _, _, p in op.log].count("spin") >= 3          # 한 번에 160 deg 씩 여러 번 나눠 돌림

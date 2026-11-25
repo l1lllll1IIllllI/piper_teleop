@@ -31,6 +31,7 @@ MODEL_XML = os.path.join(HERE, "third_party", "mujoco_menagerie", "agilex_piper"
 
 JOINT_OFFSET = np.deg2rad([0.0, 2.0, -2.0, 0.0, 0.0, 0.0])    # 우리 관절각 (신형 DH) → 모델 관절각 (구형 URDF)
 GRIPPER_KP = 400.0                                            # Gripper 위치 제어 이득 (N/m). 30 mm 물체를 잡으면 약 8 N (힘 한계 10 N). 실측값 아님
+GRIPPER_KP_UTTER, GRIPPER_FORCE_UTTER = 2000.0, 25.0             # UTTER 장면의 Gripper 이득과 힘 한계 (N). 실측값 아님
 FINGER_OPEN = 0.035                                           # 손가락 하나의 최대 이동 (m). 두 손가락 사이 70 mm
 
 # 작업대 위 물체: (이름, 크기 반치수 m, 왼팔 base 기준 위치 m, 색)
@@ -69,6 +70,12 @@ def build_spec(sides, base_T, scene="blocks"):
     if scene == "table":
         import sim_furniture
         sim_furniture.add_to_spec(spec)
+    elif scene == "utter":
+        import sim_utter
+        sim_utter.add_to_spec(spec)
+        # MuJoCo 의 마찰은 부드러운 구속이라 계속 걸리는 힘에 조금씩 미끄러진다 (creep). 380 mm 다리를 끝에서 잡으면
+        # 다리가 Gripper 안에서 닫는 축 둘레로 서서히 돌아가 9 초 만에 39 deg 틀어졌다 → 미끄럼 보정 반복을 켠다
+        spec.option.noslip_iterations = 10
     else:
         for name, half, pos, rgba in OBJECTS:
             b = wb.add_body(name=name, pos=pos)
@@ -86,8 +93,11 @@ def build_spec(sides, base_T, scene="blocks"):
             spec.delete(key) if False else child.delete(key)
         for act in child.actuators:                       # Gripper 제어기: 모델 기본값 (kp 40) 은 잡는 힘이 1 N 이하라
             if act.name == "gripper":                     # 손목을 돌리면 물체가 미끄러짐 → GRIPPER_KP 로 올림
-                act.gainprm[0] = GRIPPER_KP
-                act.biasprm[1] = -GRIPPER_KP
+                kp = GRIPPER_KP_UTTER if scene == "utter" else GRIPPER_KP
+                act.gainprm[0] = kp
+                act.biasprm[1] = -kp
+                if scene == "utter":                      # 380 mm 다리를 끝에서 잡아 수평으로 들려면 더 큰 힘이 필요
+                    act.forcerange = [-GRIPPER_FORCE_UTTER, GRIPPER_FORCE_UTTER]
         spec.attach(child, prefix=f"{side}_", frame=frame)
 
     return spec
@@ -109,9 +119,13 @@ class PiperSim:
         self.model = build_spec(self.sides, base_T, scene).compile()
         self.data = mujoco.MjData(self.model)
         self.assembly = None
+        self.utter = None
         if scene == "table":
             import sim_furniture
             self.assembly = sim_furniture.Assembly(self.model, self.data)
+        elif scene == "utter":
+            import sim_utter
+            self.utter = sim_utter.Utter(self.model, self.data)
         m = self.model
         self.qadr = {s: [m.joint(f"{s}_joint{i}").qposadr[0] for i in range(1, 7)] for s in self.sides}
         self.vadr = {s: [m.joint(f"{s}_joint{i}").dofadr[0] for i in range(1, 7)] for s in self.sides}
@@ -146,12 +160,15 @@ class PiperSim:
         self.mj.mj_step(self.model, self.data)
         if self.assembly is not None:
             self.assembly.update()
+        if self.utter is not None:
+            self.utter.update()
 
     def snapshot(self, tcp_offset=0.13):
         """조작자 (또는 시연 스크립트) 가 화면에서 보는 것에 해당하는 상태"""
 
         out = dict(t=float(self.data.time), joints={s: self.joints(s).copy() for s in self.sides},
                    tcp={s: self.tcp(s, tcp_offset) for s in self.sides},
+                   tool_R={s: self.flange_pose(s)[1] for s in self.sides},
                    gap={s: self.finger_gap(s) for s in self.sides}, connected=[], legs={}, sockets={})
         if self.assembly is not None:
             import sim_furniture
@@ -161,6 +178,10 @@ class PiperSim:
                 out["legs"][n] = dict(bottom=pb.copy(), center=self.data.body(n).xpos.copy(), axis=R[:, 2].copy())
                 out["sockets"][n] = self.assembly.socket(i)[0].copy()
             out["assembly"] = sim_furniture.check(self)
+        if self.utter is not None:
+            import sim_utter
+            out.update(self.utter.snapshot())
+            out["utter"] = sim_utter.check(self)
         return out
 
     def joints(self, side):
@@ -195,7 +216,8 @@ class PiperSim:
         self.data.qvel[j.dofadr[0]:j.dofadr[0] + 6] = 0
         self.mj.mj_forward(self.model, self.data)
 
-    def render(self, width=1280, height=720, camera="front"):
+    def render(self, width=1280, height=720, camera=None):
+        camera = camera or ("operator" if self.scene == "utter" else "front")
         r = self.mj.Renderer(self.model, height, width)
         self.mj.mj_forward(self.model, self.data)
         r.update_scene(self.data, camera=camera)
@@ -354,6 +376,9 @@ class InlineSim:
         cy = float(np.mean([m.model.body(f"{s}_base_link").pos[1] for s in m.sides])) if False else -0.25
         self.viewer.cam.lookat[:] = [0.3, cy, 0.2]
         self.viewer.cam.distance, self.viewer.cam.azimuth, self.viewer.cam.elevation = 1.6, 180.0, -25.0
+        if m.scene == "utter":                     # 상판이 맞은편에 서 있으므로 로봇 뒤쪽에서 봄
+            self.viewer.cam.lookat[:] = [0.45, cy, 0.3]
+            self.viewer.cam.distance, self.viewer.cam.azimuth, self.viewer.cam.elevation = 1.7, 20.0, -25.0
 
     def set(self, side, q, grip_ratio=None):
         self.cmd[side] = np.array(q, dtype=float)

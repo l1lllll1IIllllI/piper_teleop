@@ -65,6 +65,8 @@ def add_to_spec(spec):
                    friction=[1.5, 0.01, 0.0005], condim=4)
         e = spec.add_equality(name=f"fix_{name}", type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY,
                               name1="top", name2=name)
+        e.data[:] = 0.0                      # 상대 자세를 비워 두면 기준 자세 (qpos0) 에서 계산됨
+        e.data[10] = 1.0
         e.active = False
 
 

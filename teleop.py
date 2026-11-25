@@ -254,8 +254,12 @@ def adapt_tool_pitch(spec, R, p):
     r = np.hypot(p[0], p[1])
 
     # 손목 수평 거리 = r - reach·cos(pitch) ≥ BASE_KEEPOUT_RADIUS + 여유 → 필요한 최소 아래 각
-    c = np.clip((r - BASE_KEEPOUT_RADIUS - 0.01) / reach, 0.0, 1.0)
-    need = np.arccos(c) + np.deg2rad(3.0)
+    c_raw = (r - BASE_KEEPOUT_RADIUS - 0.01) / reach
+    c = np.clip(c_raw, 0.0, 1.0)
+    # 여유 3° 는 base 에 가까울 때만 (c_raw 가 1 을 넘어 손목이 금지 영역에서 멀면 0 으로 줄임).
+    # 예전에는 멀리 있어도 툴을 3° 아래로 눌러서 수평 자세 (다리를 수평으로 들고 돌리기) 를 만들 수 없었음
+    margin = np.deg2rad(3.0) * float(np.clip((1.15 - c_raw) / 0.15, 0.0, 1.0))
+    need = np.arccos(c) + margin
 
     tz = R[:, 2]
     pitch_down = np.arcsin(np.clip(-tz[2], -1.0, 1.0))
@@ -1670,9 +1674,9 @@ def main():
     ap.add_argument("--arms", choices=["both", "left", "right"], default="both",
                     help="both: 양팔 / left: 왼손→왼팔만 / right: 오른손→오른팔만")
     ap.add_argument("--dry-run", action="store_true", help="로봇 연결 없이 실행")
-    ap.add_argument("--demo", nargs="?", const="blocks", default=None, choices=["blocks", "assembly"],
-                    help="카메라 없이 가짜 손으로 실행 (--sim 포함). blocks: 상자 집기 (기본), assembly: 소형 탁자 조립. 손 인식과는 무관")
-    ap.add_argument("--scene", choices=["blocks", "table"], default="blocks",
+    ap.add_argument("--demo", nargs="?", const="blocks", default=None, choices=["blocks", "assembly", "utter"],
+                    help="카메라 없이 가짜 손으로 실행 (--sim 포함). blocks: 상자 집기 (기본), assembly: 소형 탁자 조립, utter: IKEA UTTER 탁자의 돌려 끼우는 다리 (2 개까지). 손 인식과는 무관")
+    ap.add_argument("--scene", choices=["blocks", "table", "utter"], default="blocks",
                     help="--sim 의 작업대 위 물체. table: 조립용 소형 탁자 부품 (상판 + 다리 4)")
     ap.add_argument("--sim-simple", action="store_true",
                     help="--sim 에서 공식 모델 대신 막대 모델 사용 (명령 관절각만 그림)")
@@ -1746,6 +1750,13 @@ def main():
             args.rot = "full"                      # 잡은 다리의 기울기를 손목 회전으로 바로잡으려면 회전 3자유도가 필요
             tracker = AssemblyOperator(sides)
             print("[demo] 소형 탁자 조립 시연 (가짜 조작자, 회전 모드 full). 카메라와 손 인식은 쓰지 않습니다.")
+        elif args.demo == "utter":
+            from demo_utter import UtterOperator
+            args.scene = "utter"
+            args.rot = "full"
+            tracker = UtterOperator(sides)
+            print("[demo] IKEA UTTER 탁자 (직접 만든 모델, 치수 일부 추정): 다리를 돌려 끼우는 시연 (가짜 조작자, 회전 모드 full).")
+            print("       지금은 다리 2 개 (왼팔 1, 오른팔 1) 까지만 합니다. 나머지 2 개는 아직 실패합니다.")
         else:
             from demo_tracker import DemoTracker
             tracker = DemoTracker(sides)
@@ -1821,6 +1832,10 @@ def run_demo(args, tracker):
                                      for k, v in r["legs"].items())
                     print(f"[sim] 조립 판정 (실제 자세 기준): {'성공' if r['ok'] else '미완성'} — {legs}; "
                           f"상판 밀림 {r['top_shift_mm']:.1f} mm")
+                if snap and snap.get("utter"):
+                    legs = ", ".join(f"{k} {'OK' if v['ok'] else 'X'} ({v['turns']:.2f} 바퀴, 깊이 오차 {v['depth_mm']:.1f} mm)"
+                                     for k, v in snap["utter"]["legs"].items())
+                    print(f"[sim] 조임 판정 (실제 자세 기준): {legs}")
             if args.frames and n >= args.frames:
                 break
     except KeyboardInterrupt:
