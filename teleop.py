@@ -1122,7 +1122,13 @@ class DualTeleop:
         self.setup_pair_check(args)
         self.sim = None
         if getattr(args, "sim", False):
+            # 시뮬레이션의 가상 팔은 준비 자세에서 시작한다 (실제 로봇은 접힌 자세에서 켜지므로 r 키로 옮겨야 하지만,
+            # 여기서는 그 단계를 건너뛰어 SPACE 만 누르면 추종이 시작되게 함)
+            for a in self.arms:
+                q = np.deg2rad(a.spec.ready_deg)
+                a.arm._q_cmd, a.arm._q_target = q.copy(), q.copy()
             self.setup_sim()
+            self.msg = "SPACE: start following (click this window first)"
         self.recording = False
         self.rgbd = None                # RgbdRecorder (v 키)
         self.cal_pending = 0            # k: 어깨 선 보정 뒤 필터가 다시 안정될 때까지 기다렸다가 손 위치 저장
