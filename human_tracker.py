@@ -25,6 +25,8 @@ import mediapipe as mp
 import numpy as np
 import pyrealsense2 as rs
 
+from rgbd_io import Frame, intrinsics_to_dict
+
 
 mp_pose = mp.solutions.pose
 mp_hands = mp.solutions.hands
@@ -74,7 +76,7 @@ ARM_LEN_MIN_SAMPLES = 15
 
 # One Euro 필터 (min_cutoff [Hz], beta): cutoff 가 낮을수록 정지 시 떨림↓, beta 가 클수록 빠른 동작 지연↓
 FILTER_POS = (1.5, 0.4)
-FILTER_ROT = (1.5, 0.3)
+FILTER_ROT = (1.5, 0.4)           # SO(3) One Euro: (min_cutoff Hz, beta Hz per rad/s). 이전 행렬 원소 필터의 beta 0.3 과 같은 세기 (‖dR/dt‖ = √2·|ω|)
 ROT_JUMP_DEG = 35.0               # 손 방향이 한 프레임에 이보다 크게 바뀌면 추정 오류(뒤집힘)로 보고 무시
 ROT_JUMP_ACCEPT = 4               # 연속 이만큼 계속되면 실제 변화로 받아들이고 회전 기준 재설정 (st.extra["rot_reset"])
 FILTER_GRIP = (2.0, 0.5)
@@ -130,6 +132,88 @@ class OneEuro:
         self.dx_prev = dx_hat
 
         return x_hat
+
+
+def so3_log(R):
+    """회전행렬 → 회전벡터 (rad). 180° 근처는 대칭 성분에서 축을 구함"""
+
+    c = np.clip((np.trace(R) - 1.0) / 2.0, -1.0, 1.0)
+    ang = np.arccos(c)
+    w = np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]])
+
+    if ang < 1e-6:
+        return 0.5 * w
+    if np.pi - ang < 1e-3:
+        A = (R + np.eye(3)) / 2.0
+        ax = A[:, np.argmax(np.diag(A))]
+        ax = ax / np.linalg.norm(ax)
+        if np.dot(ax, w) < 0:
+            ax = -ax
+        return ang * ax
+
+    return w * ang / (2.0 * np.sin(ang))
+
+
+def so3_exp(v):
+    """회전벡터 (rad) → 회전행렬 (Rodrigues)"""
+
+    ang = np.linalg.norm(v)
+    Kx = np.array([[0.0, -v[2], v[1]], [v[2], 0.0, -v[0]], [-v[1], v[0], 0.0]])
+    if ang < 1e-9:
+        return np.eye(3) + Kx
+
+    return np.eye(3) + np.sin(ang) / ang * Kx + (1.0 - np.cos(ang)) / ang ** 2 * (Kx @ Kx)
+
+
+class OneEuroSO3:
+    """
+    회전행렬용 One Euro 필터. 행렬 원소를 따로 평활하지 않고 회전 공간에서 직접 보간한다.
+
+      d     = log(R_prev^T · R)                 이전 출력에서 새 측정까지의 회전벡터 (rad)
+      ω_hat = 저역통과(d / dt)                   각속도 추정 (rad/s)
+      fc    = min_cutoff + beta · |ω_hat|       손이 빨리 돌수록 차단 주파수를 높여 지연을 줄임 (Hz)
+      R_hat = R_prev · exp(α(fc) · d)           α ∈ (0, 1]: 측정 쪽으로 간 비율
+
+    출력은 항상 회전행렬이고, 큰 회전에서도 축이 찌그러지지 않는다.
+    """
+
+    def __init__(self, min_cutoff=1.5, beta=0.4, d_cutoff=1.0):
+
+        self.min_cutoff = min_cutoff
+        self.beta = beta
+        self.d_cutoff = d_cutoff
+        self.R_prev = None
+        self.w_prev = np.zeros(3)
+        self.t_prev = None
+
+    def reset(self):
+
+        self.R_prev = None
+
+    def __call__(self, R, t):
+
+        R = np.asarray(R, dtype=float).reshape(3, 3)
+
+        if self.R_prev is None:
+            self.R_prev = R
+            self.w_prev = np.zeros(3)
+            self.t_prev = t
+            return R
+
+        dt = max(t - self.t_prev, 1e-3)
+        self.t_prev = t
+
+        d = so3_log(self.R_prev.T @ R)
+        a_d = OneEuro._alpha(self.d_cutoff, dt)
+        w_hat = a_d * (d / dt) + (1.0 - a_d) * self.w_prev
+
+        a = OneEuro._alpha(self.min_cutoff + self.beta * np.linalg.norm(w_hat), dt)
+        R_hat = orthonormalize(self.R_prev @ so3_exp(a * d))
+
+        self.R_prev = R_hat
+        self.w_prev = w_hat
+
+        return R_hat
 
 
 def orthonormalize(M):
@@ -360,7 +444,7 @@ class _Side:
         self.idx = POSE_IDX[side]
         mk = lambda: OneEuro(*FILTER_POS)
         self.f_palm = mk()
-        self.f_R = OneEuro(*FILTER_ROT)
+        self.f_R = OneEuroSO3(*FILTER_ROT)
         self.f_grip = OneEuro(*FILTER_GRIP)
         self.f_sh = OneEuro(*FILTER_SHOULDER)
         self.f_el, self.f_wr = mk(), mk()
@@ -387,6 +471,7 @@ class HumanTracker:
     sides: 추적할 사람 손 ("left", "right") — read() 는 {side: HumanState} 반환
     resolution: (w, h) 또는 None (CAMERA_RES 중 카메라가 지원하는 첫 번째)
     camera_pitch_deg: None 이면 IMU 로 자동 (실패하면 0), 숫자면 그 값 (아래를 내려다보면 +)
+    source: None 이면 RealSense 카메라. rgbd_io.ReplaySource 를 주면 기록을 카메라 대신 읽음 (카메라 설정은 기록된 값 사용)
     """
 
     def __init__(
@@ -400,6 +485,7 @@ class HumanTracker:
         max_jump_m=0.25,
         depth_preset="medium_density",
         palm_method="region",
+        source=None,
     ):
 
         self.sides = tuple(sides)
@@ -409,6 +495,45 @@ class HumanTracker:
         self.depth_max = depth_max
         self.max_jump_m = max_jump_m
         self.palm_method = palm_method      # region: 손바닥 영역 평균 depth | plane: 영역 평면 ∩ 기준점 시선 | patch: 중심 13x13
+
+        self.source = source
+        self.last_frame = None              # 가장 최근에 받은 rgbd_io.Frame (기록기용)
+        self.frame_idx = 0
+        self.proc_ms = 0.0                  # 직전 프레임의 추정 계산 시간 (ms)
+
+        if source is not None:
+            self._init_replay(source)
+        else:
+            self._init_camera(resolution, fps, camera_pitch_deg, depth_preset)
+
+        # ---------------- MediaPipe ----------------
+        self.pose = mp_pose.Pose(
+            model_complexity=1,
+            smooth_landmarks=True,
+            min_detection_confidence=0.5,
+            min_tracking_confidence=0.5,
+        )
+        self.hands = mp_hands.Hands(
+            max_num_hands=2,
+            model_complexity=1,
+            min_detection_confidence=0.6,
+            min_tracking_confidence=0.5,
+        )
+
+    def _init_replay(self, source):
+
+        self.pipeline = None
+        self.tilt_source = source.tilt_source
+        self.C = source.C0.copy()
+        self.body_yaw_deg = 0.0
+        up = self.C[2]                       # C 의 셋째 행 = 카메라 좌표로 본 "위"
+        self.camera_pitch_deg, self.camera_roll_deg = camera_tilt_deg(up)
+        self.width, self.height = source.width, source.height
+        self.depth_scale = source.depth_scale
+        self.intr = source.intr
+        print(f"기록 재생: {source.dir} ({len(source)} 프레임, {self.width}x{self.height})")
+
+    def _init_camera(self, resolution, fps, camera_pitch_deg, depth_preset):
 
         # ---------------- 카메라 → body 회전 ----------------
         # camera(x 오른쪽, y 아래, z 앞) → body(X 앞, Y 왼쪽, Z 위)
@@ -447,26 +572,26 @@ class HumanTracker:
                 depth_sensor.set_option(rs.option.laser_power, depth_sensor.get_option_range(rs.option.laser_power).max)
         self.align = rs.align(rs.stream.color)
         self.intr = profile.get_stream(rs.stream.color).as_video_stream_profile().get_intrinsics()
+        self.fps_nominal = fps
+        self.depth_preset = depth_preset
 
-        # ---------------- MediaPipe ----------------
-        self.pose = mp_pose.Pose(
-            model_complexity=1,
-            smooth_landmarks=True,
-            min_detection_confidence=0.5,
-            min_tracking_confidence=0.5,
-        )
-        self.hands = mp_hands.Hands(
-            max_num_hands=2,
-            model_complexity=1,
-            min_detection_confidence=0.6,
-            min_tracking_confidence=0.5,
+    def record_meta(self):
+        """rgbd_io.RgbdRecorder 에 넘길 기록 조건"""
+
+        return dict(
+            width=self.width, height=self.height, depth_scale=self.depth_scale,
+            intrinsics=intrinsics_to_dict(self.intr), C=np.asarray(self.C).tolist(),
+            tilt_source=self.tilt_source, camera_pitch_deg=self.camera_pitch_deg, camera_roll_deg=self.camera_roll_deg,
+            fps_nominal=getattr(self, "fps_nominal", None), depth_preset=getattr(self, "depth_preset", None),
+            depth_aligned_to="color",
         )
 
     # --------------------------------------------------------
 
     def close(self):
 
-        self.pipeline.stop()
+        if self.pipeline is not None:
+            self.pipeline.stop()
         self.pose.close()
         self.hands.close()
 
@@ -558,15 +683,52 @@ class HumanTracker:
     # MAIN
     # --------------------------------------------------------
 
-    def read(self):
-        """한 프레임 처리 → (color_bgr, {side: HumanState})"""
+    def grab(self):
+        """다음 프레임 (rgbd_io.Frame). 재생이 끝나면 None"""
+
+        if self.source is not None:
+            fr = self.source.grab()
+            if fr is not None:
+                for e in self.source.events_at(getattr(fr, "idx", -1)):
+                    if e.get("kind") == "C":             # 기록 중 어깨 선 보정으로 바뀐 카메라→body 회전
+                        self.C = np.array(e["C"], dtype=float)
+                        self.reset_filters()
+            return fr
 
         frames = self.align.process(self.pipeline.wait_for_frames())
-        color = np.asanyarray(frames.get_color_frame().get_data())
-        depth_m = np.asanyarray(frames.get_depth_frame().get_data()).astype(np.float32) * self.depth_scale
-
         t = time.perf_counter()
+        t_wall = time.time()
+        cf = frames.get_color_frame()
+        return Frame(
+            color=np.asanyarray(cf.get_data()),
+            depth_raw=np.asanyarray(frames.get_depth_frame().get_data()),
+            t=t, t_wall=t_wall,
+            t_cam_ms=float(cf.get_timestamp()),
+            ts_domain=str(cf.get_frame_timestamp_domain()).split(".")[-1],
+            frame_no=int(cf.get_frame_number()),
+        )
+
+    def read(self):
+        """한 프레임 처리 → (color_bgr, {side: HumanState}). 재생이 끝나면 (None, None)"""
+
+        fr = self.grab()
+        if fr is None:
+            return None, None
+        return self.process(fr)
+
+    def process(self, fr):
+        """Frame 하나에서 양손 상태 추정 → (color_bgr, {side: HumanState})"""
+
+        t0 = time.perf_counter()
+        self.last_frame = fr
+        self.frame_idx += 1
+        color = fr.color
+        depth_m = fr.depth_raw.astype(np.float32) * self.depth_scale
+
+        t = fr.t
         states = {side: HumanState(t=t) for side in self.sides}
+        for st in states.values():
+            st.extra.update(t_cam_ms=fr.t_cam_ms, t_wall=fr.t_wall, ts_domain=fr.ts_domain)
 
         rgb = cv2.cvtColor(color, cv2.COLOR_BGR2RGB)
         rgb.flags.writeable = False
@@ -591,6 +753,7 @@ class HumanTracker:
             self._hand(hand_res.multi_hand_landmarks[i], hand_res.multi_hand_world_landmarks[i],
                        depth_m, self.s[side], st, W, H, t)
 
+        self.proc_ms = (time.perf_counter() - t0) * 1e3
         return color, states
 
     def _arm(self, pose_res, depth_m, s, st, W, H, t):
@@ -761,7 +924,7 @@ class HumanTracker:
         else:
             s.f_ang.reset()
 
-        R_body = orthonormalize(s.f_R((self.C @ R_cam).ravel(), t).reshape(3, 3))
+        R_body = s.f_R(self.C @ R_cam, t)
 
         palm_size = np.linalg.norm(P[9] - P[0])
         grip = np.linalg.norm(P[4] - P[8]) / max(palm_size, 1e-6)

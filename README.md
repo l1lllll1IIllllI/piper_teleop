@@ -1,19 +1,31 @@
-# 양팔 실시간 교시 (RealSense 사람 양손 → PiPER + Milly)
+# 양팔 실시간 교시 (RealSense 사람 양손 → PiPER 2대)
 
 RealSense D435i 앞에서 사람이 양손으로 동작하면 두 로봇팔이 실시간으로 따라 움직입니다.
 
 | 사람 | 로봇 | 연결 |
 |---|---|---|
 | 왼손 | 왼팔 **PiPER** (AgileX) | candleLight USB-CAN (`piper_sdk`) |
-| 오른손 | 오른팔 **Milly** (Motomind) | usctocan USB-CAN (`motomind_milly` SDK) |
+| 오른손 | 오른팔 **PiPER** (AgileX) | candleLight USB-CAN (`piper_sdk`), 팔마다 어댑터 하나 |
+
+이전 구성 (오른팔 Milly) 은 `--right-robot milly` 로 그대로 쓸 수 있습니다. 아래 Milly 관련 설명은 그 경우에만 해당합니다.
+
+**양팔 PiPER 의 CAN 구분**: 두 어댑터가 모두 candleLight 라 제품 이름으로는 구분되지 않습니다.
+`bash scripts/check_can.sh` 로 USB 포트 경로를 확인해 `teleop.py` 의 `PIPER_USB_PORT` 에 적어 두면 고정됩니다.
+비워 두면 USB 포트 경로 순으로 왼팔, 오른팔을 정하므로 **처음엔 `--arms left` 로 왼팔이 움직이는지 먼저 확인**하세요.
+직접 지정은 `--left-can can0 --right-can can1`.
+
+**목표 보간 (기본 ON, `--no-interp` 로 끔)**: 목표 관절값은 비전 주기 (약 20 Hz) 로만 바뀌고 명령은 100 Hz 로 나갑니다.
+이전에는 느린 동작에서 "한 tick 이동 후 네 tick 정지" 가 반복됐습니다 (명령 tick 의 80 % 가 정지).
+지금은 목표 갱신 간격 동안 등속으로 나눠 보냅니다. 대신 명령이 갱신 간격 하나 (약 50 ms) 만큼 늦습니다. 실제 로봇에서의 효과는 아직 확인 전입니다.
 
 | 파일 | 내용 |
 |---|---|
 | `teleop.py` | 메인 실행 파일, 상단 `SETTINGS` 에 조정값, `ROBOTS` 에 로봇별 READY 자세·그리퍼 길이 |
 | `human_tracker.py` | RealSense(color+depth) + MediaPipe Pose/Hands → 양손 위치·방향·그립 (손마다 필터 따로) |
 | `piper_kin.py` / `milly_kin.py` | 기구학 FK/IK (PiPER: SDK DH, Milly: SDK URDF) — 둘 다 같은 base 좌표 (X 앞, Y 왼쪽, Z 위) |
-| `arm_base.py` | 공통 제어 스레드 (관절 속도 제한, 모든 관절 같은 비율로 감속) |
-| `piper_arm.py` / `milly_arm.py` | 로봇별 연결/enable/명령 전송 |
+| `arm_base.py` | 공통 제어 스레드 (관절 속도 제한, 모든 관절 같은 비율로 감속, 목표 보간) |
+| `piper_arm.py` / `milly_arm.py` | 로봇별 연결/enable/명령 전송, PiPER 2대의 CAN 선택 |
+| `tests/` | 카메라·로봇 없이 도는 검사 (`python -m pytest tests`) |
 | `MILLY.urdf` | Milly URDF 사본 (MIT, Motomind) — SDK 가 설치되어 있으면 SDK 쪽 URDF 를 씀 |
 
 ## 환경
@@ -45,16 +57,16 @@ for c in can0 can1; do sudo ip link set $c down; sudo ip link set $c type can bi
 sudo curl -fsSL -o /etc/udev/rules.d/99-realsense-libusb.rules https://raw.githubusercontent.com/IntelRealSense/librealsense/master/config/99-realsense-libusb.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 
-# 1) Milly 제품 ID 확인 (팔에 각인, 예: MILLY_6TG5) — 모터를 움직이지 않음
+# 1) [Milly 를 쓸 때만] 제품 ID 확인 (팔에 각인, 예: MILLY_6TG5) — 모터를 움직이지 않음
 ~/teleop_env/bin/motomind-milly-robots --interface can0 --interface can1
 
 # 2) 로봇 없이 확인 — 화면에서 양손 좌표축/그립/목표 관절값이 자연스러운지
 ~/teleop_env/bin/python teleop.py --dry-run
 
 # 3) 실제 로봇 — 처음엔 느리게, 한 팔씩
-~/teleop_env/bin/python teleop.py --arms left  --max-vel 30                        # PiPER 만
-~/teleop_env/bin/python teleop.py --arms right --max-vel 30 --milly-id MILLY_XXXX  # Milly 만
-~/teleop_env/bin/python teleop.py --max-vel 40 --table-z 0.01 --milly-id MILLY_XXXX   # 양팔
+~/teleop_env/bin/python teleop.py --arms left  --max-vel 30      # 왼팔 PiPER 만 (어느 CAN 인지 확인)
+~/teleop_env/bin/python teleop.py --arms right --max-vel 30 --right-can canX   # 오른팔 PiPER 만 (어댑터가 둘이면 CAN 지정)
+~/teleop_env/bin/python teleop.py --max-vel 40 --table-z 0.01    # 양팔
 ```
 
 `teleop.py` 의 `MILLY_PRODUCT_ID` 에 ID 를 적어 두면 `--milly-id` 는 생략 가능.
@@ -75,16 +87,37 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 | `m` | 위치 매핑 전환: `camera`(기본) → `shoulder` → `absolute` (추종 중에도 가능, 튀지 않음) |
 | `k` | 보정 (추종 정지 상태에서): 양 어깨 선으로 사람 정면 방향 보정 + [`absolute`] 팔 길이로 scale, 지금 손 자세 = 지금 툴 자세. 카메라를 정면으로 보고 팔·손이 다 보이게 |
 | `b` | 그리퍼 `binary`(기본, 열림/닫힘) ↔ `proportional`(벌린 만큼) |
-| `a` | 속도 적응 스케일 ON(기본)/OFF |
+| `p` | 정밀 모드 ON/OFF: 위치 스케일 ×0.2 (`--precision-scale`). 전환할 때 기준을 다시 잡아 로봇은 그 자리에 있음. `absolute` 매핑에서는 쓰지 않음 |
+| `a` | 속도 적응 스케일 ON/OFF (기본 OFF, `--adaptive` 로 켜고 시작) |
 | `d` | 손바닥 depth 방식 `region`(기본, 영역 평균) → `plane`(영역 평면 ∩ 기준점 시선) → `patch`(중심 13x13) — 화면 `jitter` 비교용 |
 | `[` `]` | 위치 스케일 ×0.8 / ×1.25 (정밀 조립은 작게) |
-| `c` | CSV 기록 (`teleop_logs/teleop_<시각>_left_piper.csv`, `..._right_milly.csv`): 명령/실측 관절, 그리퍼, 손 위치, 손 속도/gain, 목표 TCP, 추적 메시지/경고 |
+| `c` | CSV 기록 (`teleop_logs/teleop_<시각>_left_piper.csv`, `..._right_milly.csv`): 명령/실측 관절, 그리퍼, 손 위치, 손 속도/gain, 목표 TCP, 추적 메시지/경고, 카메라 timestamp 와 촬영 후 경과 시간(`cam_age_ms`) |
+| `v` | RGB-D 원본 기록 (`teleop_logs/rgbd_<시각>/`): 컬러, 정렬된 depth, 프레임 시각. 아래 "녹화와 Offline Replay" 참고 |
 | `x` | 비상정지 (PiPER EmergencyStop + Milly 전자식 정지 — 팔이 천천히 내려감) |
 | `q` / `ESC` | 종료. PiPER 는 enable 유지 (마지막 위치), **Milly 는 SDK shutdown (10초 동안 감쇠 → 팔이 내려감)** → Milly 가 켜져 있으면 `q` 를 한 번 더 눌러야 종료. 먼저 `z` 로 접어 두는 것을 권장 |
 
 클러치는 마우스를 들어 옮기는 것과 같습니다. 팔이 불편한 위치에 오면 `SPACE` 로 놓고, 손을 편한 곳으로 옮긴 뒤 다시 `SPACE`.
 
 화면: 가운데 카메라 영상 (거울상 아님 → 사람 왼손이 화면 오른쪽), 오른쪽 패널 = PiPER(왼손), 왼쪽 패널 = Milly(오른손). 손 옆에 담당 로봇 이름 표시.
+
+## 녹화와 Offline Replay
+
+카메라 입력을 그대로 저장해 두고, 카메라와 로봇 없이 같은 영상으로 추정을 다시 돌린다 (설정이나 모델을 바꿔 가며 비교하기 위함).
+
+```bash
+python record_rgbd.py --name static_1m          # 로봇 없이 녹화. SPACE 시작/정지, q 종료
+python record_rgbd.py --name slow_reach --seconds 20
+python replay_rgbd.py teleop_logs/rgbd_<시각>_static_1m                    # 기본 설정으로 다시 처리
+python replay_rgbd.py teleop_logs/rgbd_<시각>_static_1m --palm plane --tag plane
+```
+
+- `record_rgbd.py` 는 로봇에 연결하지 않고 어떤 명령도 보내지 않는다. `teleop.py` 실행 중에는 `v` 키로 같은 형식의 기록을 남긴다.
+- 저장 내용: 컬러(JPEG 품질 95, `--lossless` 면 PNG), 컬러에 정렬된 depth(16 bit PNG, 무손실), 프레임마다 host 시각과 카메라 timestamp,
+  카메라 intrinsics, 카메라 → body 회전(어깨 선 보정 시점 포함). 형식 설명은 `rgbd_io.py` 머리말.
+- `replay_rgbd.py` 출력: `replay_<tag>.csv` (프레임별 손바닥 위치, 손 방향, grip), `replay_<tag>.json` (유효 비율, 놓친 횟수, 프레임 간 위치/방향 변화,
+  계산 시간, 촬영 → 수신 지연). 지표의 뜻은 파일 머리말.
+- 용량: 848x480 합성 영상으로 잰 값이 JPEG 약 12 MB/s, PNG 약 29 MB/s (30 fps, 누락 0). 실제 영상에서는 다를 수 있다.
+- 기록 폴더는 `.gitignore` 의 `teleop_logs/` 아래라 Git 에 올라가지 않는다.
 
 ## 매핑
 
@@ -97,7 +130,7 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 
 | 모드 | 손 위치 | 로봇 위치 | 장점 | 단점 |
 |---|---|---|---|---|
-| `camera` (기본) | 손바닥 (카메라 기준) | 클러치 시점 기준 이동량 × gain (속도 적응) | 떨림 가장 적음, 정밀 작업용 gain | 몸이 기울거나 흔들려도 로봇이 움직임, 클러치할 때마다 대응이 바뀜 |
+| `camera` (기본) | 손바닥 (카메라 기준) | 클러치 시점 기준 이동량 × 스케일 (`p` 정밀 모드에서 ×0.2) | 떨림 가장 적음, 같은 손 위치 = 같은 로봇 위치 | 몸이 기울거나 흔들려도 로봇이 움직임, 클러치할 때마다 대응이 바뀜 |
 | `shoulder` | 손바닥 − 어깨 | 위와 같음 | 몸을 기울여도 로봇은 그대로 | 어깨 추정 떨림이 더해짐 (어깨는 강하게 필터), 어깨가 보여야 함 |
 | `absolute` | 손바닥 − 어깨 | **사람 어깨 = 로봇 base 원점** → TCP = 원점 + (손바닥 − 어깨) × scale | 같은 손 위치·자세 = 항상 같은 로봇 위치·자세, 클러치해도 안 바뀜 | 속도 적응 없음. 시작할 때 차이를 3초 동안 천천히 맞춤 → 로봇이 저절로 움직임 |
 
@@ -162,10 +195,17 @@ MediaPipe 손 방향 추정은 위치보다 훨씬 떨리고, 손가락을 오�
 - **손 방향 뒤집힘 제거**: 한 프레임에 35° 이상 바뀌면 무시, 4 프레임 이상 계속되면 로봇은 그대로 두고 회전 기준만 다시 잡음 (기록에서 30~180° 튐 → J6 이 휙 돌던 원인).
 - **binary 그리퍼 + 히스테리시스**: grip ratio < 0.45 닫힘, > 0.70 열림. 사이 값은 상태 유지 → 잡은 물건을 손가락 힘을 풀어도 놓치지 않음.
 
-- **속도 적응 스케일 (기본 ON)**: 손이 빠르면(0.2 m/s 이상) 1:1, 느리면(0.03 m/s 이하) 1:2.5 (`ADAPTIVE_G_MIN=0.4`) 로 자동 축소.
-  멀리는 빠르게, 물체 근처에선 천천히 움직이면 정밀해짐.
-  대신 손을 원래 위치로 되돌려도 로봇이 원래 위치로 정확히 오지 않음 → 팔이 불편해지면 `SPACE` 로 클러치.
-  `--pos-scale` 은 이 gain 전체에 곱해짐 (기본 1.0 권장).
+- **회전 3자유도 (`--rot full` 또는 `o`)**: 툴 회전 = 기준 대비 손 회전 (같은 축, 같은 각). deadband 없음(`--rot-deadband` 로 지정 가능),
+  손을 옮기기만 할 때 툴이 따라 도는 방위각 보정도 이 모드에서는 끔. 기본 모드는 아직 `twist` — 실제 손 추정의 떨림을 재기 전이라 바꾸지 않았음.
+  범위 제한: J5 ±70°, 그리고 TCP 가 base 에 가까울 때 툴을 세우는 안전 보정(`adapt_tool_pitch`)이 걸리면 그만큼 덜 돌아감 (dry-run: 위로 12° 요청 → 1.1° 부족).
+- **손 방향 필터**: 행렬 원소별 One Euro → 회전 공간 One Euro (`OneEuroSO3`). 세기는 이전과 같게 맞춤 (합성 입력: 정지 떨림 3.4° → 1.7°, 지연 65~94 ms 로 동일).
+- **IK 보정 (`IK_REFINE`)**: J4 를 0 쪽으로 당기는 rest 항이 J4 ≠ 0 자세에서 TCP 를 목표에서 끌어내던 것(dry-run: 옆으로 8 cm 이동 시 4.5 mm / 2.0°)을
+  rest 없는 IK 로 한 번 더 풀어 없앰 (0.09 mm / 0.02°).
+- **정밀 모드 (`p`)**: 로봇 이동 = 기준 + (손 − 기준 손) × `pos-scale` × 0.2. 손 5 cm 가 로봇 1 cm 가 되고 손 위치 떨림도 같은 비율로 줄어듦.
+  전환할 때마다 기준을 지금 손 ↔ 지금 로봇 목표로 다시 잡으므로 로봇이 튀지 않고, 모드 안에서는 손을 되돌리면 로봇도 제자리로 돌아옴
+  (dry-run 시험: 10 cm 왕복 후 0.01 mm). 양손이 모두 로봇을 움직이므로 키보드 대신 발판 스위치(키 `p` 입력)를 쓰는 것을 권장.
+- **속도 적응 스케일 (`a`, 기본 OFF)**: 손이 빠르면(0.2 m/s 이상) 1:1, 느리면(0.03 m/s 이하) 1:2.5 (`ADAPTIVE_G_MIN=0.4`) 로 자동 축소.
+  손을 원래 위치로 되돌려도 로봇이 원래 위치로 오지 않음 (같은 시험에서 60 mm 어긋남) → 기본값에서 제외. 비교 실험용으로 남겨 둠.
 - **손바닥 영역 depth (`region`)**: 손목·MCP 다각형 안의 depth 점 전체(수천 개)에서 배경/손가락 끝을 걸러내고 평면을 맞춘 뒤,
   기준점 (손목 + 검지~새끼 MCP 평균 픽셀, 엄지 제외) 의 시선과 평면이 만나는 점. 평균 depth 를 쓰면 손바닥이 기울었을 때
   유효 점 분포가 바뀔 때마다 거리가 흔들림 (합성 시험: 기울어진 손바닥 z 떨림 3.3 mm → 0.2 mm). 평면이 비스듬하면 평균 depth.

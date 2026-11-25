@@ -1,20 +1,21 @@
 """
 사람 양손 동작 → 양팔 로봇 실시간 교시 (RealSense D435i + MediaPipe)
-    왼손  → 왼팔  PiPER  (piper_sdk, candleLight CAN)
-    오른손 → 오른팔 Milly (Motomind Milly SDK)
+    왼손  → 왼팔  PiPER (piper_sdk, candleLight CAN)
+    오른손 → 오른팔 PiPER (piper_sdk, candleLight CAN — 팔마다 USB-CAN 어댑터 하나)
+    (이전 구성 = 오른팔 Milly: --right-robot milly)
 
 실행 예)
     # 1) 로봇 없이 화면/매핑만 확인
     ~/teleop_env/bin/python teleop.py --dry-run
 
     # 2) 실제 로봇 (CAN 두 개 모두 1 Mbps 로 켠 뒤)
-    ~/teleop_env/bin/python teleop.py --milly-id MILLY_XXXX
+    ~/teleop_env/bin/python teleop.py
 
-    # 한쪽만: --arms left (PiPER 만) / --arms right (Milly 만)
+    # 한쪽만: --arms left / --arms right   (처음엔 한 팔씩, 어느 CAN 이 어느 팔인지 확인)
 
 키
     SPACE : 양팔 추종 시작/정지 (클러치) — 시작 순간의 손 ↔ 로봇 자세를 기준으로 "상대 이동"
-    1 / 2 : 왼팔(PiPER) / 오른팔(Milly) 만 추종 시작/정지
+    1 / 2 : 왼팔 / 오른팔만 추종 시작/정지
     r     : READY 자세로 천천히 이동 (추종 정지 상태인 팔만)
     z     : ZERO(접힘) 자세로 천천히 이동 (추종 정지 상태인 팔만)
     g     : 그리퍼 추종 ON/OFF (OFF 이면 현재 그리퍼 유지)
@@ -23,12 +24,14 @@
     m     : 위치 매핑 전환 camera(카메라 기준 상대) → shoulder(어깨 기준 상대) → absolute(어깨 기준 절대)
     k     : 보정 (추종 정지 상태에서) — 양 어깨 선으로 정면 방향 보정 + [absolute] 팔 길이로 scale, 지금 손 자세 = 지금 툴 자세
     b     : 그리퍼 binary(열림/닫힘) ↔ proportional 전환
-    a     : 속도 적응 스케일 ON/OFF (느리게 움직이면 정밀)
+    p     : 정밀 모드 ON/OFF — 위치 스케일 × PRECISION_SCALE (기준 재설정 → 로봇은 그 자리, 같은 손 위치 = 같은 로봇 위치)
+    a     : 속도 적응 스케일 ON/OFF (기본 OFF: 손을 왕복하면 로봇이 제자리로 돌아오지 않음)
     d     : 손바닥 depth 방식 region(기본) → plane(평면 교점) → patch (화면 jitter 비교용)
     [ / ] : 위치 스케일 감소/증가 (정밀 조립 시 작게)
     c     : CSV 기록 시작/정지 (teleop_logs/, 팔마다 파일 하나)
+    v     : RGB-D 원본 기록 시작/정지 (teleop_logs/rgbd_<시각>/) — replay_rgbd.py 로 카메라 없이 다시 처리
     x     : 비상정지 (양팔)
-    q/ESC : 종료 — PiPER 는 마지막 위치 유지, Milly 는 SDK shutdown (10초 동안 감쇠 → 팔을 받치거나 먼저 z)
+    q/ESC : 종료 — PiPER 는 마지막 위치 유지 (Milly 를 쓰면 SDK shutdown: 10초 동안 감쇠 → 팔을 받치거나 먼저 z)
 """
 
 import argparse
@@ -42,10 +45,11 @@ import cv2
 import numpy as np
 
 import milly_kin
+from rgbd_io import RgbdRecorder
 import piper_kin
 from human_tracker import HumanTracker
 from milly_arm import MillyArm
-from piper_arm import PiperArm, find_can_by_usb_product
+from piper_arm import PiperArm, find_can_by_usb_product, resolve_piper_cans
 
 
 # ============================================================
@@ -54,11 +58,14 @@ from piper_arm import PiperArm, find_can_by_usb_product
 
 PIPER_CAN = "auto"                # auto: USB 제품 이름이 candleLight 인 CAN (재부팅/절전 후 can0/can1 이름이 바뀌어도 찾음)
 PIPER_CAN_USB = "candleLight"
+# 양팔 PiPER: 어댑터가 둘 다 candleLight 라 제품 이름으로는 구분 못 함 → USB 포트 경로로 고정
+#   scripts/check_can.sh 로 확인한 값 (예: "1-2:1.0") 을 적어 둠. 비워 두면 USB 포트 경로 순으로 left, right
+PIPER_USB_PORT = {"left": "", "right": ""}
 MILLY_PRODUCT_ID = "MILLY_Z4D7"   # 팔에 각인된 ID (motomind-milly-robots 로 확인) — 또는 --milly-id
 MILLY_CAN_USB = "usctocan"
 
 # 사람 손 → 로봇
-SIDE_ROBOT = {"left": "piper", "right": "milly"}
+SIDE_ROBOT = {"left": "piper", "right": "piper"}     # 오른팔 Milly: --right-robot milly
 
 # 로봇 속도
 ROBOT_SPEED_PERCENT = 50          # PiPER 펌웨어 속도 비율 (ModeCtrl, movej 방식일 때)
@@ -85,7 +92,10 @@ ROT_SCALE = 1.0
 
 # 속도 적응 스케일 (PRISM 방식): 손이 느리면 작게, 빠르면 크게 → 멀리는 빠르게, 가까이선 정밀하게
 #   로봇 이동 = Σ (프레임별 손 이동 × gain),  gain = POS_SCALE × interp(손 속도, [V_SLOW, V_FAST], [G_MIN, 1])
-ADAPTIVE_GAIN = True
+#   경로 의존: 빠르게 내밀고 느리게 되돌리면 로봇이 출발점으로 돌아오지 않음 (20 cm 왕복에 약 12 cm) → 기본 OFF, 정밀 모드(p)를 사용
+ADAPTIVE_GAIN = False
+# 정밀 모드 (p 키): 로봇 이동 = 기준 + (손 − 기준 손) × POS_SCALE × PRECISION_SCALE. 전환할 때 기준을 다시 잡음 (Vuong et al. 2021 의 dynamic motion scaling)
+PRECISION_SCALE = 0.2
 ADAPTIVE_V_SLOW = 0.03            # m/s 이하 → 최소 gain (정밀)
 ADAPTIVE_V_FAST = 0.20            # m/s 이상 → gain 1 (그대로)
 ADAPTIVE_G_MIN = 0.4               # 기록 분석: 0.25 면 추종 시간 절반 이상이 최소 gain → 손을 너무 크게 움직여야 함
@@ -93,9 +103,12 @@ ADAPTIVE_SPEED_WINDOW = 0.15      # 손 속도 계산 구간 (s) — 프레임 �
 # 손 회전 추종
 #   wrist: 손목 비틀기 → 툴 비틀기 (J6), 손목 꺾기 → 툴 위아래, 손목 좌우 → 툴 좌우
 #          꺾기/좌우는 아래팔 기준 손 각도 → 팔을 옮길 때 저절로 같이 돌아가는 손 방향은 빠짐
-#   twist: 비틀기만 (이전 wrist 기본) | yaw: base 수직축 회전만 | full: base 기준 3축 | off: 툴 방향 고정
+#   twist: 비틀기만 (이전 wrist 기본) | yaw: base 수직축 회전만 | off: 툴 방향 고정
+#   full : 손 회전 3자유도 전부. 툴 회전 = 기준 대비 손 회전 (같은 축, 같은 각). deadband 와 방위각 따라가기를 쓰지 않음
 ROT_MODE = "twist"                # 기본 = 이전과 같은 비틀기만 (꺾기/좌우는 o 로 wrist)
 ROT_DEADBAND_DEG = 3.0            # 이보다 작은 손 회전은 무시 (손 추정 떨림 → 손목 관절 비틀림 방지)
+ROT_DEADBAND_FULL_DEG = 0.0       # [full] deadband (--rot-deadband). 0 = 작은 회전도 그대로 전달, 떨림은 SO(3) 필터에 맡김
+FOLLOW_AZIMUTH_FULL = False       # [full] 에서는 끔: 켜면 손을 옆으로 옮기기만 해도 툴이 돌아 손 회전과 1:1 대응이 깨짐
 # 비틀기: 사람 손목은 ±60~80° 정도라 부족 → 배율 + 한계 근처에서 계속 회전 (위치 + 속도 혼합)
 TWIST_BOOST = False               # t 키: 비틀기 배율 TWIST_BOOST_GAIN + 한계 근처 계속 회전 (다리 나사 돌리기 등). 끄면 1:1 (이전과 같음)
 TWIST_BOOST_GAIN = 1.5            # 사람 비틀기 × 배율 = 툴 비틀기 (boost 일 때)
@@ -109,6 +122,7 @@ WRIST_ANG_DEADBAND_DEG = 5.0      # 아래팔 방향 추정 떨림 (Pose) 이 �
 WRIST_ANG_HOLD_SPEED = 0.25       # 손이 이보다 빠르게 이동 중이면 꺾기/좌우 갱신 안 함 (이동 중 Pose 지연)
 WRIST_ANG_MAX_RATE_DEG_S = 90.0   # 꺾기/좌우 명령 변화 속도 한계 (추정이 튀거나 갱신이 재개될 때 툴이 휙 돌지 않게)
 FOLLOW_AZIMUTH = True             # TCP 가 좌우로 돌아가면 툴 방향도 같이 돌림 (J1 만 돌고 J4/J6 비틀림 없음)
+IK_REFINE = True                  # rest 항이 만든 TCP 오차를 rest 없는 IK 로 한 번 더 풀어 없앰 (False = 이전 동작)
 IK_REST_WEIGHT = np.array([0.0, 0.0, 0.0, 0.05, 0.0, 0.0])   # J4 를 0 쪽으로 약하게 (손목 특이점에서 J4/J6 꼬임 방지)
 WORKSPACE_MIN = np.array([0.10, -0.40, 0.05])   # TCP 허용 범위 (각 로봇 base frame, m). z=0 은 로봇 base 바닥면
 #   z 최소값 = 그리퍼 끝이 내려갈 수 있는 최저 높이 (--table-z 로 변경). 부품이 base 와 같은 면에 있으면 0.01 정도,
@@ -482,7 +496,7 @@ class ArmTeleop:
         spec = self.spec
         mirror = self.o.mirror
         h = self.pos(st)
-        relative_adaptive = self.o.adaptive and self.o.mapping != "absolute"
+        relative_adaptive = self.o.adaptive and not self.o.precision and self.o.mapping != "absolute"
 
         absolute = self.o.mapping == "absolute"
         k_blend = max(0.0, 1.0 - (st.t - self.blend_t0) / ABS_BLEND_SEC)
@@ -498,8 +512,9 @@ class ArmTeleop:
             self.palm_prev = h.copy()
             p = r["T"][:3, 3] + mirror @ self.offset
         else:
-            self.gain = self.o.pos_scale
-            p = r["T"][:3, 3] + mirror @ (h - r["palm"]) * self.o.pos_scale
+            # 고정 스케일: 기준 대비 손 위치만으로 결정 (경로와 속도에 무관)
+            self.gain = self.o.scale
+            p = r["T"][:3, 3] + mirror @ (h - r["palm"]) * self.o.scale
 
         p = np.clip(p, spec.ws_min, spec.ws_max)
         rad = np.hypot(p[0], p[1])
@@ -576,6 +591,14 @@ class ArmTeleop:
         tcp = self.spec.tcp_offset
         q, pe, re = self.K.ik(T, self.q_ik, tcp, rest_weight=IK_REST_WEIGHT)
 
+        # rest 항은 목적함수에 더해지므로 J4 ≠ 0 인 자세에서 TCP 를 목표에서 끌어냄 (6-DoF 는 여유 자유도가 없어 공짜가 아님:
+        # J4 20~30° 에서 위치 5 mm, 방향 2~3° 오차). → rest 로 구한 해를 초기값으로 rest 없이 한 번 더 풀어 목표에 정확히 맞춤.
+        # 손목 특이점 근처에서는 DLS 가 초기값에서 가장 적게 움직이는 해를 주므로 J4/J6 꼬임 방지 효과는 남음.
+        if IK_REFINE and (pe > 1e-4 or re > 1e-3):
+            q1, pe1, re1 = self.K.ik(T, q, tcp)
+            if pe1 <= pe and re1 <= re + 1e-3:
+                q, pe, re = q1, pe1, re1
+
         if pe > IK_REACH_WARN_M:
             q2, pe2, re2 = self.K.ik(T, self.q_ik, tcp, rot_weight=0.02, rest_weight=IK_REST_WEIGHT)
             if pe2 < pe and np.rad2deg(re2) < IK_MAX_ROT_GIVE_DEG:
@@ -594,7 +617,7 @@ class ArmTeleop:
 
         # 기준 툴 방향: TCP 가 base 축 둘레로 돈 만큼 같이 돌림 (팔이 옆으로 가도 툴은 바깥쪽을 향함)
         R_ref = rr["T"][:3, :3]
-        if FOLLOW_AZIMUTH:
+        if FOLLOW_AZIMUTH and (self.o.rot_mode != "full" or FOLLOW_AZIMUTH_FULL):
             p0 = rr["T"][:3, 3]
             R_ref = rot_z(np.arctan2(p[1], p[0]) - np.arctan2(p0[1], p0[0])) @ R_ref
 
@@ -619,7 +642,7 @@ class ArmTeleop:
 
         if self.o.rot_mode == "full":
             rv = K.rotvec_from_matrix(dR)
-            return K.matrix_from_rotvec(soft_deadband_vec(rv, ROT_DEADBAND_DEG) * ROT_SCALE) @ R_ref
+            return K.matrix_from_rotvec(soft_deadband_vec(rv, self.o.rot_deadband_full) * ROT_SCALE) @ R_ref
 
         if self.o.rot_mode == "yaw":
             # 손 회전 중 base Z(수직) 축 성분만 (swing-twist 분해의 twist)
@@ -775,7 +798,7 @@ class ArmTeleop:
                "n_pts", "depth_normal", "msg", "warn", "hand_rx", "hand_ry", "hand_rz"]
             + [f"fb{i + 1}_deg" for i in range(6)]
             + ["mapping", "hand_vec_x", "hand_vec_y", "hand_vec_z", "flex_deg", "dev_deg",
-               "cmd_flex_deg", "cmd_dev_deg", "twist_extra_deg"]
+               "cmd_flex_deg", "cmd_dev_deg", "twist_extra_deg", "t_cam_ms", "cam_age_ms", "ts_domain"]
         )
         print("기록 시작:", path)
 
@@ -807,7 +830,19 @@ class ArmTeleop:
             + ([f"{v:.2f}" for v in np.rad2deg(st.wrist_ang)] if st.wrist_ang is not None else [""] * 2)
             + [f"{v:.2f}" for v in np.rad2deg(self.wrist_d)]
             + [f"{np.rad2deg(self.twist_extra):.2f}"]
+            + self.cam_timing(st)
         )
+
+    @staticmethod
+    def cam_timing(st):
+        """[카메라 timestamp (ms), 촬영 → 지금까지 지난 시간 (ms), timestamp domain]. 카메라 시계가 host 와 같은 축일 때만 지연을 적음"""
+
+        t_cam = st.extra.get("t_cam_ms")
+        dom = st.extra.get("ts_domain", "")
+        if t_cam is None or not np.isfinite(t_cam):
+            return ["", "", dom]
+        age = f"{time.time() * 1e3 - t_cam:.1f}" if dom in ("global_time", "system_time") else ""
+        return [f"{t_cam:.3f}", age, dom]
 
     # --------------------------------------------------------
 
@@ -945,7 +980,10 @@ class Options:
 
         self.pos_scale = args.pos_scale
         self.rot_mode = args.rot
-        self.adaptive = not args.no_adaptive
+        self.adaptive = (ADAPTIVE_GAIN or args.adaptive) and not args.no_adaptive
+        self.precision = False
+        self.rot_deadband_full = args.rot_deadband
+        self.precision_scale = args.precision_scale
         self.grip_mode = args.grip
         self.grip_follow = True
         self.mirror = np.diag([1.0, -1.0, 1.0]) if args.mirror else np.eye(3)
@@ -955,24 +993,28 @@ class Options:
         self.abs_origin[2] = args.abs_origin_z
         self.dry_run = args.dry_run
 
+    @property
+    def scale(self):
+        """상대 매핑의 위치 스케일 (정밀 모드면 × precision_scale)"""
+        return self.pos_scale * (self.precision_scale if self.precision else 1.0)
 
-def make_arm(robot, args):
+
+def make_arm(robot, args, side, piper_cans):
 
     if robot == "piper":
-        can = args.piper_can
-        if can == "auto":
-            can = find_can_by_usb_product(PIPER_CAN_USB) or "can0"
         return PiperArm(
-            can_name=can,
+            can_name=piper_cans.get(side, "can0"),
             dry_run=args.dry_run,
             speed_percent=args.speed,
             follow=args.piper_ctrl == "follow",
             max_joint_vel_deg=args.max_vel,
             gripper_effort=GRIPPER_EFFORT,
             gripper_max_um=GRIPPER_MAX_UM,
+            interp=not args.no_interp,
+            name=f"PiPER-{side[0].upper()}",
         )
 
-    can = args.milly_can
+    can = args.right_can
     if can == "auto":
         can = find_can_by_usb_product(MILLY_CAN_USB)
     return MillyArm(
@@ -991,10 +1033,24 @@ class DualTeleop:
         self.o = Options(args)
         sides = ["left", "right"] if args.arms == "both" else [args.arms]
 
+        side_robot = dict(SIDE_ROBOT, right=args.right_robot)
+
+        # PiPER 가 쓰는 CAN (팔마다 어댑터 하나) — 어느 어댑터가 어느 팔인지 시작할 때 출력
+        piper_cans = {}
+        piper_sides = [sd for sd in sides if side_robot[sd] == "piper"]
+        if not arms and not args.dry_run and piper_sides:
+            piper_cans = resolve_piper_cans(
+                piper_sides, {"left": args.left_can, "right": args.right_can}, PIPER_USB_PORT, PIPER_CAN_USB)
+            for sd, can in piper_cans.items():
+                print(f"{'왼팔' if sd == 'left' else '오른팔'} PiPER ← {can}")
+            if len(piper_cans) == 2 and not any(PIPER_USB_PORT.values()) and "auto" in (args.left_can, args.right_can):
+                print("[!] 좌우 CAN 을 USB 포트 순서로 정했습니다. 처음엔 --arms left 로 왼팔이 맞는지 확인하고 "
+                      "PIPER_USB_PORT 에 포트를 적어 두세요 (scripts/check_can.sh)")
+
         self.arms = []
         for side in sides:
-            robot = SIDE_ROBOT[side]
-            arm = arms[side] if arms else make_arm(robot, args)
+            robot = side_robot[side]
+            arm = arms[side] if arms else make_arm(robot, args, side, piper_cans)
             self.arms.append(ArmTeleop(side, ROBOTS[robot], arm, self.o))
 
         self.tracker = tracker or HumanTracker(
@@ -1007,6 +1063,7 @@ class DualTeleop:
         for a in self.arms:
             a.arm_len_fn = self.tracker.arm_length
         self.recording = False
+        self.rgbd = None                # RgbdRecorder (v 키)
         self.cal_pending = 0            # k: 어깨 선 보정 뒤 필터가 다시 안정될 때까지 기다렸다가 손 위치 저장
         self.quit_armed_t = None
         self.msg = ""
@@ -1041,6 +1098,22 @@ class DualTeleop:
             a.start_record(stamp)
         self.recording = True
 
+    def toggle_rgbd(self):
+        """v: RGB-D 원본 (컬러 + 정렬된 depth + 시각) 기록. 로봇 명령과 무관"""
+
+        if self.rgbd is not None:
+            n, dropped = self.rgbd.close()
+            print(f"RGB-D 기록 종료: {n} 프레임, 누락 {dropped} → {self.rgbd.dir}")
+            self.rgbd = None
+            return
+
+        if not hasattr(self.tracker, "record_meta"):
+            print("[!] 이 tracker 는 RGB-D 기록을 지원하지 않음")
+            return
+        path = os.path.join("teleop_logs", "rgbd_" + time.strftime("%Y%m%d_%H%M%S"))
+        self.rgbd = RgbdRecorder(path, self.tracker.record_meta())
+        print("RGB-D 기록 시작:", path)
+
     def milly_live(self):
 
         return any(isinstance(a.arm, MillyArm) and a.arm.enabled for a in self.arms)
@@ -1054,7 +1127,7 @@ class DualTeleop:
         tr = self.tracker
         head = (f"{'DRY-RUN  ' if self.args.dry_run else ''}fps {fps:4.1f}  scale {self.o.pos_scale:.2f}  "
                 f"map {self.o.mapping.upper()}  rot {self.o.rot_mode.upper()}{'+BOOST' if self.o.twist_boost else ''}  "
-                f"{'adaptive' if self.o.adaptive and self.o.mapping != 'absolute' else 'fixed'}"
+                f"{'fixed' if self.o.mapping == 'absolute' else f'PRECISION x{self.o.precision_scale:.2f}' if self.o.precision else 'adaptive' if self.o.adaptive else 'fixed'}"
                 f"{'  MIRROR' if self.args.mirror else ''}")
         head2 = (f"cam {tr.width}x{tr.height} tilt {tr.camera_pitch_deg:.0f}/{tr.camera_roll_deg:.0f} ({tr.tilt_source})"
                  f"  body yaw {tr.body_yaw_deg:+.0f}  depth {tr.palm_method}")
@@ -1084,6 +1157,10 @@ class DualTeleop:
             while True:
 
                 img, states = self.tracker.read()
+                if img is None:                     # 기록 재생이 끝남
+                    break
+                if self.rgbd is not None:
+                    self.rgbd.write(self.tracker.last_frame, C=self.tracker.C)
                 for a in self.arms:
                     a.step(states[a.side])
                     a.record(states[a.side])
@@ -1165,6 +1242,9 @@ class DualTeleop:
                     self.o.adaptive = not self.o.adaptive
                     self.reanchor_engaged(states)
 
+                elif key == ord("p"):
+                    self.set_precision(not self.o.precision, states)
+
                 elif key == ord("d"):
                     methods = ["region", "plane", "patch"]
                     self.tracker.palm_method = methods[(methods.index(self.tracker.palm_method) + 1) % len(methods)]
@@ -1186,6 +1266,9 @@ class DualTeleop:
                 elif key == ord("c"):
                     self.toggle_record()
 
+                elif key == ord("v"):
+                    self.toggle_rgbd()
+
                 elif key == ord("x"):
                     for a in self.arms:
                         a.engaged = False
@@ -1199,9 +1282,21 @@ class DualTeleop:
             for a in self.arms:
                 a.arm.stop()
                 a.stop_record()
+            if self.rgbd is not None:
+                self.toggle_rgbd()
             self.tracker.close()
             cv2.destroyAllWindows()
             print("종료 (PiPER 는 마지막 위치 유지)")
+
+    def set_precision(self, on, states):
+        """정밀 모드 전환. 기준을 지금 손 ↔ 지금 로봇 목표로 다시 잡으므로 전환 순간 로봇은 움직이지 않음"""
+
+        if self.o.mapping == "absolute":
+            self.msg = "precision mode: relative mapping only (m to switch)"
+            return
+        self.o.precision = on
+        self.reanchor_engaged(states)
+        print(f"정밀 모드: {'ON (x' + format(self.o.scale, '.2f') + ')' if on else 'OFF (x' + format(self.o.scale, '.2f') + ')'}")
 
     def reanchor_engaged(self, states):
 
@@ -1242,14 +1337,20 @@ class DualTeleop:
 
 def main():
 
-    ap = argparse.ArgumentParser(description="RealSense 사람 양손 → PiPER(왼팔) + Milly(오른팔) 실시간 교시")
+    ap = argparse.ArgumentParser(description="RealSense 사람 양손 → PiPER 양팔 실시간 교시")
     ap.add_argument("--arms", choices=["both", "left", "right"], default="both",
-                    help="both: 양팔 / left: 왼손→PiPER 만 / right: 오른손→Milly 만")
+                    help="both: 양팔 / left: 왼손→왼팔만 / right: 오른손→오른팔만")
     ap.add_argument("--dry-run", action="store_true", help="로봇 연결 없이 실행")
     ap.add_argument("--mirror", action="store_true", help="로봇이 사람을 마주 보고 있을 때 (좌우 반전)")
-    ap.add_argument("--piper-can", default=PIPER_CAN, help="PiPER CAN 이름 (auto: candleLight 어댑터 자동 선택)")
+    ap.add_argument("--right-robot", choices=["piper", "milly"], default=SIDE_ROBOT["right"],
+                    help="오른팔 로봇 (기본 piper = 양팔 PiPER, milly = 이전 구성)")
+    ap.add_argument("--left-can", "--piper-can", dest="left_can", default=PIPER_CAN,
+                    help="왼팔 PiPER CAN 이름 (auto: candleLight 어댑터, 둘이면 USB 포트 순 또는 PIPER_USB_PORT)")
+    ap.add_argument("--right-can", "--milly-can", dest="right_can", default="auto",
+                    help="오른팔 CAN 이름 (PiPER: auto = 남은 candleLight 어댑터 / Milly: auto = usctocan)")
+    ap.add_argument("--no-interp", action="store_true",
+                    help="100 Hz 명령의 목표 보간 끄기 (이전 동작: 느린 동작에서 비전 주기 계단 명령)")
     ap.add_argument("--milly-id", default=MILLY_PRODUCT_ID, help="Milly 제품 ID (팔에 각인, 예: MILLY_6TG5)")
-    ap.add_argument("--milly-can", default="auto", help="Milly CAN 이름 (auto: usctocan 어댑터, SDK 가 지원할 때만 사용)")
     ap.add_argument("--speed", type=int, default=ROBOT_SPEED_PERCENT, help="PiPER 펌웨어 속도 비율")
     ap.add_argument("--max-vel", type=float, default=MAX_JOINT_VEL_DEG, help="관절 최대 속도 deg/s (양팔)")
     ap.add_argument("--pos-scale", type=float, default=POS_SCALE)
@@ -1265,8 +1366,13 @@ def main():
                     help="PiPER 제어: follow(MIT 고속 추종, Milly 와 같은 방식) / movej(이전 방식)")
     ap.add_argument("--rot", choices=["wrist", "twist", "yaw", "full", "off"], default=ROT_MODE,
                     help="손 회전 추종: twist(비틀기만, 기본) / wrist(비틀기+꺾기+좌우) / yaw(수직축만) / full(base 3축) / off(고정)")
+    ap.add_argument("--rot-deadband", type=float, default=ROT_DEADBAND_FULL_DEG,
+                    help="[--rot full] 이보다 작은 손 회전(deg)은 무시. 기본 0")
     ap.add_argument("--grip", choices=["binary", "proportional"], default=GRIP_MODE)
-    ap.add_argument("--no-adaptive", action="store_true", help="속도 적응 스케일 끄기 (고정 pos-scale)")
+    ap.add_argument("--adaptive", action="store_true", help="속도 적응 스케일 켜기 (경로 의존, 기본 OFF)")
+    ap.add_argument("--no-adaptive", action="store_true", help="속도 적응 스케일 끄기 (지금은 기본값, 이전 명령 호환용)")
+    ap.add_argument("--precision-scale", type=float, default=PRECISION_SCALE,
+                    help="정밀 모드(p 키)에서 pos-scale 에 곱하는 배율")
     ap.add_argument("--palm", choices=["region", "plane", "patch"], default="region",
                     help="손바닥 depth: region(손바닥 영역 평균, 기본) / plane(영역 평면과 기준점 시선의 교점) / patch(중심 13x13)")
     ap.add_argument("--table-z", type=float, default=WORKSPACE_MIN[2],

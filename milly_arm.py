@@ -47,7 +47,7 @@ class MillyArm(StreamingArm):
         gripper_kd=GRIPPER_KD,
     ):
 
-        super().__init__(K.JOINT_MIN, K.JOINT_MAX, dry_run, max_joint_vel_deg, command_dt)
+        super().__init__(K.JOINT_MIN, K.JOINT_MAX, dry_run, max_joint_vel_deg, command_dt, interp=False)   # Milly 는 이전 동작 유지
 
         self.product_id = product_id
         self.can_name = can_name
