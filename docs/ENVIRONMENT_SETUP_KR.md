@@ -6,7 +6,7 @@
 
 | 환경 | 용도 | 주요 패키지 | 크기 |
 |---|---|---|---|
-| `~/teleop_env` | 교시 프로그램, 테스트, 녹화/재생 | mediapipe 0.10.14, numpy 1.26.4, opencv 4.11, pyrealsense2 2.59, piper_sdk 0.6.2 | — |
+| `~/teleop_env` | 교시 프로그램, 테스트, 녹화/재생 | mediapipe 0.10.14, numpy 1.26.4, opencv 4.11, pyrealsense2 2.59, piper_sdk 0.6.2, mujoco 3.17 | — |
 | `~/teleop_env_rtm` | RTMW (후보 A, B 의 팔 추정) | onnxruntime-gpu 1.23.2, rtmlib 0.0.16, CUDA 12.9 / cuDNN 9 (pip) | 3.7 GB |
 | `~/teleop_env_wilor` | WiLoR (후보 B 의 손 추정) | torch 2.11.0+cu128, wilor-mini 1.1, ultralytics, smplx 0.1.28 | 9.6 GB |
 
@@ -21,7 +21,7 @@ sudo apt update && sudo apt install -y git gh build-essential cmake python3-dev 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ~/.local/bin/uv venv --python 3.10 ~/teleop_env
-~/.local/bin/uv pip install --python ~/teleop_env/bin/python mediapipe==0.10.14 "numpy<2" opencv-python pyrealsense2 piper_sdk python-can scipy matplotlib pytest pymupdf
+~/.local/bin/uv pip install --python ~/teleop_env/bin/python mediapipe==0.10.14 "numpy<2" opencv-python pyrealsense2 piper_sdk python-can scipy matplotlib pytest pymupdf mujoco
 ```
 
 확인: `~/teleop_env/bin/python -m pytest -q tests`

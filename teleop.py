@@ -11,6 +11,8 @@
     # 2) 실제 로봇 (CAN 두 개 모두 1 Mbps 로 켠 뒤)
     ~/teleop_env/bin/python teleop.py
 
+    # 로봇 없이 MuJoCo 화면으로: --sim   (카메라만 필요)
+    # 카메라도 없이 가짜 손 궤적으로: --demo
     # 한쪽만: --arms left / --arms right   (처음엔 한 팔씩, 어느 CAN 이 어느 팔인지 확인)
 
 키
@@ -47,6 +49,7 @@ import cv2
 import numpy as np
 
 import collision
+import sim_view
 import milly_kin
 from rgbd_io import RgbdRecorder
 import piper_kin
@@ -138,6 +141,7 @@ WORKSPACE_MIN = np.array([0.10, -0.40, 0.05])   # TCP 허용 범위 (각 로봇 
 #   z 최소값 = 그리퍼 끝이 내려갈 수 있는 최저 높이 (--table-z 로 변경). 부품이 base 와 같은 면에 있으면 0.01 정도,
 #   단 로봇별 tcp_offset 이 실제 그리퍼 길이와 맞아야 함 (길이가 더 길면 그만큼 바닥에 부딪힘)
 WORKSPACE_MAX = np.array([0.55, 0.40, 0.55])
+SIM_BASE_SEP = 0.5                # --sim 에서 base 배치를 주지 않았을 때 쓰는 가정값 (m). 실제 배치가 아님
 ARM_CLEARANCE_M = 0.03            # 두 팔 모델 표면 사이 최소 거리. 이보다 가까워지는 목표는 버림 (--arm-clearance)
 MIN_RADIUS = 0.12                 # base 축에서 TCP 최소 수평 거리 (자기 충돌 방지)
 IK_REACH_WARN_M = 0.02
@@ -1073,6 +1077,11 @@ class DualTeleop:
 
     def __init__(self, args, tracker=None, arms=None):
 
+        if getattr(args, "sim", False):          # MuJoCo 화면: 로봇에는 연결하지 않음
+            args.dry_run = True
+            if args.base_sep is None and args.right_base is None:
+                args.base_sep = SIM_BASE_SEP
+                print(f"[sim] base 배치가 없어 --base-sep {SIM_BASE_SEP} 로 가정합니다 (실제 배치를 재면 그 값을 넣으세요)")
         self.args = args
         self.o = Options(args)
         sides = ["left", "right"] if args.arms == "both" else [args.arms]
@@ -1107,6 +1116,9 @@ class DualTeleop:
         for a in self.arms:
             a.arm_len_fn = self.tracker.arm_length
         self.setup_pair_check(args)
+        self.sim = None
+        if getattr(args, "sim", False):
+            self.setup_sim()
         self.recording = False
         self.rgbd = None                # RgbdRecorder (v 키)
         self.cal_pending = 0            # k: 어깨 선 보정 뒤 필터가 다시 안정될 때까지 기다렸다가 손 위치 저장
@@ -1177,6 +1189,28 @@ class DualTeleop:
             return ""
         self.clearance = c_now
         return f"other arm {c_new * 100:.0f} cm"
+
+    def setup_sim(self):
+        """MuJoCo 화면 준비 (sim_view.py). 팔이 하나면 그 팔만 그림"""
+
+        base_T = self.base_T or {a.side: np.eye(4) for a in self.arms}
+        self.sim = sim_view.SimView([(a.side, a.K, a.spec.tcp_offset) for a in self.arms], base_T)
+        try:
+            self.sim.open()
+        except Exception as exc:                     # 화면이 없는 환경 등
+            print(f"[!] MuJoCo 창을 열 수 없음 ({str(exc)[:80]}) → 창 없이 계속")
+        print("[sim] MuJoCo 화면: 명령 관절각을 그대로 그립니다 (동역학/추종 오차 없음). 로봇에는 연결하지 않습니다.")
+
+    def update_sim(self):
+
+        if self.sim is None:
+            return
+        for a in self.arms:
+            self.sim.set(a.side, a.arm.q_cmd, getattr(a.arm, "_gripper_ratio", None))
+        if not self.sim.sync():
+            print("[sim] MuJoCo 창이 닫힘 → 화면 없이 계속")
+            self.sim.close()
+            self.sim = None
 
     # ---------------- 양팔 묶음 모드 ----------------
 
@@ -1391,6 +1425,7 @@ class DualTeleop:
         t_prev = time.perf_counter()
         fps = 0.0
         last_warn = {a.side: "" for a in self.arms}
+        n_frames = 0
 
         try:
             while True:
@@ -1407,6 +1442,16 @@ class DualTeleop:
                     if a.warn and a.warn != last_warn[a.side]:
                         print(f"[!] {a.label}: {a.warn}")
                     last_warn[a.side] = a.warn
+
+                self.update_sim()
+
+                n_frames += 1
+                if self.args.frames and n_frames >= self.args.frames:      # 자동 점검용: 정해진 프레임 수 뒤 종료
+                    break
+                if self.args.auto_engage and n_frames == 15:               # 시연/점검용: SPACE 를 누른 것과 같음
+                    for a in self.arms:
+                        if not a.engaged:
+                            a.engage(states[a.side])
 
                 now = time.perf_counter()
                 fps = 0.9 * fps + 0.1 / max(now - t_prev, 1e-3)
@@ -1530,6 +1575,8 @@ class DualTeleop:
                 a.stop_record()
             if self.rgbd is not None:
                 self.toggle_rgbd()
+            if self.sim is not None:
+                self.sim.close()
             self.tracker.close()
             cv2.destroyAllWindows()
             print("종료 (PiPER 는 마지막 위치 유지)")
@@ -1587,6 +1634,13 @@ def main():
     ap.add_argument("--arms", choices=["both", "left", "right"], default="both",
                     help="both: 양팔 / left: 왼손→왼팔만 / right: 오른손→오른팔만")
     ap.add_argument("--dry-run", action="store_true", help="로봇 연결 없이 실행")
+    ap.add_argument("--demo", action="store_true",
+                    help="카메라 없이 정해진 가짜 손 궤적으로 실행 (--sim 포함). 손 인식과는 무관")
+    ap.add_argument("--frames", type=int, default=0, help="이 프레임 수만큼 돌고 종료 (0 = 계속). 자동 점검용")
+    ap.add_argument("--auto-engage", action="store_true",
+                    help="시작 직후 추종을 자동으로 시작 (--dry-run / --sim / --demo 에서만 허용)")
+    ap.add_argument("--sim", action="store_true",
+                    help="MuJoCo 창에 양팔 모델을 띄워 명령대로 움직이는 모습을 봄 (로봇 연결 없음, --dry-run 포함)")
     ap.add_argument("--mirror", action="store_true", help="로봇이 사람을 마주 보고 있을 때 (좌우 반전)")
     ap.add_argument("--right-robot", choices=["piper", "milly"], default=SIDE_ROBOT["right"],
                     help="오른팔 로봇 (기본 piper = 양팔 PiPER, milly = 이전 구성)")
@@ -1638,7 +1692,17 @@ def main():
     for spec in ROBOTS.values():
         spec.ws_min[2] = args.table_z
 
-    DualTeleop(args).run()
+    if args.auto_engage and not (args.dry_run or args.sim or args.demo):
+        ap.error("--auto-engage 는 실제 로봇에서는 쓸 수 없습니다 (--dry-run, --sim, --demo 와 함께만)")
+
+    tracker = None
+    if args.demo:                                  # 카메라 없이: 정해진 궤적의 가짜 손 + MuJoCo 화면
+        from demo_tracker import DemoTracker
+        args.sim = True
+        tracker = DemoTracker(["left", "right"] if args.arms == "both" else [args.arms])
+        print("[demo] 카메라 없이 가짜 손 궤적으로 실행합니다. 영상 창에서 SPACE 를 누르면 추종을 시작합니다.")
+
+    DualTeleop(args, tracker=tracker).run()
 
 
 if __name__ == "__main__":

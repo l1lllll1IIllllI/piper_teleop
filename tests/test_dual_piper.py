@@ -680,3 +680,28 @@ def test_lock_requires_base_layout():
     d = make_dual()
     d.set_lock(True, {})
     assert d.o.lock is False
+
+
+# ------------------------------------------------------------ MuJoCo 화면 모델
+
+def test_sim_model_matches_fk_and_follows_commands():
+    from sim_view import SimView
+
+    d, _ = start_both()
+    sim = SimView([(a.side, a.K, a.spec.tcp_offset) for a in d.arms], d.base_T)       # 창은 열지 않음
+    rng = np.random.default_rng(0)
+    for _ in range(100):                                    # 모델의 TCP = 코드의 FK
+        for a in d.arms:
+            q = rng.uniform(K.JOINT_MIN, K.JOINT_MAX)
+            sim.set(a.side, q)
+            sim.forward()
+            assert np.linalg.norm(sim.tcp(a.side) - d.world_tcp(a, q)[:3, 3]) < 1e-5
+
+    d.sim = sim                                             # 손을 움직이면 화면의 팔도 같은 만큼
+    z = np.array([0.0, 0.0, 1.0])
+    d.update_sim()
+    p0 = {a.side: sim.tcp(a.side) for a in d.arms}
+    run_both(d, 0.0, lambda s: {"left": 0.05 * s * z, "right": np.zeros(3)}, 1.0)
+    d.update_sim()
+    assert np.linalg.norm(sim.tcp("left") - (p0["left"] + 0.05 * z)) < 0.002
+    assert np.linalg.norm(sim.tcp("right") - p0["right"]) < 1e-5
