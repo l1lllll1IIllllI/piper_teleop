@@ -201,3 +201,19 @@ def test_utter_demo_screws_in_first_leg():
     r = U.check(d.sim.sim)["legs"]["leg1"]
     assert r["ok"], r
     assert [p for _, _, p in op.log].count("spin") >= 3          # 한 번에 160 deg 씩 여러 번 나눠 돌림
+
+
+@pytest.mark.parametrize("scene", ["blocks", "table", "utter"])
+def test_empty_gripper_closes_and_reopens(scene):
+    """빈손으로 닫았다가 다시 열 수 있어야 한다 (손가락이 서로를 지나쳐 끼어 열리지 않던 버그)"""
+    ready = np.deg2rad(teleop.ROBOTS["piper"].ready_deg)
+    sim = SM.PiperSim(["left"], {"left": np.eye(4)}, {"left": ready}, scene=scene)
+    for k in range(3):
+        sim.command("left", ready, 0.0)
+        sim.step(1.0)
+        closed = sim.finger_gap("left")
+        sim.command("left", ready, 1.0)
+        sim.step(1.0)
+        opened = sim.finger_gap("left")
+        assert -0.001 < closed < 0.006, (k, closed)
+        assert opened > 0.065, (k, opened)

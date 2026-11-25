@@ -32,6 +32,9 @@ MODEL_XML = os.path.join(HERE, "third_party", "mujoco_menagerie", "agilex_piper"
 JOINT_OFFSET = np.deg2rad([0.0, 2.0, -2.0, 0.0, 0.0, 0.0])    # 우리 관절각 (신형 DH) → 모델 관절각 (구형 URDF)
 GRIPPER_KP = 400.0                                            # Gripper 위치 제어 이득 (N/m). 30 mm 물체를 잡으면 약 8 N (힘 한계 10 N). 실측값 아님
 GRIPPER_KP_UTTER, GRIPPER_FORCE_UTTER = 2000.0, 25.0             # UTTER 장면의 Gripper 이득과 힘 한계 (N). 실측값 아님
+GRIPPER_KV_PER_KP = 0.1                                       # Gripper 감쇠 = 이 값 × 이득 (N·s/m)
+GRIPPER_KV_UTTER = 60.0                                       # UTTER 장면의 Gripper 감쇠. 200 으로 하면 다시 잡을 때 다리가 밀려났음
+FINGER_MIN = 0.001                                            # 닫힘 명령의 최소값 (m): 접촉면끼리 맞닿기 직전에서 멈춤
 FINGER_OPEN = 0.035                                           # 손가락 하나의 최대 이동 (m). 두 손가락 사이 70 mm
 
 # 작업대 위 물체: (이름, 크기 반치수 m, 왼팔 base 기준 위치 m, 색)
@@ -96,6 +99,9 @@ def build_spec(sides, base_T, scene="blocks"):
                 kp = GRIPPER_KP_UTTER if scene == "utter" else GRIPPER_KP
                 act.gainprm[0] = kp
                 act.biasprm[1] = -kp
+                # 감쇠도 같이 올린다. 이득만 올렸더니 빈손으로 닫을 때 손가락이 빠르게 닫히며 서로를 지나쳐 엇갈린 채 끼었고,
+                # 벌리라는 명령에도 열리지 않았다 (실제 카메라로 --sim 을 돌려 보고 발견)
+                act.biasprm[2] = -(GRIPPER_KV_UTTER if scene == "utter" else GRIPPER_KV_PER_KP * kp)
                 if scene == "utter":                      # 380 mm 다리를 끝에서 잡아 수평으로 들려면 더 큰 힘이 필요
                     act.forcerange = [-GRIPPER_FORCE_UTTER, GRIPPER_FORCE_UTTER]
         spec.attach(child, prefix=f"{side}_", frame=frame)
@@ -148,7 +154,7 @@ class PiperSim:
 
         self.data.ctrl[self.uadr[side]] = np.asarray(q, dtype=float) + JOINT_OFFSET
         if grip_ratio is not None:
-            self.data.ctrl[self.gadr[side]] = FINGER_OPEN * float(np.clip(grip_ratio, 0.0, 1.0))
+            self.data.ctrl[self.gadr[side]] = max(FINGER_MIN, FINGER_OPEN * float(np.clip(grip_ratio, 0.0, 1.0)))
 
     def step(self, seconds):
         """seconds 만큼 시뮬레이션 시간을 진행"""
