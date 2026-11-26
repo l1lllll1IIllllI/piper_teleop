@@ -1,13 +1,19 @@
 """
-가구 조립 장면: IKEA UTTER 어린이 탁자 (상판 1 + 돌려 끼우는 다리 4)
+가구 조립 장면: IKEA UTTER (상판 1 + 돌려 끼우는 다리 4)
 
-IROS 2026 Humanoid IKEA Assembly Challenge 의 대상 가구다. 여기 있는 것은 공식 CAD 나 대회의 시뮬레이션 자료가 아니라
-공개된 값으로 기본 도형을 써서 직접 만든 모델이다.
+공식 CAD 나 IROS 2026 대회의 시뮬레이션 자료가 아니라, 연구실 실물을 RealSense D435i 로 찍어 잰 치수로 기본 도형을 써서
+직접 만든 모델이다.
 
-    확인된 값 (IKEA 제품 정보)   전체 58 x 42 x 43 cm, 약 1.55 kg, 폴리프로필렌, 공구 없이 다리를 돌려 끼움
-    추정한 값 (공개 자료에 없음)  상판 두께 30 mm, 다리 지름 36 mm / 길이 380 mm / 0.12 kg, 소켓 위치 (모서리에서 50 mm 안쪽),
-                                 나사: 1.5 바퀴에 15 mm 들어감 (LEAD 10 mm/바퀴), 돌릴 때 걸리는 마찰 0.05 N·m
-    → 실물을 구하면 재서 고친다. 추정값으로 나온 결과를 실제 UTTER 의 조립 난이도로 읽으면 안 된다.
+    실측 (2026-11-26, teleop_logs/rgbd_20261126_16*_parts_*; A4 용지로 눈금 확인: 210 → 217 mm, 297 → 301 mm, 오차 약 3 %)
+        소켓 중심 간격 231 mm (정사각형, 4 변 227~233 mm), 소켓 바깥지름 48 / 안지름 39 mm, 높이 26 mm
+        다리 길이 281 mm, 지름 23 mm (발 쪽) ~ 38 mm (나사 쪽), 끼운 뒤 다리 끝 높이 268 mm → 삽입 깊이 약 16 mm
+        조임 회전 3 ~ 3.5 바퀴 (사용자가 실물로 센 값)
+        → 상판이 약 28 cm 정사각형이다. IKEA 제품 정보의 UTTER 탁자 (58 x 42 x 43 cm) 가 아니라 같은 이름의 의자 크기다.
+    추정 (재지 못함)  다리 질량 0.12 kg, 판 두께 5 mm, 굵은 끝의 길이 40 mm, 돌릴 때 걸리는 마찰 0.05 N·m
+    단순화           다리는 원기둥 두 개 (몸통 지름 26 mm + 나사 쪽 지름 38 mm). 실제는 연속으로 굵어지는 원뿔형이다.
+
+    주의: 아래 배치와 demo_utter.py 의 조작 순서는 이전의 추정 치수 (58 x 42 cm 탁자, 다리 380 mm) 에 맞춰 조정한 것이다.
+    실측 치수로 바꾼 뒤에는 다리를 소켓 앞으로 옮기는 단계에서 팔이 도달하지 못해 자동 조립이 실패한다 (원인 미확인).
 
 배치 (PiPER 의 손목 구조 때문에 이렇게 정했다)
     - 다리를 돌리려면 Gripper 축이 다리 축과 나란해야 한다. PiPER 는 Gripper 를 수직 아래로 향하기 어렵고 (J5 ±70 deg),
@@ -29,13 +35,14 @@ IROS 2026 Humanoid IKEA Assembly Challenge 의 대상 가구다. 여기 있는 �
 import numpy as np
 
 # ---------------- 치수 (m) ----------------
-TOP_L, TOP_W, TOP_T = 0.58, 0.42, 0.03          # 상판 길이, 폭, 두께
-SOCKET_INSET = 0.05
-COLLAR_DEPTH = 0.030                            # 소켓 테두리가 밑면에서 나온 길이
-LEG_R, LEG_LEN, LEG_MASS = 0.018, 0.38, 0.12
-SOCKET_IN = LEG_R + 0.002                       # 소켓 안쪽 반폭 (틈 한쪽 2 mm)
-LEAD = 0.010                                    # 한 바퀴에 들어가는 깊이
-TURNS = 1.5                                     # 끝까지 조이는 데 필요한 회전
+TOP_L, TOP_W, TOP_T = 0.28, 0.28, 0.005         # 상판 길이, 폭, 판 두께 (실측: 소켓 중심 간격 231 mm + 소켓 바깥지름 48 mm)
+SOCKET_INSET = 0.0245                           # 모서리에서 소켓 중심까지 → 소켓 중심 간격 231 mm
+COLLAR_DEPTH = 0.021                            # 소켓 테두리가 판에서 나온 길이 (실측: 판 포함 전체 높이 26 mm)
+LEG_R, LEG_LEN, LEG_MASS = 0.013, 0.281, 0.12   # 다리 몸통 반지름 (실측 지름 23~28 mm), 길이 (실측 281 mm). 질량은 추정
+LEG_HEAD_R, LEG_HEAD_LEN = 0.019, 0.04          # 나사 쪽 끝의 굵은 부분 (실측 지름 약 38 mm, 길이는 영상에서 본 근사)
+SOCKET_IN = LEG_HEAD_R + 0.002                  # 소켓 안쪽 반폭 (틈 한쪽 2 mm). 실측 소켓 안지름 약 39 mm
+LEAD = 0.005                                    # 한 바퀴에 들어가는 깊이 (실측 삽입 깊이 약 16 mm ÷ 3.25 바퀴)
+TURNS = 3.25                                    # 끝까지 조이는 데 필요한 회전 (사용자가 실물로 센 값: 3 ~ 3.5 바퀴)
 THREAD_FRICTION = 0.05                          # N·m
 FEED_ARMATURE = 2.0                             # nut 의 축 방향 가상 질량 (kg)
 ENGAGE_DEPTH = 0.005                            # 소켓 입구에서 이만큼 들어온 곳에서 나사가 물림
@@ -57,7 +64,8 @@ SOCKET_B = [(_hx, -_hy), (-_hx, -_hy), (-_hx, _hy), (_hx, _hy)]
 ENGAGE_Z = -COLLAR_DEPTH + ENGAGE_DEPTH         # 맞물리는 점의 body z (밑면이 z = 0)
 
 # 왼팔 쪽 아래 소켓의 맞물림 점이 여기 오도록 상판을 놓는다 (Gripper 가 다루기 좋은 높이)
-_LOW_LEFT = np.array([0.713, 0.0, 0.15])
+# 상판 (28 cm) 이 두 base (간격 0.5 m) 의 가운데에 오게 한다: 아래 두 소켓이 각 팔의 정면에서 13 cm 안쪽
+_LOW_LEFT = np.array([0.70, -0.25 + (TOP_L / 2 - SOCKET_INSET), 0.15])
 TOP_POS = _LOW_LEFT - R_TOP @ np.array([SOCKET_B[0][0], SOCKET_B[0][1], ENGAGE_Z])
 BASE_Y = {"left": 0.0, "right": -0.5}           # 두 base 의 Y (base 간격 0.5 m 전제)
 
@@ -137,6 +145,9 @@ def add_to_spec(spec):
         # 손가락 접촉면이 다리 속으로 8~18 mm 파고들고, 벌리라는 명령에도 빠져나오지 못했다
         b.add_geom(type=G.mjGEOM_CYLINDER, size=[LEG_R, LEG_LEN / 2, 0], rgba=white, mass=LEG_MASS,
                    friction=[1.5, 0.02, 0.0005], condim=4, priority=1, solref=[0.004, 1.0], solimp=[0.95, 0.99, 0.001, 0.5, 2])
+        b.add_geom(type=G.mjGEOM_CYLINDER, size=[LEG_HEAD_R, LEG_HEAD_LEN / 2, 0], pos=[0, 0, LEG_LEN / 2 - LEG_HEAD_LEN / 2],
+                   rgba=white, mass=0.0001, friction=[1.5, 0.02, 0.0005], condim=4, priority=1, solref=[0.004, 1.0],
+                   solimp=[0.95, 0.99, 0.001, 0.5, 2])                      # 나사 쪽 굵은 끝 (소켓에 들어가는 부분)
         b.add_geom(type=G.mjGEOM_BOX, size=[0.004, 0.0015, LEG_LEN / 2], pos=[LEG_R, 0, 0], rgba=[0.2, 0.4, 0.9, 1],
                    contype=0, conaffinity=0, mass=0.0001)                   # 돌아가는 것이 보이도록 옆면에 줄 하나
         e = spec.add_equality(name=f"grip_{n}", type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY,
@@ -151,7 +162,7 @@ def add_to_spec(spec):
         near, u = rack_pose(i)
         R = axis_frame(u)
         q = _quat(R)
-        for d in (0.15, 0.32):
+        for d in (0.10, 0.22):                                 # 굵은 끝 (마지막 40 mm) 은 받치지 않는다
             c = near + u * d                                   # 다리 축 위의 점
             under = c - np.array([0.0, 0.0, 1.0]) * (LEG_R / _c)
             wb.add_geom(type=G.mjGEOM_BOX, size=[0.012, 0.012, under[2] / 2], pos=[under[0], under[1], under[2] / 2], rgba=steel)
