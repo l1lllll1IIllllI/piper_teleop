@@ -170,7 +170,6 @@ def test_utter_thread_needs_turning_not_pushing():
     assert r["ok"] and r["turns"] == pytest.approx(U.TURNS, abs=0.01) and abs(r["depth_mm"]) < 0.5
 
 
-@pytest.mark.xfail(reason="실측 치수 (28 cm 상판, 281 mm 다리) 로 바꾼 뒤 carry 단계에서 팔이 도달하지 못함. 배치와 조작 순서 재조정 필요", strict=False)
 def test_utter_demo_screws_in_first_leg():
     """가짜 조작자가 teleop 경로로 다리 하나를 집어 소켓에 물리고, J6 로 여러 번 나눠 돌려 끝까지 조인다"""
     import sim_utter as U
@@ -186,7 +185,7 @@ def test_utter_demo_screws_in_first_leg():
     d.sim = SM.InlineSim([(a.side, a.K, a.spec.tcp_offset) for a in d.arms], d.base_T, {a.side: ready for a in d.arms},
                          scene="utter")
     op.feedback = d.sim.snapshot
-    for n in range(1, 90 * 30):
+    for n in range(1, 150 * 30):                                 # 실측 3.25 바퀴: 다리 하나에 시뮬레이션 시간 약 124 s
         _, st = op.read()
         d.prestep(st)
         if n == 15:
@@ -201,7 +200,7 @@ def test_utter_demo_screws_in_first_leg():
             break
     r = U.check(d.sim.sim)["legs"]["leg1"]
     assert r["ok"], r
-    assert [p for _, _, p in op.log].count("spin") >= 3          # 한 번에 160 deg 씩 여러 번 나눠 돌림
+    assert [p for _, _, p in op.log].count("spin") >= 6          # 한 번에 160 deg 씩 여러 번 나눠 돌림
 
 
 @pytest.mark.parametrize("scene", ["blocks", "table", "utter"])

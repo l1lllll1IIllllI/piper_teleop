@@ -1,5 +1,5 @@
 """
-IKEA UTTER 탁자 조립 시연용 가짜 조작자 (teleop.py --demo utter 가 사용)
+IKEA UTTER 조립 시연용 가짜 조작자 (teleop.py --demo utter 가 사용)
 
 demo_assembly.py 와 같은 방식이다: 시뮬레이션에서 부품과 Gripper 의 위치·방향을 읽고, 목표와의 차이를 줄이는 쪽으로
 손의 위치와 방향을 조금씩 바꾼다. 그 손 입력이 teleop 의 Mapping (회전 3자유도) → IK → 충돌 검사 → 명령 보간을 거친다.
@@ -9,11 +9,11 @@ demo_assembly.py 와 같은 방식이다: 시뮬레이션에서 부품과 Grippe
     out       base 에서 조금 멀어짐 (가까우면 30 deg 자세를 만들 수 없음)
     level     Gripper 축을 다리 축 (30 deg 아래) 에 맞춤
     reach     다리 끝의 뒤쪽 (축 연장선 위) 으로 이동
-    posture   J6 를 한쪽 끝 (−WIND deg) 으로 감아 둠
+    posture   J6 를 한쪽 끝 (−WIND 또는 +WIND deg) 으로 감아 둠
     onto      다리 끝을 3 cm 물도록 전진
     close     잡기
     lift      받침에서 들어 올림
-    carry     다리 끝이 소켓 앞에 오도록 옮기면서 다리 축을 소켓 축에 맞춤
+    carry     받침 위로 넘겨 다리 끝이 소켓 앞에 오도록 옮기면서 다리 축을 소켓 축에 맞춤
     approach  천천히 밀어 넣어 나사를 물림
     spin      J6 로 다리를 돌림 (+WIND deg 까지). Gripper 는 들어가는 다리를 따라감
     regrip    덜 조여졌으면: 놓기 → J6 를 되감기 → 다시 잡기 → spin
@@ -37,8 +37,10 @@ SPIN_SPEED = 0.6                       # 돌리는 속도 (rad/s). 방향 추종
 WIND = 80.0                            # J6 를 쓰는 범위 ±deg (한계는 ±120). 한 번에 160 deg: teleop 은 손 회전을 기준 대비로 다루므로
                                        # 기준을 다시 잡지 않고 180 deg 넘게 돌리면 회전 표현이 뒤집혀 목표가 튄다 (220 deg 로 했을 때 확인)
 BITE = 0.035                           # 다리 끝을 무는 깊이 (m). 더 깊이 (55 mm) 넣으면 Gripper 몸체가 다리 끝을 밀어 받침에서 밀려났음
+LIFT = 0.09                            # 받침에서 들어 올리는 높이 (m). 굵은 다리 끝이 받침의 옆 턱 위로 올라오게
+CARRY_CLEAR = 0.10                     # 옮길 때 다리 끝이 소켓 앞 지점보다 이만큼 위를 지나감 (m)
 STEP_TIMEOUT = 20.0
-N_JOBS = 2                             # 끼울 다리 수. 3, 4 번째 (지그 회전 뒤) 는 받침에서 들어 올리는 단계에서 아직 실패함 (원인 미확인)
+N_JOBS = 4                             # 끼울 다리 수
 
 
 def rot_z(a):
@@ -164,8 +166,13 @@ class UtterOperator:
                 self.set_phase("posture", t)
             return side, stand, align(canon(free)), 1.0
         if self.phase == "posture":                        # J6 를 한쪽 끝으로 감아 둠
-            wind(-WIND)
-            if abs(j6 + WIND) < 4.0 and near(stand, 0.008):
+            # 소켓이 팔의 정면에서 옆으로 벗어나 있으면 (실측 치수에서 13 cm) 거기서는 J4 가 약 45 deg 돌아가 있고 같은 툴 회전에
+            # J6 가 약 40 deg 밀린다. 안쪽 (Y 가 작은 쪽) 으로 벗어나면 − 쪽으로 밀려, −WIND 에서 출발했을 때 옮기는 중에
+            # 한계 (−120 deg) 에 닿아 툴 방향이 20~30 deg 틀어졌다. 그때는 +WIND 로 잡는다.
+            # 첫 번째 돌리기는 짧아지고, 그 뒤로는 소켓에서 −WIND 로 되감아 돌린다
+            start = WIND if eng[1] < base[1] - 0.05 else -WIND
+            wind(start)
+            if abs(j6 - start) < 4.0 and near(stand, 0.008):
                 self.set_phase("onto", t)
             return side, stand, align(canon(u)), 1.0
         if self.phase == "onto":
@@ -178,7 +185,7 @@ class UtterOperator:
             return side, target, align(canon(u)), 1.0
         if self.phase == "close":
             if el > 1.2:
-                self.lift_to = tcp + np.array([0.0, 0.0, 0.05])
+                self.lift_to = tcp + np.array([0.0, 0.0, LIFT])
                 self.set_phase("lift", t)
             return side, None, zero, 0.0
         if self.phase == "lift":
@@ -192,8 +199,13 @@ class UtterOperator:
         if self.phase == "carry":
             # 옮기는 동안 다리 축은 TCP 의 방위각을 따라 돌린다 (제자리에서 옆으로 돌리면 손목 J4 가 크게 돌아감).
             # 다리 끝이 소켓 앞 3 cm 안에 오면 소켓 축에 정확히 맞춘다. 그때는 TCP 가 소켓 축 위에 있어 두 방향이 거의 같다.
-            err = eng - sax * 0.05 - L["tip"]
-            close_in = np.linalg.norm(err) < 0.03
+            pre = eng - sax * 0.05
+            # 소켓 앞 지점은 받침보다 낮고 옆에 있다. 바로 가면 다리 끝이 받침의 턱에 걸려 Gripper 안에서 다리가 돌아가 빠졌다.
+            # 그래서 옆으로 6 cm 넘게 떨어져 있는 동안은 CARRY_CLEAR 만큼 위를 지나간다
+            if np.linalg.norm((pre - L["tip"])[:2]) > 0.06:
+                pre = pre + np.array([0.0, 0.0, CARRY_CLEAR])
+            err = pre - L["tip"]
+            close_in = np.linalg.norm(eng - sax * 0.05 - L["tip"]) < 0.03
             w = w_axis if close_in else np.clip(ROT_GAIN * np.cross(u, radial(U.TILT_DEG)), -MAX_ROT, MAX_ROT)
             if np.linalg.norm(err) < 0.004 and tilt < 1.5:
                 self.set_phase("approach", t)
