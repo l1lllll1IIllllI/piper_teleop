@@ -804,3 +804,71 @@ def test_arm_mode_reports_tool_direction_limit():
     T0, T1, a = arm_mode_run(lambda s: dirv(30.0 + 30.0 * s))
     assert pitch_of(T1[:3, 2]) < 85.0
     assert "tool direction limit" in a.warn or "도달" in a.warn
+
+
+def test_engage_countdown_anchors_at_end_not_at_keypress():
+    """SPACE 를 누른 순간이 아니라 카운트다운이 끝난 순간의 손 상태로 engage 한다. SPACE 를 다시 누르면 취소"""
+
+    import time
+    import types
+    import teleop
+
+    calls = []
+    arm = types.SimpleNamespace(side="left", engaged=False)
+    arm.engage = lambda st: calls.append(st)
+    d = teleop.DualTeleop.__new__(teleop.DualTeleop)
+    d.arms, d.engage_at, d.engage_sides, d.msg = [arm], None, [], ""
+    d.args = types.SimpleNamespace(engage_delay=0.2)
+
+    d.request_engage(["left"], {"left": "at_keyboard"})
+    d.tick_countdown({"left": "moving"})
+    assert calls == [] and d.engage_at is not None
+    time.sleep(0.25)
+    d.tick_countdown({"left": "at_work_pose"})
+    assert calls == ["at_work_pose"] and d.engage_at is None
+
+    d.request_engage(["left"], {"left": "a"})
+    d.cancel_countdown("canceled")
+    time.sleep(0.25)
+    d.tick_countdown({"left": "b"})
+    assert calls == ["at_work_pose"]
+
+    d.args.engage_delay = 0.0                     # 0 = 이전처럼 즉시
+    d.request_engage(["left"], {"left": "now"})
+    assert calls[-1] == "now"
+
+
+def test_hold_at_actual_stops_pushing_when_blocked():
+    """걸려서 실제 관절이 명령을 못 따라간 상태에서 hold(at_actual=True) 는 명령을 실제 위치로 되돌린다"""
+
+    import numpy as np
+    from arm_base import StreamingArm
+
+    class Blocked(StreamingArm):
+        name = "fake"
+        actual = np.deg2rad([0.0, 60.0, -55.0, 0.0, -20.0, 0.0])
+
+        def _read_joints_hw(self):
+            return self.actual.copy()
+
+    arm = Blocked(np.deg2rad([-150.0, 0, -170, -100, -70, -120]), np.deg2rad([150.0, 180, 0, 100, 70, 120]))
+    cmd = np.deg2rad([0.0, 60.0, -55.0, 0.0, 1.0, 0.0])          # J5 명령이 실제보다 21 deg 앞섬
+    arm._q_cmd, arm._q_target = cmd.copy(), cmd.copy()
+
+    arm.hold()                                                    # 기본: 명령 위치 유지 (계속 밀게 됨)
+    assert np.allclose(arm.q_cmd, cmd)
+
+    arm.hold(at_actual=True)
+    assert np.allclose(arm.q_cmd, Blocked.actual) and np.allclose(arm.q_target, Blocked.actual)
+
+
+def test_raw_accel_to_up_matches_measured_tilt():
+    """sysfs 가속도계 원시값 → 기울기. 2026-11-27 실측: 카메라를 약 10 deg 숙이기 전 (-21,-935,-46) / 후 (-41,-923,113)"""
+
+    import human_tracker as h
+
+    before, _ = h.camera_tilt_deg(h.raw_accel_to_up([-21, -935, -46]))
+    after, _ = h.camera_tilt_deg(h.raw_accel_to_up([-41, -923, 113]))
+    assert -4.0 < before < -2.0 and 6.0 < after < 8.0          # 숙이면 pitch 가 + 로 커진다
+    level, roll = h.camera_tilt_deg(h.raw_accel_to_up([0, -981, 0]))
+    assert abs(level) < 1e-6 and abs(roll) < 1e-6

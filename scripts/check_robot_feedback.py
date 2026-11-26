@@ -51,8 +51,12 @@ def main():
     q_hist, pose_hist = [], []
     t0 = time.time()
     while time.time() - t0 < args.seconds:
-        j = piper.GetArmJointMsgs().joint_state
-        e = piper.GetArmEndPoseMsgs().end_pose
+        jm, em = piper.GetArmJointMsgs(), piper.GetArmEndPoseMsgs()
+        if jm.time_stamp == 0 or em.time_stamp == 0:
+            # 첫 프레임이 오기 전에는 값이 0 → 기록하면 "변화 폭" 이 관절각 크기로 잘못 나옴
+            time.sleep(0.02)
+            continue
+        j, e = jm.joint_state, em.end_pose
         q_hist.append([j.joint_1, j.joint_2, j.joint_3, j.joint_4, j.joint_5, j.joint_6])
         pose_hist.append([e.X_axis, e.Y_axis, e.Z_axis, e.RX_axis, e.RY_axis, e.RZ_axis])
         time.sleep(0.02)
@@ -61,7 +65,7 @@ def main():
     hz_pose = piper.GetArmEndPoseMsgs().Hz
     hz_status = piper.GetArmStatus().Hz
     print(f"\n1. Feedback 주기: 관절 {hz_joint:.0f} Hz, 끝단 자세 {hz_pose:.0f} Hz, 상태 {hz_status:.0f} Hz")
-    if hz_joint < 1.0:
+    if hz_joint < 1.0 or not q_hist:
         print("   [NOT FOUND] 관절 Feedback 이 오지 않음 → 팔 전원, CAN 선, bitrate (1 Mbps), 인터페이스 이름 확인")
         piper.DisconnectPort()
         return 1

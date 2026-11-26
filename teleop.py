@@ -42,6 +42,7 @@ import argparse
 import collections
 import csv
 import os
+import subprocess
 import time
 from dataclasses import dataclass, field
 
@@ -66,7 +67,8 @@ PIPER_CAN = "auto"                # auto: USB 제품 이름이 candleLight 인 C
 PIPER_CAN_USB = "candleLight"
 # 양팔 PiPER: 어댑터가 둘 다 candleLight 라 제품 이름으로는 구분 못 함 → USB 포트 경로로 고정
 #   scripts/check_can.sh 로 확인한 값 (예: "1-2:1.0") 을 적어 둠. 비워 두면 USB 포트 경로 순으로 left, right
-PIPER_USB_PORT = {"left": "", "right": ""}
+#   2026-11-26 확인: 왼팔 전원만 껐을 때 3-5.4.1 쪽 (can0) 프레임이 끊김. 허브의 다른 포트에 꽂으면 다시 확인할 것
+PIPER_USB_PORT = {"left": "3-5.4.1:1.0", "right": "3-5.4.2:1.0"}
 MILLY_PRODUCT_ID = "MILLY_Z4D7"   # 팔에 각인된 ID (motomind-milly-robots 로 확인) — 또는 --milly-id
 MILLY_CAN_USB = "usctocan"
 
@@ -150,6 +152,7 @@ WORKSPACE_MAX = np.array([0.55, 0.40, 0.55])
 SIM_BASE_SEP = 0.5                # --sim 에서 base 배치를 주지 않았을 때 쓰는 가정값 (m). 실제 배치가 아님
 ARM_CLEARANCE_M = 0.03            # 두 팔 모델 표면 사이 최소 거리. 이보다 가까워지는 목표는 버림 (--arm-clearance)
 MIN_RADIUS = 0.12                 # base 축에서 TCP 최소 수평 거리 (자기 충돌 방지)
+WS_CUT_WARN_M = 0.02              # 목표가 작업 공간 경계에서 이보다 많이 잘리면 화면과 소리로 알림
 IK_REACH_WARN_M = 0.02
 IK_REJECT_M = 0.04                # IK 위치 오차가 이 이상이면 (팔이 못 닿는 곳) 해를 버리고 직전 목표 유지
 IK_MAX_ROT_GIVE_DEG = 30.0        # 위치 우선 IK 에서 툴 방향이 목표와 이 이상 달라지면 해를 버림
@@ -171,6 +174,9 @@ FINGER_SETTLE_SEC = 0.15          # 이 시간 동안 조용하면 다시 추종
 FINGER_FREEZE_MAX_SPEED = 0.10    # 손이 이보다 빠르게 이동 중이면 고정 안 함 (팔을 움직일 때 grip ratio 가 흔들려 이동이 버려지는 것 방지)
 
 # 안전
+VIEW_SCALE = 1.5                  # 화면 창 확대 배율 (--view-scale). 848x480 → 1272x720
+ENGAGE_COUNTDOWN_SEC = 3.0        # SPACE / 1 / 2 를 누른 뒤 이 시간이 지난 순간의 손 위치를 기준으로 추종 시작 (--engage-delay, 0 = 즉시)
+                                  #   키보드를 누르느라 뻗은 손이 기준이 되지 않게: 카운트 동안 손을 작업 자세로 가져감
 LOST_HOLD_SEC = 0.3               # 추적 끊김이 이 시간 이상이면 정지 (짧은 끊김은 마지막 목표로 계속)
 LOST_DISENGAGE_SEC = 1.0          # 이 시간 이상 끊기면 추종 자동 해제 (다시 SPACE 필요)
 TRACKING_ERR_DEG = 15.0           # 명령-실제 관절 오차가 이 이상 지속되면 (충돌/걸림) 추종 해제
@@ -349,6 +355,7 @@ class ArmTeleop:
         self.arm_axis = None            # [arm] 지금 명령 중인 툴 축 (base 좌표 단위벡터)
         self.tool_tilt_short = 0.0      # 요청한 툴 방향과 실제의 차이 (deg)
         self.t_arm = None
+        self.ws_cut = ""                # 작업 공간 경계에서 목표가 잘렸을 때의 알림 문구
         self.pair_check = None          # 양팔 충돌 검사 (DualTeleop 이 넣음): q → 문제 문자열 또는 ""
         self.delta_fn = None            # 상대 정밀 모드: (arm, h) → 기준 대비 로봇 이동량 (스케일 적용 후)
         self.commit_fn = None           # 강체 연결: (arm, q) → 문제 문자열 또는 "" (성공하면 두 팔 목표를 함께 적용)
@@ -541,10 +548,11 @@ class ArmTeleop:
                 break
         self.hand_speed = np.linalg.norm(h - p_old) / max(st.t - t_old, 1e-3)
 
-    def disengage(self, reason=""):
+    def disengage(self, reason="", release=False):
+        """release=True: 걸림/충돌로 푸는 경우 → 명령을 실제 위치로 맞춰 더 밀지 않게 함"""
 
         self.engaged = False
-        self.arm.hold()
+        self.arm.hold(at_actual=release)
         if reason:
             self.warn = reason
 
@@ -579,7 +587,15 @@ class ArmTeleop:
             delta = (h - r["palm"]) * self.o.scale if self.delta_fn is None else self.delta_fn(self, h)
             p = r["T"][:3, 3] + mirror @ delta
 
+        p_raw = p
         p = np.clip(p, spec.ws_min, spec.ws_max)
+        # 작업 공간 경계에서 잘린 양 (손은 더 갔는데 로봇은 멈춤 → 조작자에게 알려야 함, 2026-11-27 기록: 앞 5 cm / 아래 8 cm 가 조용히 잘림)
+        cut = p_raw - p
+        self.ws_cut = ""
+        if np.max(np.abs(cut)) > WS_CUT_WARN_M:
+            i = int(np.argmax(np.abs(cut)))
+            name = [("back", "front"), ("right", "left"), ("bottom", "top")][i][int(cut[i] > 0)]
+            self.ws_cut = f"workspace {name} limit: hand is {abs(cut[i]) * 100:.0f} cm past it"
         rad = np.hypot(p[0], p[1])
         if rad < MIN_RADIUS:
             p[:2] *= MIN_RADIUS / max(rad, 1e-6)
@@ -648,6 +664,8 @@ class ArmTeleop:
 
         if pe > IK_REACH_WARN_M:
             self.warn = f"도달 한계 (위치 오차 {pe * 1000:.0f} mm)"
+        elif self.ws_cut:
+            self.warn = self.ws_cut
         elif self.tool_tilt_short > TOOL_TILT_WARN_DEG:
             self.warn = f"tool direction limit: {self.tool_tilt_short:.0f} deg short at this height/distance"
         else:
@@ -922,7 +940,7 @@ class ArmTeleop:
             if err > TRACKING_ERR_DEG:
                 self.err_since = self.err_since or now
                 if now - self.err_since > TRACKING_ERR_SEC:
-                    self.disengage(f"관절 오차 {err:.0f}° (충돌/걸림?) → 추종 해제")
+                    self.disengage(f"관절 오차 {err:.0f}° (충돌/걸림?) → 추종 해제, 미는 힘 풂", release=True)
             else:
                 self.err_since = None
 
@@ -1214,6 +1232,12 @@ class DualTeleop:
         for a in self.arms:
             a.arm_len_fn = self.tracker.arm_length
         self.setup_pair_check(args)
+        self.engage_at = None            # 추종 시작 카운트다운이 끝나는 시각 (perf_counter). None = 카운트 중 아님
+        self.engage_sides = []
+        if not hasattr(args, "engage_delay"):
+            args.engage_delay = ENGAGE_COUNTDOWN_SEC
+        if not hasattr(args, "view_scale"):
+            args.view_scale = 1.0
         self.sim = None
         if getattr(args, "sim", False):
             # 시뮬레이션의 가상 팔은 준비 자세에서 시작한다 (실제 로봇은 접힌 자세에서 켜지므로 r 키로 옮겨야 하지만,
@@ -1485,6 +1509,65 @@ class DualTeleop:
                 a.arm.stop()
             raise
 
+    def alert(self, kind):
+        """알림음 (warning / error / start). 재생 프로그램이 없거나 --no-sound 면 아무것도 안 함. 0.7 초에 한 번만"""
+
+        if getattr(self.args, "no_sound", False) or getattr(self.args, "dry_run", True):
+            return                          # dry-run / 시뮬레이션 / 테스트에서는 소리 없음
+        now = time.perf_counter()
+        if now - getattr(self, "_alert_t", 0.0) < 0.7:
+            return
+        self._alert_t = now
+        name = {"warning": "dialog-warning", "error": "dialog-error", "start": "complete"}[kind]
+        path = f"/usr/share/sounds/freedesktop/stereo/{name}.oga"
+        try:
+            if os.path.exists(path):
+                subprocess.Popen(["paplay", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except OSError:
+            pass
+
+    # ---------------- 추종 시작 카운트다운 ----------------
+
+    def request_engage(self, sides, states):
+        """추종 시작 요청. 카운트다운이 끝나는 순간의 손 위치가 기준이 된다 (delay 0 이면 지금 바로)"""
+
+        delay = self.args.engage_delay
+        if delay <= 0:
+            for a in self.arms:
+                if a.side in sides:
+                    a.engage(states[a.side])
+            return
+        self.engage_sides = list(sides)
+        self.engage_at = time.perf_counter() + delay
+
+    def cancel_countdown(self, why=""):
+
+        self.engage_at = None
+        self.msg = f"start {why}" if why else ""
+
+    def tick_countdown(self, states):
+
+        if self.engage_at is None or time.perf_counter() < self.engage_at:
+            return
+        self.engage_at = None
+        for a in self.arms:
+            if a.side in self.engage_sides and not a.engaged:
+                a.engage(states[a.side])          # 손이 안 보이면 engage 가 거부하고 warn 에 이유를 남김
+        self.alert("start" if any(a.engaged for a in self.arms) else "error")
+
+    def draw_countdown(self, img):
+
+        if self.engage_at is None:
+            return img
+        left = self.engage_at - time.perf_counter()
+        H, W = img.shape[:2]
+        text = str(max(int(np.ceil(left)), 1))
+        cv2.putText(img, text, (W // 2 - 40, H // 2 + 40), cv2.FONT_HERSHEY_SIMPLEX, 4.0, (0, 0, 0), 14)
+        cv2.putText(img, text, (W // 2 - 40, H // 2 + 40), cv2.FONT_HERSHEY_SIMPLEX, 4.0, (0, 255, 255), 6)
+        cv2.putText(img, "move hands to start pose (SPACE = cancel)", (W // 2 - 250, H // 2 + 90),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
+        return img
+
     def toggle_record(self):
 
         if self.recording:
@@ -1550,12 +1633,17 @@ class DualTeleop:
 
         self.connect()
 
+        # 실제 로봇을 움직이는 실행은 항상 기록 (c 키를 잊거나 키가 안 먹어 기록이 없던 일: 2026-11-27). 끄려면 --no-record
+        if not self.args.dry_run and not getattr(self.args, "no_record", False):
+            self.toggle_record()
+
         win = "Dual Teleop"
         cv2.namedWindow(win, cv2.WINDOW_AUTOSIZE)
 
         t_prev = time.perf_counter()
         fps = 0.0
         last_warn = {a.side: "" for a in self.arms}
+        lag_t = {a.side: 0.0 for a in self.arms}           # 추종 전 (r / z 이동, 대기) 명령-실제 오차를 마지막으로 알린 시각
         n_frames = 0
 
         try:
@@ -1572,9 +1660,18 @@ class DualTeleop:
                     a.record(states[a.side])
                     if a.warn and a.warn != last_warn[a.side]:
                         print(f"[!] {a.label}: {a.warn}")
+                        # 조작자는 화면이 아니라 로봇을 보고 있음 → 소리로 알림 (추종 해제 = 오류음, 한계 = 경고음)
+                        if a.engaged or "해제" in a.warn:
+                            self.alert("error" if "해제" in a.warn else "warning")
                     last_warn[a.side] = a.warn
 
-                self.update_sim()
+                    # 추종 전에는 check_robot 이 돌지 않음 → 팔이 명령을 따르지 않아도 조용했음 (2026-11-26 왼팔)
+                    if not self.o.dry_run and not a.engaged:
+                        q_c, q_a = np.rad2deg(a.arm.q_cmd), np.rad2deg(a.arm.read_joints())
+                        t_now = time.perf_counter()
+                        if np.max(np.abs(q_c - q_a)) > 5.0 and t_now - lag_t[a.side] > 1.0:
+                            lag_t[a.side] = t_now
+                            print(f"[!] {a.label}: 팔이 명령을 따르지 않음. 명령 {np.round(q_c, 1)} / 실제 {np.round(q_a, 1)} deg")
 
                 n_frames += 1
                 if self.args.frames and n_frames >= self.args.frames:      # 자동 점검용: 정해진 프레임 수 뒤 종료
@@ -1597,7 +1694,11 @@ class DualTeleop:
                     self.quit_armed_t = None
                     self.msg = ""
 
-                cv2.imshow(win, self.draw(img, states, fps))
+                self.tick_countdown(states)
+                view = self.draw_countdown(self.draw(img, states, fps))
+                if self.args.view_scale != 1.0:
+                    view = cv2.resize(view, None, fx=self.args.view_scale, fy=self.args.view_scale, interpolation=cv2.INTER_LINEAR)
+                cv2.imshow(win, view)
                 key = cv2.waitKey(1) & 0xFF
 
                 if key in (ord("q"), 27):
@@ -1609,23 +1710,27 @@ class DualTeleop:
                     print("[!] Milly 종료 시 10초 동안 감쇠 → 팔이 천천히 내려갑니다. 팔을 받치거나 z 로 접은 뒤 q 를 한 번 더")
 
                 elif key == ord(" "):
-                    if any(a.engaged for a in self.arms):
+                    if self.engage_at is not None:
+                        self.cancel_countdown("canceled")
+                    elif any(a.engaged for a in self.arms):
                         for a in self.arms:
                             a.disengage()
                     else:
-                        for a in self.arms:
-                            a.engage(states[a.side])
+                        self.request_engage([a.side for a in self.arms], states)
 
                 elif key in (ord("1"), ord("2")):
                     side = "left" if key == ord("1") else "right"
                     for a in self.arms:
                         if a.side == side:
-                            if a.engaged:
+                            if self.engage_at is not None:
+                                self.cancel_countdown("canceled")
+                            elif a.engaged:
                                 a.disengage()
                             else:
-                                a.engage(states[a.side])
+                                self.request_engage([side], states)
 
                 elif key in (ord("r"), ord("z")):
+                    self.engage_at = None            # 자세 이동을 시키면 시작 카운트다운은 취소
                     for a in self.arms:
                         if not a.engaged:
                             pose = a.spec.ready_deg if key == ord("r") else a.spec.zero_deg
@@ -1692,6 +1797,7 @@ class DualTeleop:
                     self.toggle_rgbd()
 
                 elif key == ord("x"):
+                    self.engage_at = None
                     for a in self.arms:
                         a.engaged = False
                         a.arm.emergency_stop()
@@ -1792,6 +1898,13 @@ def main():
                     help="왼팔 PiPER CAN 이름 (auto: candleLight 어댑터, 둘이면 USB 포트 순 또는 PIPER_USB_PORT)")
     ap.add_argument("--right-can", "--milly-can", dest="right_can", default="auto",
                     help="오른팔 CAN 이름 (PiPER: auto = 남은 candleLight 어댑터 / Milly: auto = usctocan)")
+    ap.add_argument("--view-scale", type=float, default=VIEW_SCALE,
+                    help="화면 창 확대 배율 (보이는 범위는 같고 크게만 보임)")
+    ap.add_argument("--no-sound", action="store_true", help="알림음 끄기 (추종 시작, 작업 공간 한계, 추종 해제)")
+    ap.add_argument("--no-record", action="store_true",
+                    help="실제 로봇 실행 때 CSV 기록을 자동으로 시작하지 않음 (기본: 시작부터 기록, c 로 끊고 새 파일)")
+    ap.add_argument("--engage-delay", type=float, default=ENGAGE_COUNTDOWN_SEC,
+                    help="SPACE / 1 / 2 를 누른 뒤 추종 시작까지 기다리는 시간 (s). 끝나는 순간의 손 위치가 기준. 0 = 즉시 (이전 동작)")
     ap.add_argument("--base-sep", type=float, default=None,
                     help="두 로봇 base 중심 사이 거리 (m). 나란히 같은 방향으로 놓았을 때. 양팔 충돌 검사에 사용")
     ap.add_argument("--right-base", type=float, nargs=4, default=None, metavar=("X", "Y", "Z", "YAW_DEG"),

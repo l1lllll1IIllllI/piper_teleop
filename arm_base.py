@@ -128,10 +128,18 @@ class StreamingArm:
         with self._lock:
             self._gripper_ratio = None if opening_ratio is None else float(np.clip(opening_ratio, 0.0, 1.0))
 
-    def hold(self):
-        """현재 명령 위치에서 정지"""
+    def hold(self, at_actual=False):
+        """
+        현재 명령 위치에서 정지
+        at_actual=True: 명령을 실제 관절 위치로 맞춘 뒤 정지 (걸림/충돌 때). 명령이 실제보다 앞서 있으면
+                        추종을 풀어도 그 차이만큼 계속 밀기 때문 (2026-11-27 기록: J5 가 21 deg 밀린 채 50 초 넘게 유지)
+        """
+
+        q_actual = self.read_joints() if at_actual and not self.dry_run else None
 
         with self._lock:
+            if q_actual is not None:
+                self._q_cmd = np.clip(q_actual, self.joint_min, self.joint_max)
             self._q_target = self._q_cmd.copy()
             self._seg_vel = None
             self._t_set = None

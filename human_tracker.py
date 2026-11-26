@@ -60,6 +60,10 @@ PLANE_MIN_FACING = 0.35           # 평면과 시선이 이보다 비스듬하�
 
 # 카메라 해상도: D435 depth 최적은 848x480 (USB 3 필요). 안 되면 640x480
 CAMERA_RES = [(848, 480), (640, 480)]
+# 사람을 비추는 메인 카메라의 serial. RealSense 가 여러 대 (손목 카메라) 일 때 이것만 연다. "" 이면 처음 잡히는 장치
+#   2026-11-26: 939622074784 = 메인 (USB 3 포트), 941322072725 = 왼팔 손목, 939622074485 = 오른팔 손목
+MAIN_CAMERA_SERIAL = "939622074784"
+
 IMU_SAMPLE_SEC = 0.5              # 시작 시 중력 방향 측정 시간
 
 # 어깨 / 아래팔
@@ -354,6 +358,74 @@ def palm_from_region(depth_m, poly_px, intr, depth_min=0.25, depth_max=2.5, band
 # CAMERA SETUP
 # ============================================================
 
+def main_camera():
+    """메인 카메라 장치 (rs.device). MAIN_CAMERA_SERIAL 이 연결돼 있지 않으면 오류 (손목 카메라를 대신 열지 않도록)"""
+
+    devs = list(rs.context().query_devices())
+    if not MAIN_CAMERA_SERIAL:
+        return devs[0]
+    for d in devs:
+        if d.get_info(rs.camera_info.serial_number) == MAIN_CAMERA_SERIAL:
+            return d
+    found = [d.get_info(rs.camera_info.serial_number) for d in devs]
+    raise RuntimeError(f"메인 카메라 (serial {MAIN_CAMERA_SERIAL}) 가 연결돼 있지 않음. 연결된 RealSense: {found}")
+
+
+def _config():
+    cfg = rs.config()
+    if MAIN_CAMERA_SERIAL:
+        cfg.enable_device(MAIN_CAMERA_SERIAL)
+    return cfg
+
+
+def raw_accel_to_up(raw_xyz):
+    """
+    sysfs (iio) 가속도계 원시값 → 카메라 좌표의 "위" 단위벡터
+    D435i 의 IMU 는 카메라 좌표에 대해 y 축 둘레로 180 deg 돌아가 있음 → (x, y, z) → (-x, y, -z)
+    2026-11-27 확인: 카메라를 아래로 약 10 deg 숙였을 때 (영상이 110 px 위로 이동) 이 변환의 pitch 가 -2.8 → +7.0 deg
+    """
+
+    x, y, z = raw_xyz
+    return unit(np.array([-x, y, -z], dtype=float))
+
+
+def measure_up_vector_sysfs(sample_sec=IMU_SAMPLE_SEC):
+    """
+    udev 규칙이 없어 librealsense 로 IMU 스트림을 못 열 때: 커널이 공개하는 가속도계 값 (읽기 전용 파일) 을 읽는다
+    메인 카메라와 같은 USB 장치에 달린 accel_3d 만 사용. 못 찾거나 값이 이상하면 None
+    """
+
+    import glob
+    import os
+
+    try:
+        port = os.path.realpath(main_camera().get_info(rs.camera_info.physical_port))
+    except (RuntimeError, IndexError):
+        return None
+    usb_dev = port.split(":1.")[0].rsplit("/", 1)[0]          # .../usb4/4-9/4-9:1.0/video4linux/video0 → .../usb4/4-9
+
+    for d in sorted(glob.glob("/sys/bus/iio/devices/iio:device*")):
+        try:
+            if not os.path.realpath(d).startswith(usb_dev + "/") or open(f"{d}/name").read().strip() != "accel_3d":
+                continue
+            scale = float(open(f"{d}/in_accel_scale").read())
+            acc = []
+            t0 = time.time()
+            while time.time() - t0 < sample_sec:
+                acc.append([float(open(f"{d}/in_accel_{a}_raw").read()) * scale for a in "xyz"])
+                time.sleep(0.01)
+        except (OSError, ValueError):
+            continue
+        acc = np.array(acc)
+        g = np.linalg.norm(acc.mean(axis=0))
+        if not 8.5 < g < 11.0 or np.linalg.norm(acc.std(axis=0)) > 0.5:
+            print(f"[!] IMU 값 이상 (|a|={g:.2f}, 카메라가 흔들리는 중?) → --camera-pitch 값 사용")
+            return None
+        return raw_accel_to_up(acc.mean(axis=0))
+
+    return None
+
+
 def measure_up_vector(sample_sec=IMU_SAMPLE_SEC):
     """
     D435i 가속도계로 "위" 방향 (카메라 좌표 단위벡터). 실패하면 None
@@ -361,12 +433,15 @@ def measure_up_vector(sample_sec=IMU_SAMPLE_SEC):
     """
 
     pipe = rs.pipeline()
-    cfg = rs.config()
+    cfg = _config()
     cfg.enable_stream(rs.stream.accel)
 
     try:
         pipe.start(cfg)
     except RuntimeError as exc:
+        up = measure_up_vector_sysfs(sample_sec)
+        if up is not None:
+            return up
         print(f"[!] IMU 를 읽을 수 없음 ({str(exc).split(' Last Error')[0][-60:]})")
         print("    RealSense udev 규칙 설치 후 카메라를 다시 꽂으면 자동 보정됩니다 (README). 지금은 --camera-pitch 값 사용")
         return None
@@ -420,8 +495,8 @@ def pick_resolution(fps=30):
     """CAMERA_RES 중 컬러·depth 가 모두 지원하는 첫 해상도 (USB 2 연결이면 848x480 없음)"""
 
     try:
-        dev = rs.context().query_devices()[0]
-    except (RuntimeError, IndexError):
+        dev = main_camera()
+    except IndexError:
         return CAMERA_RES[-1]
 
     usb = dev.get_info(rs.camera_info.usb_type_descriptor) if dev.supports(rs.camera_info.usb_type_descriptor) else "?"
@@ -576,8 +651,9 @@ class HumanTracker:
         if resolution is None:
             resolution = pick_resolution(fps)
         self.width, self.height = resolution
+        main_camera()                 # 메인 카메라가 없으면 여기서 멈춤
         self.pipeline = rs.pipeline()
-        cfg = rs.config()
+        cfg = _config()
         cfg.enable_stream(rs.stream.color, self.width, self.height, rs.format.bgr8, fps)
         cfg.enable_stream(rs.stream.depth, self.width, self.height, rs.format.z16, fps)
         profile = self.pipeline.start(cfg)
@@ -587,7 +663,15 @@ class HumanTracker:
         self.depth_scale = depth_sensor.get_depth_scale()
 
         if depth_preset in DEPTH_PRESETS:
-            depth_sensor.set_option(rs.option.visual_preset, DEPTH_PRESETS[depth_preset])
+            try:
+                depth_sensor.set_option(rs.option.visual_preset, DEPTH_PRESETS[depth_preset])
+            except RuntimeError as exc:
+                # 스트림 중 Ctrl+C 로 끝낸 뒤 카메라가 설정 쓰기를 거부하는 상태로 남는 경우가 있음 (2026-11-26 확인)
+                self.pipeline.stop()
+                raise SystemExit(
+                    f"카메라 depth 설정 실패 ({str(exc).strip()[-40:]}). 카메라가 이전 실행 상태로 남아 있습니다.\n"
+                    "  USB 를 뽑았다 꽂거나:  ~/teleop_env/bin/python -c \"import human_tracker as h; h.main_camera().hardware_reset()\"\n"
+                    "  (로봇에는 아직 아무것도 보내지 않았습니다)")
             if depth_sensor.supports(rs.option.laser_power):
                 depth_sensor.set_option(rs.option.laser_power, depth_sensor.get_option_range(rs.option.laser_power).max)
         self.align = rs.align(rs.stream.color)
