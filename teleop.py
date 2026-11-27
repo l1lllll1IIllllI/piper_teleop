@@ -148,6 +148,17 @@ REGRASP_CLOSE_SEC = 0.7
 # 다 조여짐: 닫은 채 돌리는 중 J6 이 명령을 TIGHT_ERR_DEG 넘게 못 따라가는 상태가 TIGHT_SEC 지속 → 더 돌리지 않음 (손을 가운데로 돌리면 해제)
 TIGHT_ERR_DEG = 8.0
 TIGHT_SEC = 0.4
+
+# 닿으면 물러지기 (yield): 그리퍼를 닫고 있을 때 관절이 명령을 못 따라가면 (= 무언가가 밀고 있음) 그 관절의 명령을 밀리는 쪽으로 조금씩 옮긴다
+#   쥔 부품이 상대 부품에 끼워진 상태에서 두 축이 어긋나 있으면 그 힘이 손목 관절의 오차로 나타난다 → 손목이 스스로 축을 따라간다
+#   (2026-11-27: 상판을 사람이 왼손으로 잡고 각도를 맞춰 줘야 겨우 조여졌음. 사람 손이 하던 "버티면서 따라가기" 를 로봇 쪽에 넣는 것)
+#   물체를 가정하지 않는다. 발동 조건은 "그리퍼 닫힘 + 관절 오차" 뿐. J6 (툴 축 회전) 은 제외: 나사 저항은 조여짐 판정이 본다
+YIELD = True                      # --no-yield 로 끔
+YIELD_GAIN = 1.5                  # 오차 (deadband 초과분) 1 deg 당 명령을 옮기는 속도 (deg/s)
+YIELD_DEADBAND_DEG = 2.0          # 이보다 작은 오차는 무시 (중력 처짐, 추종 지연)
+YIELD_MAX_DEG = np.array([4.0, 4.0, 4.0, 12.0, 12.0, 0.0])   # 관절별 최대로 물러나는 양. 손목 (J4, J5) 을 크게
+YIELD_RELAX_SEC = 1.5             # 그리퍼를 열면 이 시간 상수로 원래 명령으로 돌아감
+YIELD_MOVING_DEG = 3.0            # 명령이 목표를 이만큼 넘게 쫓아가는 중인 관절은 "이동 중 지연" 으로 보고 건너뜀
 # 꺾기 / 좌우 (아래팔 기준)
 FLEX_GAIN = 1.0                   # 꺾기 (손바닥 쪽/손등 쪽, 사람 ±60°)
 DEV_GAIN = 1.5                    # 좌우 (엄지 쪽/새끼 쪽, 사람 범위가 -25 ~ +35° 로 좁음)
@@ -270,6 +281,57 @@ def pose_problem(spec, q):
             return "gripper near base"
 
     return ""
+
+
+def ready_pose_for_pitch(spec, pitch_down_deg):
+    """
+    READY 자세에서 툴 축을 "수평에서 pitch_down_deg 만큼 아래" 로 바꾼 관절각 (deg). 90 = 지면에 수직 (바로 아래), 0 = 수평
+    twist 회전 모드에서는 추종 중 툴 방향이 시작 자세의 방향을 유지한다 → 수직으로 시작하면 계속 수직으로 작업한다
+    높이는 그대로 두고, 앞뒤 위치는 필요하면 앞으로 옮긴다 (툴을 눕힐수록 손목이 TCP 뒤로 빠져 base 금지 영역에 들어가기 때문)
+    """
+
+    K = spec.K
+    q0 = np.deg2rad(spec.ready_deg)
+    T = K.fk(q0, spec.tcp_offset)
+    now = np.arcsin(np.clip(-T[2, 2], -1.0, 1.0))
+    R = None
+    for sgn in (1.0, -1.0):                                    # base y 축 둘레로 돌려 원하는 기울기가 되는 쪽
+        a = sgn * (now - np.deg2rad(pitch_down_deg))
+        c, sn = np.cos(a), np.sin(a)
+        Rt = np.array([[c, 0.0, sn], [0.0, 1.0, 0.0], [-sn, 0.0, c]]) @ T[:3, :3]
+        if abs(np.degrees(np.arcsin(np.clip(-Rt[2, 2], -1.0, 1.0))) - pitch_down_deg) < 0.5 and Rt[0, 2] > -1e-6:
+            R = Rt
+            break
+    if R is None:
+        raise SystemExit(f"--ready-pitch {pitch_down_deg}: 이 기울기를 만들 수 없음")
+    reach = K.WRIST_TO_FLANGE + spec.tcp_offset
+    r_min = BASE_KEEPOUT_RADIUS + 0.01 + reach * np.cos(np.deg2rad(np.clip(pitch_down_deg, 0.0, 90.0))) + 0.06
+    seeds = [q0] + [np.deg2rad(v) for v in ([0, 90, -90, 0, 60, 0], [0, 100, -60, 0, 50, 0], [0, 70, -30, 0, -40, 0])]
+
+    def solve(x, z):
+        Tn = np.eye(4)
+        Tn[:3, :3] = R
+        Tn[:3, 3] = [x, 0.0, z]
+        for sd in seeds:
+            q, pe, re = K.ik(Tn, sd, spec.tcp_offset, iterations=200)
+            margin = np.min(np.minimum(np.rad2deg(q) - K.JOINT_MIN_DEG, K.JOINT_MAX_DEG - np.rad2deg(q)))
+            if pe < 0.002 and np.degrees(re) < 1.0 and margin >= 3.0 and not pose_problem(spec, q) and spec.engage_ok(q):
+                return q
+        return None
+
+    # 원래 READY 높이에서 안 되면 (가파른 기울기는 낮은 곳에서만 가능: 수직은 높이 약 0.10 m 이하) 가능한 가장 높은 곳을 찾는다
+    x0 = max(T[0, 3], r_min)
+    for z in np.arange(T[2, 3], 0.065, -0.01):
+        for x in sorted(np.arange(0.20, 0.46, 0.01), key=lambda v: abs(v - x0)):
+            if x < r_min - 0.06:
+                continue
+            q = solve(x, z)
+            if q is not None:
+                if z < T[2, 3] - 0.005 or abs(x - x0) > 0.005:
+                    print(f"[!] 툴 {pitch_down_deg:.0f} deg 는 READY 높이에서 낼 수 없어 TCP 를 앞 {x:.2f} m, 높이 {z:.2f} m 로 옮겼습니다 "
+                          f"(이 기울기로 닿는 가장 높은 곳)")
+                return np.round(np.rad2deg(q), 1)
+    raise SystemExit(f"--ready-pitch {pitch_down_deg}: 이 기울기로 갈 수 있는 READY 자세를 찾지 못함")
 
 
 def adapt_tool_pitch(spec, R, p):
@@ -416,6 +478,8 @@ class ArmTeleop:
         self.ratchet_count = 0          # 이번 추종에서 다시 잡은 횟수
         self.turned_deg = 0.0           # 이번 추종에서 닫은 그리퍼로 돌린 누적 각 (deg, 화면·기록용)
         self.tight = False              # 다 조여짐 판정 (손을 가운데로 돌리면 False)
+        self.yield_q = np.zeros(6)      # 닿아서 물러난 양 (rad). IK 결과에 더해 명령으로 보냄
+        self.t_yield = None
         self.tight_since = None
         self.t_rot = None
         self.t_ang = None
@@ -499,6 +563,7 @@ class ArmTeleop:
             print(f"[{self.label}] (k 없이 시작 → 지금 저장, 다시 하려면 정지 후 k)")
 
         self.ratchet, self.ratchet_count, self.turned_deg = None, 0, 0.0
+        self.yield_q, self.t_yield = np.zeros(6), None
         self.tight, self.tight_since = False, None
         self.reanchor(st, q0)
         self.engaged = True
@@ -895,6 +960,26 @@ class ArmTeleop:
                 self.last_good_p = self.ref["T"][:3, 3].copy()
             self.t_rot = None
 
+    def update_yield(self, now):
+        """닿으면 물러지기: 닫은 그리퍼에 걸리는 힘을 관절 오차로 보고 그 방향으로 명령을 옮긴다 (실제 로봇만)"""
+
+        dt = 0.0 if self.t_yield is None else min(max(now - self.t_yield, 0.0), 0.1)
+        self.t_yield = now
+        if self.o.dry_run or not self.o.yield_on or dt == 0.0:
+            return
+
+        if not self.grip_closed:
+            self.yield_q *= np.exp(-dt / YIELD_RELAX_SEC)          # 놓으면 원래 자세로
+            return
+
+        q_cmd = self.arm.q_cmd
+        err = np.rad2deg(q_cmd - self.arm.read_joints())           # + : 명령이 실제보다 앞서 있음 (그쪽으로 밀고 있음)
+        moving = np.abs(np.rad2deg(self.arm.q_target - q_cmd)) > YIELD_MOVING_DEG
+        e = np.sign(err) * np.maximum(np.abs(err) - YIELD_DEADBAND_DEG, 0.0)
+        e[moving] = 0.0
+        lim = np.deg2rad(YIELD_MAX_DEG)
+        self.yield_q = np.clip(self.yield_q - np.deg2rad(YIELD_GAIN * e * dt), -lim, lim)
+
     def check_tight(self, now):
         """닫은 채 돌리는 중인데 J6 이 명령을 못 따라감 → 다 조여진 것으로 보고 더 돌리지 않는다 (실제 로봇만)"""
 
@@ -1021,7 +1106,8 @@ class ArmTeleop:
         q = self.target_cartesian(st)
         if q is None:
             return
-        q = np.clip(q, self.K.JOINT_MIN, self.K.JOINT_MAX)
+        self.update_yield(now)
+        q = np.clip(q + self.yield_q, self.K.JOINT_MIN, self.K.JOINT_MAX)
 
         # 바닥/자기 충돌 체크
         # 범위를 벗어난 목표는 버리고 직전 목표 유지 (멈췄다 움직였다 반복하지 않게)
@@ -1080,7 +1166,7 @@ class ArmTeleop:
             + [f"fb{i + 1}_deg" for i in range(6)]
             + ["mapping", "hand_vec_x", "hand_vec_y", "hand_vec_z", "flex_deg", "dev_deg",
                "cmd_flex_deg", "cmd_dev_deg", "twist_extra_deg", "t_cam_ms", "cam_age_ms", "ts_domain",
-               "hand_open", "grip_cmd", "regrasp", "turned_deg"]
+               "hand_open", "grip_cmd", "regrasp", "turned_deg"] + [f"yield{i + 1}_deg" for i in range(5)]
         )
         print("기록 시작:", path)
 
@@ -1115,6 +1201,7 @@ class ArmTeleop:
             + self.cam_timing(st)
             + ["" if st.hand_open is None else f"{st.hand_open:.3f}", f"{self.grip_cmd:.3f}",
                "" if self.ratchet is None else self.ratchet["phase"], f"{self.turned_deg:.1f}"]
+            + [f"{v:.2f}" for v in np.rad2deg(self.yield_q[:5])]
         )
 
     @staticmethod
@@ -1196,6 +1283,8 @@ class ArmTeleop:
             text += f" REGRASP:{self.ratchet['phase']}"
         elif self.tight:
             text += " TIGHT"
+        if np.max(np.abs(self.yield_q)) > np.deg2rad(1.0):
+            text += f" yield {np.rad2deg(np.max(np.abs(self.yield_q))):.0f}"
         if self.o.mapping == "absolute":
             text += f" CAL x{self.cal['scale']:.2f}" if self.cal is not None else " no cal"
         return (text, (200, 200, 200))
@@ -1284,6 +1373,7 @@ class Options:
         self.mapping = args.map
         self.twist_boost = TWIST_BOOST
         self.auto_regrasp = AUTO_REGRASP and not getattr(args, "no_auto_regrasp", False)
+        self.yield_on = YIELD and not getattr(args, "no_yield", False)
         self.abs_origin = ABS_ORIGIN.copy()
         self.abs_origin[2] = args.abs_origin_z
         self.dry_run = args.dry_run
@@ -2138,6 +2228,10 @@ def main():
     ap.add_argument("--no-arm-collision", action="store_true", help="양팔 충돌 검사 끄기 (권장하지 않음)")
     ap.add_argument("--hand-model", choices=["wilor", "mediapipe"], default=None,
                     help="손 추정 모델 (기본 wilor: 손 방향이 뒤집히지 않음. 못 불러오면 mediapipe 로)")
+    ap.add_argument("--ready-pitch", type=float, default=None, metavar="DEG",
+                    help="READY 자세의 툴 기울기 (수평에서 아래로 deg). 90 = 지면에 수직 (바로 아래), 0 = 수평. 안 쓰면 45. PiPER 만")
+    ap.add_argument("--no-yield", action="store_true",
+                    help="닿으면 물러지기 (닫은 그리퍼에 힘이 걸리면 손목이 그 방향으로 따라감) 를 끔")
     ap.add_argument("--no-auto-regrasp", action="store_true",
                     help="닫은 그리퍼로 계속 돌릴 때 J6 한계에서 스스로 다시 잡는 동작 (열기 → 되감기 → 닫기) 을 끔")
     ap.add_argument("--no-interp", action="store_true",
@@ -2175,6 +2269,11 @@ def main():
     ap.add_argument("--depth-preset", default="medium_density",
                     choices=["medium_density", "high_accuracy", "default", "hand", "high_density"])
     args = ap.parse_args()
+
+    if args.ready_pitch is not None:
+        new = ready_pose_for_pitch(ROBOTS["piper"], args.ready_pitch)
+        print(f"READY 자세 (툴 {args.ready_pitch:.0f} deg 아래): {new} deg  ← 이전 {ROBOTS['piper'].ready_deg}")
+        ROBOTS["piper"].ready_deg = new
 
     for spec in ROBOTS.values():
         spec.ws_min[2] = args.table_z

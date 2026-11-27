@@ -15,6 +15,10 @@ import numpy as np
 LINK_RADIUS = 0.055          # 팔 link (m). 치수도의 팔 폭 97 mm 의 절반 + 여유
 TOOL_RADIUS = 0.075          # flange → Gripper 끝 (m). 치수도의 Gripper 폭 145 mm 의 절반
 TOOL_EXTRA = 0.01            # TCP 보다 Gripper 끝이 더 나와 있는 길이 (m). 치수도 140 mm − tcp_offset 130 mm
+# Gripper 를 몸통과 손가락 두 구간으로 나눔. 한 덩어리 (반지름 75 mm) 로 보면 두 그리퍼 끝이 18 cm 안으로 못 들어와
+# 한 팔이 상판을 잡고 다른 팔이 다리를 끼우는 작업이 막힌다 (2026-11-27 양팔 기록: 프레임의 18 % 가 "other arm" 으로 거부, 그때 TCP 간 0.18 m)
+FINGER_LEN = 0.10            # 끝에서 이 길이는 손가락 구간. 2026-11-27 사용자가 잰 값 "대략 10 cm" (정밀 측정 아님)
+FINGER_RADIUS = 0.045        # 손가락이 최대 (70 mm) 로 벌어졌을 때의 반폭 35 mm + 손가락 두께 여유
 
 
 def segment_distance(p1, q1, p2, q2):
@@ -61,7 +65,9 @@ def arm_capsules(K, q, tcp_offset, T_base=None):
     for a, b in zip(pts[:-1], pts[1:]):
         if np.linalg.norm(b - a) > 1e-6:                 # 원점이 겹치는 좌표계 (J1/J2, J4/J5) 는 건너뜀
             caps.append((a, b, LINK_RADIUS))
-    caps.append((pts[-1], tool_end, TOOL_RADIUS))
+    finger_start = tool_end - frames[-1][:3, 2] * FINGER_LEN
+    caps.append((pts[-1], finger_start, TOOL_RADIUS))            # 그리퍼 몸통 (손목 카메라 포함)
+    caps.append((finger_start, tool_end, FINGER_RADIUS))         # 손가락
 
     R, p = T_base[:3, :3], T_base[:3, 3]
     return [(R @ a + p, R @ b + p, r) for a, b, r in caps]

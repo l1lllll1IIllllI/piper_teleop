@@ -133,3 +133,53 @@ def test_hand_mode_gripper_is_proportional_to_five_finger_openness():
         t += DT
         arm.step(mk(t, 0.1))
     assert arm.arm._gripper_ratio == 0.0 and arm.grip_closed is True
+
+
+def test_yield_moves_command_toward_where_the_wrist_is_pushed():
+    """
+    닿으면 물러지기: 닫은 그리퍼에서 J5 가 명령보다 6 deg 밀린 채면 J5 명령이 그쪽으로 옮겨 가 오차가 deadband 까지 줄고,
+    한계 (12 deg) 를 넘지 않고, J6 과 밀리지 않은 관절은 그대로. 그리퍼를 열면 원래 명령으로 돌아간다
+    """
+
+    d, arm, t = start()
+    d.o.dry_run = False                                   # 실제 로봇 경로 (팔 객체는 dry-run 그대로: 아무것도 보내지 않음)
+    assert d.o.yield_on
+    pushed = {"deg": np.array([0.0, 0.0, 0.0, 0.0, 6.0, 0.0])}     # 외력: 실제 J5 가 처음 명령보다 6 deg 아래에 붙잡힘
+    q_hold = arm.arm.q_cmd.copy()
+    arm.arm.read_joints = lambda: q_hold - np.deg2rad(pushed["deg"])
+    arm.arm.motor_faults = lambda: {}
+
+    t = run(d, arm, t, 6.0, 0.0, 0.2)
+    y = np.rad2deg(arm.yield_q)
+    assert -4.5 < y[4] < -3.5, y                          # 6 deg 밀림 - deadband 2 deg = 4 deg 만큼 물러남
+    assert np.all(np.abs(np.delete(y, 4)) < 0.2), y       # 다른 관절과 J6 은 그대로
+    err = np.rad2deg(arm.arm.q_cmd - arm.arm.read_joints())
+    assert abs(err[4]) < 2.5                              # 미는 힘 (오차) 이 deadband 근처까지 줄었다
+
+    pushed["deg"] = np.zeros(6)
+    t = run(d, arm, t, 8.0, 0.0, 1.0)                     # 손을 폄 → 원래 명령으로
+    assert np.max(np.abs(np.rad2deg(arm.yield_q))) < 0.5
+
+
+def test_yield_is_limited():
+    """크게 밀려도 손목은 12 deg 까지만 물러난다 (15 deg 넘게 밀리면 걸림 보호가 추종을 풀므로 그 아래에서 확인)"""
+
+    d, arm, t = start()
+    d.o.dry_run = False
+    q_hold = arm.arm.q_cmd.copy()
+    arm.arm.read_joints = lambda: q_hold - np.deg2rad([0.0, 0.0, 0.0, 0.0, 14.5, 0.0])
+    arm.arm.motor_faults = lambda: {}
+    t = run(d, arm, t, 14.0, 0.0, 0.2)
+    assert arm.engaged
+    assert -12.01 <= np.rad2deg(arm.yield_q[4]) <= -11.0
+
+
+def test_yield_can_be_disabled():
+
+    d, arm, t = start("--no-yield")
+    d.o.dry_run = False
+    q_hold = arm.arm.q_cmd.copy()
+    arm.arm.read_joints = lambda: q_hold - np.deg2rad([0.0, 0.0, 0.0, 0.0, 6.0, 0.0])
+    arm.arm.motor_faults = lambda: {}
+    t = run(d, arm, t, 4.0, 0.0, 0.2)
+    assert np.max(np.abs(arm.yield_q)) == 0.0

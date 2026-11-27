@@ -442,6 +442,37 @@ def hand_openness(P, fist=None, flat=None):
     return float(np.clip((v - fist) / (flat - fist), 0.0, 1.0))
 
 
+def recover_main_camera(depth_preset="medium_density"):
+    """
+    이전 실행이 스트림 도중에 끝나면 (Ctrl+C 등) 카메라가 depth 설정 쓰기를 거부하는 상태로 남는다 (2026-11-26, 27 에 3 번 겪음).
+    스트림을 열기 전에 설정이 써지는지 보고, 안 되면 메인 카메라만 재시작한다 (USB 를 뽑았다 꽂는 것과 같음, 약 6 초).
+    로봇과는 무관한 동작이다.
+    """
+
+    try:
+        dev = main_camera()
+        sensor = dev.first_depth_sensor()
+        sensor.set_option(rs.option.visual_preset, DEPTH_PRESETS.get(depth_preset, sensor.get_option(rs.option.visual_preset)))
+        return False
+    except IndexError:
+        return False
+    except RuntimeError as exc:
+        if "busy" not in str(exc).lower():
+            raise
+    print("[!] 메인 카메라가 이전 실행 상태로 남아 있음 → 카메라를 재시작합니다 (약 6 초)")
+    dev.hardware_reset()
+    t0 = time.time()
+    while time.time() - t0 < 15.0:
+        time.sleep(1.0)
+        try:
+            main_camera().first_depth_sensor().get_option(rs.option.visual_preset)
+            if time.time() - t0 >= 5.0:
+                return True
+        except (RuntimeError, IndexError):
+            continue
+    raise SystemExit("메인 카메라를 재시작했지만 다시 잡히지 않음 → USB 를 뽑았다 꽂아 주세요 (로봇에는 아무것도 보내지 않았습니다)")
+
+
 def measure_up_vector_sysfs(sample_sec=IMU_SAMPLE_SEC):
     """
     udev 규칙이 없어 librealsense 로 IMU 스트림을 못 열 때: 커널이 공개하는 가속도계 값 (읽기 전용 파일) 을 읽는다
@@ -697,6 +728,8 @@ class HumanTracker:
         print(f"기록 재생: {source.dir} ({len(source)} 프레임, {self.width}x{self.height})")
 
     def _init_camera(self, resolution, fps, camera_pitch_deg, depth_preset):
+
+        recover_main_camera(depth_preset)
 
         # ---------------- 카메라 → body 회전 ----------------
         # camera(x 오른쪽, y 아래, z 앞) → body(X 앞, Y 왼쪽, Z 위)
