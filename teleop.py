@@ -53,10 +53,11 @@ import collision
 import sim_view
 import milly_kin
 from rgbd_io import RgbdRecorder
+import demo_recorder
 import piper_kin
 from human_tracker import HumanTracker
 from milly_arm import MillyArm
-from piper_arm import PiperArm, find_can_by_usb_product, resolve_piper_cans
+from piper_arm import PIPER_USB_PORT, PiperArm, find_can_by_usb_product, resolve_piper_cans
 
 
 # ============================================================
@@ -67,8 +68,7 @@ PIPER_CAN = "auto"                # auto: USB 제품 이름이 candleLight 인 C
 PIPER_CAN_USB = "candleLight"
 # 양팔 PiPER: 어댑터가 둘 다 candleLight 라 제품 이름으로는 구분 못 함 → USB 포트 경로로 고정
 #   scripts/check_can.sh 로 확인한 값 (예: "1-2:1.0") 을 적어 둠. 비워 두면 USB 포트 경로 순으로 left, right
-#   2026-11-26 확인: 왼팔 전원만 껐을 때 3-5.4.1 쪽 (can0) 프레임이 끊김. 허브의 다른 포트에 꽂으면 다시 확인할 것
-PIPER_USB_PORT = {"left": "3-5.4.1:1.0", "right": "3-5.4.2:1.0"}
+#   값은 piper_arm.PIPER_USB_PORT 한 곳에 둔다 (정책 실행기 run_policy.py 와 같이 씀)
 MILLY_PRODUCT_ID = "MILLY_Z4D7"   # 팔에 각인된 ID (motomind-milly-robots 로 확인) — 또는 --milly-id
 MILLY_CAN_USB = "usctocan"
 
@@ -131,11 +131,23 @@ TOOL_TILT_WARN_DEG = 6.0          # 로봇이 낼 수 있는 툴 방향이 목�
 ROT_DEADBAND_FULL_DEG = 0.0       # [full] deadband (--rot-deadband). 0 = 작은 회전도 그대로 전달, 떨림은 SO(3) 필터에 맡김
 FOLLOW_AZIMUTH_FULL = False       # [full] 에서는 끔: 켜면 손을 옆으로 옮기기만 해도 툴이 돌아 손 회전과 1:1 대응이 깨짐
 # 비틀기: 사람 손목은 ±60~80° 정도라 부족 → 배율 + 한계 근처에서 계속 회전 (위치 + 속도 혼합)
-TWIST_BOOST = False               # t 키: 비틀기 배율 TWIST_BOOST_GAIN + 한계 근처 계속 회전 (다리 나사 돌리기 등). 끄면 1:1 (이전과 같음)
-TWIST_BOOST_GAIN = 1.5            # 사람 비틀기 × 배율 = 툴 비틀기 (boost 일 때)
+TWIST_BOOST = True                # 그리퍼를 닫은 채 손을 크게 비틀고 있으면 툴이 계속 돌아감 (나사·뚜껑). t 키로 끔 (끄면 1:1 만)
+TWIST_BOOST_GAIN = 1.0            # 사람 비틀기 × 배율 = 툴 비틀기 (1.0: 평소 비틀기 느낌은 그대로)
 TWIST_RATE_START_DEG = 50.0       # 기준에서 이 이상 비튼 채로 있으면 툴이 계속 돌아감
 TWIST_RATE_FULL_DEG = 80.0        # 이만큼 비틀면 최대 속도
 TWIST_RATE_MAX_DEG_S = 60.0       # 계속 회전 최대 속도 (툴 deg/s) — 손을 가운데로 돌리면 멈춤, 돌아간 만큼은 유지
+
+# 자동 다시 잡기 (ratchet): 닫은 그리퍼로 계속 돌리다 J6 한계에 닿으면 로봇이 스스로 열기 → J6 되감기 → 닫기 → 이어서 돌림
+#   사람은 손을 비튼 채 있기만 하면 된다. 발동 조건은 "그리퍼 닫힘 + J6 한계 + 같은 방향 회전 요구" 뿐이고 물체를 가정하지 않는다
+#   되감는 동안 J1~J5 는 그 자리에 고정 (사람 손이 흔들려도 툴 축이 물체에서 벗어나지 않게)
+AUTO_REGRASP = True               # --no-auto-regrasp 로 끔
+REGRASP_STROKE_DEG = 150.0        # 한 번에 되감는 각 (J6 범위 안에서 가능한 만큼). 시뮬레이션의 scripted 조립은 160 deg stroke 를 씀
+REGRASP_VEL_DEG = 90.0            # 되감기 속도 (deg/s)
+REGRASP_OPEN_SEC = 0.7            # 그리퍼가 열리기를 기다리는 시간. 실제 PiPER 그리퍼 속도로 확인 필요 (HARDWARE_PENDING)
+REGRASP_CLOSE_SEC = 0.7
+# 다 조여짐: 닫은 채 돌리는 중 J6 이 명령을 TIGHT_ERR_DEG 넘게 못 따라가는 상태가 TIGHT_SEC 지속 → 더 돌리지 않음 (손을 가운데로 돌리면 해제)
+TIGHT_ERR_DEG = 8.0
+TIGHT_SEC = 0.4
 # 꺾기 / 좌우 (아래팔 기준)
 FLEX_GAIN = 1.0                   # 꺾기 (손바닥 쪽/손등 쪽, 사람 ±60°)
 DEV_GAIN = 1.5                    # 좌우 (엄지 쪽/새끼 쪽, 사람 범위가 -25 ~ +35° 로 좁음)
@@ -161,7 +173,12 @@ MAX_LEAD_M = 0.03                 # 명령 목표를 현재 로봇 위치에서 
 # 그리퍼
 GRIPPER_MAX_UM = 70000            # PiPER 최대 열림 (0.001 mm)
 GRIPPER_EFFORT = 1000             # PiPER 0.001 N·m (최대 5000)
-GRIP_MODE = "binary"              # binary: 열림/닫힘 2단계 (잡은 물건 놓치지 않음) | proportional: 손가락 벌린 만큼
+GRIP_MODE = "hand"                # hand: 다섯 손가락 펴짐에 비례 (주먹 = 닫힘, 다 폄 = 최대, 사이값 사용) | binary: 엄지-검지 2단계 | proportional: 엄지-검지 비례
+HAND_GRIP_LO = 0.15               # [hand] 손 펴짐 (0 주먹 ~ 1 다 폄) 이 이 이하면 그리퍼 완전히 닫힘
+HAND_GRIP_HI = 0.85               #        이 이상이면 완전히 열림. 사이는 선형
+HAND_GRIP_DEADBAND = 0.04         #        명령이 이보다 적게 바뀌면 그대로 둠 (추정 떨림으로 그리퍼가 떨지 않게)
+GRIP_CLOSED_BELOW = 0.35          #        그리퍼 명령이 이 아래면 "쥐고 있음" 으로 봄 (닫은 채 비틀면 계속 회전하는 기능의 조건)
+HAND_MOTION_RATE = 1.0            #        손 펴짐 변화 속도 (1/s) 가 이보다 크면 "손가락 움직이는 중" (그동안 팔 고정)
 GRIP_CLOSE_THRESH = 0.45          # [binary] grip ratio 가 이 아래로 내려가면 닫힘
 GRIP_OPEN_THRESH = 0.70           # [binary] 이 위로 올라가면 열림 (사이 구간은 상태 유지 = 히스테리시스)
 GRIP_CLOSE_RATIO = 0.30           # [proportional] 이 이하이면 완전히 닫힘
@@ -394,6 +411,12 @@ class ArmTeleop:
         self.blend_t0 = 0.0
         self.twist_extra = 0.0          # 비틀기 속도 모드로 더 돌아간 양 (rad)
         self.twist_step = 0.0
+        self.grip_cmd = 1.0             # [hand] 마지막으로 보낸 그리퍼 명령 (0 닫힘 ~ 1 열림)
+        self.ratchet = None             # 자동 다시 잡기 진행 상태 (dict: phase, t0, q, dir, done_deg) 또는 None
+        self.ratchet_count = 0          # 이번 추종에서 다시 잡은 횟수
+        self.turned_deg = 0.0           # 이번 추종에서 닫은 그리퍼로 돌린 누적 각 (deg, 화면·기록용)
+        self.tight = False              # 다 조여짐 판정 (손을 가운데로 돌리면 False)
+        self.tight_since = None
         self.t_rot = None
         self.t_ang = None
         self.wrist_d = np.zeros(2)      # 아래팔 기준 [꺾기, 좌우] 기준 대비 변화 (rad, 배율 전)
@@ -475,6 +498,8 @@ class ArmTeleop:
             self.calibrate(st)
             print(f"[{self.label}] (k 없이 시작 → 지금 저장, 다시 하려면 정지 후 k)")
 
+        self.ratchet, self.ratchet_count, self.turned_deg = None, 0, 0.0
+        self.tight, self.tight_since = False, None
         self.reanchor(st, q0)
         self.engaged = True
         self.lost_since = None
@@ -552,6 +577,7 @@ class ArmTeleop:
         """release=True: 걸림/충돌로 푸는 경우 → 명령을 실제 위치로 맞춰 더 밀지 않게 함"""
 
         self.engaged = False
+        self.ratchet = None
         self.arm.hold(at_actual=release)
         if reason:
             self.warn = reason
@@ -653,6 +679,12 @@ class ArmTeleop:
             lo, hi = self.K.JOINT_MIN_DEG[5] + 3.0, self.K.JOINT_MAX_DEG[5] - 3.0
             if (j6 > hi and q[5] >= self.q_ik[5] - 1e-4) or (j6 < lo and q[5] <= self.q_ik[5] + 1e-4):
                 self.twist_extra -= self.twist_step
+                self.turned_deg -= np.degrees(abs(self.twist_step))
+                if self.o.auto_regrasp and self.grip_closed and self.ratchet is None:
+                    # 닫은 채 계속 돌리라는 요구가 남았는데 J6 한계 → 스스로 다시 잡는다
+                    self.ratchet = dict(phase="open", t0=st.t, q=self.arm.q_target.copy(), dir=1.0 if j6 > hi else -1.0)
+                    self.twist_step = 0.0
+                    return None
             self.twist_step = 0.0
 
         self.q_ik = q
@@ -804,10 +836,83 @@ class ArmTeleop:
         self.t_rot = st.t
 
         rate = np.interp(np.degrees(abs(tw)), [TWIST_RATE_START_DEG, TWIST_RATE_FULL_DEG], [0.0, TWIST_RATE_MAX_DEG_S])
+        if rate == 0.0:
+            self.tight = False                    # 손을 가운데로 돌림 → 조여짐 판정 해제
+        if not self.grip_closed or self.tight:
+            rate = 0.0                            # 계속 회전은 "무언가를 쥐고 돌릴 때" 만. 열린 그리퍼의 방향 맞추기는 1:1
         self.twist_step = np.sign(tw) * np.deg2rad(rate) * dt
         self.twist_extra += self.twist_step
+        self.turned_deg += np.degrees(abs(self.twist_step))
 
         return TWIST_BOOST_GAIN * tw + self.twist_extra
+
+    def ratchet_step(self, st, now):
+        """
+        자동 다시 잡기: open (그리퍼 열기) → rewind (J6 만 반대로 되감기) → close (닫기) → 끝
+        끝나면 되감은 만큼 twist_extra 를 빼서 "지금 관절 = 지금 목표" 가 되게 하고, 위치 기준을 지금 손으로 다시 잡는다
+        (되감는 동안 손이 움직인 양이 한꺼번에 반영되지 않게). 손 비틀기 기준은 그대로 → 손을 비튼 채면 이어서 돌아간다
+        """
+
+        rt = self.ratchet
+        K = self.K
+
+        if rt["phase"] == "open":
+            self.arm.set_gripper(1.0)
+            if now - rt["t0"] >= REGRASP_OPEN_SEC:
+                lo, hi = K.JOINT_MIN_DEG[5] + 10.0, K.JOINT_MAX_DEG[5] - 10.0
+                j6 = np.rad2deg(rt["q"][5])
+                j6_new = float(np.clip(j6 - rt["dir"] * REGRASP_STROKE_DEG, lo, hi))
+                rt["done_deg"] = j6 - j6_new                      # 부호 있는 되감기 양 (J6 기준)
+                rt["q_rewind"] = rt["q"].copy()
+                rt["q_rewind"][5] = np.deg2rad(j6_new)
+                self.arm.set_target(rt["q_rewind"], max_vel_deg=REGRASP_VEL_DEG)
+                rt["phase"], rt["t0"] = "rewind", now
+            return
+
+        if rt["phase"] == "rewind":
+            if self.arm.at_target(tol_deg=1.0):
+                self.arm.set_gripper(0.0)
+                rt["phase"], rt["t0"] = "close", now
+            return
+
+        if rt["phase"] == "close":
+            if now - rt["t0"] < REGRASP_CLOSE_SEC:
+                return
+            # 툴 축 둘레 회전 = J6 회전 (PiPER 의 마지막 관절 축 = 툴 z) → 되감은 만큼 누적 비틀기에서 뺀다
+            self.twist_extra -= np.deg2rad(rt["done_deg"])
+            self.q_ik = rt["q_rewind"].copy()
+            self.grip_closed = True
+            self.ratchet = None
+            self.ratchet_count += 1
+            # 위치 기준만 다시: 지금 손 위치 = 지금 TCP 위치 (회전 기준 R, T 의 회전은 유지)
+            h = self.pos(st)
+            if h is not None and self.ref is not None:
+                self.ref["palm"] = h.copy()
+                self.ref["T"] = self.ref["T"].copy()
+                self.ref["T"][:3, 3] = K.fk(rt["q_rewind"], self.spec.tcp_offset)[:3, 3]
+                self.offset = np.zeros(3)
+                self.palm_prev = h.copy()
+                self.last_good_p = self.ref["T"][:3, 3].copy()
+            self.t_rot = None
+
+    def check_tight(self, now):
+        """닫은 채 돌리는 중인데 J6 이 명령을 못 따라감 → 다 조여진 것으로 보고 더 돌리지 않는다 (실제 로봇만)"""
+
+        if self.o.dry_run or not self.grip_closed or self.twist_step == 0.0 and self.tight_since is None:
+            self.tight_since = None
+            return
+        err = abs(np.rad2deg(self.arm.q_cmd[5] - self.arm.read_joints()[5]))
+        if err > TIGHT_ERR_DEG:
+            self.tight_since = self.tight_since or now
+            if now - self.tight_since > TIGHT_SEC and not self.tight:
+                self.tight = True
+                self.tight_since = None
+                # 밀고 있던 만큼 되돌려 힘을 푼다 (J6 명령을 실제 위치로)
+                back = np.deg2rad(err) * np.sign(self.arm.q_cmd[5] - self.arm.read_joints()[5])
+                self.twist_extra -= back
+                self.warn = f"다 조여짐 (J6 오차 {err:.0f} deg) → 회전 정지. 손을 가운데로 돌리면 해제"
+        else:
+            self.tight_since = None
 
     def flex_dev(self, st, rr):
         """아래팔 기준 손목 [꺾기, 좌우] 기준 대비 변화 × 배율 (rad). 아래팔을 모르거나 손이 빠르게 이동 중이면 마지막 값"""
@@ -838,8 +943,14 @@ class ArmTeleop:
             self.palm_hist.append(h.copy())
 
         # ---------------- 그리퍼 ----------------
-        if self.engaged and self.o.grip_follow and st.hand_valid:
-            if self.o.grip_mode == "binary":
+        if self.engaged and self.o.grip_follow and st.hand_valid and self.ratchet is None:
+            if self.o.grip_mode == "hand" and st.hand_open is not None:
+                g = float(np.clip((st.hand_open - HAND_GRIP_LO) / (HAND_GRIP_HI - HAND_GRIP_LO), 0.0, 1.0))
+                if abs(g - self.grip_cmd) > HAND_GRIP_DEADBAND or g in (0.0, 1.0):
+                    self.grip_cmd = g
+                self.grip_closed = self.grip_cmd < GRIP_CLOSED_BELOW
+                self.arm.set_gripper(self.grip_cmd)
+            elif self.o.grip_mode in ("binary", "hand"):       # hand 인데 손 펴짐 값이 없으면 (가짜 조작자 등) 2단계로
                 if self.grip_closed and st.grip_ratio > GRIP_OPEN_THRESH:
                     self.grip_closed = False
                 elif not self.grip_closed and st.grip_ratio < GRIP_CLOSE_THRESH:
@@ -856,6 +967,13 @@ class ArmTeleop:
             self.lost_since = None
             self.check_robot(now)
             return
+
+        # ---------------- 자동 다시 잡기 진행 중: 손과 무관하게 로봇이 진행 ----------------
+        if self.ratchet is not None:
+            self.ratchet_step(st, now)
+            self.check_robot(now)
+            return
+        self.check_tight(now)
 
         # ---------------- 추적 끊김 ----------------
         if h is None:
@@ -875,11 +993,13 @@ class ArmTeleop:
 
         # ---------------- 손가락 움직이는 중 → 팔 고정, 멈추면 기준 재설정 ----------------
         # (손이 빠르게 이동 중일 땐 grip ratio 흔들림으로 보고 고정 안 함)
-        self.grip_hist.append((now, st.grip_ratio))
+        by_hand = self.o.grip_mode == "hand" and st.hand_open is not None
+        sig = st.hand_open if by_hand else st.grip_ratio
+        self.grip_hist.append((now, sig))
         t_old, r_old = self.grip_hist[0]
-        rate = abs(st.grip_ratio - r_old) / max(now - t_old, 1e-3)
+        rate = abs(sig - r_old) / max(now - t_old, 1e-3)
 
-        if rate > FINGER_MOTION_RATE and self.hand_speed < FINGER_FREEZE_MAX_SPEED:
+        if rate > (HAND_MOTION_RATE if by_hand else FINGER_MOTION_RATE) and self.hand_speed < FINGER_FREEZE_MAX_SPEED:
             self.finger_moving = True
             self.finger_quiet_since = None
             return
@@ -959,7 +1079,8 @@ class ArmTeleop:
                "n_pts", "depth_normal", "msg", "warn", "hand_rx", "hand_ry", "hand_rz"]
             + [f"fb{i + 1}_deg" for i in range(6)]
             + ["mapping", "hand_vec_x", "hand_vec_y", "hand_vec_z", "flex_deg", "dev_deg",
-               "cmd_flex_deg", "cmd_dev_deg", "twist_extra_deg", "t_cam_ms", "cam_age_ms", "ts_domain"]
+               "cmd_flex_deg", "cmd_dev_deg", "twist_extra_deg", "t_cam_ms", "cam_age_ms", "ts_domain",
+               "hand_open", "grip_cmd", "regrasp", "turned_deg"]
         )
         print("기록 시작:", path)
 
@@ -992,6 +1113,8 @@ class ArmTeleop:
             + [f"{v:.2f}" for v in np.rad2deg(self.wrist_d)]
             + [f"{np.rad2deg(self.twist_extra):.2f}"]
             + self.cam_timing(st)
+            + ["" if st.hand_open is None else f"{st.hand_open:.3f}", f"{self.grip_cmd:.3f}",
+               "" if self.ratchet is None else self.ratchet["phase"], f"{self.turned_deg:.1f}"]
         )
 
     @staticmethod
@@ -1025,7 +1148,8 @@ class ArmTeleop:
             self.rot_line(st),
             (f"depth N={st.extra['n_pts']}" if "n_pts" in st.extra else "", (200, 200, 200)),
             (f"grip {self.o.grip_mode} {'ON' if self.o.grip_follow else 'OFF'}"
-             f"{'  CLOSED' if self.grip_closed and self.o.grip_mode == 'binary' else ''}", (255, 255, 255)),
+             f"{'  ' + format(self.grip_cmd * 100, '.0f') + '%' if self.o.grip_mode == 'hand' else ''}"
+             f"{'  CLOSED' if self.grip_closed else ''}", (255, 255, 255)),
             ("[fingers moving: arm hold]" if self.finger_moving else "", (0, 200, 255)),
             self.track_line(),
             self.jitter_line(),
@@ -1066,6 +1190,12 @@ class ArmTeleop:
             text = f"flex {f:+3.0f} dev {d:+3.0f}"
         if abs(self.twist_extra) > 1e-3:
             text += f" tw{np.rad2deg(self.twist_extra):+.0f}"
+        if self.turned_deg > 1.0:
+            text += f" turned {self.turned_deg / 360.0:.2f} rev"
+        if self.ratchet is not None:
+            text += f" REGRASP:{self.ratchet['phase']}"
+        elif self.tight:
+            text += " TIGHT"
         if self.o.mapping == "absolute":
             text += f" CAL x{self.cal['scale']:.2f}" if self.cal is not None else " no cal"
         return (text, (200, 200, 200))
@@ -1153,6 +1283,7 @@ class Options:
         self.mirror = np.diag([1.0, -1.0, 1.0]) if args.mirror else np.eye(3)
         self.mapping = args.map
         self.twist_boost = TWIST_BOOST
+        self.auto_regrasp = AUTO_REGRASP and not getattr(args, "no_auto_regrasp", False)
         self.abs_origin = ABS_ORIGIN.copy()
         self.abs_origin[2] = args.abs_origin_z
         self.dry_run = args.dry_run
@@ -1228,6 +1359,7 @@ class DualTeleop:
             camera_pitch_deg=args.camera_pitch,
             depth_preset=args.depth_preset,
             palm_method=args.palm,
+            hand_model=getattr(args, "hand_model", None),
         )
         for a in self.arms:
             a.arm_len_fn = self.tracker.arm_length
@@ -1249,6 +1381,8 @@ class DualTeleop:
             self.msg = "SPACE: start following (click this window first)"
         self.recording = False
         self.rgbd = None                # RgbdRecorder (v 키)
+        self.demo = None                # DemoRecorder (--demo-task): 추종 구간 하나 = episode 하나
+        self.wrist_cams = {}
         self.cal_pending = 0            # k: 어깨 선 보정 뒤 필터가 다시 안정될 때까지 기다렸다가 손 위치 저장
         self.quit_armed_t = None
         self.msg = ""
@@ -1509,6 +1643,77 @@ class DualTeleop:
                 a.arm.stop()
             raise
 
+    # ---------------- 모방학습용 시연 기록 ----------------
+
+    def setup_demo_recording(self):
+
+        task = getattr(self.args, "demo_task", None)
+        if not task:
+            return
+        sides = [a.side for a in self.arms]
+        self.wrist_cams, missing = demo_recorder.open_wrist_cameras(sides)
+        for m in missing:
+            print(f"[!] 손목 카메라 없음: {m} → 그 영상 없이 기록 (정책 학습에는 손목 영상이 필요함)")
+        cams = ["main"] + [f"wrist_{sd}" for sd in sides if sd in self.wrist_cams]
+        self.demo = demo_recorder.DemoRecorder(
+            getattr(self.args, "demo_root", "demos"), task, sides, cams,
+            save_depth=not getattr(self.args, "demo_no_depth", False),
+            extra_meta=dict(
+                dry_run=bool(self.args.dry_run), mapping=self.o.mapping, rot_mode=self.o.rot_mode,
+                gripper_max_um=GRIPPER_MAX_UM, robots={a.side: a.spec.name for a in self.arms},
+                wrist_serial={sd: c.serial for sd, c in self.wrist_cams.items()},
+                wrist_res=list(demo_recorder.WRIST_RES),
+                camera_pitch_deg=float(self.tracker.camera_pitch_deg), tilt_source=self.tracker.tilt_source,
+            ))
+        print(f"시연 기록: {self.demo.dir} (지금 {self.demo.n_saved()} 개). 추종 시작 = episode 시작, 추종 정지 = 저장, n = 방금 것을 실패로 표시")
+
+    def demo_step(self, states, now):
+        """메인 루프 한 바퀴마다. 추종 중인 팔이 있으면 episode 진행, 모두 멈추면 저장"""
+
+        if self.demo is None:
+            return
+        any_engaged = any(a.engaged for a in self.arms)
+
+        if any_engaged and not self.demo.active:
+            self.demo.start_episode()
+        elif not any_engaged and self.demo.active:
+            path = self.demo.end_episode(success=True)
+            if path:
+                print(f"시연 저장: {path} ({len(os.listdir(os.path.join(path, 'main')))} 프레임), 누적 {self.demo.n_saved()} 개")
+                self.msg = f"demo saved ({self.demo.n_saved()})  n = mark it failed"
+            else:
+                print("시연 버림 (1 초 미만)")
+            return
+
+        if not self.demo.active:
+            return
+
+        state, action, human = [], [], []
+        for a in self.arms:
+            gmax = float(getattr(a.arm, "gripper_max_um", GRIPPER_MAX_UM))
+            g_meas = a.arm.gripper_value()
+            g_meas = float(g_meas) / gmax if g_meas != "" else 0.0
+            g_cmd = a.arm._gripper_ratio
+            state += list(a.arm.read_joints()) + [g_meas]
+            action += list(a.arm.q_target) + [g_meas if g_cmd is None else float(g_cmd)]
+            st = states[a.side]
+            ok = bool(st.hand_valid)
+            human.append(np.r_[
+                float(ok), st.palm if ok else [np.nan] * 3,
+                (st.R_hand.ravel() if ok and st.R_hand is not None else [np.nan] * 9),
+                st.grip_ratio if ok and st.grip_ratio is not None else np.nan, float(a.engaged)])
+
+        fr = getattr(self.tracker, "last_frame", None)
+        images = {"main": None if fr is None else fr.color}
+        t_wrist = []
+        for sd, cam in self.wrist_cams.items():
+            img, t_img = cam.latest()
+            images[f"wrist_{sd}"] = img
+            t_wrist.append(t_img)
+        self.demo.add(now, state, action, images, depth=None if fr is None else fr.depth_raw,
+                      human=np.array(human, dtype=np.float32), t_wrist=np.array(t_wrist, dtype=np.float64),
+                      t_main=np.float64(np.nan if fr is None else fr.t))
+
     def alert(self, kind):
         """알림음 (warning / error / start). 재생 프로그램이 없거나 --no-sound 면 아무것도 안 함. 0.7 초에 한 번만"""
 
@@ -1633,6 +1838,8 @@ class DualTeleop:
 
         self.connect()
 
+        self.setup_demo_recording()
+
         # 실제 로봇을 움직이는 실행은 항상 기록 (c 키를 잊거나 키가 안 먹어 기록이 없던 일: 2026-11-27). 끄려면 --no-record
         if not self.args.dry_run and not getattr(self.args, "no_record", False):
             self.toggle_record()
@@ -1672,6 +1879,9 @@ class DualTeleop:
                         if np.max(np.abs(q_c - q_a)) > 5.0 and t_now - lag_t[a.side] > 1.0:
                             lag_t[a.side] = t_now
                             print(f"[!] {a.label}: 팔이 명령을 따르지 않음. 명령 {np.round(q_c, 1)} / 실제 {np.round(q_a, 1)} deg")
+
+                self.update_sim()                # (61bc593 에서 실수로 빠졌던 줄: --sim 창이 갱신되지 않았음)
+                self.demo_step(states, time.perf_counter())
 
                 n_frames += 1
                 if self.args.frames and n_frames >= self.args.frames:      # 자동 점검용: 정해진 프레임 수 뒤 종료
@@ -1783,7 +1993,8 @@ class DualTeleop:
                             a.disengage("depth 방식 변경 → SPACE 로 다시 시작")
 
                 elif key == ord("b"):
-                    self.o.grip_mode = "proportional" if self.o.grip_mode == "binary" else "binary"
+                    modes = ["hand", "binary", "proportional"]
+                    self.o.grip_mode = modes[(modes.index(self.o.grip_mode) + 1) % len(modes)]
 
                 elif key in (ord("["), ord("]")):
                     f = 0.8 if key == ord("[") else 1.25
@@ -1795,6 +2006,12 @@ class DualTeleop:
 
                 elif key == ord("v"):
                     self.toggle_rgbd()
+
+                elif key == ord("n") and self.demo is not None:
+                    path = self.demo.mark_last_failed()
+                    if path:
+                        print(f"실패로 표시: {path}")
+                        self.msg = "last demo marked as failed"
 
                 elif key == ord("x"):
                     self.engage_at = None
@@ -1812,6 +2029,10 @@ class DualTeleop:
                 a.stop_record()
             if self.rgbd is not None:
                 self.toggle_rgbd()
+            if self.demo is not None:
+                self.demo.close()
+            for cam in self.wrist_cams.values():
+                cam.close()
             if self.sim is not None:
                 snap = self.sim.snapshot() if hasattr(self.sim, "snapshot") else None
                 if snap and snap.get("assembly"):
@@ -1898,6 +2119,10 @@ def main():
                     help="왼팔 PiPER CAN 이름 (auto: candleLight 어댑터, 둘이면 USB 포트 순 또는 PIPER_USB_PORT)")
     ap.add_argument("--right-can", "--milly-can", dest="right_can", default="auto",
                     help="오른팔 CAN 이름 (PiPER: auto = 남은 candleLight 어댑터 / Milly: auto = usctocan)")
+    ap.add_argument("--demo-task", default=None,
+                    help="모방학습용 시연 기록을 켜고 demos/<이름>/ 에 저장. 추종 시작 = episode 시작, 추종 정지 = 저장, n = 방금 것을 실패로 표시")
+    ap.add_argument("--demo-root", default="demos", help="시연 저장 폴더")
+    ap.add_argument("--demo-no-depth", action="store_true", help="시연 기록에서 메인 카메라 depth 를 저장하지 않음")
     ap.add_argument("--view-scale", type=float, default=VIEW_SCALE,
                     help="화면 창 확대 배율 (보이는 범위는 같고 크게만 보임)")
     ap.add_argument("--no-sound", action="store_true", help="알림음 끄기 (추종 시작, 작업 공간 한계, 추종 해제)")
@@ -1911,6 +2136,10 @@ def main():
                     help="왼팔 base 좌표계에서 본 오른팔 base 위치 (m) 와 수직축 회전 (deg). --base-sep 대신")
     ap.add_argument("--arm-clearance", type=float, default=ARM_CLEARANCE_M, help="두 팔 모델 사이 최소 거리 (m)")
     ap.add_argument("--no-arm-collision", action="store_true", help="양팔 충돌 검사 끄기 (권장하지 않음)")
+    ap.add_argument("--hand-model", choices=["wilor", "mediapipe"], default=None,
+                    help="손 추정 모델 (기본 wilor: 손 방향이 뒤집히지 않음. 못 불러오면 mediapipe 로)")
+    ap.add_argument("--no-auto-regrasp", action="store_true",
+                    help="닫은 그리퍼로 계속 돌릴 때 J6 한계에서 스스로 다시 잡는 동작 (열기 → 되감기 → 닫기) 을 끔")
     ap.add_argument("--no-interp", action="store_true",
                     help="100 Hz 명령의 목표 보간 끄기 (이전 동작: 느린 동작에서 비전 주기 계단 명령)")
     ap.add_argument("--milly-id", default=MILLY_PRODUCT_ID, help="Milly 제품 ID (팔에 각인, 예: MILLY_6TG5)")
@@ -1931,7 +2160,8 @@ def main():
                     help="손 회전 추종: twist(비틀기만, 기본) / arm(아래팔 방향 = 접근 축, 손 비틀기 = 축 둘레) / wrist / yaw / full(손 방향 3축) / off")
     ap.add_argument("--rot-deadband", type=float, default=ROT_DEADBAND_FULL_DEG,
                     help="[--rot full] 이보다 작은 손 회전(deg)은 무시. 기본 0")
-    ap.add_argument("--grip", choices=["binary", "proportional"], default=GRIP_MODE)
+    ap.add_argument("--grip", choices=["hand", "binary", "proportional"], default=GRIP_MODE,
+                    help="hand: 다섯 손가락 펴짐에 비례 (기본) / binary: 엄지-검지 2단계 / proportional: 엄지-검지 비례")
     ap.add_argument("--adaptive", action="store_true", help="속도 적응 스케일 켜기 (경로 의존, 기본 OFF)")
     ap.add_argument("--no-adaptive", action="store_true", help="속도 적응 스케일 끄기 (지금은 기본값, 이전 명령 호환용)")
     ap.add_argument("--rel-scale", type=float, default=REL_SCALE,

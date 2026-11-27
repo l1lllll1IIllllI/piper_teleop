@@ -55,6 +55,12 @@ def list_can_by_usb_product(keyword):
     return sorted(found, key=lambda x: x[1])
 
 
+# 양팔 PiPER: 어댑터가 둘 다 candleLight 라 제품 이름으로는 구분 못 함 → USB 포트 경로로 고정 (scripts/check_can.sh 로 확인)
+#   2026-11-26 확인: 왼팔 전원만 껐을 때 3-5.4.1 쪽 (can0) 프레임이 끊김. 허브의 다른 포트에 꽂으면 다시 확인할 것
+PIPER_USB_PORT = {"left": "3-5.4.1:1.0", "right": "3-5.4.2:1.0"}
+PIPER_CAN_USB = "candleLight"
+
+
 def resolve_piper_cans(sides, requested, usb_ports, keyword, cans=None):
     """
     양팔 PiPER 의 CAN 이름 결정 → {side: can 이름}

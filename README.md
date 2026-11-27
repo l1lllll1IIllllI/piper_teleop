@@ -74,6 +74,19 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 실제 로봇 첫 실행 절차: 실행 → `r` (양팔 READY 자세로 천천히 이동) → 카메라를 정면으로 보고 양손을 편한 작업 자세로 → `k` (보정) → `SPACE` (양팔 추종 시작) → 천천히 움직여 방향 확인.
 한 팔만 시작/정지는 `1` (왼팔 PiPER) / `2` (오른팔 Milly).
 
+## 손 추정, 그리퍼, 나사 돌리기 (2026-11-27)
+
+| 항목 | 지금 기본 | 이전 방식으로 |
+|---|---|---|
+| 손 추정 모델 | **WiLoR** (`hand_wilor.py`). 같은 녹화에서 손 방향 뒤집힘 0 회 (MediaPipe 16 회), 좌우 손 혼동 0 회 (14 회), 속도 같음 (약 23 ms). 못 불러오면 MediaPipe 로 자동 전환. 어깨·팔꿈치는 MediaPipe Pose | `--hand-model mediapipe` |
+| 그리퍼 | **다섯 손가락 펴짐에 비례** (주먹 = 닫힘, 다 폄 = 최대, 사이값 사용) | `--grip binary` 또는 `b` 키 |
+| 닫은 채 계속 돌리기 | 그리퍼를 닫고 손목을 50 deg 넘게 비튼 채 있으면 툴이 계속 돈다. 손을 가운데로 돌리면 멈춤 | `t` 키 |
+| 자동 다시 잡기 | 계속 돌리다 J6 한계에 닿으면 스스로 열기 → J6 150 deg 되감기 → 닫기 → 이어서 돌림. 그동안 J1 ~ J5 고정 | `--no-auto-regrasp` |
+| 다 조여짐 | 닫은 채 돌리는 중 J6 이 명령을 8 deg 넘게 못 따라가는 상태가 0.4 s 지속되면 회전 정지 | |
+
+검증 상태: 오른팔 실제 추종 1 회 (276 s 중 추종 200 s) — 손 유효 프레임 99.7 %, 닫은 채 돌린 누적 891 deg, 자동 다시 잡기 10 회. 허공 시험이고 다리를 쥐고 조인 적은 아직 없다.
+"다 조여짐" 판정과 양팔, 왼손의 WiLoR 처리는 실제에서 미확인 (HARDWARE_PENDING). 비교 그래프: `teleop_logs/wrist_check/hand_estimator_comparison.pdf` (git 제외).
+
 ## 키
 
 | 키 | 동작 |
@@ -184,6 +197,36 @@ python replay_rgbd.py teleop_logs/rgbd_<시각>_static_1m --palm plane --tag pla
   계산 시간, 촬영 → 수신 지연). 지표의 뜻은 파일 머리말.
 - 용량: 848x480 합성 영상으로 잰 값이 JPEG 약 12 MB/s, PNG 약 29 MB/s (30 fps, 누락 0). 실제 영상에서는 다를 수 있다.
 - 기록 폴더는 `.gitignore` 의 `teleop_logs/` 아래라 Git 에 올라가지 않는다.
+
+## 모방학습 (시연 기록 → 학습 → 실행)
+
+상태: 기록기·변환기·학습은 가짜 시연으로 끝까지 확인 (SIMULATION_ONLY). 실행기는 안전 검사 테스트만 통과, 실제 로봇에서는 그림자 모드도 아직 미확인 (HARDWARE_PENDING).
+
+```bash
+# 1. 시연 기록 (teleop 환경). 추종 시작 = episode 시작, 추종 정지 = 저장, n = 방금 것을 실패로 표시
+~/teleop_env/bin/python teleop.py --base-sep 0.35 --demo-task leg_pick
+
+# 2. LeRobot 데이터셋으로 변환 (학습 환경 ~/lerobot_env: lerobot 0.7, torch, piper_sdk, pyrealsense2)
+~/lerobot_env/bin/python scripts/demos_to_lerobot.py demos/leg_pick --out datasets/leg_pick --task-text "pick up the table leg"
+
+# 3. 학습 (RTX 5090 에서 ACT 약 20 step/s)
+~/lerobot_env/bin/lerobot-train --dataset.repo_id=local/leg_pick --dataset.root=datasets/leg_pick \
+    --policy.type=act --policy.device=cuda --policy.push_to_hub=false --output_dir=outputs/leg_pick --steps=50000 --batch_size=8
+
+# 4. 그림자 모드: 로봇 상태와 손목 영상을 읽어 정책이 낼 목표만 계산 (CAN 으로 아무것도 보내지 않음)
+~/lerobot_env/bin/python run_policy.py outputs/leg_pick/checkpoints/last/pretrained_model --base-sep 0.35
+
+# 5. 실제 실행: 팔마다 y 확인 후 enable. 전원 스위치에 손이 닿는 상태에서
+~/lerobot_env/bin/python run_policy.py outputs/leg_pick/checkpoints/last/pretrained_model --base-sep 0.35 --execute
+```
+
+| 파일 | 내용 |
+|---|---|
+| `demo_recorder.py` | episode 기록: 메인 카메라 컬러·depth (사람 시연 영상), 손목 카메라 컬러, state / action (팔마다 관절 6 + 그리퍼), 사람 손 자세. 손목 카메라 serial 도 여기 |
+| `scripts/demos_to_lerobot.py` | 성공 episode 만 골라 일정 주기 (기본 20 Hz) 로 다시 뽑아 LeRobot 형식으로. 정책 입력은 손목 영상 + state (메인 카메라는 사람을 비추므로 기본 제외) |
+| `run_policy.py` | 정책 실행. 기본은 그림자 모드, `--execute` 로만 전송. 시작 자세 차이, 작업 공간, 양팔 거리, 걸림, 모터 오류, 영상 끊김, 시간 제한에서 정지 |
+
+시연은 같은 시작 자세 (`r` 의 READY) 에서, 한 가지 짧은 동작만, 30 ~ 50 개. `demos/`, `datasets/`, `outputs/` 는 git 에 올리지 않는다.
 
 ## 매핑
 

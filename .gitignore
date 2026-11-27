@@ -10,3 +10,6 @@ docs/env_logs/
 
 # 외부에서 받은 모델 (scripts/fetch_piper_mujoco_model.sh)
 third_party/
+demos/
+datasets/
+outputs/

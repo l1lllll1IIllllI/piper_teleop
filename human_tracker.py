@@ -89,6 +89,22 @@ ROT_JUMP_DEG = 35.0               # 손 방향이 한 프레임에 이보다 크
 ROT_JUMP_ACCEPT = 4               # 연속 이만큼 계속되면 실제 변화로 받아들이고 회전 기준 재설정 (st.extra["rot_reset"])
 FILTER_GRIP = (2.0, 0.5)
 
+# 손 옆방향 (R_hand 둘째 열) 을 어디서 얻나
+#   palm:    손목→검지 MCP, 손목→새끼 MCP 의 외적 (+ 손바닥이 카메라를 향할 때 depth 평면 법선을 섞음). 기본
+#   knuckle: 검지 MCP → 새끼 MCP 선을 손가락 축에 수직으로 투영
+#   두 방식은 수식상 거의 같다 (외적을 풀면 둘 다 관절 선이 주성분). 합성 잡음 시험에서도 비틀기 오차가 같았다 (tests/test_hand_estimates.py)
+#   → 2026-11-27 기록의 "손가락이 카메라를 향할 때 손바닥 법선이 프레임마다 뒤집힘" 은 이 선택으로 고쳐지지 않는다. landmark 자체가 흔들린 것
+HAND_LATERAL = "palm"
+
+# 손 추정 모델: wilor (기본, 손가락이 카메라를 향해도 손 방향이 뒤집히지 않음: hand_wilor.py 의 비교 참고) | mediapipe (이전)
+#   wilor 를 불러오지 못하면 (GPU / 패키지 없음) 경고를 내고 mediapipe 로 돌아간다. 어깨·팔꿈치·손목 (Pose) 은 계속 MediaPipe
+HAND_MODEL = "wilor"
+
+# 다섯 손가락 펴짐: 손가락마다 (끝 ↔ MCP 직선 거리) / (마디 길이 합) → 주먹 약 0.35, 다 펴면 약 1.0. 다섯 개 평균을 0 ~ 1 로
+HAND_OPEN_FIST = 0.55             # 평균이 이 이하면 0 (주먹). MediaPipe 는 주먹이 0.46 ~ 0.50 으로 나옴 (2026-11-27 녹화)
+HAND_OPEN_FLAT = 0.92             # 이 이상이면 1 (다 폄)
+FINGER_CHAINS = [(1, 2, 3, 4), (5, 6, 7, 8), (9, 10, 11, 12), (13, 14, 15, 16), (17, 18, 19, 20)]   # 엄지 ~ 새끼의 landmark 번호
+
 
 # ============================================================
 # ONE EURO FILTER (지연은 작게, 떨림은 줄이기)
@@ -269,6 +285,7 @@ class HumanState:
     palm: np.ndarray = None          # body frame (m)
     R_hand: np.ndarray = None        # body frame, columns = [손가락 방향, 손 옆방향, 손바닥 법선]
     grip_ratio: float = None         # 엄지-검지 거리 / 손바닥 크기
+    hand_open: float = None          # 다섯 손가락이 펴진 정도: 0 (주먹) ~ 1 (다 폄). 모르면 None
 
     arm_valid: bool = False
     shoulder: np.ndarray = None
@@ -387,6 +404,42 @@ def raw_accel_to_up(raw_xyz):
 
     x, y, z = raw_xyz
     return unit(np.array([-x, y, -z], dtype=float))
+
+
+def hand_frame(P, side, lateral=None):
+    """
+    손 landmark 21 개 (3D, 카메라 축) → 회전행렬, 열 = [손가락 방향, 손 옆방향, 손바닥 법선]
+    옆방향의 부호는 이전 방식 (palm) 과 같다: 오른손 n = (P5-P0)×(P17-P0), 왼손은 반대, y = n × x
+    """
+
+    lateral = HAND_LATERAL if lateral is None else lateral
+    x_h = unit(P[9] - P[0])                               # 손목 → 중지 MCP (손가락 방향)
+    sgn = -1.0 if side == "left" else 1.0
+
+    if lateral == "knuckle":
+        k = P[17] - P[5]                                  # 검지 MCP → 새끼 MCP
+        y_h = sgn * unit(k - np.dot(k, x_h) * x_h)
+        z_h = np.cross(x_h, y_h)
+    else:
+        n = sgn * unit(np.cross(P[5] - P[0], P[17] - P[0]))
+        z_h = unit(n - np.dot(n, x_h) * x_h)
+        y_h = np.cross(z_h, x_h)
+
+    return np.column_stack([x_h, y_h, z_h])
+
+
+def hand_openness(P, fist=None, flat=None):
+    """다섯 손가락이 펴진 정도 0 (주먹) ~ 1 (다 폄). 손 안의 상대 길이만 써서 손 크기와 거리에 무관. fist / flat: 모델마다 다른 원시값 범위"""
+
+    fist = HAND_OPEN_FIST if fist is None else fist
+    flat = HAND_OPEN_FLAT if flat is None else flat
+
+    vals = []
+    for a, b, c, d in FINGER_CHAINS:
+        seg = np.linalg.norm(P[b] - P[a]) + np.linalg.norm(P[c] - P[b]) + np.linalg.norm(P[d] - P[c])
+        vals.append(np.linalg.norm(P[d] - P[a]) / max(seg, 1e-6))
+    v = float(np.mean(vals))
+    return float(np.clip((v - fist) / (flat - fist), 0.0, 1.0))
 
 
 def measure_up_vector_sysfs(sample_sec=IMU_SAMPLE_SEC):
@@ -540,6 +593,7 @@ class _Side:
         self.f_palm = mk()
         self.f_R = OneEuroSO3(*FILTER_ROT)
         self.f_grip = OneEuro(*FILTER_GRIP)
+        self.f_open = OneEuro(*FILTER_GRIP)
         self.f_sh = OneEuro(*FILTER_SHOULDER)
         self.f_el, self.f_wr = mk(), mk()
         self.f_ang = OneEuro(*FILTER_WRIST_ANG)
@@ -550,7 +604,7 @@ class _Side:
 
     def reset(self):
 
-        for f in (self.f_palm, self.f_R, self.f_grip, self.f_sh, self.f_el, self.f_wr, self.f_ang, self.f_fa):
+        for f in (self.f_palm, self.f_R, self.f_grip, self.f_open, self.f_sh, self.f_el, self.f_wr, self.f_ang, self.f_fa):
             f.reset()
         self.last_palm_cam = None
         self.jump_count = 0
@@ -581,6 +635,7 @@ class HumanTracker:
         depth_preset="medium_density",
         palm_method="region",
         source=None,
+        hand_model=None,
     ):
 
         self.sides = tuple(sides)
@@ -589,6 +644,7 @@ class HumanTracker:
         self.depth_min = depth_min
         self.depth_max = depth_max
         self.max_jump_m = max_jump_m
+        self._hand_model_req = hand_model
         self.palm_method = palm_method      # region: 손바닥 영역 평균 depth | plane: 영역 평면 ∩ 기준점 시선 | patch: 중심 13x13
 
         self.source = source
@@ -608,12 +664,24 @@ class HumanTracker:
             min_detection_confidence=0.5,
             min_tracking_confidence=0.5,
         )
-        self.hands = mp_hands.Hands(
-            max_num_hands=2,
-            model_complexity=1,
-            min_detection_confidence=0.6,
-            min_tracking_confidence=0.5,
-        )
+        self.hand_model = "mediapipe"
+        self.open_range = (HAND_OPEN_FIST, HAND_OPEN_FLAT)
+        if (self._hand_model_req or HAND_MODEL) == "wilor":
+            try:
+                import hand_wilor
+                self.hands = hand_wilor.WilorHands()
+                self.hand_model = "wilor"
+                self.open_range = (hand_wilor.OPEN_FIST, hand_wilor.OPEN_FLAT)
+                print(f"손 추정: WiLoR ({self.hands.device})")
+            except Exception as exc:                         # 패키지 / GPU / 가중치 문제 → 이전 방식으로 계속
+                print(f"[!] WiLoR 를 쓸 수 없음 ({type(exc).__name__}: {str(exc)[:80]}) → MediaPipe Hands 사용")
+        if self.hand_model == "mediapipe":
+            self.hands = mp_hands.Hands(
+                max_num_hands=2,
+                model_complexity=1,
+                min_detection_confidence=0.6,
+                min_tracking_confidence=0.5,
+            )
 
     def _init_replay(self, source):
 
@@ -1002,25 +1070,28 @@ class HumanTracker:
         # ---------------- 손 방향 (world landmark, 카메라 축 기준) ----------------
         P = np.array([[l.x, l.y, l.z] for l in world_lm.landmark])
 
-        x_h = unit(P[9] - P[0])                               # 손목 → 중지 MCP (손가락 방향)
-        n = np.cross(P[5] - P[0], P[17] - P[0])               # 오른손 기준 손바닥 바깥쪽
-        if s.side == "left":
-            n = -n
-        n = unit(n)
+        if HAND_LATERAL == "knuckle":
+            R_cam = hand_frame(P, s.side)
+        else:
+            x_h = unit(P[9] - P[0])                               # 손목 → 중지 MCP (손가락 방향)
+            n = np.cross(P[5] - P[0], P[17] - P[0])               # 오른손 기준 손바닥 바깥쪽
+            if s.side == "left":
+                n = -n
+            n = unit(n)
 
-        # 손바닥이 카메라 쪽을 향해 평평하게 잘 보일 때만 depth 평면 법선을 섞음 (부호는 MediaPipe 쪽에 맞춤)
-        # 비스듬히 보이면 (예: 손바닥이 아래를 향함) depth 점이 띠 모양이라 법선이 틀어짐 → 섞지 않음
-        if n_depth is not None and abs(np.dot(n_depth, unit(p_cam))) < NORMAL_MIN_FACING:
-            n_depth = None
-        if n_depth is not None:
-            if np.dot(n_depth, n) < 0:
-                n_depth = -n_depth
-            n = unit(NORMAL_BLEND * n_depth + (1.0 - NORMAL_BLEND) * n)
-            st.extra["depth_normal"] = True
+            # 손바닥이 카메라 쪽을 향해 평평하게 잘 보일 때만 depth 평면 법선을 섞음 (부호는 MediaPipe 쪽에 맞춤)
+            # 비스듬히 보이면 (예: 손바닥이 아래를 향함) depth 점이 띠 모양이라 법선이 틀어짐 → 섞지 않음
+            if n_depth is not None and abs(np.dot(n_depth, unit(p_cam))) < NORMAL_MIN_FACING:
+                n_depth = None
+            if n_depth is not None:
+                if np.dot(n_depth, n) < 0:
+                    n_depth = -n_depth
+                n = unit(NORMAL_BLEND * n_depth + (1.0 - NORMAL_BLEND) * n)
+                st.extra["depth_normal"] = True
 
-        z_h = unit(n - np.dot(n, x_h) * x_h)
-        y_h = np.cross(z_h, x_h)
-        R_cam = np.column_stack([x_h, y_h, z_h])
+            z_h = unit(n - np.dot(n, x_h) * x_h)
+            y_h = np.cross(z_h, x_h)
+            R_cam = np.column_stack([x_h, y_h, z_h])
 
         R_cam = self._reject_rot_jump(s, R_cam, st)
 
@@ -1049,6 +1120,7 @@ class HumanTracker:
             st.hand_vec = st.palm - s.shoulder
         st.R_hand = R_body
         st.grip_ratio = float(s.f_grip(np.array([grip]), t)[0])
+        st.hand_open = float(np.clip(s.f_open(np.array([hand_openness(P, *self.open_range)]), t)[0], 0.0, 1.0))
         st.hand_valid = True
 
     # --------------------------------------------------------

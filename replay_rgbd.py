@@ -87,10 +87,10 @@ def summarize(rows, sides, frames, proc_ms):
     return out
 
 
-def run(rec_dir, tag="baseline", palm="region", show=False, limit=0):
+def run(rec_dir, tag="baseline", palm="region", show=False, limit=0, hand_model=None):
 
     src = ReplaySource(rec_dir)
-    tracker = HumanTracker(source=src, palm_method=palm)
+    tracker = HumanTracker(source=src, palm_method=palm, hand_model=hand_model)
     sides = tracker.sides
 
     rows, frames, proc_ms = [], [], []
