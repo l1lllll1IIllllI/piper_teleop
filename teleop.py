@@ -127,6 +127,13 @@ ROT_DEADBAND_DEG = 3.0            # 이보다 작은 손 회전은 무시 (손 �
 ARM_DIR_GAIN = 1.5                # [arm] 아래팔이 기준에서 기운 각 × 이 값 = 툴 축이 기우는 각 (팔을 30 deg 내리면 툴은 45 deg)
 ARM_DIR_MAX_RATE_DEG_S = 120.0    # [arm] 툴 축이 도는 속도 한계 (신호가 튀거나 출처가 바뀔 때 휙 돌지 않게)
 ARM_SNAP_DEG = 8.0                # [arm] 툴 축이 수직 아래 / 수평에서 이 각 안이면 정확히 그 방향으로 (그 밖 8 deg 에 걸쳐 원래 각으로 복귀)
+# [pitch] 손가락 방향이 위아래로 기운 만큼 툴 축의 숙임 각을 바꾼다 (+ 비틀기). 좌우 방향 (yaw) 은 TCP 위치를 따라감
+#   숙임 각은 수평 (0 deg) ~ 수직 (90 deg) 사이로 제한 → 손을 충분히 숙이거나 들면 정확히 수직 / 수평에서 멈춘다
+#   (2026-11-28: 툴 방향을 시작 자세로 고정하면 "집을 때의 각도" 와 "끼울 때의 각도" 를 같이 낼 수 없었음)
+PITCH_GAIN = 1.5                  # 손 숙임 변화 × 이 값 = 툴 숙임 변화 (손 30 deg → 툴 45 deg)
+PITCH_DEADBAND_DEG = 5.0          # 이보다 작은 손 숙임 변화는 무시
+PITCH_MAX_RATE_DEG_S = 60.0       # 툴 숙임이 바뀌는 속도 한계
+PITCH_RANGE_DEG = (0.0, 90.0)     # 툴 숙임 범위 (수평 ~ 수직)
 TOOL_TILT_WARN_DEG = 6.0          # 로봇이 낼 수 있는 툴 방향이 목표와 이보다 다르면 화면에 알림
 ROT_DEADBAND_FULL_DEG = 0.0       # [full] deadband (--rot-deadband). 0 = 작은 회전도 그대로 전달, 떨림은 SO(3) 필터에 맡김
 FOLLOW_AZIMUTH_FULL = False       # [full] 에서는 끔: 켜면 손을 옆으로 옮기기만 해도 툴이 돌아 손 회전과 1:1 대응이 깨짐
@@ -237,6 +244,7 @@ class RobotSpec:
     tool_rz_deg: float = 0.0        # flange 축 → 공통 툴 축 (x: 그리퍼 아래쪽, y: 왼쪽) 회전 [wrist 모드 꺾기/돌리기용]
     ws_min: np.ndarray = field(default_factory=lambda: WORKSPACE_MIN.copy())
     ws_max: np.ndarray = field(default_factory=lambda: WORKSPACE_MAX.copy())
+    desk_edge: float = None         # base 중심 → 로봇이 놓인 책상의 앞 가장자리 (m). 작업물이 더 낮은 면에 있을 때 (--table-z < 0) 필요
 
 
 ROBOTS = {
@@ -263,6 +271,10 @@ ROBOTS = {
 # SAFETY CHECK
 # ============================================================
 
+DESK_TOP_MARGIN = 0.02            # 그리퍼가 로봇 책상 면 위 이 높이 아래로 내려오면 "책상 면보다 아래" 로 봄
+DESK_EDGE_MARGIN = 0.02           # 책상 가장자리와 그리퍼 표면 사이 여유
+
+
 def pose_problem(spec, q):
     """바닥/로봇 몸체와 부딪힐 자세면 이유 문자열, 괜찮으면 "" """
 
@@ -277,6 +289,12 @@ def pose_problem(spec, q):
         p = wrist + s * (tcp - wrist)
         if p[2] < spec.ws_min[2]:
             return f"below table z={p[2]:.2f}"
+        # 로봇이 놓인 책상 면 (z = 0) 보다 아래로 내려간 부분은 책상 앞 가장자리보다 앞에 있어야 한다 (가장자리에 부딪힘 방지)
+        if spec.desk_edge is not None and p[2] < DESK_TOP_MARGIN:
+            from_tip = np.linalg.norm(tcp - p)
+            r = collision.FINGER_RADIUS if from_tip < collision.FINGER_LEN else collision.TOOL_RADIUS
+            if p[0] < spec.desk_edge + r + DESK_EDGE_MARGIN:
+                return f"desk edge (x={p[0]:.2f} z={p[2]:+.2f})"
         if np.hypot(p[0], p[1]) < BASE_KEEPOUT_RADIUS and p[2] < BASE_KEEPOUT_HEIGHT:
             return "gripper near base"
 
@@ -313,18 +331,18 @@ def ready_pose_for_pitch(spec, pitch_down_deg):
         Tn[:3, :3] = R
         Tn[:3, 3] = [x, 0.0, z]
         for sd in seeds:
-            q, pe, re = K.ik(Tn, sd, spec.tcp_offset, iterations=200)
+            q, pe, re = K.ik(Tn, sd, spec.tcp_offset, iterations=80)
             margin = np.min(np.minimum(np.rad2deg(q) - K.JOINT_MIN_DEG, K.JOINT_MAX_DEG - np.rad2deg(q)))
             if pe < 0.002 and np.degrees(re) < 1.0 and margin >= 3.0 and not pose_problem(spec, q) and spec.engage_ok(q):
                 return q
         return None
 
     # 원래 READY 높이에서 안 되면 (가파른 기울기는 낮은 곳에서만 가능: 수직은 높이 약 0.10 m 이하) 가능한 가장 높은 곳을 찾는다
+    # (처음 만든 탐색은 모든 높이·거리 조합을 풀어 35 초가 걸렸고 그동안 아무것도 출력하지 않았음 → 후보를 줄임)
     x0 = max(T[0, 3], r_min)
+    xs = [x0] + [x for x in (0.30, 0.25, 0.35, 0.40) if abs(x - x0) > 0.005 and x >= r_min - 0.06]
     for z in np.arange(T[2, 3], 0.065, -0.01):
-        for x in sorted(np.arange(0.20, 0.46, 0.01), key=lambda v: abs(v - x0)):
-            if x < r_min - 0.06:
-                continue
+        for x in xs:
             q = solve(x, z)
             if q is not None:
                 if z < T[2, 3] - 0.005 or abs(x - x0) > 0.005:
@@ -484,6 +502,8 @@ class ArmTeleop:
         self.t_rot = None
         self.t_ang = None
         self.wrist_d = np.zeros(2)      # 아래팔 기준 [꺾기, 좌우] 기준 대비 변화 (rad, 배율 전)
+        self.pitch_d = 0.0              # [pitch] 기준 대비 툴 숙임 변화 (rad)
+        self.t_pitch = None
 
         self.rec_file = None
         self.rec_writer = None
@@ -600,6 +620,8 @@ class ArmTeleop:
         self.t_rot = None
         self.t_ang = None
         self.wrist_d = np.zeros(2)
+        self.pitch_d = 0.0               # 기준 툴 방향에 지금까지 숙인 양이 들어 있음
+        self.t_pitch = None
 
         # 속도 적응 스케일 누적 상태
         self.offset = np.zeros(3)
@@ -811,7 +833,7 @@ class ArmTeleop:
         if self.o.rot_mode == "arm":
             return self.orient_arm(st, rr, R_ref, dR)
 
-        if self.o.rot_mode in ("wrist", "twist"):
+        if self.o.rot_mode in ("wrist", "twist", "pitch"):
             # base 기준 회전벡터 → 기준 손 좌표축 성분 [손가락 축 (비틀기), 손 옆 축 (꺾기), 손바닥 법선 (좌우)]
             H = mirror @ rr["R"]
             rv_h = H.T @ K.rotvec_from_matrix(dR)
@@ -822,6 +844,8 @@ class ArmTeleop:
                 twist = self.twist_cmd(st, tw)
             else:
                 twist = TWIST_BOOST_GAIN * tw
+            if self.o.rot_mode == "pitch":
+                return self.orient_pitch(st, rr, R_ref, p, twist * ROT_SCALE)
             flex, dev = self.flex_dev(st, rr) if self.o.rot_mode == "wrist" else (0.0, 0.0)
             rv_h = np.array([twist, flex, dev]) * ROT_SCALE
             # 손 축 → 공통 툴 축: 손가락 = 툴 z(접근), 손바닥 법선 = 툴 x, 손 옆(오른쪽) = -툴 y → 로봇 flange 축
@@ -839,6 +863,36 @@ class ArmTeleop:
             return rot_z(yaw) @ R_ref
 
         return R_ref
+
+    def orient_pitch(self, st, rr, R_ref, p, twist):
+        """
+        [pitch] 툴 방향 = (기준 툴 방향을 수평축 둘레로 숙이거나 든 것) · (툴 축 둘레 비틀기)
+
+          손 숙임   손가락 방향 (R_hand 첫 열) 이 수평에서 아래로 기운 각. 기준 때와의 차이 × PITCH_GAIN 만큼 툴을 숙인다
+          수평축    TCP 가 base 에서 뻗어 나간 방향 (반경 방향) 에 수직인 수평축 → 툴이 수직이어도 숙이는 방향이 정해진다
+          범위      툴 숙임을 0 ~ 90 deg 로 자름 → 끝에서 정확히 수평 / 수직
+        """
+
+        K = self.K
+        dt = 0.0 if self.t_pitch is None else min(max(st.t - self.t_pitch, 0.0), 0.1)
+        self.t_pitch = st.t
+
+        down = lambda v: np.arcsin(np.clip(-v[2], -1.0, 1.0))
+        d_hand = down(st.R_hand[:, 0]) - down(rr["R"][:, 0])
+        d_hand = soft_deadband_vec(np.array([d_hand]), PITCH_DEADBAND_DEG)[0]
+
+        ref_down = down(R_ref[:, 2])
+        lo, hi = np.deg2rad(PITCH_RANGE_DEG[0]), np.deg2rad(PITCH_RANGE_DEG[1])
+        want = float(np.clip(ref_down + PITCH_GAIN * d_hand, min(lo, ref_down), max(hi, ref_down))) - ref_down
+        step = np.deg2rad(PITCH_MAX_RATE_DEG_S) * dt
+        self.pitch_d += float(np.clip(want - self.pitch_d, -step, step))
+
+        r = np.array([p[0], p[1], 0.0])
+        n = np.linalg.norm(r)
+        r = r / n if n > 1e-6 else np.array([1.0, 0.0, 0.0])
+        h = np.cross([0.0, 0.0, 1.0], r)                     # 이 축 둘레 + 회전 = 반경 방향이 아래로 숙여짐
+        R1 = K.matrix_from_rotvec(h * self.pitch_d) @ R_ref
+        return R1 @ K.matrix_from_rotvec(np.array([0.0, 0.0, twist]))
 
     def orient_arm(self, st, rr, R_ref, dR):
         """
@@ -1735,15 +1789,53 @@ class DualTeleop:
 
     # ---------------- 모방학습용 시연 기록 ----------------
 
+    def open_wrist_views(self):
+        """
+        손목 카메라를 열어 따로 창에 띄운다 (--no-wrist-view 로 끔). 시연 기록도 같은 카메라를 쓴다
+        부품을 끼울 때 조작자가 그리퍼 끝과 소켓의 어긋남을 가까이서 볼 수 있게 하기 위함: 메인 카메라는 사람을 비추고,
+        조작자가 로봇을 직접 볼 때는 그리퍼가 접촉 지점을 가린다
+        """
+
+        if getattr(self.args, "no_wrist_view", False) or self.wrist_cams:
+            return
+        try:
+            self.wrist_cams, missing = demo_recorder.open_wrist_cameras([a.side for a in self.arms])
+        except Exception as exc:
+            print(f"[!] 손목 카메라를 열 수 없음 ({str(exc)[:60]}) → 손목 영상 창 없이 계속")
+            return
+        for m in missing:
+            print(f"[!] 손목 카메라 없음: {m}")
+
+    def show_wrist_views(self):
+        """손목 영상 창: 화면 왼쪽 = 오른팔 (메인 영상과 같은 좌우), 십자선 = 영상 중심"""
+
+        if not self.wrist_cams or getattr(self.args, "no_wrist_view", False):
+            return
+        tiles = []
+        for sd in ("right", "left"):
+            cam = self.wrist_cams.get(sd)
+            if cam is None:
+                continue
+            img = cam.latest()[0]
+            tile = np.zeros((360, 480, 3), np.uint8) if img is None else cv2.resize(img, (480, 360), interpolation=cv2.INTER_AREA)
+            cv2.line(tile, (240, 165), (240, 195), (0, 255, 255), 1, cv2.LINE_AA)
+            cv2.line(tile, (225, 180), (255, 180), (0, 255, 255), 1, cv2.LINE_AA)
+            cv2.rectangle(tile, (0, 0), (150, 24), (0, 0, 0), -1)
+            cv2.putText(tile, f"{sd.upper()} wrist", (8, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
+            tiles.append(tile)
+        if tiles:
+            cv2.imshow("Wrist cameras", np.hstack(tiles))
+
     def setup_demo_recording(self):
 
         task = getattr(self.args, "demo_task", None)
         if not task:
             return
         sides = [a.side for a in self.arms]
-        self.wrist_cams, missing = demo_recorder.open_wrist_cameras(sides)
-        for m in missing:
-            print(f"[!] 손목 카메라 없음: {m} → 그 영상 없이 기록 (정책 학습에는 손목 영상이 필요함)")
+        if not self.wrist_cams:
+            self.wrist_cams, missing = demo_recorder.open_wrist_cameras(sides)
+            for m in missing:
+                print(f"[!] 손목 카메라 없음: {m} → 그 영상 없이 기록 (정책 학습에는 손목 영상이 필요함)")
         cams = ["main"] + [f"wrist_{sd}" for sd in sides if sd in self.wrist_cams]
         self.demo = demo_recorder.DemoRecorder(
             getattr(self.args, "demo_root", "demos"), task, sides, cams,
@@ -1928,6 +2020,7 @@ class DualTeleop:
 
         self.connect()
 
+        self.open_wrist_views()
         self.setup_demo_recording()
 
         # 실제 로봇을 움직이는 실행은 항상 기록 (c 키를 잊거나 키가 안 먹어 기록이 없던 일: 2026-11-27). 끄려면 --no-record
@@ -1999,6 +2092,7 @@ class DualTeleop:
                 if self.args.view_scale != 1.0:
                     view = cv2.resize(view, None, fx=self.args.view_scale, fy=self.args.view_scale, interpolation=cv2.INTER_LINEAR)
                 cv2.imshow(win, view)
+                self.show_wrist_views()
                 key = cv2.waitKey(1) & 0xFF
 
                 if key in (ord("q"), 27):
@@ -2040,7 +2134,7 @@ class DualTeleop:
                     self.o.grip_follow = not self.o.grip_follow
 
                 elif key == ord("o"):
-                    modes = ["twist", "arm", "yaw", "full", "off", "wrist"]
+                    modes = ["twist", "pitch", "arm", "yaw", "full", "off", "wrist"]
                     self.o.rot_mode = modes[(modes.index(self.o.rot_mode) + 1) % len(modes)]
                     self.reanchor_engaged(states)    # 기준 재설정 (튀지 않게)
 
@@ -2250,7 +2344,7 @@ def main():
                     help="[absolute] 사람 어깨 높이에 대응하는 로봇 z (m, base 바닥 = 0, 기본 0.3). 0 이면 손이 어깨보다 아래 = 작업대 아래")
     ap.add_argument("--piper-ctrl", choices=["follow", "movej"], default=PIPER_CTRL,
                     help="PiPER 제어: follow(MIT 고속 추종, Milly 와 같은 방식) / movej(이전 방식)")
-    ap.add_argument("--rot", choices=["wrist", "twist", "arm", "yaw", "full", "off"], default=ROT_MODE,
+    ap.add_argument("--rot", choices=["wrist", "twist", "pitch", "arm", "yaw", "full", "off"], default=ROT_MODE,
                     help="손 회전 추종: twist(비틀기만, 기본) / arm(아래팔 방향 = 접근 축, 손 비틀기 = 축 둘레) / wrist / yaw / full(손 방향 3축) / off")
     ap.add_argument("--rot-deadband", type=float, default=ROT_DEADBAND_FULL_DEG,
                     help="[--rot full] 이보다 작은 손 회전(deg)은 무시. 기본 0")
@@ -2266,6 +2360,10 @@ def main():
                     help="손바닥 depth: region(손바닥 영역 평균, 기본) / plane(영역 평면과 기준점 시선의 교점) / patch(중심 13x13)")
     ap.add_argument("--table-z", type=float, default=WORKSPACE_MIN[2],
                     help="그리퍼 끝 최저 높이 (m, 각 로봇 base 바닥면 = 0). 부품이 같은 면에 있으면 0.01 정도")
+    ap.add_argument("--no-wrist-view", action="store_true", help="손목 카메라 영상 창을 띄우지 않음")
+    ap.add_argument("--desk-edge", type=float, default=None, metavar="M",
+                    help="로봇 base 중심에서 로봇이 놓인 책상의 앞 가장자리까지 거리 (m). 주면 그리퍼가 책상 면 아래로 내려갈 때 "
+                         "가장자리보다 앞에 있는 자세만 허용. --table-z 를 음수로 줄 때 필수")
     ap.add_argument("--depth-preset", default="medium_density",
                     choices=["medium_density", "high_accuracy", "default", "hand", "high_density"])
     args = ap.parse_args()
@@ -2275,8 +2373,12 @@ def main():
         print(f"READY 자세 (툴 {args.ready_pitch:.0f} deg 아래): {new} deg  ← 이전 {ROBOTS['piper'].ready_deg}")
         ROBOTS["piper"].ready_deg = new
 
+    if args.table_z < 0.0 and args.desk_edge is None:
+        ap.error("--table-z 가 음수 (작업물이 로봇 책상보다 낮음) 이면 --desk-edge <base 중심에서 책상 앞 가장자리까지 m> 가 필요합니다. "
+                 "그리퍼가 책상 면 아래로 내려갈 때 가장자리에 부딪치지 않게 하기 위함")
     for spec in ROBOTS.values():
         spec.ws_min[2] = args.table_z
+        spec.desk_edge = args.desk_edge
 
     if args.auto_engage and not (args.dry_run or args.sim or args.demo):
         ap.error("--auto-engage 는 실제 로봇에서는 쓸 수 없습니다 (--dry-run, --sim, --demo 와 함께만)")

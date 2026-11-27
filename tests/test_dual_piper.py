@@ -872,3 +872,33 @@ def test_raw_accel_to_up_matches_measured_tilt():
     assert -4.0 < before < -2.0 and 6.0 < after < 8.0          # 숙이면 pitch 가 + 로 커진다
     level, roll = h.camera_tilt_deg(h.raw_accel_to_up([0, -981, 0]))
     assert abs(level) < 1e-6 and abs(roll) < 1e-6
+
+
+def test_desk_edge_check_blocks_gripper_going_below_desk_inside_the_edge():
+    """작업물이 로봇 책상보다 낮을 때: 책상 면 아래로 내려간 그리퍼는 가장자리 (base 앞 0.15 m) 보다 충분히 앞에 있어야 한다"""
+
+    import dataclasses
+
+    base = teleop.ROBOTS["piper"]
+    spec = dataclasses.replace(base, ws_min=base.ws_min.copy(), ws_max=base.ws_max.copy(), desk_edge=0.15)
+    spec.ws_min[2] = -0.08
+    K = spec.K
+    R = np.array([[0.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, -1.0]])
+    R[:, 0] = np.cross(R[:, 1], R[:, 2])                         # 툴 축 = 바로 아래
+
+    def q_at(x, z):
+        T = np.eye(4)
+        T[:3, :3] = R
+        T[:3, 3] = [x, 0.0, z]
+        for seed in ([0, 94.5, -66.5, 0, 66.9, 0], [0, 100, -60, 0, 50, 0], [0, 120, -60, 0, 30, 0]):
+            q, pe, re = K.ik(T, np.deg2rad(seed), spec.tcp_offset, iterations=300)
+            if pe < 0.003 and np.degrees(re) < 1.0:
+                return q
+        raise AssertionError(f"IK 실패 x={x} z={z}")
+
+    assert teleop.pose_problem(spec, q_at(0.30, 0.06)) == ""                 # 책상 면 위: 어디든 가능
+    assert teleop.pose_problem(spec, q_at(0.19, 0.06)) == ""
+    assert teleop.pose_problem(spec, q_at(0.30, -0.06)) == ""                # 책상 면 아래, 가장자리에서 15 cm 앞: 가능
+    assert "desk edge" in teleop.pose_problem(spec, q_at(0.19, -0.06))       # 책상 면 아래, 가장자리 바로 앞 4 cm: 거부
+    assert "below table" in teleop.pose_problem(spec, q_at(0.30, -0.12))     # 가구 면보다 아래: 거부
+    assert teleop.pose_problem(base, q_at(0.30, 0.06)) == ""                 # 옵션을 안 쓰면 이전과 같음

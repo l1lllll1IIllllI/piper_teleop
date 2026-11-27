@@ -183,3 +183,46 @@ def test_yield_can_be_disabled():
     arm.arm.motor_faults = lambda: {}
     t = run(d, arm, t, 4.0, 0.0, 0.2)
     assert np.max(np.abs(arm.yield_q)) == 0.0
+
+
+def rot_y(deg):
+    a = np.deg2rad(deg)
+    c, s = np.cos(a), np.sin(a)
+    return np.array([[c, 0.0, s], [0.0, 1.0, 0.0], [-s, 0.0, c]])       # +deg: 손가락 방향 (+x) 이 아래 (-z) 로 숙여짐
+
+
+def test_pitch_mode_tilts_tool_with_hand_and_stops_exactly_at_vertical_and_level():
+    """[pitch] 손을 숙이면 툴이 더 숙여지고 정확히 수직에서 멈춘다. 손을 들면 정확히 수평에서 멈춘다. TCP 위치는 그대로"""
+
+    d = make_dual("--rot", "pitch", "--arms", "left", "--table-z", "0.01")
+    arm = d.arms[0]
+    K = arm.K
+    start_q = np.deg2rad(teleop.ready_pose_for_pitch(arm.spec, 90.0))      # 수직을 낼 수 있는 낮은 자세 (TCP 높이 약 0.10 m) 에서 시작
+    arm.arm._q_cmd, arm.arm._q_target = start_q.copy(), start_q.copy()
+    down = lambda q: np.degrees(np.arcsin(np.clip(-K.fk(q, arm.spec.tcp_offset)[2, 2], -1.0, 1.0)))
+    p0 = K.fk(start_q, arm.spec.tcp_offset)[:3, 3]
+    assert abs(down(start_q) - 90.0) < 1.0
+
+    def hold(t, deg, sec):
+        for _ in range(int(sec / DT)):
+            t += DT
+            arm.step(HumanState(t=t, hand_valid=True, palm=np.array([0.5, 0.2, 0.0]), R_hand=rot_y(deg), grip_ratio=1.0))
+            for _ in range(4):
+                arm.arm._advance()
+        return t
+
+    arm.engage(HumanState(t=0.0, hand_valid=True, palm=np.array([0.5, 0.2, 0.0]), R_hand=np.eye(3), grip_ratio=1.0))
+    assert arm.engaged
+    t = hold(0.0, 0.0, 1.0)
+    assert abs(down(arm.arm.q_cmd) - 90.0) < 1.0                           # 손이 그대로면 툴도 그대로
+
+    t = hold(t, -20.0, 3.0)                                                # 손을 20 deg 듦 → 툴 (20 - 5) × 1.5 = 22.5 deg 덜 숙임
+    assert abs(down(arm.arm.q_cmd) - 67.5) < 3.0
+    assert np.linalg.norm(K.fk(arm.arm.q_cmd, arm.spec.tcp_offset)[:3, 3] - p0) < 0.01     # 그리퍼 끝은 그 자리
+
+    t = hold(t, 60.0, 4.0)                                                 # 크게 숙임 → 정확히 수직에서 멈춤 (넘어가지 않음)
+    assert abs(down(arm.arm.q_cmd) - 90.0) < 1.0
+    assert abs(np.rad2deg(arm.pitch_d)) < 0.5
+
+    t = hold(t, -80.0, 6.0)                                                # 크게 듦 → 명령은 수평 (0 deg) 에서 멈춤
+    assert abs(np.rad2deg(arm.pitch_d) + 90.0) < 1.0
