@@ -50,9 +50,10 @@ import cv2
 import numpy as np
 
 import collision
+import ghost
 import sim_view
 import milly_kin
-from rgbd_io import RgbdRecorder
+from rgbd_io import ReplaySource, RgbdRecorder
 import demo_recorder
 import piper_kin
 from human_tracker import HumanTracker
@@ -604,6 +605,7 @@ class ArmTeleop:
             q=q,
             T=self.K.fk(q, self.spec.tcp_offset),
             palm=h.copy(),
+            palm_abs=st.palm.copy(),     # body frame 손바닥 (매핑 종류와 무관). 가상 로봇을 화면에 놓는 기준 (ghost.py)
             R=st.R_hand.copy(),
             ang=None if st.wrist_ang is None else st.wrist_ang.copy(),
             forearm=None if st.forearm is None else st.forearm.copy(),
@@ -1989,8 +1991,55 @@ class DualTeleop:
 
         return any(isinstance(a.arm, MillyArm) and a.arm.enabled for a in self.arms)
 
+    def draw_ghost(self, img, states):
+        """
+        카메라 화면의 손 위치에 가상 로봇을 겹쳐 그림 (ghost.py). 명령 관절각의 모델이며 실제 로봇을 잰 것이 아님
+
+        추종 중: 기준을 잡은 순간의 손바닥 = 그리퍼 끝. 손과 그리퍼 끝이 벌어지면 로봇이 못 따라가는 중
+        추종 전: 지금 로봇 자세를 지금 손바닥에 붙여 미리 보기 (회색). 지금 시작하면 로봇이 어떤 자세에서 출발하는지 보임
+        (shoulder / absolute 매핑에서도 같은 식으로 놓는다 → 어깨가 움직이면 그만큼 어긋나 보인다)
+        """
+
+        tr = self.tracker
+        intr, C = getattr(tr, "intr", None), getattr(tr, "C", None)
+        if intr is None or C is None:                    # 가짜 조작자 (--demo) 는 카메라가 없음
+            return
+
+        for a in self.arms:
+            st = states[a.side]
+            q = a.arm.q_cmd
+            palm_now = st.palm if st.hand_valid and st.palm is not None else None
+
+            if a.engaged and a.ref is not None and "palm_abs" in a.ref:
+                palm_ref, p_ref = a.ref["palm_abs"], a.ref["T"][:3, 3]
+                color = ghost.COL_HOLD if (a.held or a.warn) else ghost.COL_FOLLOW
+                palm_cam = None if palm_now is None else palm_now @ C
+            elif palm_now is not None:
+                palm_ref, p_ref = palm_now, a.K.fk(q, a.spec.tcp_offset)[:3, 3]
+                color, palm_cam = ghost.COL_PREVIEW, None
+            else:
+                continue
+
+            geo = ghost.ghost_geometry(a.K, q, a.spec.tcp_offset, C, palm_ref, p_ref, self.o.mirror)
+            ghost.draw(img, intr, geo, ghost.limit_margin_deg(a.K, q), color=color, palm_cam=palm_cam, label=a.spec.name)
+
+        # 옆에서 본 그림: 화면 아래 구석 (영상은 거울상이 아니므로 오른팔 = 화면 왼쪽)
+        H, W = img.shape[:2]
+        sw, sh = ghost.SIDE_SIZE
+        for a in self.arms:
+            st = states[a.side]
+            want = None
+            if a.engaged and a.ref is not None and "palm_abs" in a.ref and st.hand_valid and st.palm is not None:
+                want = a.ref["T"][:3, 3] + self.o.mirror @ (st.palm - a.ref["palm_abs"])
+            color = ghost.COL_PREVIEW if not a.engaged else ghost.COL_HOLD if (a.held or a.warn) else ghost.COL_FOLLOW
+            origin = (8 if a.side == "right" else W - sw - 8, H - sh - 30)
+            ghost.draw_side(img, origin, a.K, a.arm.q_cmd, a.spec.tcp_offset, a.spec.ws_min, a.spec.ws_max,
+                            desk_edge=a.spec.desk_edge, want=want, color=color, title=a.label)
+
     def draw(self, img, states, fps):
 
+        if not getattr(self.args, "no_ghost", False):
+            self.draw_ghost(img, states)
         self.tracker.draw(img, states, labels={a.side: a.spec.name for a in self.arms})
 
         H, W = img.shape[:2]
@@ -2035,6 +2084,7 @@ class DualTeleop:
         last_warn = {a.side: "" for a in self.arms}
         lag_t = {a.side: 0.0 for a in self.arms}           # 추종 전 (r / z 이동, 대기) 명령-실제 오차를 마지막으로 알린 시각
         n_frames = 0
+        auto_done = False
 
         try:
             while True:
@@ -2069,10 +2119,12 @@ class DualTeleop:
                 n_frames += 1
                 if self.args.frames and n_frames >= self.args.frames:      # 자동 점검용: 정해진 프레임 수 뒤 종료
                     break
-                if self.args.auto_engage and n_frames == 15:               # 시연/점검용: SPACE 를 누른 것과 같음
+                # 시연/점검용: SPACE 를 누른 것과 같음. 기록 재생은 15 프레임째에 손이 안 보일 수 있어 손이 보일 때까지 다시 시도
+                if self.args.auto_engage and (n_frames == 15 or (n_frames > 15 and self.args.replay and not auto_done)):
                     for a in self.arms:
                         if not a.engaged:
                             a.engage(states[a.side])
+                    auto_done = all(a.engaged for a in self.arms)
 
                 now = time.perf_counter()
                 fps = 0.9 * fps + 0.1 / max(now - t_prev, 1e-3)
@@ -2361,6 +2413,10 @@ def main():
     ap.add_argument("--table-z", type=float, default=WORKSPACE_MIN[2],
                     help="그리퍼 끝 최저 높이 (m, 각 로봇 base 바닥면 = 0). 부품이 같은 면에 있으면 0.01 정도")
     ap.add_argument("--no-wrist-view", action="store_true", help="손목 카메라 영상 창을 띄우지 않음")
+    ap.add_argument("--no-ghost", action="store_true", help="카메라 화면의 손 위치에 가상 로봇을 겹쳐 그리지 않음")
+    ap.add_argument("--replay", default=None, metavar="DIR",
+                    help="카메라 대신 RGB-D 기록 폴더 (teleop_logs/rgbd_*) 를 읽음. 로봇에 연결하지 않고 (--dry-run) "
+                         "가상 팔이 준비 자세에서 시작. 화면 표시와 매핑을 로봇 없이 확인하는 용도")
     ap.add_argument("--desk-edge", type=float, default=None, metavar="M",
                     help="로봇 base 중심에서 로봇이 놓인 책상의 앞 가장자리까지 거리 (m). 주면 그리퍼가 책상 면 아래로 내려갈 때 "
                          "가장자리보다 앞에 있는 자세만 허용. --table-z 를 음수로 줄 때 필수")
@@ -2380,6 +2436,8 @@ def main():
         spec.ws_min[2] = args.table_z
         spec.desk_edge = args.desk_edge
 
+    if args.replay:
+        args.dry_run = True
     if args.auto_engage and not (args.dry_run or args.sim or args.demo):
         ap.error("--auto-engage 는 실제 로봇에서는 쓸 수 없습니다 (--dry-run, --sim, --demo 와 함께만)")
 
@@ -2408,6 +2466,17 @@ def main():
 
     if args.demo:
         run_demo(args, tracker)
+        return
+
+    if args.replay:                                # 기록 재생: 카메라와 로봇 없이
+        sides = ["left", "right"] if args.arms == "both" else [args.arms]
+        tracker = HumanTracker(sides=sides, source=ReplaySource(args.replay), palm_method=args.palm,
+                               hand_model=args.hand_model)
+        d = DualTeleop(args, tracker=tracker)
+        for a in d.arms:                           # 가상 팔을 준비 자세에서 시작 (실제에서는 r 키로 이동하는 자세)
+            q = np.deg2rad(a.spec.ready_deg)
+            a.arm._q_cmd, a.arm._q_target = q.copy(), q.copy()
+        d.run()
         return
 
     DualTeleop(args, tracker=tracker).run()
