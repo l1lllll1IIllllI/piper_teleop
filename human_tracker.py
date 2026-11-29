@@ -60,6 +60,9 @@ PLANE_MIN_FACING = 0.35           # 평면과 시선이 이보다 비스듬하�
 
 # 카메라 해상도: D435 depth 최적은 848x480 (USB 3 필요). 안 되면 640x480
 CAMERA_RES = [(848, 480), (640, 480)]
+# 카메라 fps 후보 (앞에서부터 시도). 60: 촬영 → 수신 지연이 30 fps 의 약 절반 (Intel 측정 95 → 47 ms, 2026-11-28 조사 노트 05).
+# 처리 루프는 약 20 Hz 그대로지만 매번 더 최근 프레임을 쓰게 된다. USB 2 연결처럼 60 을 못 내면 30 으로 내려감
+CAMERA_FPS = [60, 30]
 # 사람을 비추는 메인 카메라의 serial. RealSense 가 여러 대 (손목 카메라) 일 때 이것만 연다. "" 이면 처음 잡히는 장치
 #   2026-11-26: 939622074784 = 메인 (USB 3 포트), 941322072725 = 왼팔 손목, 939622074485 = 오른팔 손목
 MAIN_CAMERA_SERIAL = "939622074784"
@@ -575,6 +578,33 @@ def camera_tilt_deg(up_cam):
     return pitch, roll
 
 
+def pick_mode(resolution=None, fps=None):
+    """(해상도, fps): fps 후보 (fps 를 주면 그 값, 30 은 항상 마지막 후보) 중 컬러·depth 가 모두 지원하는 첫 조합"""
+
+    cands = list(CAMERA_FPS) if fps is None else [fps] + ([30] if fps != 30 else [])
+    try:
+        dev = main_camera()
+    except IndexError:
+        return resolution or CAMERA_RES[-1], cands[-1]
+
+    for f in cands:
+        sizes = []
+        for s in dev.query_sensors():
+            sizes.append({(p.as_video_stream_profile().width(), p.as_video_stream_profile().height())
+                          for p in s.get_stream_profiles() if p.is_video_stream_profile() and p.fps() == f})
+        sizes = [s for s in sizes if s]
+        if resolution is not None:
+            if sizes and all(tuple(resolution) in s for s in sizes):
+                return tuple(resolution), f
+        elif sizes and all(CAMERA_RES[0] in s for s in sizes):
+            return CAMERA_RES[0], f
+        if f != cands[-1]:
+            continue
+    if cands[0] != cands[-1]:
+        print(f"[!] 카메라가 {cands[0]} fps 를 지원하지 않음 (USB 2 연결?) → {cands[-1]} fps")
+    return (tuple(resolution) if resolution is not None else pick_resolution(cands[-1])), cands[-1]
+
+
 def pick_resolution(fps=30):
     """CAMERA_RES 중 컬러·depth 가 모두 지원하는 첫 해상도 (USB 2 연결이면 848x480 없음)"""
 
@@ -658,7 +688,7 @@ class HumanTracker:
         self,
         sides=("left", "right"),
         resolution=None,
-        fps=30,
+        fps=None,
         camera_pitch_deg=None,
         depth_min=0.25,
         depth_max=2.5,
@@ -749,8 +779,7 @@ class HumanTracker:
         print(f"카메라 기울기 ({self.tilt_source}): 아래로 {self.camera_pitch_deg:.1f}°, 옆으로 {self.camera_roll_deg:.1f}°")
 
         # ---------------- RealSense ----------------
-        if resolution is None:
-            resolution = pick_resolution(fps)
+        resolution, fps = pick_mode(resolution, fps)
         self.width, self.height = resolution
         main_camera()                 # 메인 카메라가 없으면 여기서 멈춤
         self.pipeline = rs.pipeline()
@@ -759,6 +788,16 @@ class HumanTracker:
         cfg.enable_stream(rs.stream.depth, self.width, self.height, rs.format.z16, fps)
         profile = self.pipeline.start(cfg)
         print(f"카메라 {self.width}x{self.height} @ {fps} fps")
+
+        if fps > 30:
+            # 자동 노출 우선 (기본 켜짐) 이면 어두울 때 카메라가 노출 시간을 늘리려고 fps 를 스스로 낮춘다 → 끔.
+            # 대신 노출이 1/fps 로 제한되어 어두운 곳에서는 영상이 어둡거나 거칠어질 수 있다
+            try:
+                color_sensor = profile.get_device().first_color_sensor()
+                if color_sensor.supports(rs.option.auto_exposure_priority):
+                    color_sensor.set_option(rs.option.auto_exposure_priority, 0)
+            except RuntimeError as exc:
+                print(f"[!] 자동 노출 우선 끄기 실패 ({str(exc).strip()[-40:]}) → 어두우면 실제 fps 가 낮아질 수 있음")
 
         depth_sensor = profile.get_device().first_depth_sensor()
         self.depth_scale = depth_sensor.get_depth_scale()
@@ -900,7 +939,13 @@ class HumanTracker:
                         self.reset_filters()
             return fr
 
-        frames = self.align.process(self.pipeline.wait_for_frames())
+        frames = self.pipeline.wait_for_frames()
+        while True:                                  # 처리가 카메라보다 느리면 밀린 프레임은 버리고 가장 최근 것만 씀
+            newer = self.pipeline.poll_for_frames()
+            if not newer:
+                break
+            frames = newer
+        frames = self.align.process(frames)
         t = time.perf_counter()
         t_wall = time.time()
         cf = frames.get_color_frame()

@@ -1502,6 +1502,7 @@ class DualTeleop:
         self.tracker = tracker or HumanTracker(
             sides=sides,
             resolution=None if args.res == "auto" else tuple(int(v) for v in args.res.split("x")),
+            fps=getattr(args, "camera_fps", None),
             camera_pitch_deg=args.camera_pitch,
             depth_preset=args.depth_preset,
             palm_method=args.palm,
@@ -2005,9 +2006,13 @@ class DualTeleop:
         if intr is None or C is None:                    # 가짜 조작자 (--demo) 는 카메라가 없음
             return
 
+        use_target = getattr(self.args, "ghost", "target") == "target"
         for a in self.arms:
             st = states[a.side]
-            q = a.arm.q_cmd
+            # target: 추종 중에는 손이 요구한 IK 목표 (작업 공간·관절 한계로 잘린 뒤의 값) → 손과 벌어지면 한계 때문.
+            # command: 지금 보내는 명령 → 지연까지 포함해 벌어짐. 추종 전에는 둘이 같다 (자세 이동 중 제외)
+            q = a.arm.q_target if (use_target and a.engaged) else a.arm.q_cmd
+            a.ghost_q = q
             palm_now = st.palm if st.hand_valid and st.palm is not None else None
 
             if a.engaged and a.ref is not None and "palm_abs" in a.ref:
@@ -2033,7 +2038,7 @@ class DualTeleop:
                 want = a.ref["T"][:3, 3] + self.o.mirror @ (st.palm - a.ref["palm_abs"])
             color = ghost.COL_PREVIEW if not a.engaged else ghost.COL_HOLD if (a.held or a.warn) else ghost.COL_FOLLOW
             origin = (8 if a.side == "right" else W - sw - 8, H - sh - 30)
-            ghost.draw_side(img, origin, a.K, a.arm.q_cmd, a.spec.tcp_offset, a.spec.ws_min, a.spec.ws_max,
+            ghost.draw_side(img, origin, a.K, getattr(a, "ghost_q", a.arm.q_cmd), a.spec.tcp_offset, a.spec.ws_min, a.spec.ws_max,
                             desk_edge=a.spec.desk_edge, want=want, color=color, title=a.label)
 
     def draw(self, img, states, fps):
@@ -2414,6 +2419,11 @@ def main():
                     help="그리퍼 끝 최저 높이 (m, 각 로봇 base 바닥면 = 0). 부품이 같은 면에 있으면 0.01 정도")
     ap.add_argument("--no-wrist-view", action="store_true", help="손목 카메라 영상 창을 띄우지 않음")
     ap.add_argument("--no-ghost", action="store_true", help="카메라 화면의 손 위치에 가상 로봇을 겹쳐 그리지 않음")
+    ap.add_argument("--ghost", choices=["target", "command"], default="target",
+                    help="가상 로봇이 그리는 관절각. target: 손이 요구한 IK 목표 (손에 붙어 보임, 기본) | "
+                         "command: 속도 제한·보간을 거쳐 지금 로봇에 보내는 명령 (로봇이 가고 있는 곳, 약 0.1 s 늦음)")
+    ap.add_argument("--camera-fps", type=int, default=None, choices=[30, 60],
+                    help="메인 카메라 fps (기본: 60, 카메라가 못 내면 30)")
     ap.add_argument("--replay", default=None, metavar="DIR",
                     help="카메라 대신 RGB-D 기록 폴더 (teleop_logs/rgbd_*) 를 읽음. 로봇에 연결하지 않고 (--dry-run) "
                          "가상 팔이 준비 자세에서 시작. 화면 표시와 매핑을 로봇 없이 확인하는 용도")
