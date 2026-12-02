@@ -1,0 +1,18 @@
+{
+ "before": {
+  "success": 20,
+  "n": 40,
+  "regrasp_before_engage": 38,
+  "tipped": 18,
+  "regrasp_after_engage": 53,
+  "tipped_after": 2
+ },
+ "after": {
+  "success": 35,
+  "n": 40,
+  "regrasp_before_engage": 77,
+  "tipped": 2,
+  "regrasp_after_engage": 94,
+  "tipped_after": 0
+ }
+}

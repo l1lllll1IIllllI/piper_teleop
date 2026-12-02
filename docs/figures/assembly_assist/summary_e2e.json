@@ -1,0 +1,19 @@
+{
+ "n": 40,
+ "picked": 40,
+ "reached_socket": 40,
+ "success": 30,
+ "safe_stop": 4,
+ "fell": 6,
+ "success_time_s": {
+  "median": 113.5100000001837,
+  "min": 101.64000000012702,
+  "max": 182.34000000051233
+ },
+ "success_depth_leads": {
+  "median": 1.2730962932548753,
+  "min": 0.8768050753661711,
+  "max": 1.7164896028055499
+ },
+ "pick_push_mm_median": 1.3811739165289418
+}
