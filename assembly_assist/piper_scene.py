@@ -16,20 +16,26 @@ mujoco.mj_loadPluginLibrary(os.path.join(HERE, "plugin", "libthread_sdf.so"))
 
 SIDES = ("left", "right"); BASE = {"left": np.eye(4), "right": np.eye(4)}; BASE["right"][1, 3] = -0.5
 TCP = 0.105                                     # flange 에서 손가락 접촉면 가운데까지. 모델의 접촉면은 0.075 ~ 0.135 m (손가락 끝이 0.135). 처음에 0.165 로 잘못 두어 손가락 끝 모서리로만 쥐고 있었다
-LEAD, R_THREAD, TURNS = 0.0049, 0.019, 3.25      # 16 mm / 3.25 바퀴
-PLATE_C = np.array([0.33, -0.25]); HALF = 0.14; INSET = 0.0245; H_SOCK = 0.026; T_SLAB = 0.004
+DIMS = os.environ.get("UTTER_DIMS", "cam")       # 나사 · 소켓 · 다리 치수의 출처. "cam" = 2026-11-26 에 카메라 영상에서 잰 값 (눈금 오차 약 3 %. 보고서의 수치는 이 값), "ruler" = 2026-12-03 에 자로 잰 값 + 공개 STL
+if DIMS == "ruler":   # 자: 다리 약 262 mm, 나사 바깥지름 약 44 mm, 나사 구간 약 25 mm, 삽입 깊이 약 30 mm. STL (Thingiverse 4100847, UTTER 에 끼우는 대체 다리): 오른나사 한 줄, lead 6.64 mm, 3.3 바퀴, 나사산 높이 약 1 mm
+    LEAD, R_THREAD, TURNS = 0.00664, 0.022, 3.3; T_DEPTH, T_LEN, HEAD_R, HEAD_LEN = 0.001, 0.022, 0.020, 0.008; LEG_LEN = 0.262; CH_M = 0.003      # 끝 모따기: STL 의 끝 반지름 18 mm (마루 21.5 mm)
+    W_SOCK, H_SOCK, HOLE = 0.026, 0.034, 0.028    # 소켓 블록의 반폭과 높이는 재지 못한 가정값 (벽 4 mm, 삽입 깊이 30 mm 가 들어가는 높이)
+else:
+    LEAD, R_THREAD, TURNS = 0.0049, 0.019, 3.25; T_DEPTH, T_LEN, HEAD_R, HEAD_LEN = 0.003, 0.016, 0.019, 0.024; LEG_LEN = 0.281; CH_M = 0.001      # 16 mm / 3.25 바퀴
+    W_SOCK, H_SOCK, HOLE = 0.024, 0.026, 0.020
+PLATE_C = np.array([0.33, -0.25]); HALF = 0.14; INSET = 0.0245; T_SLAB = 0.004; H_BLK = H_SOCK - T_SLAB
 SOCKET = np.array([PLATE_C[0] - HALF + INSET, PLATE_C[1] - HALF + INSET, H_SOCK])       # 작업할 소켓의 입구 중심 (오른팔 쪽 가까운 모서리)
-LEG_LEN, GRASP_H = 0.281, 0.085                 # 다리 길이, 나사 끝에서 쥐는 곳까지. 공개 시연은 약 5 cm 인데, PiPER 손가락 접촉면 (길이 60 mm) 이 굵은 나사 쪽 끝 (40 mm) 에 걸리지 않게 올림
+GRASP_H = 0.085                                 # 나사 끝에서 쥐는 곳까지. 공개 시연은 약 5 cm 인데, PiPER 손가락 접촉면 (길이 60 mm) 이 굵은 나사 쪽 끝 (40 mm) 에 걸리지 않게 올림
 
 def objects_xml():
     c = HALF - INSET; walls = "".join('<geom type="box" size="%g %g 0.011" pos="%g %g 0.015" rgba="0.92 0.92 0.92 1"/>' % s for s in ((HALF - 0.03, 0.002, 0.03, HALF - 0.002), (HALF - 0.03, 0.002, -0.03, -HALF + 0.002) if False else (HALF, 0.002, 0, -HALF + 0.002), (0.002, HALF, HALF - 0.002, 0), (0.002, HALF, -HALF + 0.002, 0)))
     walls = "".join('<geom type="box" size="%g %g 0.011" pos="%g %g 0.015" rgba="0.92 0.92 0.92 1"/>' % s for s in ((HALF, 0.002, 0, HALF - 0.002), (HALF, 0.002, 0, -HALF + 0.002), (0.002, HALF, HALF - 0.002, 0), (0.002, HALF, -HALF + 0.002, 0)))
-    collars = "".join('<geom type="box" size="0.024 0.024 0.011" pos="%g %g 0.015" rgba="0.9 0.9 0.9 1"/>' % s for s in ((c, c), (c, -c), (-c, c)))
+    collars = "".join('<geom type="box" size="%g %g %g" pos="%g %g %g" rgba="0.9 0.9 0.9 1"/>' % (W_SOCK, W_SOCK, H_BLK / 2, s[0], s[1], T_SLAB + H_BLK / 2) for s in ((c, c), (c, -c), (-c, c)))
     return f"""
 <mujoco>
   <extension>
-    <plugin plugin="thread.sdf.male"><instance name="legthread"><config key="radius" value="{R_THREAD}"/><config key="lead" value="{LEAD}"/><config key="length" value="0.016"/><config key="chamfer" value="0.001"/><config key="body_length" value="0.024"/></instance></plugin>
-    <plugin plugin="thread.sdf.female"><instance name="socket"><config key="radius" value="{R_THREAD}"/><config key="lead" value="{LEAD}"/><config key="hole_depth" value="0.020"/><config key="chamfer" value="0.001"/><config key="half_width" value="0.024"/><config key="height" value="0.022"/></instance></plugin>
+    <plugin plugin="thread.sdf.male"><instance name="legthread"><config key="radius" value="{R_THREAD}"/><config key="lead" value="{LEAD}"/><config key="depth" value="{T_DEPTH}"/><config key="length" value="{T_LEN}"/><config key="chamfer" value="{CH_M}"/><config key="body_radius" value="{HEAD_R}"/><config key="body_length" value="{HEAD_LEN}"/></instance></plugin>
+    <plugin plugin="thread.sdf.female"><instance name="socket"><config key="radius" value="{R_THREAD}"/><config key="lead" value="{LEAD}"/><config key="depth" value="{T_DEPTH}"/><config key="hole_depth" value="{HOLE}"/><config key="chamfer" value="0.001"/><config key="half_width" value="{W_SOCK}"/><config key="height" value="{H_BLK}"/></instance></plugin>
   </extension>
   <asset><mesh name="legthread"><plugin instance="legthread"/></mesh><mesh name="socket"><plugin instance="socket"/></mesh></asset>
   <worldbody>
@@ -45,7 +51,7 @@ def objects_xml():
     <body name="leg" pos="{SOCKET[0]} {SOCKET[1]} 0.10">
       <freejoint name="leg"/>
       <geom name="legthread" type="sdf" mesh="legthread" rgba="0.75 0.85 1 1" friction="0.3" solref="0.003 1" solimp=".95 .99 .0001" mass="0.03"><plugin instance="legthread"/></geom>
-      <geom name="legbody" type="cylinder" size="0.013 {(LEG_LEN - 0.04) / 2}" pos="0 0 {0.04 + (LEG_LEN - 0.04) / 2}" rgba="0.75 0.85 1 1" mass="0.09" friction="1.5 0.01 0.0005" condim="4"/>
+      <geom name="legbody" type="cylinder" size="0.013 {(LEG_LEN - T_LEN - HEAD_LEN) / 2}" pos="0 0 {T_LEN + HEAD_LEN + (LEG_LEN - T_LEN - HEAD_LEN) / 2}" rgba="0.75 0.85 1 1" mass="0.09" friction="1.5 0.01 0.0005" condim="4"/>
     </body>
   </worldbody>
   <equality><weld name="hold_leg" body1="leg" active="true"/></equality>

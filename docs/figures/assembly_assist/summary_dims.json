@@ -1,0 +1,68 @@
+{
+ "screw_ruler_support_on": {
+  "n": 40,
+  "success": 37,
+  "runs_with_support": 10,
+  "supports_total": 13,
+  "depth_leads": {
+   "median": 1.10299762958971,
+   "min": 0.9369773392798695,
+   "max": 1.539923400644454
+  },
+  "time_s": {
+   "median": 110.30000000016739,
+   "min": 99.40000000011534,
+   "max": 224.0000000007103
+  },
+  "plate_moved_over_10mm": 4
+ },
+ "screw_ruler_support_off": {
+  "n": 40,
+  "success": 40,
+  "runs_with_support": 0,
+  "supports_total": 0,
+  "depth_leads": {
+   "median": 1.0852886394490024,
+   "min": 0.8344105053708848,
+   "max": 1.556855248995769
+  },
+  "time_s": {
+   "median": 111.65000000017383,
+   "min": 91.00000000007523,
+   "max": 158.50000000039753
+  },
+  "plate_moved_over_10mm": 0
+ },
+ "e2e_cam": {
+  "n": 40,
+  "success": 30,
+  "safe_stop": 4,
+  "fell": 6,
+  "success_time_s": {
+   "median": 113.5100000001837,
+   "min": 101.64000000012702,
+   "max": 182.34000000051233
+  },
+  "success_depth_leads": {
+   "median": 1.2730962932548753,
+   "min": 0.8768050753661711,
+   "max": 1.7164896028055499
+  }
+ },
+ "e2e_ruler": {
+  "n": 40,
+  "success": 36,
+  "safe_stop": 4,
+  "fell": 0,
+  "success_time_s": {
+   "median": 166.3100000004358,
+   "min": 128.15000000025358,
+   "max": 193.49000000056557
+  },
+  "success_depth_leads": {
+   "median": 1.1411482792992333,
+   "min": 0.9010850114786427,
+   "max": 1.4699228216456461
+  }
+ }
+}

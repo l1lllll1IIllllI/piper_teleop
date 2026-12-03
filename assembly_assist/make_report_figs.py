@@ -131,3 +131,21 @@ if S3:
         out["e2e"] = dict(n=len(E2), picked=sum(r["picked"] for r in E2), reached_socket=sum(r["inserted"] for r in E2), success=len(g2), safe_stop=len(s2), fell=len(h2), success_time_s=dict(median=float(np.median([r["time_s"] for r in g2])), min=float(min(r["time_s"] for r in g2)), max=float(max(r["time_s"] for r in g2))) if g2 else None,
                           success_depth_leads=dict(median=float(np.median([r["final_depth_leads"] for r in g2])), min=float(min(r["final_depth_leads"] for r in g2)), max=float(max(r["final_depth_leads"] for r in g2))) if g2 else None, plate_moved_mm_max=float(max(r["plate_moved_mm"] for r in g2)) if g2 else None)
     json.dump(out, open(os.path.join(OUT, "summary_support.json"), "w"), indent=1)
+
+
+# ---- 치수를 다시 확인한 뒤 (UTTER_DIMS=ruler): 같은 조건 · 같은 seed 로 견줌 ----
+R_ON, R_OFF = [d["res"] for _, d in load("ruler40")], [d["res"] for _, d in load("ruler40_nosup")]; ER = [json.load(open(p))["res"] for p in sorted(glob.glob(os.path.join(D, "ruler_e2e", "run_*.json")))]
+EC = [json.load(open(p))["res"] for d in ("e2e_a", "e2e_b") for p in sorted(glob.glob(os.path.join(D, d, "run_*.json")))]
+if R_ON and R_OFF and ER and EC:
+    def split3(R):
+        g = [r for r in R if r["state"] == "done" and r["final_tilt"] < 6 and r["final_lat_mm"] < 3 and r["final_depth_leads"] > 0.8]; st_ = [r for r in R if r not in g and r["final_tilt"] < 20 and r["final_lat_mm"] < 10]; return g, st_, [r for r in R if r not in g and r not in st_]
+    seeds = {r["seed"] for r in ER} & {r["seed"] for r in EC}; EC = [r for r in EC if r["seed"] in seeds]; ER = [r for r in ER if r["seed"] in seeds]; vc, vr = split3(EC), split3(ER); f, ax = fig(); x = np.arange(3); w = 0.36
+    for k, (lab, col, v, n) in enumerate((("카메라로 잰 치수 (lead 4.9 mm, 지름 38 mm)", C[0], vc, len(EC)), ("자 + 공개 STL 의 치수 (lead 6.64 mm, 지름 44 mm)", C[1], vr, len(ER)))):
+        bars = ax.bar(x + (k - 0.5) * w, [100 * len(a) / n for a in v], w, color=col, label=lab, edgecolor="#262626", linewidth=0.6)
+        for b, a in zip(bars, v): ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5, "%d / %d" % (len(a), n), ha="center", va="bottom", fontsize=FS * 0.85)
+    ax.set_xticks(x); ax.set_xticklabels(["끝까지 성공", "안전 정지\n(다리는 서 있음)", "넘어짐 · 이탈"]); ax.set_ylabel("비율 (%)"); ax.set_ylim(0, 125); ax.set_title("전체 흐름 %d 회 (같은 seed): 부품 치수를 고친 뒤" % len(ER)); leg(ax, loc="upper right", fontsize=FS * 0.8); ax.grid(axis="x", visible=False); save(f, "fig9_dims_end_to_end")
+    def scr(R):
+        g = [r for r in R if ok(r)]; return dict(n=len(R), success=len(g), runs_with_support=sum(r.get("n_sup", 0) > 0 for r in R), supports_total=int(sum(r.get("n_sup", 0) for r in R)), depth_leads=dict(median=float(np.median([r["depth_leads"] for r in g])), min=float(min(r["depth_leads"] for r in g)), max=float(max(r["depth_leads"] for r in g))),
+                                                 time_s=dict(median=float(np.median([r["sim_s"] for r in g])), min=float(min(r["sim_s"] for r in g)), max=float(max(r["sim_s"] for r in g))), plate_moved_over_10mm=sum(r["socket_moved_mm"] > 10 for r in R))
+    def e2(v, n): g = v[0]; return dict(n=n, success=len(g), safe_stop=len(v[1]), fell=len(v[2]), success_time_s=dict(median=float(np.median([r["time_s"] for r in g])), min=float(min(r["time_s"] for r in g)), max=float(max(r["time_s"] for r in g))), success_depth_leads=dict(median=float(np.median([r["final_depth_leads"] for r in g])), min=float(min(r["final_depth_leads"] for r in g)), max=float(max(r["final_depth_leads"] for r in g))))
+    json.dump(dict(screw_ruler_support_on=scr(R_ON), screw_ruler_support_off=scr(R_OFF), e2e_cam=e2(vc, len(EC)), e2e_ruler=e2(vr, len(ER))), open(os.path.join(OUT, "summary_dims.json"), "w"), indent=1)
