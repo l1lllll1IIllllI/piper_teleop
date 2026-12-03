@@ -43,7 +43,9 @@ class Setup:
         """소켓 좌표 S 에서: 쥔 곳이 (xy, z), 다리 축 = S 의 z, 툴이 S 의 z 둘레 방위각 az 에서 PITCH 만큼 아래 → 오른손 자세 (공통 좌표)"""
         T = P.side_pose(np.array([xy[0], xy[1], z]), az_deg, PITCH, False); return S @ T
     # ---------- 측정 (관절각 → FK) ----------
-    def socket_meas(self): return self.r.tcp("left") @ self.T_L_S
+    def socket_meas(self):
+        """소켓 좌표 = 받치는 손 (FK) 기준. 받치는 손이 상판을 놓고 다른 일을 하는 동안에는 떠날 때의 값 (S_fix) 을 그대로 쓴다"""
+        return self.S_fix if getattr(self, "S_fix", None) is not None else self.r.tcp("left") @ self.T_L_S
     def leg_meas(self):
         """소켓 좌표에서: 쥔 곳의 xy, 나사 끝 높이 h, 기울기 (rx, ry), 툴의 방위각 (deg)"""
         S = self.socket_meas(); H = np.linalg.inv(S) @ self.r.tcp("right"); Lg = H @ self.T_R_leg; a = Lg[:3, 2]                       # 다리 축 (소켓 좌표)

@@ -36,7 +36,7 @@ MUJOCO_GL=egl ~/teleop_env/bin/python record_teach.py --seed 236 --off -4.7 3.5 
 | 파일 | 하는 일 |
 |---|---|
 | `teach_assist.py` | 전체 흐름: reach → pick → carry → approach → insert → release. 조작자 대역 (`Operator`) |
-| `piper_bimanual.py` | 맞추기 · 조이기 실행: 힘 추정, 옆 힘 따라가기, 감싼 채 손 되돌리기, 감시-되잡기 |
+| `piper_bimanual.py` | 맞추기 · 조이기 실행: 힘 추정, 옆 힘 따라가기, 감싼 채 손 되돌리기, 감시-되잡기, 물리기 전에는 왼손이 다리 윗부분을 받치기 (`LeftSupport`) |
 | `engage_skill.py` | 동작의 상태 기계: land · sink · settle · screw · seek · search · unjam |
 | `leg_vision.py` | RGB-D 한 대로 다리 재기 (SAM 2.1 + depth 원기둥 맞춤), 거친 위치에서 찾기 |
 | `hand_force.py` | 관절 토크로 손끝 힘 추정 |
@@ -59,3 +59,6 @@ MUJOCO_GL=egl ~/teleop_env/bin/python record_teach.py --seed 236 --off -4.7 3.5 
 | `LEAN_CATCH` | 3.5 | 놓아 둔 다리가 이만큼 기울면 되잡음 (deg) |
 | `F_SINK`, `F_PRE` | 1.5, 2.0 | 가라앉힐 때 / 물리기 전 돌릴 때 옆 힘을 따라가기 시작하는 크기 (N) |
 | `FINGER_TC` | 0.004 | 두 손가락을 묶는 구속의 시상수 (s) |
+| `SUPPORT` | 1 | 나사가 물리기 전에 오른손이 고쳐 쥘 때, 왼손이 상판을 놓고 다리 윗부분을 쥐어 준다. 0 이면 하지 않음. **전체 흐름 (`teach_assist.py`, `record_teach.py`) 에서는 이 값과 상관없이 꺼져 있고 `--support` 로 켠다** (전체 흐름에서는 아직 나빠짐: 보고서 5.3) |
+| `SKILL_TIMEOUT` | 240 (받치기를 끄면 180) | 맞추기 · 조이기를 그만두는 시간 (s) |
+| `SUP_AXIS`, `SUP_PRESS`, `CAGE_SUP` | 0, 0, `CAGE` | 받치기의 시험용 설정 (받친 다리는 다리 축 위를 쥐기, 왼손이 쥔 뒤 내려 누르는 양 m, 받치는 동안 오른손가락을 벌리는 틈 m). 효과를 확인하지 못해 꺼 둠 |

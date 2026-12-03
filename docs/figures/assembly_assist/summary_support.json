@@ -1,0 +1,51 @@
+{
+ "screw": {
+  "success": 39,
+  "n": 40,
+  "regrasp_before_engage": 82,
+  "tipped": 2,
+  "regrasp_after_engage": 111,
+  "tipped_after": 0,
+  "supports_total": 72,
+  "supports_per_run_median": 2.0,
+  "time_s": {
+   "median": 101.40000000012489,
+   "min": 75.50000000000122,
+   "max": 218.2000000006826
+  },
+  "depth_leads": {
+   "median": 1.0335632717876364,
+   "min": 0.7326279418485115,
+   "max": 1.358040676265653
+  },
+  "plate_moved_mm": {
+   "median": 1.971179385500318,
+   "max": 10.701893561325102
+  }
+ },
+ "e2e_without_support_same_seeds": {
+  "n": 20,
+  "success": 14,
+  "safe_stop": 3,
+  "fell": 3
+ },
+ "e2e": {
+  "n": 20,
+  "picked": 20,
+  "reached_socket": 20,
+  "success": 10,
+  "safe_stop": 3,
+  "fell": 7,
+  "success_time_s": {
+   "median": 125.08500000023896,
+   "min": 113.58000000018403,
+   "max": 192.36000000056018
+  },
+  "success_depth_leads": {
+   "median": 1.1261376294492105,
+   "min": 0.8586002756354192,
+   "max": 1.3723636276393953
+  },
+  "plate_moved_mm_max": 4.7730082829982035
+ }
+}

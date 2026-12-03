@@ -16,6 +16,6 @@ def look(*a, **k):
     m_ = _look(*a, **k)
     why.append((round(float(d.time), 1), "ok" if m_ is not None else str(eye.why))); return m_
 eye.look = look
-log, sk = B.run(s, t_max=200.0, on_cycle=hook, bimanual=False, eye=eye); eye.close(); res = B.score(s, log); res.update(skill=sk.state, why=getattr(sk, "why", ""), sim_s=log[-1]["t"], yaw=float(os.environ.get("LEG_YAW", 0)), hist=[(round(a, 1), b) for a, b in getattr(sk, "log", [])])
-res["looks_tail"] = why[-24:]; res["n_catch"] = int(getattr(sk, "n_catch", 0)); res["n_re"] = int(log[-1]["n_re"]); res["rejected"] = sum(1 for w in why if w[1] != "ok"); res["looks"] = len(why)
+log, sk = B.run(s, t_max=260.0, on_cycle=hook, bimanual=False, eye=eye); eye.close(); res = B.score(s, log); res.update(skill=sk.state, why=getattr(sk, "why", ""), sim_s=log[-1]["t"], yaw=float(os.environ.get("LEG_YAW", 0)), hist=[(round(a, 1), b) for a, b in getattr(sk, "log", [])])
+res["looks_tail"] = why[-24:]; res["n_catch"] = int(getattr(sk, "n_catch", 0)); res["n_sup"] = int(getattr(sk, "n_sup", 0)); res["sup_log"] = getattr(sk, "sup_log", []); res["n_re"] = int(log[-1]["n_re"]); res["rejected"] = sum(1 for w in why if w[1] != "ok"); res["looks"] = len(why)
 json.dump(dict(res=res, rows=rows), open(sys.argv[1], "w")); print("RESULT", res)

@@ -63,7 +63,7 @@ def leg_pose(axis, top, length, x_ref=np.array([1.0, 0, 0])):
     z = axis / np.linalg.norm(axis); x = x_ref - (x_ref @ z) * z; x /= np.linalg.norm(x); T = np.eye(4); T[:3, 0], T[:3, 1], T[:3, 2], T[:3, 3] = x, np.cross(z, x), z, top - length * z; return T
 
 
-def teach(sc, eye, rng, e_where=0.03, e_pick=0.025, e_place=0.015, on_cycle=None, verbose=False, t_max=240.0, until=None):
+def teach(sc, eye, rng, e_where=0.03, e_pick=0.025, e_place=0.015, on_cycle=None, verbose=False, t_max=240.0, until=None, support=False):
     """반환: dict(결과), 기록.  e_where = 다리가 어디쯤인지의 처음 오차, e_pick / e_place = 조작자가 쥘 자리 / 소켓 위를 겨냥할 때의 오차 (m, 옆 방향)"""
     r = sc.r; dt = 0.01; t0 = r.d.time; op = Operator(); rec = []; ev = []
     def noise(e): a = rng.uniform(0, 2 * np.pi); return e * np.array([np.cos(a), np.sin(a), 0.0])
@@ -129,7 +129,8 @@ def teach(sc, eye, rng, e_where=0.03, e_pick=0.025, e_place=0.015, on_cycle=None
             g["still"] = g["still"] + dt if (u > 2.0 and abs(track - tr_prev) < 2e-4) else 0.0; tr_prev = track
             if u > 2.0 and (g["still"] > 0.3 or u > 4.0): state = "insert"; ev.append((t, "insert"))
         elif state == "insert":                                 # 맞추기 · 세우기 · 조이기 (검증해 둔 동작 그대로)
-            log_run, sk = B.run(sc, t_max=200.0, eye=eye, bimanual=False, on_cycle=on_cycle); res["skill"] = sk.state; res["why"] = getattr(sk, "why", ""); res["inserted"] = True; sco = B.score(sc, log_run); res.update({"run_" + a: b for a, b in sco.items()})
+            B.SUPPORT = bool(support); log_run, sk = B.run(sc, t_max=260.0 if support else 200.0, eye=eye, bimanual=False, on_cycle=on_cycle); res["n_sup"] = int(getattr(sk, "n_sup", 0))      # 왼손 받치기는 전체 흐름에서는 기본으로 끈다: 조이기 단독에서는 35 → 39 / 40 이지만, 전체 흐름의 같은 seed 20 개에서는 14 → 10 으로 나빠졌다 (확인됨. 까닭은 보고서)
+            res["skill"] = sk.state; res["why"] = getattr(sk, "why", ""); res["inserted"] = True; sco = B.score(sc, log_run); res.update({"run_" + a: b for a, b in sco.items()})
             state = "release" if sk.state == "done" else "fail"; ev.append((r.d.time - t0, state)); u = 0.0; g = dict(H0=r.tcp("right").copy()); I_p[:] = 0; I_r[:] = 0; continue
         elif state == "release":    # 힘을 빼고 (0.3) → 천천히 벌리고 (0.4) → 기다렸다가 (0.2) → 뒤로 물러난다 (1.0)
             u += dt; grip = float(np.clip((u - 0.3) / 0.4, 0, 1)) * min(1.0, (2 * (R_leg or 0.013) + 0.024) / 0.070); Tt = g["H0"].copy(); Tt[:3, 3] -= Tt[:3, 2] * 0.07 * minjerk((u - 0.9) / 1.0)
@@ -157,11 +158,11 @@ def teach(sc, eye, rng, e_where=0.03, e_pick=0.025, e_place=0.015, on_cycle=None
 if __name__ == "__main__":
     import argparse, leg_vision
     ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--off", type=float, nargs=2, default=[0.0, 0.0]); ap.add_argument("--leg", type=float, nargs=2, default=[0.26, -0.50]); ap.add_argument("--print", type=int, default=200)
-    ap.add_argument("--leg-rand", action="store_true"); ap.add_argument("--rand-all", action="store_true", help="다리 위치 · 놓인 각 · 소켓 위치 오차 (0~8 mm, 모든 방향) 를 seed 로 무작위"); ap.add_argument("--out", default=None); ap.add_argument("--e-pick", type=float, default=25.0); ap.add_argument("--e-place", type=float, default=15.0); a = ap.parse_args()
+    ap.add_argument("--leg-rand", action="store_true"); ap.add_argument("--rand-all", action="store_true", help="다리 위치 · 놓인 각 · 소켓 위치 오차 (0~8 mm, 모든 방향) 를 seed 로 무작위"); ap.add_argument("--out", default=None); ap.add_argument("--e-pick", type=float, default=25.0); ap.add_argument("--e-place", type=float, default=15.0); ap.add_argument("--support", action="store_true", help="나사가 물리기 전에 고쳐 쥘 때 왼손이 다리 윗부분을 받친다 (시험용)"); a = ap.parse_args()
     B.set_left("collar"); w = time.time(); rng = np.random.default_rng(a.seed); a.leg = [float(rng.uniform(0.24, 0.28)), float(rng.uniform(-0.54, -0.47))] if (a.leg_rand or a.rand_all) else a.leg; yaw = float(rng.uniform(0, 360)) if a.rand_all else 0.0
     if a.rand_all: m_, a_ = rng.uniform(0, 8), rng.uniform(0, 2 * np.pi); a.off = [float(m_ * np.cos(a_)), float(m_ * np.sin(a_))]
     sc = PickScene(leg_yaw=yaw, offset=(a.off[0] / 1000, a.off[1] / 1000), leg_xy=tuple(a.leg)); eye = leg_vision.LegEye(sc.r)
-    res, rec, log_run = teach(sc, eye, rng, e_pick=a.e_pick / 1000, e_place=a.e_place / 1000, verbose=a.print); eye.close()
+    res, rec, log_run = teach(sc, eye, rng, e_pick=a.e_pick / 1000, e_place=a.e_place / 1000, verbose=a.print, support=a.support, t_max=320.0 if a.support else 240.0); eye.close()
     res["leg_yaw"] = yaw
     res["leg_xy"], res["off_mm"], res["seed"] = [round(x, 3) for x in a.leg], a.off, a.seed
     if a.out: json.dump(dict(res=res, rec=rec, log=log_run if res["state"] != "done" else None), open(a.out, "w"), default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))

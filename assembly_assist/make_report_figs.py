@@ -97,3 +97,37 @@ if cand:
     off = [float(v) for v in name.split("off")[1].split("_")]
     ax.plot(t, np.clip(h, -14, 14), color="#262626", linewidth=1.8); ax.axhline(0, color="#262626", linewidth=0.8, linestyle=":")
     ax.set_xlabel("시간 (s)"); ax.set_ylabel("나사 끝의 높이 (mm, 소켓 윗면 기준)"); ax.set_ylim(-13, 14); ax.set_xlim(0, t[-1]); ax.set_title("한 실행의 흐름 (소켓 위치 오차 %.1f mm)" % np.hypot(*off)); leg(ax, loc="upper right", ncol=2, fontsize=FS * 0.8); save(f, "fig5_one_run_timeline")
+
+# ---------- 왼손 받치기를 넣은 뒤 (sup40 = 조이기 단독 같은 40 개 조건, sup_e2e = 전체 흐름 같은 40 개 seed) ----------
+S3 = load("sup40")
+if S3:
+    ss = sum(ok(d["res"]) for _, d in S3); rs3 = regrasps(S3); f, ax = fig(); x = np.arange(2); w = 0.26
+    vals = [[100 * sb / len(B), 100 * sn / len(N), 100 * ss / len(S3)], [100 * rb[1] / max(rb[0], 1), 100 * rn[1] / max(rn[0], 1), 100 * rs3[1] / max(rs3[0], 1)]]
+    txt = [["%d / %d" % (sb, len(B)), "%d / %d" % (sn, len(N)), "%d / %d" % (ss, len(S3))], ["%d / %d" % (rb[1], rb[0]), "%d / %d" % (rn[1], rn[0]), "%d / %d" % (rs3[1], rs3[0])]]
+    for k, (lab, col) in enumerate((("고치기 전", C[1]), ("오른손만 (감싼 채 되돌리기)", C[0]), ("+ 왼손이 다리를 받침", C[4]))):
+        bars = ax.bar(x + (k - 1) * w, [v[k] for v in vals], w, color=col, label=lab, edgecolor="#262626", linewidth=0.6)
+        for i, b in enumerate(bars): ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5, txt[i][k], ha="center", va="bottom", fontsize=FS * 0.8)
+    ax.set_xticks(x); ax.set_xticklabels(["끝까지 성공", "물리기 전 놓을 때 넘어짐"]); ax.set_ylabel("비율 (%)"); ax.set_ylim(0, 118); ax.set_title("조이기 단독 40 회 (같은 조건): 왼손 받치기의 효과"); leg(ax, loc="upper right", fontsize=FS * 0.8); ax.grid(axis="x", visible=False); save(f, "fig6_support_same_40")
+    f, ax = fig()                                             # 걸린 시간의 누적 분포 (성공한 실행)
+    for runs, col, lab in ((N, C[0], "오른손만"), (S3, C[4], "+ 왼손이 다리를 받침")):
+        tt = np.sort([d["res"]["sim_s"] for _, d in runs if ok(d["res"])]); ax.step(tt, 100 * np.arange(1, len(tt) + 1) / len(runs), where="post", color=col, label="%s (성공 %d / %d, 중앙값 %.0f s)" % (lab, len(tt), len(runs), np.median(tt)))
+    ax.set_xlabel("걸린 시간 (s)"); ax.set_ylabel("그 시간 안에 끝난 실행 (%)"); ax.set_ylim(0, 105); ax.set_title("받치기의 대가: 조이기 단독의 걸린 시간"); leg(ax, loc="lower right", fontsize=FS * 0.85); save(f, "fig7_support_time")
+    okr = [d["res"] for _, d in S3 if ok(d["res"])]; ns = [d["res"].get("n_sup", 0) for _, d in S3]
+    out = dict(screw=dict(success=ss, n=len(S3), regrasp_before_engage=rs3[0], tipped=rs3[1], regrasp_after_engage=rs3[2], tipped_after=rs3[3], supports_total=int(sum(ns)), supports_per_run_median=float(np.median(ns)),
+                          time_s=dict(median=float(np.median([r["sim_s"] for r in okr])), min=float(min(r["sim_s"] for r in okr)), max=float(max(r["sim_s"] for r in okr))),
+                          depth_leads=dict(median=float(np.median([r["depth_leads"] for r in okr])), min=float(min(r["depth_leads"] for r in okr)), max=float(max(r["depth_leads"] for r in okr))),
+                          plate_moved_mm=dict(median=float(np.median([r["socket_moved_mm"] for r in okr])), max=float(max(r["socket_moved_mm"] for r in okr)))))
+    E2 = [json.load(open(p))["res"] for p in sorted(glob.glob(os.path.join(D, "sup_e2e", "run_*.json")))]
+    if E2 and E:
+        def split(R):
+            g = [r for r in R if r["state"] == "done" and r["final_tilt"] < 6 and r["final_lat_mm"] < 3 and r["final_depth_leads"] > 0.8]; st_ = [r for r in R if r not in g and r["final_tilt"] < 20 and r["final_lat_mm"] < 10]; return g, st_, [r for r in R if r not in g and r not in st_]
+        seeds = {r["seed"] for r in E2}; E1 = [r for r in E if r["seed"] in seeds]      # 같은 seed 끼리만 견준다
+        (g1, s1, h1), (g2, s2, h2) = split(E1), split(E2); f, ax = fig(); x = np.arange(3); w = 0.36
+        for k, (lab, col, v, n) in enumerate((("오른손만", C[0], (g1, s1, h1), len(E1)), ("+ 왼손이 다리를 받침", C[4], (g2, s2, h2), len(E2)))):
+            bars = ax.bar(x + (k - 0.5) * w, [100 * len(a) / n for a in v], w, color=col, label=lab, edgecolor="#262626", linewidth=0.6)
+            for b, a in zip(bars, v): ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5, "%d / %d" % (len(a), n), ha="center", va="bottom", fontsize=FS * 0.85)
+        ax.set_xticks(x); ax.set_xticklabels(["끝까지 성공", "안전 정지\n(다리는 서 있음)", "넘어짐 · 이탈"]); ax.set_ylabel("비율 (%)"); ax.set_ylim(0, 112); ax.set_title("전체 흐름 %d 회 (같은 seed): 왼손 받치기의 효과" % len(E2)); leg(ax, loc="upper right", fontsize=FS * 0.85); ax.grid(axis="x", visible=False); save(f, "fig8_support_end_to_end")
+        out["e2e_without_support_same_seeds"] = dict(n=len(E1), success=len(g1), safe_stop=len(s1), fell=len(h1))
+        out["e2e"] = dict(n=len(E2), picked=sum(r["picked"] for r in E2), reached_socket=sum(r["inserted"] for r in E2), success=len(g2), safe_stop=len(s2), fell=len(h2), success_time_s=dict(median=float(np.median([r["time_s"] for r in g2])), min=float(min(r["time_s"] for r in g2)), max=float(max(r["time_s"] for r in g2))) if g2 else None,
+                          success_depth_leads=dict(median=float(np.median([r["final_depth_leads"] for r in g2])), min=float(min(r["final_depth_leads"] for r in g2)), max=float(max(r["final_depth_leads"] for r in g2))) if g2 else None, plate_moved_mm_max=float(max(r["plate_moved_mm"] for r in g2)) if g2 else None)
+    json.dump(out, open(os.path.join(OUT, "summary_support.json"), "w"), indent=1)

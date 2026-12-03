@@ -4,11 +4,11 @@
 import os, sys, argparse, json, numpy as np, mujoco, cv2
 from PIL import Image, ImageDraw, ImageFont
 import piper_scene as P, piper_engage as E, piper_bimanual as B, leg_vision, teach_assist as TA
-ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--off", type=float, nargs=2, default=[6, 0]); ap.add_argument("--yaw", type=float, default=0.0); ap.add_argument("--out", required=True); ap.add_argument("--speed", type=float, default=3.0); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--off", type=float, nargs=2, default=[6, 0]); ap.add_argument("--yaw", type=float, default=0.0); ap.add_argument("--out", required=True); ap.add_argument("--support", action="store_true"); ap.add_argument("--speed", type=float, default=3.0); a = ap.parse_args()
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"; F = {k: ImageFont.truetype(FONT, k, index=1) for k in (15, 18, 22)}
 INK, MUTE, BLUE, ORANGE, GREEN, GRID, BG = (11, 11, 11), (82, 81, 78), (42, 120, 214), (235, 104, 52), (0, 131, 0), (225, 224, 220), (252, 252, 251)
 STEPS = [("reach", "다리 쪽으로 손 뻗기", "조작자"), ("pick", "집기: 카메라로 잰 자리로 보정해 쥠", "로봇"), ("carry", "소켓 쪽으로 옮기기", "조작자"), ("approach", "소켓 위로 옮겨 멈춤", "로봇"), ("insert", "맞추기 · 세우기 · 조이기", "로봇"), ("release", "놓고 물러나기", "로봇")]
-RUN_KO = dict(prep="준비", align="소켓 위에서 맞추기", land="내려놓기", sink="옆 힘을 따라 가라앉히기", settle="세우기", screw="조이기", seek="거꾸로 돌려 나사 시작점 찾기", search="입구 찾기 (나선)", unjam="걸림 풀기", regrasp="감싼 채 손 되돌리기", done="완료", fail="실패")
+RUN_KO = dict(support="왼손이 상판 ↔ 다리 윗부분을 오가며 받침", prep="준비", align="소켓 위에서 맞추기", land="내려놓기", sink="옆 힘을 따라 가라앉히기", settle="세우기", screw="조이기", seek="거꾸로 돌려 나사 시작점 찾기", search="입구 찾기 (나선)", unjam="걸림 풀기", regrasp="감싼 채 손 되돌리기", done="완료", fail="실패")
 B.set_left("collar"); rng = np.random.default_rng(a.seed); leg = (float(rng.uniform(0.24, 0.28)), float(rng.uniform(-0.54, -0.47))); sc = TA.PickScene(offset=(a.off[0] / 1000, a.off[1] / 1000), leg_xy=leg, leg_yaw=a.yaw); r = sc.r; m, d = r.m, r.d; eye = leg_vision.LegEye(r)
 ren = mujoco.Renderer(m, 720, 960); cam = mujoco.MjvCamera(); cam.lookat[:] = [0.23, -0.43, 0.13]; cam.distance, cam.azimuth, cam.elevation = 0.92, 150.0, -20.0
 t_start = d.time; cur = dict(step="reach", sub="", t=0.0, op=None, grasp=None, e=None); frames = [0]; keys = []; spans = []
@@ -47,7 +47,7 @@ def hook(r_, sk, e):
     if int(round(d.time * 100)) % 5: return
     f = frame(); vw.write(cv2.cvtColor(f, cv2.COLOR_RGB2BGR)); frames[0] += 1
     if frames[0] % 60 == 1: keys.append((cur["t"], cur["step"], f))
-res, rec, log = TA.teach(sc, eye, rng, on_cycle=hook); cur["step"] = res["state"]; cur["e"]["h"] = sc.truth()["h"]; cur["e"]["tilt"] = sc.truth()["tilt"]; f = frame(final=res["state"])
+res, rec, log = TA.teach(sc, eye, rng, on_cycle=hook, support=a.support); cur["step"] = res["state"]; cur["e"]["h"] = sc.truth()["h"]; cur["e"]["tilt"] = sc.truth()["tilt"]; f = frame(final=res["state"])
 for i in range(int(2.5 * 20 * a.speed)): vw.write(cv2.cvtColor(f, cv2.COLOR_RGB2BGR))
 vw.release(); cv2.imwrite(a.out.replace(".mp4", "_last.jpg"), cv2.cvtColor(f, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92]); eye.close()
 seen = {}
