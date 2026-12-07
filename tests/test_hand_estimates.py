@@ -94,3 +94,35 @@ def test_hand_openness_spans_fist_to_flat():
     assert 0.2 < v < 0.8, v
     # 손 크기와 방향에 무관
     assert h.hand_openness(1.3 * flat_hand() @ rot([0.3, 1, 0.2], 70).T) == 1.0
+
+
+def test_ray_rotation_maps_optical_axis_to_ray():
+    rng = np.random.default_rng(0)
+    assert np.allclose(h.ray_rotation(np.array([0.0, 0.0, 1.0])), np.eye(3))
+    for _ in range(20):
+        ray = h.unit(np.array([rng.uniform(-0.7, 0.7), rng.uniform(-0.4, 0.4), 1.0]))
+        R = h.ray_rotation(ray)
+        assert np.allclose(R @ R.T, np.eye(3), atol=1e-9) and np.isclose(np.linalg.det(R), 1.0)
+        assert np.allclose(R @ np.array([0.0, 0.0, 1.0]), ray, atol=1e-9)
+        # 가장 작은 회전: 회전각 = 광축과 시선 사이의 각
+        assert np.isclose(np.arccos((np.trace(R) - 1) / 2), np.arccos(ray[2]), atol=1e-9)
+
+
+def test_to_camera_axes_undoes_the_crop_view_rotation():
+    """잘라 낸 영상 기준으로 본 손 (시선이 z 축) 을 카메라 축 기준으로 되돌리는가. 영상 가운데에서는 아무것도 바꾸지 않는가"""
+    from types import SimpleNamespace
+    intr = SimpleNamespace(fx=610.0, fy=610.0, ppx=424.0, ppy=240.0)
+    rng = np.random.default_rng(1)
+    for _ in range(20):
+        P_cam = rng.normal(0, 0.05, (21, 3))                       # 카메라 축 기준의 참 keypoint (손목 기준 상대 위치)
+        px = np.array([rng.uniform(0, 848), rng.uniform(0, 480)])
+        ray = h.unit(np.array([(px[0] - intr.ppx) / intr.fx, (px[1] - intr.ppy) / intr.fy, 1.0]))
+        P_crop = P_cam @ h.ray_rotation(ray)                      # 시선이 z 축인 좌표로 본 것 (R^T p)
+        P_back, off = h.to_camera_axes(P_crop, px, intr)
+        assert np.allclose(P_back, P_cam, atol=1e-9)
+        assert np.isclose(off, np.degrees(np.arccos(ray[2])))
+        assert np.allclose(h.hand_frame(P_back, "right"), h.ray_rotation(ray) @ h.hand_frame(P_crop, "right"), atol=1e-9)
+    P_mid, off = h.to_camera_axes(P_cam, (intr.ppx, intr.ppy), intr)
+    assert np.allclose(P_mid, P_cam) and off == 0.0
+    _, off_edge = h.to_camera_axes(P_cam, (848.0, 240.0), intr)
+    assert 34.0 < off_edge < 35.5                                  # 848 x 480, fx 610 의 가로 가장자리

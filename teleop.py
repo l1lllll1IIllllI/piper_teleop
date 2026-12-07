@@ -457,6 +457,7 @@ class ArmTeleop:
         self.pair_check = None          # 양팔 충돌 검사 (DualTeleop 이 넣음): q → 문제 문자열 또는 ""
         self.delta_fn = None            # 상대 정밀 모드: (arm, h) → 기준 대비 로봇 이동량 (스케일 적용 후)
         self.commit_fn = None           # 강체 연결: (arm, q) → 문제 문자열 또는 "" (성공하면 두 팔 목표를 함께 적용)
+        self.assist_fn = None           # 교시 보조 (assist.py): (arm, 사람 목표 자세, 손 상태) → 부품 축 구속과 융합한 목표 자세
         self.on_reanchor = None         # 기준을 다시 잡았을 때 알림 (상대 정밀 모드에서 두 팔 기준을 같이 잡기 위해)
         self.follower = False           # 강체 연결에서 따라가는 팔: 손 위치로 목표를 만들지 않음
         self.h_now = None               # 이번 프레임의 손 위치 (DualTeleop.prestep 이 넣음)
@@ -719,6 +720,8 @@ class ArmTeleop:
         if relative_adaptive:
             self.offset = mirror @ (p - r["T"][:3, 3])
 
+        p_goal = p.copy()                           # 사람이 가리키는 곳 (아래의 앞서가는 거리 한계를 걸기 전). 명령 융합은 이 값을 본다
+
         # 로봇이 따라오는 중이면 목표를 로봇 근처로 (원래 목표는 유지 → 다음 프레임에 계속 따라감)
         p_cmd = K.fk(self.arm.q_cmd, spec.tcp_offset)[:3, 3]
         lead = np.linalg.norm(p - p_cmd)
@@ -734,6 +737,14 @@ class ArmTeleop:
             k_rot = k_blend if self.blend_rot_decay else 1.0
             R = K.matrix_from_rotvec(k_rot * self.blend_rot) @ R
         T[:3, :3] = R
+
+        if self.assist_fn is not None:              # 명령 융합 (구조 문서 그림 1 의 ④): 사람 목표 + 부품 축 구속 → 융합한 목표
+            # 사람 목표는 앞서가는 거리 한계를 걸기 전의 것을 넘긴다. 자른 것을 넘기면 손이 멀리 가 있어도 "축 가까이에 있다" 로 보여
+            # 구속이 풀리지 않는다 (2026-12-06 시뮬레이션에서 확인)
+            T[:3, 3] = p_goal
+            T = self.assist_fn(self, T, st)
+            p = self.bound_position(T[:3, 3])       # 작업 공간 · base 둘레 · 앞서가는 거리의 한계는 융합 뒤에 건다
+            T[:3, 3] = p
 
         R_req = T[:3, :3].copy()                    # 조작자가 요청한 툴 방향 (안전 보정과 관절 한계 적용 전)
         T[:3, :3] = adapt_tool_pitch(spec, T[:3, :3], p)
@@ -793,6 +804,19 @@ class ArmTeleop:
             self.warn = ""
 
         return q
+
+    def bound_position(self, p):
+        """목표 위치를 작업 공간 상자, base 축 둘레의 최소 거리, 지금 명령에서 앞서갈 수 있는 거리 안으로 (target_cartesian 이 사람 목표에 거는 것과 같은 한계)"""
+
+        p = np.clip(p, self.spec.ws_min, self.spec.ws_max)
+        rad = np.hypot(p[0], p[1])
+        if rad < MIN_RADIUS:
+            p[:2] *= MIN_RADIUS / max(rad, 1e-6)
+        p_cmd = self.K.fk(self.arm.q_cmd, self.spec.tcp_offset)[:3, 3]
+        lead = np.linalg.norm(p - p_cmd)
+        if lead > MAX_LEAD_M:
+            p = p_cmd + (p - p_cmd) * (MAX_LEAD_M / lead)
+        return p
 
     def solve_ik(self, T):
         """방향까지 맞추고, 위치가 안 닿으면 (J5 한계 등) 위치 우선으로 다시 (툴 방향이 조금 양보)"""
@@ -1223,6 +1247,7 @@ class ArmTeleop:
             + ["mapping", "hand_vec_x", "hand_vec_y", "hand_vec_z", "flex_deg", "dev_deg",
                "cmd_flex_deg", "cmd_dev_deg", "twist_extra_deg", "t_cam_ms", "cam_age_ms", "ts_domain",
                "hand_open", "grip_cmd", "regrasp", "turned_deg"] + [f"yield{i + 1}_deg" for i in range(5)]
+            + ["grab_ms", "proc_ms", "post_ms", "loop_ms"]      # 카메라 대기 / 추정 계산 / 직전 주기의 제어·그리기·기록 / 직전 주기 전체
         )
         print("기록 시작:", path)
 
@@ -1258,6 +1283,7 @@ class ArmTeleop:
             + ["" if st.hand_open is None else f"{st.hand_open:.3f}", f"{self.grip_cmd:.3f}",
                "" if self.ratchet is None else self.ratchet["phase"], f"{self.turned_deg:.1f}"]
             + [f"{v:.2f}" for v in np.rad2deg(self.yield_q[:5])]
+            + [f"{st.extra[k]:.1f}" if k in st.extra else "" for k in ("grab_ms", "proc_ms", "post_ms", "loop_ms")]
         )
 
     @staticmethod
@@ -1821,6 +1847,9 @@ class DualTeleop:
                 continue
             img = cam.latest()[0]
             tile = np.zeros((360, 480, 3), np.uint8) if img is None else cv2.resize(img, (480, 360), interpolation=cv2.INTER_AREA)
+            if cam.stale:                    # USB 끊김: 마지막 영상을 살아 있는 것처럼 보여 주지 않음
+                tile = (tile * 0.3).astype(np.uint8)
+                cv2.putText(tile, "NO SIGNAL", (120, 190), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (50, 50, 255), 3, cv2.LINE_AA)
             cv2.line(tile, (240, 165), (240, 195), (0, 255, 255), 1, cv2.LINE_AA)
             cv2.line(tile, (225, 180), (255, 180), (0, 255, 255), 1, cv2.LINE_AA)
             cv2.rectangle(tile, (0, 0), (150, 24), (0, 0, 0), -1)
@@ -1889,11 +1918,13 @@ class DualTeleop:
                 st.grip_ratio if ok and st.grip_ratio is not None else np.nan, float(a.engaged)])
 
         fr = getattr(self.tracker, "last_frame", None)
-        images = {"main": None if fr is None else fr.color}
+        # copy: 이 배열 위에 나중에 화면 표시 (손 뼈대, 가상 로봇팔) 를 그린다. 기록기는 다른 thread 에서 늦게 저장하므로
+        #       복사하지 않으면 표시가 같이 찍힌다 (2026-11-30 확인: episode 31 의 main 영상에 가상 로봇팔이 손을 가림)
+        images = {"main": None if fr is None else fr.color.copy()}
         t_wrist = []
         for sd, cam in self.wrist_cams.items():
             img, t_img = cam.latest()
-            images[f"wrist_{sd}"] = img
+            images[f"wrist_{sd}"] = None if cam.stale else img       # 끊긴 동안은 그 step 의 손목 영상 없음 (has_wrist = False)
             t_wrist.append(t_img)
         self.demo.add(now, state, action, images, depth=None if fr is None else fr.depth_raw,
                       human=np.array(human, dtype=np.float32), t_wrist=np.array(t_wrist, dtype=np.float64),
@@ -1996,8 +2027,9 @@ class DualTeleop:
         """
         카메라 화면의 손 위치에 가상 로봇을 겹쳐 그림 (ghost.py). 명령 관절각의 모델이며 실제 로봇을 잰 것이 아님
 
-        추종 중: 기준을 잡은 순간의 손바닥 = 그리퍼 끝. 손과 그리퍼 끝이 벌어지면 로봇이 못 따라가는 중
-        추종 전: 지금 로봇 자세를 지금 손바닥에 붙여 미리 보기 (회색). 지금 시작하면 로봇이 어떤 자세에서 출발하는지 보임
+        추종 시작 순간의 손바닥 = 그리퍼 끝이 되도록 가상 base 를 놓고, 다음 추종 시작까지 그 자리에 고정
+        추종 중: 손이 요구하는 위치 (X 표시) 와 그리퍼 끝이 벌어지면 로봇이 못 따라가는 중
+        첫 추종 전: 지금 로봇 자세를 지금 손바닥에 붙여 미리 보기 (회색)
         (shoulder / absolute 매핑에서도 같은 식으로 놓는다 → 어깨가 움직이면 그만큼 어긋나 보인다)
         """
 
@@ -2015,18 +2047,32 @@ class DualTeleop:
             a.ghost_q = q
             palm_now = st.palm if st.hand_valid and st.palm is not None else None
 
-            if a.engaged and a.ref is not None and "palm_abs" in a.ref:
-                palm_ref, p_ref = a.ref["palm_abs"], a.ref["T"][:3, 3]
-                color = ghost.COL_HOLD if (a.held or a.warn) else ghost.COL_FOLLOW
-                palm_cam = None if palm_now is None else palm_now @ C
-            elif palm_now is not None:
+            # 가상 base 는 추종을 시작한 순간 (손바닥 = 그리퍼 끝) 에 놓고, 다음 추종 시작까지 화면에 고정한다.
+            # 기준 다시 잡기 (다시 잡기, 멈춤, 양보) 마다 옮기면 base 가 화면에서 튀어 실제 로봇 (base 고정) 과 다르게 보인다
+            if a.engaged and a.ref is not None and "palm_abs" in a.ref and not getattr(a, "ghost_engaged", False):
+                a.ghost_anchor = (a.ref["palm_abs"].copy(), a.ref["T"][:3, 3].copy())
+            a.ghost_engaged = a.engaged
+            anchor = getattr(a, "ghost_anchor", None)
+
+            want_cam = None
+            if anchor is not None:
+                palm_ref, p_ref = anchor
+                if a.engaged:
+                    color = ghost.COL_HOLD if (a.held or a.warn) else ghost.COL_FOLLOW
+                    if palm_now is not None and a.ref is not None and "palm_abs" in a.ref:
+                        # 손이 요구하는 그리퍼 끝 위치 (배율 1 기준) 를 같은 가상 base 기준으로 표시
+                        want = a.ref["T"][:3, 3] + self.o.mirror @ (palm_now - a.ref["palm_abs"])
+                        want_cam = ghost.base_to_cam(want, C, palm_ref, p_ref, self.o.mirror)
+                else:
+                    color = ghost.COL_PREVIEW
+            elif palm_now is not None:                   # 첫 추종 전: 지금 손바닥에 붙여 미리 보기
                 palm_ref, p_ref = palm_now, a.K.fk(q, a.spec.tcp_offset)[:3, 3]
-                color, palm_cam = ghost.COL_PREVIEW, None
+                color = ghost.COL_PREVIEW
             else:
                 continue
 
             geo = ghost.ghost_geometry(a.K, q, a.spec.tcp_offset, C, palm_ref, p_ref, self.o.mirror)
-            ghost.draw(img, intr, geo, ghost.limit_margin_deg(a.K, q), color=color, palm_cam=palm_cam, label=a.spec.name)
+            ghost.draw(img, intr, geo, ghost.limit_margin_deg(a.K, q), color=color, want_cam=want_cam, label=a.spec.name)
 
         # 옆에서 본 그림: 화면 아래 구석 (영상은 거울상이 아니므로 오른팔 = 화면 왼쪽)
         H, W = img.shape[:2]
@@ -2048,6 +2094,9 @@ class DualTeleop:
         self.tracker.draw(img, states, labels={a.side: a.spec.name for a in self.arms})
 
         H, W = img.shape[:2]
+        lost = [sd[0].upper() for sd, cam in self.wrist_cams.items() if cam.stale]
+        if lost:                                 # 조작자가 손목 영상 창을 안 보고 있어도 알 수 있게
+            cv2.putText(img, f"WRIST CAMERA LOST: {' '.join(lost)}", (W // 2 - 190, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (50, 50, 255), 2, cv2.LINE_AA)
 
         tr = self.tracker
         head = (f"{'DRY-RUN  ' if self.args.dry_run else ''}fps {fps:4.1f}  scale {self.o.pos_scale:.2f}  "
@@ -2090,6 +2139,9 @@ class DualTeleop:
         lag_t = {a.side: 0.0 for a in self.arms}           # 추종 전 (r / z 이동, 대기) 명령-실제 오차를 마지막으로 알린 시각
         n_frames = 0
         auto_done = False
+        post_ms = loop_ms = 0.0
+        t_loop = time.perf_counter()
+        timing = []                                         # 주기마다 (카메라 대기, 추정, 추정 뒤 단계, 주기 전체) ms
 
         try:
             while True:
@@ -2097,6 +2149,10 @@ class DualTeleop:
                 img, states = self.tracker.read()
                 if img is None:                     # 기록 재생이 끝남
                     break
+                t_read = time.perf_counter()
+                for st in states.values():          # 직전 주기의 시간 (기록용): 추정 뒤 단계, 주기 전체
+                    st.extra.update(post_ms=post_ms, loop_ms=loop_ms)
+                timing.append((self.tracker.grab_ms, self.tracker.proc_ms, post_ms, loop_ms))
                 if self.rgbd is not None:
                     self.rgbd.write(self.tracker.last_frame, C=self.tracker.C)
                 self.prestep(states)
@@ -2151,6 +2207,9 @@ class DualTeleop:
                 cv2.imshow(win, view)
                 self.show_wrist_views()
                 key = cv2.waitKey(1) & 0xFF
+                t_end = time.perf_counter()
+                post_ms, loop_ms = (t_end - t_read) * 1e3, (t_end - t_loop) * 1e3
+                t_loop = t_end
 
                 if key in (ord("q"), 27):
                     if not self.milly_live() or self.quit_armed_t is not None:
@@ -2287,6 +2346,9 @@ class DualTeleop:
                 print("[demo] 단계 기록 (s, 부품, 단계):", self.tracker.log)
             self.tracker.close()
             cv2.destroyAllWindows()
+            if len(timing) > 30:
+                g, p, q, l = np.median(np.array(timing[10:]), axis=0)
+                print(f"주기 시간 (중앙값 ms): 카메라 대기 {g:.0f} + 추정 {p:.0f} + 제어·그리기·기록 {q:.0f} = {l:.0f}  →  {1e3 / max(l, 1e-3):.1f} Hz")
             print("종료 (PiPER 는 마지막 위치 유지)")
 
     def set_precision(self, on, states):
@@ -2430,6 +2492,11 @@ def main():
     ap.add_argument("--desk-edge", type=float, default=None, metavar="M",
                     help="로봇 base 중심에서 로봇이 놓인 책상의 앞 가장자리까지 거리 (m). 주면 그리퍼가 책상 면 아래로 내려갈 때 "
                          "가장자리보다 앞에 있는 자세만 허용. --table-z 를 음수로 줄 때 필수")
+    ap.add_argument("--assist", action="store_true",
+                    help="교시 보조: 부품 축을 읽어 사람 명령과 융합 (assist.py). 지금은 --demo utter 에서만 (부품을 보는 카메라가 시뮬레이션에만 있음)")
+    ap.add_argument("--assist-mode", choices=["split", "joint"], default="split", help="융합 방식 (fusion.fuse 의 mode)")
+    ap.add_argument("--hand-noise", type=int, default=None, metavar="SEED",
+                    help="[--demo utter] 가짜 조작자의 손 자세에 실제 손 추정 오차 (공개 데이터 HO-Cap 에서 잰 것) 를 시간 순서대로 더함")
     ap.add_argument("--depth-preset", default="medium_density",
                     choices=["medium_density", "high_accuracy", "default", "hand", "high_density"])
     args = ap.parse_args()
@@ -2448,6 +2515,9 @@ def main():
 
     if args.replay:
         args.dry_run = True
+    if (args.assist or args.hand_noise is not None) and args.demo != "utter":
+        ap.error("--assist, --hand-noise 는 지금 --demo utter 에서만 쓸 수 있습니다. 로봇 쪽 부품을 보는 카메라와 그 보정이 정해지지 않았고, "
+                 "융합한 명령은 실제 로봇에서 확인한 적이 없습니다")
     if args.auto_engage and not (args.dry_run or args.sim or args.demo):
         ap.error("--auto-engage 는 실제 로봇에서는 쓸 수 없습니다 (--dry-run, --sim, --demo 와 함께만)")
 
@@ -2517,6 +2587,10 @@ def run_demo(args, tracker):
                                  {a.side: a.arm.q_cmd for a in d.arms}, frame_dt=frame_dt, scene=args.scene)
     if hasattr(tracker, "feedback"):
         tracker.feedback = d.sim.snapshot
+    helper = None
+    if getattr(args, "assist", False) or getattr(args, "hand_noise", None) is not None:
+        import sim_assist
+        helper = sim_assist.SimAssist(d, tracker, d.sim.sim, assist=args.assist, mode=args.assist_mode, noise_seed=args.hand_noise)
     try:
         d.sim.open()
     except Exception as exc:
@@ -2533,6 +2607,10 @@ def run_demo(args, tracker):
             if n == 15:
                 for a in d.arms:
                     a.engage(states[a.side])
+            if helper is not None:                 # 단계 판단 · 부품 읽기를 갱신 (읽기는 0.5 s 마다)
+                helper.tick(n, states)
+                if n % 30 == 0 and helper.assist is not None:
+                    print("[assist] " + "  |  ".join(f"{a.side[0].upper()} {helper.assist.text(a.side)[8:]}" for a in d.arms))
             for a in d.arms:
                 a.step(states[a.side])
                 for _ in range(n_sub):             # 100 Hz 명령 스레드가 하는 일을 프레임에 맞춰 직접 진행

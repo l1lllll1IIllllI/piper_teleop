@@ -63,6 +63,7 @@ class UtterOperator:
         self.dt = 1.0 / fps
         self.realtime = realtime
         self.feedback = None
+        self.noise = None                     # 손 추정 오차 (sim_assist.HandNoise). 있으면 teleop 에 넘기는 손 자세에 더한다
         self.t0 = time.perf_counter()
         self.t_next = self.t0
         self.n = 0
@@ -305,8 +306,11 @@ class UtterOperator:
         cv2.putText(img, text, (8, 470), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2, cv2.LINE_AA)
         states = {}
         for sd in self.sides:
-            states[sd] = HumanState(t=t, hand_valid=True, palm=self.hand[sd].copy(), R_hand=self.R[sd].copy(),
-                                    grip_ratio=float(self.grip[sd]))
+            palm, Rh, valid = self.hand[sd].copy(), self.R[sd].copy(), True
+            if self.noise is not None:        # 조작자가 뜻한 손 자세 + 손 추정이 틀린 양 (위치는 base 축, 방향은 손 좌표축)
+                dp, dr, valid = self.noise.at(sd, self.n)
+                palm, Rh = palm + dp, Rh @ so3_exp(dr)
+            states[sd] = HumanState(t=t, hand_valid=valid, palm=palm, R_hand=Rh, grip_ratio=float(self.grip[sd]))
         return img, states
 
     def draw(self, img, states, labels=None):

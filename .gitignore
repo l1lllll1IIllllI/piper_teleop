@@ -13,3 +13,15 @@ third_party/
 demos/
 datasets/
 outputs/
+
+# 사람이 맨손으로 작업하는 영상 (scripts/record_human_video.py)
+human_videos/
+
+# 학습 결과 (checkpoint, log) 와 공개 데이터 측정 결과는 추적하지 않는다
+vt_model/runs/
+open_eval/results/
+
+# 논문 원문 (저작권 · 용량) 과 거기서 뽑은 글자는 올리지 않는다. papers/fetch_papers.py 로 다시 받는다
+papers/pdf/
+papers/txt/
+MUJOCO_LOG.TXT

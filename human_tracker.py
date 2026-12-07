@@ -18,6 +18,7 @@
 
 import collections
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 import cv2
@@ -102,6 +103,13 @@ HAND_LATERAL = "palm"
 # 손 추정 모델: wilor (기본, 손가락이 카메라를 향해도 손 방향이 뒤집히지 않음: hand_wilor.py 의 비교 참고) | mediapipe (이전)
 #   wilor 를 불러오지 못하면 (GPU / 패키지 없음) 경고를 내고 mediapipe 로 돌아간다. 어깨·팔꿈치·손목 (Pose) 은 계속 MediaPipe
 HAND_MODEL = "wilor"
+
+# 시선 보정: WiLoR 는 손 주변을 잘라 낸 영상만 보므로, 내놓는 3D keypoint 의 방향은 "손을 향하는 시선" 기준이다.
+#   그대로 카메라 축 기준으로 쓰면 손이 영상 가운데에서 벗어난 각만큼 손 방향이 틀어진다 (848 x 480 영상의 가장자리에서 약 35 deg).
+#   → 손바닥 픽셀을 지나는 시선으로 keypoint 를 돌려 카메라 축 기준으로 바꾼다 (to_camera_axes). 맞춰 넣는 상수는 없고 카메라 내부 파라미터만 쓴다.
+#   공개 데이터 HO-Cap (subject_5, 손 표본 26,269 개, open_eval/eval_hand_axes.py) 에서 손 방향 오차 중앙값 16.7 → 9.6 deg, 30 deg 넘는 비율 8.5 → 1.7 %
+#   MediaPipe 의 world landmark 도 같은 성질일 수 있지만 재 보지 않았다 → wilor 일 때만 적용
+HAND_RAY_CORRECTION = True
 
 # 다섯 손가락 펴짐: 손가락마다 (끝 ↔ MCP 직선 거리) / (마디 길이 합) → 주먹 약 0.35, 다 펴면 약 1.0. 다섯 개 평균을 0 ~ 1 로
 HAND_OPEN_FIST = 0.55             # 평균이 이 이하면 0 (주먹). MediaPipe 는 주먹이 0.46 ~ 0.50 으로 나옴 (2026-11-27 녹화)
@@ -409,6 +417,26 @@ def raw_accel_to_up(raw_xyz):
     return unit(np.array([-x, y, -z], dtype=float))
 
 
+def ray_rotation(ray):
+    """카메라 광축 (0, 0, 1) 을 단위벡터 ray 로 옮기는 가장 작은 회전"""
+
+    ax = np.cross([0.0, 0.0, 1.0], ray)
+    sn = np.linalg.norm(ax)
+    if sn < 1e-9:
+        return np.eye(3)
+    return cv2.Rodrigues(ax / sn * np.arctan2(sn, ray[2]))[0]
+
+
+def to_camera_axes(P, px, intr):
+    """
+    잘라 낸 영상 기준 (손을 향하는 시선이 z 축) 의 3D keypoint P (N, 3) → 카메라 축 기준. px = 손바닥의 픽셀 위치 (u, v)
+    돌린 keypoint 와, 시선이 광축에서 벗어난 각 (deg) 을 돌려준다
+    """
+
+    ray = unit(np.array([(px[0] - intr.ppx) / intr.fx, (px[1] - intr.ppy) / intr.fy, 1.0]))
+    return P @ ray_rotation(ray).T, float(np.degrees(np.arccos(np.clip(ray[2], -1.0, 1.0))))
+
+
 def hand_frame(P, side, lateral=None):
     """
     손 landmark 21 개 (3D, 카메라 축) → 회전행렬, 열 = [손가락 방향, 손 옆방향, 손바닥 법선]
@@ -712,6 +740,8 @@ class HumanTracker:
         self.last_frame = None              # 가장 최근에 받은 rgbd_io.Frame (기록기용)
         self.frame_idx = 0
         self.proc_ms = 0.0                  # 직전 프레임의 추정 계산 시간 (ms)
+        self.grab_ms = 0.0                  # 직전 프레임을 카메라에서 받기까지 기다린 시간 (ms)
+        self._pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pose")
 
         if source is not None:
             self._init_replay(source)
@@ -836,6 +866,7 @@ class HumanTracker:
 
         if self.pipeline is not None:
             self.pipeline.stop()
+        self._pool.shutdown(wait=True)
         self.pose.close()
         self.hands.close()
 
@@ -961,7 +992,9 @@ class HumanTracker:
     def read(self):
         """한 프레임 처리 → (color_bgr, {side: HumanState}). 재생이 끝나면 (None, None)"""
 
+        t0 = time.perf_counter()
         fr = self.grab()
+        self.grab_ms = (time.perf_counter() - t0) * 1e3
         if fr is None:
             return None, None
         return self.process(fr)
@@ -982,8 +1015,11 @@ class HumanTracker:
 
         rgb = cv2.cvtColor(color, cv2.COLOR_BGR2RGB)
         rgb.flags.writeable = False
-        pose_res = self.pose.process(rgb)
+        # 몸 추정 (CPU, 약 18 ms) 과 손 추정 (GPU, 약 20 ms) 을 같은 프레임에 대해 동시에 돌린다.
+        # 2026-11-30 기록: 차례로 돌려서 카메라는 60 fps 인데 제어 루프는 16.7 Hz 였다 (프레임당 계산의 약 90 % 가 이 두 줄)
+        pose_job = self._pool.submit(self.pose.process, rgb)
         hand_res = self.hands.process(rgb)
+        pose_res = pose_job.result()
 
         H, W = color.shape[:2]
         wrist_px = {}
@@ -1004,6 +1040,8 @@ class HumanTracker:
                        depth_m, self.s[side], st, W, H, t)
 
         self.proc_ms = (time.perf_counter() - t0) * 1e3
+        for st in states.values():
+            st.extra.update(grab_ms=self.grab_ms, proc_ms=self.proc_ms)
         return color, states
 
     def _arm(self, pose_res, depth_m, s, st, W, H, t):
@@ -1145,8 +1183,10 @@ class HumanTracker:
         s.jump_count = 0
         s.last_palm_cam = p_cam
 
-        # ---------------- 손 방향 (world landmark, 카메라 축 기준) ----------------
+        # ---------------- 손 방향 (world landmark → 시선 보정 → 카메라 축 기준) ----------------
         P = np.array([[l.x, l.y, l.z] for l in world_lm.landmark])
+        if HAND_RAY_CORRECTION and self.hand_model == "wilor":
+            P, st.extra["ray_off_deg"] = to_camera_axes(P, palm_px, self.intr)
 
         if HAND_LATERAL == "knuckle":
             R_cam = hand_frame(P, s.side)

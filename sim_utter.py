@@ -76,6 +76,15 @@ RACK_AZ = [14.0, -14.0, 36.0, -36.0]            # 다리별 방위각 (deg), 그
 FLIP_SPEED = 0.8                                # 지그가 상판을 돌리는 속도 (rad/s)
 FLIP_WAIT = 12.0                                # 아래쪽 두 다리가 조여지고 이만큼 지난 뒤 돌림 (s). 2 초로 했을 때는 물러나던 팔을 상판이 쳤음
 
+# 부품을 보는 작업대 카메라 세 대 (교시 보조의 부품 읽기용, sim_assist.py): 이름 → (위치, 보는 점, 영상의 위쪽, 세로 화각 deg)
+# 위에서 하나, 양옆에서 하나씩. 받침 위의 다리와 소켓 앞의 다리를 모두 축에 비스듬하거나 옆에서 보고 (시선과 축의 cos 0.5 이하),
+# 위 카메라와 옆 카메라의 시선이 다리 축 둘레로 60 deg 넘게 벌어진다. 시뮬레이션에서 정한 배치이며 실제 장비의 배치가 아니다
+BENCH_CAMS = {
+    "bench_top": ([0.55, -0.25, 1.40], [0.55, -0.25, 0.20], (1.0, 0.0, 0.0), 35.0),
+    "bench_left": ([0.55, 0.80, 0.65], [0.55, 0.00, 0.20], (0.0, 0.0, 1.0), 45.0),
+    "bench_right": ([0.55, -1.30, 0.65], [0.55, -0.50, 0.20], (0.0, 0.0, 1.0), 45.0),
+}
+
 
 def rack_pose(i):
     """다리 i 가 받침에 놓인 자세: (로봇 쪽 끝 위치, 축 방향 단위벡터)"""
@@ -103,6 +112,16 @@ def _quat(R):
     return q
 
 
+def look_at(pos, target, up=(0.0, 0.0, 1.0)):
+    """pos 에서 target 을 보는 카메라의 xyaxes (MuJoCo: 카메라는 -z 를 본다)"""
+
+    f = np.asarray(target, dtype=float) - np.asarray(pos, dtype=float)
+    f = f / np.linalg.norm(f)
+    x = np.cross(f, up)
+    x = x / np.linalg.norm(x)
+    return [*x, *np.cross(x, f)]
+
+
 def add_to_spec(spec):
 
     import mujoco
@@ -113,6 +132,8 @@ def add_to_spec(spec):
 
     # 조작자 쪽 (로봇 뒤 위) 에서 보는 카메라
     wb.add_camera(name="operator", pos=[-0.60, -0.25, 1.00], xyaxes=[0, -1, 0, 0.5, 0, 0.87])
+    for name, (pos, look, up, fovy) in BENCH_CAMS.items():
+        wb.add_camera(name=name, pos=pos, xyaxes=look_at(pos, look, up), fovy=fovy)
 
     # 지그 (고정): 상판 뒤의 기둥과 바닥판
     back = TOP_POS + AXIS * (TOP_T + 0.03)
@@ -148,8 +169,10 @@ def add_to_spec(spec):
         b.add_geom(type=G.mjGEOM_CYLINDER, size=[LEG_HEAD_R, LEG_HEAD_LEN / 2, 0], pos=[0, 0, LEG_LEN / 2 - LEG_HEAD_LEN / 2],
                    rgba=white, mass=0.0001, friction=[1.5, 0.02, 0.0005], condim=4, priority=1, solref=[0.004, 1.0],
                    solimp=[0.95, 0.99, 0.001, 0.5, 2])                      # 나사 쪽 굵은 끝 (소켓에 들어가는 부분)
-        b.add_geom(type=G.mjGEOM_BOX, size=[0.004, 0.0015, LEG_LEN / 2], pos=[LEG_R, 0, 0], rgba=[0.2, 0.4, 0.9, 1],
-                   contype=0, conaffinity=0, mass=0.0001)                   # 돌아가는 것이 보이도록 옆면에 줄 하나
+        # 돌아가는 것이 보이도록 옆면에 줄 하나. 겉면에서 0.6 mm 만 나오게 한다: 4 mm 튀어나온 띠였을 때는 다리의 윤곽이 한쪽으로 넓어져
+        # 카메라로 읽은 축이 1 ~ 2 mm 치우쳤다 (실제 다리에는 없는 것)
+        b.add_geom(type=G.mjGEOM_BOX, size=[0.0006, 0.004, LEG_LEN / 2], pos=[LEG_R, 0, 0], rgba=[0.2, 0.4, 0.9, 1],
+                   contype=0, conaffinity=0, mass=0.0001)
         e = spec.add_equality(name=f"grip_{n}", type=mujoco.mjtEq.mjEQ_WELD, objtype=mujoco.mjtObj.mjOBJ_BODY,
                               name1=f"nut{i + 1}", name2=n)
         e.solref = [0.004, 1.0]              # 기본값 (0.02) 은 가벼운 다리에 너무 물러서 20 N 으로 밀면 25 mm 들어갔음

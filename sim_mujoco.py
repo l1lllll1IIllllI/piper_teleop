@@ -59,7 +59,7 @@ def build_spec(sides, base_T, scene="blocks"):
     spec.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
     spec.option.cone = mujoco.mjtCone.mjCONE_ELLIPTIC
     spec.option.impratio = 10
-    spec.visual.global_.offwidth, spec.visual.global_.offheight = 1280, 720
+    spec.visual.global_.offwidth, spec.visual.global_.offheight = 1920, 1080      # 화면 밖 렌더링의 최대 크기 (부품 읽기용 카메라가 이 크기로 찍음)
 
     ys = [base_T[s][1, 3] for s in sides]
     cx, cy = 0.3, float(np.mean(ys))

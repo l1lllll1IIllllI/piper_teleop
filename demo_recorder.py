@@ -33,57 +33,98 @@ import numpy as np
 # 2026-11-26 확인: 손목 카메라를 하나씩 뺐을 때 사라지는 serial 로 구분
 WRIST_CAMERA_SERIAL = {"left": "941322072725", "right": "939622074485"}
 WRIST_RES = (640, 480)              # 손목 카메라는 USB 2.1 연결 → 640x480 까지 30 fps
+WRIST_STALE_SEC = 0.5               # 손목 영상이 이보다 오래 안 오면 끊긴 것으로 봄
+WRIST_RETRY_SEC = 2.0               # 끊긴 뒤 스트림을 다시 여는 주기
 MIN_EPISODE_SEC = 1.0               # 이보다 짧은 episode 는 저장하지 않음 (잘못 누른 시작)
 
 
 class WristCamera:
-    """손목 RealSense 컬러 스트림. 별도 스레드가 가장 최근 프레임만 들고 있다"""
+    """
+    손목 RealSense 컬러 스트림. 별도 스레드가 가장 최근 프레임만 들고 있다
+
+    2026-11-30 실기: 오른쪽 손목 카메라가 실행 중 USB 에서 떨어졌는데 (커널: device descriptor read error -71)
+    경고 없이 마지막 한 장을 계속 돌려줘서 시연 2 개의 손목 영상 전부가 같은 영상이었다.
+    → 프레임이 WRIST_STALE_SEC 넘게 안 오면 stale 로 표시하고 (화면 경고, 기록에서 제외), 스트림을 다시 연다.
+    """
 
     def __init__(self, side, serial, res=WRIST_RES, fps=30):
 
-        import pyrealsense2 as rs
-
-        self.side, self.serial = side, serial
+        self.side, self.serial, self.res = side, serial, res
         self.frame, self.t, self.count = None, 0.0, 0
+        self.n_lost = 0                      # 끊긴 횟수
+        self._want_fps = fps
         self._lock = threading.Lock()
         self._running = True
-
-        self.pipeline = rs.pipeline()
-        last_exc = None
-        for f in (fps, 15):
-            cfg = rs.config()
-            cfg.enable_device(serial)
-            cfg.enable_stream(rs.stream.color, res[0], res[1], rs.format.bgr8, f)
-            try:
-                self.pipeline.start(cfg)
-                self.fps = f
-                break
-            except RuntimeError as exc:
-                last_exc = exc
-        else:
-            raise RuntimeError(f"{side} 손목 카메라 (serial {serial}) 를 열 수 없음: {str(last_exc).strip()[-60:]}")
-
-        self.res = res
+        self._open()                         # 처음에 못 열면 RuntimeError
+        self.t = time.perf_counter()         # 첫 프레임을 기다리는 동안은 stale 로 보지 않음
         self._thread = threading.Thread(target=self._loop, daemon=True)
         self._thread.start()
 
+    def _open(self):
+
+        import pyrealsense2 as rs
+
+        self.pipeline = rs.pipeline()
+        last_exc = None
+        for f in (self._want_fps, 15):
+            cfg = rs.config()
+            cfg.enable_device(self.serial)
+            cfg.enable_stream(rs.stream.color, self.res[0], self.res[1], rs.format.bgr8, f)
+            try:
+                self.pipeline.start(cfg)
+                self.fps = f
+                return
+            except RuntimeError as exc:
+                last_exc = exc
+        raise RuntimeError(f"{self.side} 손목 카메라 (serial {self.serial}) 를 열 수 없음: {str(last_exc).strip()[-60:]}")
+
+    @property
+    def stale(self):
+        """프레임이 한동안 안 옴 (USB 끊김 등). latest() 의 영상은 오래된 것"""
+
+        return time.perf_counter() - self.t > WRIST_STALE_SEC
+
     def _loop(self):
 
+        lost = False
+        t_retry = 0.0
         while self._running:
+            c = None
             try:
-                frames = self.pipeline.wait_for_frames(1000)
+                c = self.pipeline.wait_for_frames(1000).get_color_frame()
             except RuntimeError:
+                pass
+            if c:
+                img = np.asanyarray(c.get_data()).copy()
+                with self._lock:
+                    self.frame, self.t = img, time.perf_counter()
+                    self.count += 1
+                if lost:
+                    lost = False
+                    print(f"[손목 카메라] {self.side}: 다시 연결됨")
                 continue
-            c = frames.get_color_frame()
-            if not c:
+
+            now = time.perf_counter()
+            if now - self.t < WRIST_STALE_SEC:
                 continue
-            img = np.asanyarray(c.get_data()).copy()
-            with self._lock:
-                self.frame, self.t = img, time.perf_counter()
-                self.count += 1
+            if not lost:
+                lost = True
+                self.n_lost += 1
+                print(f"[!] {self.side} 손목 카메라 영상이 끊김 (USB 케이블·허브 확인). 다시 연결을 시도합니다")
+            if now - t_retry < WRIST_RETRY_SEC:
+                continue
+            t_retry = now
+            try:
+                self.pipeline.stop()
+            except RuntimeError:
+                pass
+            try:
+                self._open()
+            except RuntimeError:
+                time.sleep(0.2)              # 장치가 아직 없음 → 다음 주기에 다시
 
     def latest(self):
-        """(BGR 영상 또는 None, 받은 시각 perf_counter)"""
+        """(BGR 영상 또는 None, 받은 시각 perf_counter). 끊겼는지는 stale 로 확인"""
 
         with self._lock:
             return self.frame, self.t
