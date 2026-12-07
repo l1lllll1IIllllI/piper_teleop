@@ -28,6 +28,30 @@ RealSense D435i 앞에서 사람이 양손으로 동작하면 두 로봇팔이 �
 | `tests/` | 카메라·로봇 없이 도는 검사 (`python -m pytest tests`) |
 | `MILLY.urdf` | Milly URDF 사본 (MIT, Motomind) — SDK 가 설치되어 있으면 SDK 쪽 URDF 를 씀 |
 
+## 연구 방향과 현재 상태 (2026-12-07)
+
+**방향 (2026-12-06 결정)**: 카메라 맨손 교시로 긴 가구 조립을 할 때, VLM 이 지금 단계를 알아보고 그 단계에 맞는 접촉 보조 (끼우기, 나사 물리기, 조이기) 를 고르고,
+끝났는지 확인한 뒤 다음으로 넘긴다. 사람은 큰 움직임만 준다.
+
+**근거가 된 조사**
+- 관련 논문 324 편의 목록과 분야별 메모: [papers/README.md](papers/README.md), `papers/notes/`
+- 가장 가까운 36 편을 네 주장 (접촉 구간을 돕는다 / 단계에 맞춰 자동으로 고른다 / 끝을 자동으로 확인한다 / 카메라 맨손 입력) 으로 비교한 표: `papers/compare.html` (브라우저로 연다, 만드는 것은 `papers/build_compare.py`).
+  네 가지를 모두 하는 논문은 없다. 가장 가까운 것은 DEFT-VLA, NestDex, ARCH, BATON 이다.
+- 설계에 영향을 주는 사실: 끝 판정을 범용 VLM 에 맡기면 가구 조립 성공률이 0.80 에서 0.06 으로 떨어진다 (FurnitureVLA 의 비교군). 단계와 끝 판정은 학습시킨 모델로 한다.
+
+**지금까지의 결과** (숫자와 실행 방법은 아래 각 절)
+- 부품 축에 맞추는 기하 보조 (명령 융합) 는 공개 환경에서 학습된 copilot 에 크게 졌다 → "공개 환경에서의 비교: Residual Copilot"
+- 다른 과제의 보조를 끼우면 이득이 거의 사라진다. 맞는 보조를 고르는 일에 값이 있다 → "보조를 잘못 골랐을 때"
+
+**다음 할 일** (아직 하지 않은 것)
+1. 카메라 수준의 손 오차 (공개 데이터 HO-Cap 에서 뽑은 것, `open_eval/make_noise_bank.py`) 를 조작자에 실어, 공개된 copilot 이 버티는지 잰다.
+2. 세 과제를 한꺼번에 학습한 보조 하나 (고를 필요가 없는 것) 와 비교한다. 학습이 필요하다 (`third_party/Residual_Copilot/scripts/train.py`).
+3. 한 과제 안의 단계 (맞추기 → 물리기 → 조이기) 를 틀렸을 때를 잰다. 지금의 결과는 "어느 과제인가" 를 틀린 경우뿐이다.
+4. 단계 인식 (`vt_model/`) 을 보조 선택과 끝 확인에 연결한다.
+5. 실제 로봇: 쓰는 팔에 손목 힘 센서가 있는지부터 확인한다. 로봇을 움직이는 실행은 사람이 안전 상태를 확인하며 한다.
+
+**저장소에 없는 것**: 논문 PDF (`papers/pdf/`), 받은 공개 데이터 (`datasets/`), 남의 코드 (`third_party/`), 실행 결과 (`outputs/`, `open_eval/results/`), 학습 결과 (`vt_model/runs/`).
+
 ## 환경
 
 `~/teleop_env` (Python 3.10, mediapipe 0.10.14, numpy 1.26, opencv 4.10, pyrealsense2, piper_sdk 0.6.2).
@@ -178,6 +202,94 @@ python teleop.py --sim --scene utter         # 카메라로 직접 해 보기
   - teleop 은 손 회전을 기준 대비로 다루므로 기준을 다시 잡지 않고 180° 넘게 돌리면 목표가 뒤집힌다.
   - 돌리는 동안 Gripper 는 소켓 축 위의 정해진 점에 둬야 했다. 다리 끝을 따라가게 하면 다리와 팔이 함께 흘렀다.
 - **시뮬레이션을 맞추느라 정한 값** (실측 아님): Gripper 힘 25 N, 다리와의 접촉 강성, 미끄럼 보정 반복 10 회. 기본값에서는 손가락이 다리 속으로 파고들거나 다리가 Gripper 안에서 서서히 돌아갔다.
+
+### 교시 보조 연결 (2026-12-06, 시뮬레이션에서만)
+
+부품 축을 읽어 (③) 사람 명령과 융합하는 (④) 경로를 teleop 의 명령 경로에 이었다. `--demo utter` 에서만 켤 수 있다.
+
+```bash
+python teleop.py --demo utter --assist --hand-noise 0        # MuJoCo 창으로 보기 (이 경로는 창을 띄워 확인하지 못했다)
+MUJOCO_GL=egl python scripts/assist_demo.py --assist --hand-noise 0 --out outputs/assist_demo/run.npz     # 창 없이 돌려 기록
+MUJOCO_GL=egl python scripts/assist_demo.py --assist --hand-noise 0 --video outputs/assist_demo/run.mp4   # 영상으로
+```
+
+| 파일 | 하는 일 |
+|---|---|
+| `teleop.py` | `ArmTeleop.target_cartesian` 이 사람 목표 자세를 IK 에 넘기기 직전에 `assist_fn` 을 부른다. 작업 공간 · 충돌 · 관절 한계 검사는 융합 뒤에 그대로 한다 |
+| `assist.py` | 읽은 축과 Gripper 상태로 구속 후보를 만들고, 후보마다 "지금 이 구속이 맞을 확률" 을 구해 `fusion.fuse` 로 합친다. 부품 이름 · 치수 · 배치는 들어가지 않는다 |
+| `part_reader.py` | 카메라 영상의 부품 영역 → 축. 두 시점의 윤곽 평면을 합친다 (T-LESS 에서 잰 방법 그대로) |
+| `sim_assist.py` | 시뮬레이션에만 쓰는 것: 작업대 카메라, 가짜 조작자의 손에 더하는 실제 손 추정 오차 (HO-Cap), 대신 넣은 값들 |
+| `scripts/assist_demo.py`, `scripts/assist_video.py` | 창 없이 돌려 기록 · 영상 |
+
+- **실제와 같은 코드**: 명령 융합, 축을 구하는 계산. **대신 넣은 것**: 부품 영역은 렌더러가 준다 (실제는 SAM 2.1), 받는 쪽 구멍의 축은 참값 + T-LESS 수준의 오차 (읽는 방법이 아직 없음), 단계 판단은 가짜 조작자의 단계 (학습한 VLM 은 실제 영상용).
+- **실제 로봇에서는 켤 수 없게 막아 두었다.** 로봇 쪽 부품을 보는 카메라와 그 보정이 정해지지 않았고, 융합한 명령을 실제 로봇에서 확인한 적이 없다.
+- 구조 문서의 식 (6) 과 달라진 점, 그 까닭은 `assist.py` 머리말에 있다 (단계 믿음을 구속의 가중치에 곱하면 켜고 끄는 구실을 못 함).
+- 이 장면 (세운 상판 + 다리 받침) 은 실제 작업 모습이 아니다. 여기서 나온 수치는 이어 붙인 것이 도는지를 본 것이고 방법의 평가가 아니다.
+- **돌려 본 결과 (2026-12-06, 다리 하나, 조건마다 한두 번)**: 손 오차 + 보조 끔 = 소켓을 빗나가 실패 (2 번 중 2 번). 손 오차 + 보조 켬 = 한 번은 조임 완료 (3.21 바퀴), 한 번은 2.51 바퀴에서 멈춤. 손 오차 없이 보조만 켬 = 실패 (명령 자세와 실제 자세의 차이를 다루는 세 방식 모두). 같은 설정으로도 결과가 갈린다.
+- 이 장면으로는 더 진행하지 않는다. 비교는 관련 논문이 공개한 환경에서 한다 (Residual Copilot, TASC).
+
+### 공개 환경에서의 비교: Residual Copilot (2026-12-06)
+
+Sha et al., "Efficient and Reliable Teleoperation through Real-to-Sim-to-Real Shared Autonomy" (arXiv 2603.17016) 가 공개한 시뮬레이션에
+우리 명령 융합을 copilot 으로 넣어 그 논문의 copilot 과 같은 조건으로 돌렸다. xArm7, Isaac Sim 5.1 / Isaac Lab, 과제는 너트 조이기 · 삽입 (틈 0.1 mm) · 기어 물리기,
+조작자는 그 논문의 사람 대역 (kNNPilot: 실제 teleop 10 ~ 20 episode 로 만든 것).
+
+```bash
+# 설치 (한 번): third_party/Residual_Copilot 에 저장소를 받고  uv venv --python 3.11 --seed .venv && UV_HTTP_TIMEOUT=300 uv sync   (wheel 약 9.4 GB, 환경 19 GB)
+cd third_party/Residual_Copilot && export LD_PRELOAD=/lib/x86_64-linux-gnu/libgomp.so.1
+.venv/bin/python ../../open_eval/rc_play_fusion.py --task NutThread --pilot kNNPilot --copilot fusion --num_envs 64 --seed 1 --headless
+#   --copilot none | fusion | fusion_fb | ResidualCopilot | ResidualBC,   --task NutThread | PegInsert | GearMesh
+```
+
+성공 수 (환경 64 개가 episode 하나씩, seed 1, 조작자 kNNPilot):
+
+| 과제 | 조작자만 | 우리 융합 (`fusion`) | 우리 융합 + 실제 오차 되먹임 (`fusion_fb`) | 그 논문의 Residual Copilot |
+|---|---|---|---|---|
+| 너트 조이기 (NutThread) | 1 | 3 | 3 | 47 |
+| 삽입 (PegInsert) | 7 | 13 | 7 | 61 |
+| 기어 물리기 (GearMesh) | 0 | 1 | 0 | 63 |
+
+- **우리 융합은 이 환경에서 그 논문의 방법에 크게 못 미친다.** 조작자만 돌린 것과의 차이도 표본 오차 안이다.
+- 까닭 1: 융합은 "명령한 자세" 를 축에 맞추는데, 이 환경의 로봇은 힘에 따라 물러나므로 (admittance) 부품이 닿아 있는 동안 명령과 실제가 15 mm 안팎 벌어진다.
+  실제 오차를 되먹이면 (`fusion_fb`) 너트와 볼트 축의 옆 거리가 9.2 → 2.2 mm 로 줄고 나사에 물리는 경우가 19 → 35 로 늘지만, 성공은 늘지 않았다.
+- 까닭 2: 이 과제들은 허용 오차 (삽입 틈 0.1 mm) 가 부품 위치 관측의 잡음 (2 mm) 보다 훨씬 작다. 위치를 맞추는 것만으로는 들어가지 않는다.
+  그 논문의 copilot 이 내는 값을 보면 (삽입): 옮기는 동안 낼 수 있는 최대 (3 cm) 로 구멍 쪽으로 끌고, 구멍 입구에서는 아래로 18 mm 만큼 눌러 닿는 힘을 두 배로 올리고,
+  옆 · 회전으로 큰 값을 번갈아 낸다 (입구에서 머무는 시간 8.1 s → 1.8 s). 너트 조이기에서는 물린 뒤 고쳐 쥐며 돌리는 일을 빠르게 한다 (12.7 s 에 177 deg, 조작자만은 17 s 에 60 deg).
+  즉 이득은 축 맞추기가 아니라 닿은 뒤의 동작 (누르기, 찾기, 고쳐 쥐기) 에서 나온다. 우리 설계는 그 방향 (축 방향 이동, 축 둘레 회전) 을 사람 몫으로 남긴다.
+- 되먹임은 관측의 치우침 (2 mm) 까지 실제 부품에 그대로 옮긴다. 삽입에서는 부품을 구멍 벽 쪽으로 밀어 오히려 나빠졌다 (13 → 7).
+- 조건: 조작자 한 종류 (kNNPilot), seed 하나, 환경 64 개. 잡음 · 지연 조작자와 GuidedDiffusion 비교군은 돌리지 않았다. 조작자 명령의 불확실도는 그 조작자의 teleop 자료에서 구했다 (9 ~ 10 mm, 2 ~ 4 deg).
+- 이 PC (RTX 5090, driver 595) 에서는 Isaac Sim 5.1 의 카메라 렌더링이 시작하다 죽는다 → 그 저장소의 `play.py --record` 를 쓰지 못해 `open_eval/rc_play_fusion.py` 가 같은 순서로 환경을 만들어 성공을 센다.
+- 그 저장소에는 license 파일이 없다 (`pyproject.toml` 에는 Apache-2.0 으로 적혀 있음). `third_party/` 는 git 이 추적하지 않는다.
+- **영상으로 보기**: Isaac Sim 의 renderer 를 못 쓰므로 (Vulkan 을 NVIDIA 장치로만 좁혀도 같은 자리에서 죽고, Storm renderer 는 멈춘다),
+  물리만 돌리면서 로봇 · 부품의 형상 (USD 에서 꺼냄) 과 step 마다의 자세를 적어 두고 MuJoCo 로 다시 그린다. 물리를 다시 계산하지 않는다.
+  ```bash
+  cd third_party/Residual_Copilot      # 1) 기록: --no_rand 면 환경 i 가 늘 같은 처음 상태에서 시작한다 (경우끼리 나란히 놓을 수 있음). 한꺼번에 4 개까지만 띄운다
+  .venv/bin/python ../../open_eval/rc_play_fusion.py --task NutThread --pilot kNNPilot --copilot ResidualCopilot --num_envs 6 --no_rand --headless --replay ../../open_eval/results/rc/replay_NutThread_ResidualCopilot.npz --replay-envs 6
+  cd ../..                             # 2) 그리기
+  MUJOCO_GL=egl ~/teleop_env/bin/python open_eval/rc_replay_video.py --inputs open_eval/results/rc/replay_NutThread_{none,fusion,fusion_fb,ResidualCopilot}.npz \
+      --labels "조작자만" "우리 융합" "우리 융합 + 되먹임" "그 논문의 copilot" --env 1 --out outputs/rc_video/NutThread_compare.mp4
+  ```
+
+#### 보조를 잘못 골랐을 때 (2026-12-07)
+
+"단계 · 과제를 알아보고 맞는 접촉 보조를 고른다" 는 것에 값이 있는지 보려고, 그 논문이 과제마다 따로 학습해 공개한 copilot 을 다른 과제에 끼워 돌렸다
+(`--copilot-task`). 세 과제의 관측 (35) 과 출력 (7) 크기가 같아 그대로 끼워진다. 64 회 가운데 성공한 횟수 (괄호는 성공한 것의 걸린 시간 중앙값):
+
+| 과제 \ 끼운 보조 | 없음 | 끼우기용 | 기어용 | 너트용 |
+|---|---|---|---|---|
+| 끼우기 (PegInsert) | 7 (13.3 s) | **61** (7.0 s) | 2 | 0 |
+| 기어 (GearMesh) | 0 | 10 (17.8 s) | **63** (7.6 s) | 11 (18.0 s) |
+| 너트 (NutThread) | 1 | 0 | 0 | **47** (25.5 s) |
+
+- 맞는 보조와 틀린 보조의 차이는 모든 칸에서 크다 (Fisher 정확 검정 p < 1e-20). 틀린 보조로는 맞는 보조의 이득이 거의 다 사라진다.
+- 틀린 보조가 보조 없음보다 나쁜 칸이 있다: 끼우기에 너트용 0 / 64 vs 없음 7 / 64 (p = 0.013). 기어에서는 틀린 보조도 없음보다 낫다 (10 ~ 11 vs 0, p ≈ 0.001).
+- 조건: 조작자 kNNPilot, seed 1, 조합마다 64 회 한 번씩. 대각선과 "없음" 은 2026-12-06 의 결과를 그대로 썼다.
+- 읽을 때 주의: 이것은 "어느 과제인가" 를 틀렸을 때다. 한 과제 안의 단계 (맞추기 → 물리기 → 조이기) 를 틀렸을 때가 아니고, 과제마다 부품의 크기 · 위치가 달라 그 차이도 섞여 있다.
+  세 과제를 한꺼번에 학습한 보조 하나 (고를 필요가 없는 것) 와는 아직 비교하지 않았다.
+
+```bash
+bash open_eval/rc_run_cross.sh 1 NutThread:PegInsert NutThread:GearMesh PegInsert:NutThread     # <seed> <과제:보조를 학습한 과제> ..., 한 번에 4 개 이하
+```
 
 ## 녹화와 Offline Replay
 

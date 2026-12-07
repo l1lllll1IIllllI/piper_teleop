@@ -1,0 +1,242 @@
+<title>접촉 보조 선행 연구 비교</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 배치: 위에 우리 방향 한 문장과 네 주장의 집계, 그 아래 논문 x 항목 표 (행을 누르면 원문 근거가 펼쳐짐), 끝에 직접 비교할 수 있는 것 */
+:root {
+  --bg: #F4F6F8; --surface: #FFFFFF; --ink: #16202A; --muted: #5A6672; --line: #D8DEE5;
+  --accent: #0F5E8C; --on-accent: #FFFFFF; --accent-soft: #DDEBF4; --ours: #FBF3DF; --ours-line: #E2C988;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161B; --surface: #192027; --ink: #E5EAEF; --muted: #98A4B0; --line: #2B343D;
+  --accent: #73B9E2; --on-accent: #0C1A24; --accent-soft: #1C3342; --ours: #2A2617; --ours-line: #6B5A2A; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11161B; --surface: #192027; --ink: #E5EAEF; --muted: #98A4B0; --line: #2B343D;
+  --accent: #73B9E2; --on-accent: #0C1A24; --accent-soft: #1C3342; --ours: #2A2617; --ours-line: #6B5A2A; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+.page { max-width: 1280px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 1.7rem; font-weight: 600; line-height: 1.3; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.15rem; font-weight: 600; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lede { max-width: 68ch; color: var(--ink); }
+.note { color: var(--muted); font-size: 0.88rem; max-width: 80ch; }
+.head { display: flex; flex-direction: column; gap: 10px; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; }
+
+.claims { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 960px) { .claims { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .claims { grid-template-columns: minmax(0, 1fr); } }
+.claim { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.claim .what { font-weight: 500; }
+.claim .count { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 1.5rem; font-weight: 500; line-height: 1.2; }
+.claim .count small { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+.claim .who { font-size: 0.84rem; color: var(--muted); }
+.meter { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); }
+.all { background: var(--ours); border: 1px solid var(--ours-line); border-radius: 6px; padding: 12px 16px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 0.86rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip:focus-visible, .rowbtn:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search { font: inherit; font-size: 0.9rem; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 0; width: 220px; max-width: 100%; }
+.check { display: inline-flex; gap: 6px; align-items: center; font-size: 0.88rem; color: var(--muted); }
+.shown { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin-left: auto; }
+
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; min-width: 1580px; font-size: 0.88rem; }
+thead th:first-child, td.name { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 1px 0 0 var(--line); }
+tbody tr.ours td.name { background: var(--ours); }
+@media (max-width: 720px) { thead th:first-child, td.name { position: static; box-shadow: none; } }
+td.cond { white-space: nowrap; }
+td.cond.off { color: var(--muted); }
+td.cond.on { font-weight: 500; }
+.crit { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 4px 16px; font-size: 0.86rem; color: var(--muted); max-width: 980px; margin: 0; }
+.crit dt { color: var(--ink); font-weight: 500; }
+.crit dd { margin: 0; }
+@media (max-width: 560px) { .crit { grid-template-columns: 1fr; gap: 0; } .crit dt { margin-top: 8px; } }
+th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+thead th { font-weight: 500; font-size: 0.8rem; color: var(--muted); background: var(--surface); white-space: nowrap; }
+thead th.claimcol { color: var(--ink); }
+tbody tr.grp td { background: var(--bg); font-weight: 600; font-size: 0.86rem; padding-block: 7px; }
+tbody tr.ours td { background: var(--ours); }
+td.name { min-width: 230px; max-width: 290px; }
+.rowbtn { all: unset; cursor: pointer; display: block; width: 100%; }
+.rowbtn .nm { font-weight: 600; }
+.rowbtn .nm::after { content: " ▸"; color: var(--muted); font-weight: 400; }
+tr[aria-expanded="true"] .rowbtn .nm::after { content: " ▾"; }
+.venue { font-size: 0.8rem; color: var(--muted); }
+.venue.pre { font-style: italic; }
+.pill { display: inline-block; font-size: 0.78rem; line-height: 1.5; padding: 0 8px; border-radius: 999px; white-space: nowrap; border: 1.5px solid transparent; }
+.pill.y { background: var(--accent); color: var(--on-accent); }
+.pill.p { border-color: var(--accent); color: var(--accent); }
+.pill.n { color: var(--muted); border-color: var(--line); }
+.sub { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+td.diff { min-width: 220px; }
+tr.detail td { background: var(--bg); padding: 14px 16px 18px; }
+.dl { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+.dl dt { color: var(--muted); font-size: 0.82rem; }
+.dl dd { margin: 0; }
+.ln { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 0.86rem; }
+a { color: var(--accent); }
+.runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.run { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.run b { font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.84rem; color: var(--muted); align-items: center; }
+@media (max-width: 560px) { .dl { grid-template-columns: 1fr; gap: 2px 0; } .dl dt { margin-top: 8px; } .shown { margin-left: 0; } }
+</style>
+
+<div class="page">
+  <header class="head">
+    <div class="eyebrow">2026-12-06 · 원문 36편 대조</div>
+    <h1>접촉 보조 선행 연구 비교</h1>
+    <p class="lede"><strong>우리 방향</strong>: 카메라 맨손 교시로 긴 가구 조립을 할 때, VLM이 지금 단계를 알아보고 그 단계에 맞는 접촉 보조(끼우기, 나사 물리기, 조이기)를 고르고, 끝났는지 확인한 뒤 다음으로 넘긴다.</p>
+    <p class="note">아래 표는 이 방향의 네 주장을 가장 가까운 논문들이 이미 하고 있는지를 원문에서 확인한 것입니다. 행을 누르면 항목별 근거와 원문의 줄 번호가 펼쳐집니다.</p>
+  </header>
+
+  <section class="claims" id="claims" aria-label="네 주장을 이미 한 논문 수"></section>
+  <div class="all" id="all"></div>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2>논문별 비교</h2>
+    <div class="legend">
+      <span><span class="pill y">함</span> 이미 한다</span>
+      <span><span class="pill p">일부</span> 조건부이거나 일부만</span>
+      <span><span class="pill n">안 함</span></span>
+      <span>기울인 학회 이름은 아직 학회 발표 전(preprint)</span>
+    </div>
+    <dl class="crit">
+      <dt>접촉 구간을 돕나</dt><dd>닿은 뒤의 동작을 로봇 쪽이 만들면 함. 기하 구속이나 미리 짠 동작이거나, 작업 전체를 대신하는 일반 정책(접촉 전용이 아님)이면 일부.</dd>
+      <dt>단계에 맞춰 자동으로 고르나</dt><dd>어떤 보조나 기술을 쓸지를 모델(VLM, 분류기, 계획기)이 정하면 함. 후보만 제안하거나, 기술 하나를 켜고 끄거나, 세기만 바꾸거나, 고르는 대상이 보조가 아니면 일부. 사람이 켜면 안 함.</dd>
+      <dt>끝을 자동으로 확인하나</dt><dd>단계가 끝났는지를 모델이나 규칙이 판단해 다음으로 넘기면 함. 성공 확인 없이 동작이 끝나면 넘기는 것은 일부. 사람이 정하면 안 함.</dd>
+      <dt>카메라 맨손 입력인가</dt><dd>밖에 둔 카메라로 맨손을 보면 함. headset의 손 추적은 일부. 그 밖의 장치는 안 함.</dd>
+    </dl>
+    <div class="controls">
+      <div class="chips" id="chips" role="group" aria-label="분야"></div>
+      <label class="check"><input type="checkbox" id="pubonly"> 학회 발표된 것만</label>
+      <input class="search" id="q" type="search" placeholder="논문 이름으로 찾기" aria-label="논문 이름으로 찾기">
+      <span class="shown" id="shown"></span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>논문</th>
+          <th class="claimcol">접촉 구간을 돕나</th>
+          <th class="claimcol">단계에 맞춰 자동으로 고르나</th>
+          <th class="claimcol">끝을 자동으로 확인하나</th>
+          <th class="claimcol">카메라 맨손 입력인가</th>
+          <th>힘 · 촉각 센서</th>
+          <th>부품 모델 · 시뮬레이션</th>
+          <th>양팔</th>
+          <th>모은 데이터로 정책 학습</th>
+          <th>로봇 · 과제의 정밀도</th>
+          <th>우리 방향과 다른 점</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2>실험으로 직접 비교할 수 있는 것</h2>
+    <p class="note">코드가 공개된 것은 같은 환경에서 그대로 돌리고, 코드가 없는 것은 그 방식만 우리 환경에 옮겨 비교합니다.</p>
+    <div class="runs" id="runs"></div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:8px">
+    <h2>확인 수준</h2>
+    <p class="note" id="trust"></p>
+  </section>
+</div>
+
+<script>
+const DATA = /*DATA*/[];
+const GROUPS = /*GROUPS*/[];
+const RUNS = /*RUNS*/[];
+const TRUST = /*TRUST*/"";
+const N = DATA.length;
+const LABEL = { y: "함", p: "일부", n: "안 함" };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pill = (v, sub) => `<span class="pill ${v}">${LABEL[v]}</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ""}`;
+const lines = a => (a && a.length) ? `<span class="ln">원문 ${a.map(x => "L" + x).join(" · ")}</span>` : "";
+
+const CLAIMS = [
+  { key: "c1", what: "접촉 구간을 돕는다" },
+  { key: "c2", what: "단계에 맞춰 보조를 자동으로 고른다" },
+  { key: "c3", what: "끝났는지를 자동으로 확인한다" },
+  { key: "c4", what: "카메라 맨손 입력이다" },
+];
+document.getElementById("claims").innerHTML = CLAIMS.map(c => {
+  const yes = DATA.filter(d => d[c.key].v === "y"), part = DATA.filter(d => d[c.key].v === "p");
+  const names = yes.map(d => d.name).slice(0, 6).join(", ") + (yes.length > 6 ? " 외" : "");
+  return `<div class="claim"><div class="what">${c.what}</div>
+    <div class="count">${yes.length}<small> / ${N}편${part.length ? ` · 일부 ${part.length}편` : ""}</small></div>
+    <div class="meter"><i style="width:${(100 * yes.length / N).toFixed(1)}%"></i></div>
+    <div class="who">${yes.length ? esc(names) : "해당 논문 없음"}</div></div>`;
+}).join("");
+const allFour = DATA.filter(d => CLAIMS.every(c => d[c.key].v === "y"));
+const three = DATA.filter(d => CLAIMS.filter(c => d[c.key].v === "y").length === 3);
+document.getElementById("all").innerHTML = `<strong>네 가지를 모두 하는 논문: ${allFour.length}편.</strong> ` +
+  (three.length ? `세 가지를 하는 논문은 ${three.length}편입니다 (${three.map(d => esc(d.name)).join(", ")}).` : "세 가지를 하는 논문도 없습니다.") +
+  ` 접촉 구간을 도우면서 단계에 맞춰 자동으로 고르는 논문은 ${DATA.filter(d => d.c1.v === "y" && d.c2.v === "y").length}편입니다.`;
+{
+  const con = DATA.filter(d => d.c1.v === "y"), nf = con.filter(d => d.force === "불필요"), nm = con.filter(d => d.model === "불필요"), both = nf.filter(d => d.model === "불필요");
+  document.getElementById("all").innerHTML += `<br>접촉 구간을 돕는 ${con.length}편 가운데 힘 · 촉각 센서 없이 하는 것은 ${nf.length}편, 부품 모델이나 시뮬레이션 없이 하는 것은 ${nm.length}편, 둘 다 없이 하는 것은 ${both.length}편입니다` +
+    (both.length ? ` (${both.map(d => esc(d.name)).join(", ")}).` : ".");
+}
+const cond = (t, on) => `<td class="cond ${on ? "on" : "off"}">${esc(t)}</td>`;
+
+let group = "all";
+const chips = document.getElementById("chips");
+chips.innerHTML = [{ id: "all", name: "전체" }, ...GROUPS].map(g => `<button class="chip" type="button" data-g="${g.id}" aria-pressed="${g.id === "all"}">${esc(g.name)}</button>`).join("");
+chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; group = b.dataset.g;
+  chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b)); render(); });
+const q = document.getElementById("q"), pubonly = document.getElementById("pubonly");
+q.addEventListener("input", render); pubonly.addEventListener("change", render);
+const open = new Set();
+
+function detail(d) {
+  const row = (k, o) => (o && o.t) ? `<dt>${k}</dt><dd>${esc(o.t)}${lines(o.l)}</dd>` : "";
+  const f = d.f;
+  return `<dl class="dl">
+    ${row("사람의 입력", f.human_input)}${row("로봇", f.robot)}${row("보조가 하는 일", f.assist_content)}${row("정밀도", f.precision)}
+    ${row("보조를 고르는 방법", f.selection)}${row("끝을 판단하는 방법", f.completion_check)}${row("단계 수", f.horizon)}
+    ${row("보조를 얻은 방법", f.skill_source)}${row("필요한 센서", f.sensing)}${row("모은 데이터로 정책 학습", f.downstream_policy)}
+    ${row("주요 결과", f.headline_numbers)}${row("고르는 부분의 평가", f.selection_evaluated)}${row("저자가 밝힌 한계", f.limitations)}
+  </dl><div class="links">${d.arxiv ? `<a href="https://arxiv.org/abs/${d.arxiv}">arXiv ${d.arxiv}</a>` : ""}${d.code ? `<a href="${esc(d.code)}">공개 코드</a>` : "<span class='venue'>공개 코드 없음</span>"}<span class="venue">${esc(d.title)}</span></div>`;
+}
+function render() {
+  const term = q.value.trim().toLowerCase();
+  const rows = DATA.filter(d => (group === "all" || d.group === group) && (!pubonly.checked || d.published) && (!term || (d.name + " " + d.title).toLowerCase().includes(term)));
+  let html = `<tr class="ours"><td class="name"><span class="nm" style="font-weight:600">우리 방향 (목표)</span><div class="venue">아직 결과 없음</div></td>
+    <td>${pill("y", "끼우기 · 나사 물리기 · 조이기")}</td><td>${pill("y", "VLM이 단계를 보고")}</td><td>${pill("y", "VLM이 확인")}</td><td>${pill("y", "RGB-D 카메라 한 대")}</td>
+    ${cond("미정", false)}${cond("쓰지 않음 (CAD 없음)", true)}${cond("양팔", true)}${cond("함 (목표)", true)}
+    <td>PiPER 두 대, 평행 gripper<span class="sub">가구 조립, 실제 나사</span></td><td class="diff">네 가지를 한 구조에서 하는 것이 목표</td></tr>`;
+  for (const g of GROUPS) {
+    const sub = rows.filter(d => d.group === g.id);
+    if (!sub.length) continue;
+    html += `<tr class="grp"><td colspan="11">${esc(g.name)} · ${sub.length}편</td></tr>`;
+    for (const d of sub) {
+      const ex = open.has(d.id);
+      html += `<tr aria-expanded="${ex}"><td class="name"><button class="rowbtn" type="button" data-id="${d.id}" aria-expanded="${ex}"><span class="nm">${esc(d.name)}</span><div class="venue${d.published ? "" : " pre"}">${esc(d.venue)}</div></button></td>
+        <td>${pill(d.c1.v, d.c1.s)}</td><td>${pill(d.c2.v, d.c2.s)}</td><td>${pill(d.c3.v, d.c3.s)}</td><td>${pill(d.c4.v, d.c4.s)}</td>
+        ${cond(d.force, d.force === "필요")}${cond(d.model, d.model === "필요")}${cond(d.bi, d.bi !== "한 팔")}${cond(d.dp, d.dp === "함")}
+        <td>${esc(d.robot)}<span class="sub">${esc(d.prec)}</span></td><td class="diff">${esc(d.diff)}</td></tr>`;
+      if (ex) html += `<tr class="detail"><td colspan="11">${detail(d)}</td></tr>`;
+    }
+  }
+  document.getElementById("rows").innerHTML = html;
+  document.getElementById("shown").textContent = `${rows.length} / ${N}편`;
+}
+document.getElementById("rows").addEventListener("click", e => { const b = e.target.closest(".rowbtn"); if (!b) return;
+  open.has(b.dataset.id) ? open.delete(b.dataset.id) : open.add(b.dataset.id); render();
+  const again = document.querySelector(`.rowbtn[data-id="${b.dataset.id}"]`); if (again) again.focus(); });
+document.getElementById("runs").innerHTML = RUNS.map(r => `<div class="run"><b>${esc(r.name)}</b><div>${esc(r.what)}</div><div class="venue">${esc(r.how)}</div></div>`).join("");
+document.getElementById("trust").textContent = TRUST;
+render();
+</script>

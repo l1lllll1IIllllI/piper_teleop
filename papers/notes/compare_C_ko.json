@@ -1,0 +1,1514 @@
+[
+ {
+  "arxiv_id": "2606.10180",
+  "short_name": "Flow Control",
+  "txt_file": "2026_Kao_Flow_Control_Steering_Vision_Language_Action_Models_with.txt",
+  "setting": [
+   "teleop_assist",
+   "assisted_data_collection"
+  ],
+  "human_input": {
+   "value": "키보드. 키를 누르고 있으면 여섯 방향(위/아래/왼쪽/오른쪽/앞/뒤) 중 하나를 지령한다. 이 지령은 약 11 cm/s의 end-effector 속도로 바뀌고, 다시 역기구학으로 7개 관절 속도 지령이 되어 VLA의 flow-matching action expert의 초기 noise에 기록된다. 사용자는 gripper를 지령하지 않는다. 비교 조건은 Meta Quest 2를 쓰는 완전 teleoperation(DROID 시스템)이다.",
+   "lines": [
+    273,
+    277,
+    289,
+    373
+   ]
+  },
+  "robot": {
+   "value": "Franka Panda 팔, 한 팔. 행동은 7개 관절 속도와 gripper 위치다(gripper 종류는 언급 없음).",
+   "lines": [
+    302,
+    351
+   ]
+  },
+  "assist_content": {
+   "value": "별도의 접촉 기술은 없다. 고정된(frozen) pi0.5-DROID VLA의 flow-matching action expert가 거친 사용자 방향(초기 조건 16 스텝 중 앞 8 스텝에 기록)을 VLA 자체의 행동 분포에서 크게 벗어나지 않는 action chunk로 바꾼다. 키를 누르지 않으면 VLA가 자율로 동작한다. 어떤 물체를 집을지 고르거나, 든 컵을 더 높이 들어 올리는 것 같은 교정에 쓴다.",
+   "contact_phase": "no",
+   "lines": [
+    286,
+    290,
+    405,
+    512
+   ]
+  },
+  "precision": {
+   "value": "mm 단위로는 언급 없음. 과제는 pick-and-place(2 cm 블록을 안쪽 크기 4 cm인 사각 구멍에 넣기), 마커를 그릇에 넣기, 컵 세 개 쌓기이며, 조립과 체결 부품은 없다.",
+   "lines": [
+    1022,
+    1023,
+    1035,
+    1042
+   ]
+  },
+  "selection": {
+   "who": "human_trigger",
+   "value": "사용자가 키를 누르고 있는 것으로 언제 조종할지 정한다. 선택할 단계나 기술은 없다. 부록에서만(LIBERO 시뮬레이션) VLM 제어기가 사용자를 대신한다. Qwen3.6-35B-A3B(reasoning)와 Molmo2-ER(pointing)을 쓰며, 입력은 과제 지시문, end-effector 위치, gripper 상태, 지령이 붙은 이전 이미지 최대 세 장, 현재 256x256 정면 이미지다. 출력은 다룰 물체, 목적지, 네 단계(reach, grasp, transport, place) 중 하나다. action chunk 5개마다, 또는 잡기 상태가 바뀔 때 질의한다.",
+   "lines": [
+    290,
+    1510,
+    1514,
+    1521
+   ]
+  },
+  "completion_check": {
+   "who": "none",
+   "value": "방법에는 단계 완료 확인이 없다. 사용자가 지켜보며 조종하고, 시도 성공은 과제 규칙에 따른다(예: 2분 안에 컵 세 개를 모두 쌓기). VLM 부록에서는 제어기가 물체를 들고 있는지 알 수 있도록 시뮬레이터의 grasp 상태를 그대로 준다.",
+   "lines": [
+    1046,
+    1047,
+    1522
+   ]
+  },
+  "horizon": {
+   "value": "컵 쌓기(컵 세 개를 순서 상관없이 쌓기)가 가장 긴 과제이며 비교적 긴 horizon이라고 한다. 단계 수는 언급 없음.",
+   "lines": [
+    499,
+    500,
+    1045
+   ]
+  },
+  "skill_source": {
+   "value": "사전 학습된 pi0.5-DROID VLA를 고정해서 쓴다. 데이터 라벨링, 재학습, fine-tuning은 없다(zero-shot).",
+   "needs_object_model": false,
+   "lines": [
+    83,
+    85,
+    161
+   ]
+  },
+  "sensing": {
+   "value": "장면 카메라 하나(ZED)와 손목 카메라 하나(ZED Mini), 로봇 상태를 쓴다. 사용자는 키보드를 쓴다. 힘·촉각 센싱은 없다.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    302,
+    303,
+    1020
+   ]
+  },
+  "downstream_policy": {
+   "value": "있다. pi0.5-DROID를 성공한 flow-control 시도 60개(실행된 행동만)로 BC fine-tuning 했다. 자율 컵 쌓기 성공률은 25회 시도에서 100%가 되었고(이전 48%), 시도 시간 중앙값은 22 s였다. LIBERO에서는 flow-control 성공 데이터로 fine-tuning 하면 자율 성공률이 41.1%에서 75.6%로 올랐다(정책 자신의 자율 성공 데이터로 fine-tuning 하면 47.8%).",
+   "lines": [
+    534,
+    536,
+    537,
+    543
+   ]
+  },
+  "headline_numbers": {
+   "value": "사용자 연구, 참가자 16명, 유효한 flow-control 시도 314회. 마커 넣기 성공률은 자율 53.3% -> flow control 99.4%(159회 시도, 158회 성공). 컵 쌓기는 48.0% -> 87.7%(155회 시도, 136회 성공)이고 성공한 시도의 시간은 50.33 s -> 35.21 s다. 자율 baseline은 30회(마커)와 25회(컵) 시도다.",
+   "lines": [
+    503,
+    504,
+    1266,
+    1294
+   ]
+  },
+  "selection_evaluated": {
+   "value": "부록의 VLM 제어기에 대해서만, 단계 인식 정확도가 아니라 과제 성공으로 평가했다(LIBERO, 짝지은 50 에피소드). 과제 60 - VLM 46/50(연속 방향), 47/50(여섯 키) 대 스크립트 제어기 47/50 대 조종 없음 28/50. 과제 12 - 34/50, 30/50 대 32/50 대 22/50.",
+   "lines": [
+    1525,
+    1528,
+    1536,
+    1539
+   ]
+  },
+  "limitations": {
+   "value": "VLA가 목표를 정하고 나면 조종의 효과가 작다. VLA가 이미 만드는 행동 중에서만 고르기 때문에 충분히 유능한 정책이 필요하다. VLA 계열 하나(flow-matching action expert)와 실제 로봇 하나로만 평가했다. 이산 action token을 autoregressive하게 생성하는 VLA에는 적용되지 않는다.",
+   "lines": [
+    566,
+    569,
+    572,
+    576
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2609.25369",
+  "short_name": "Capability-Aware Arbitration (Sem-Cap)",
+  "txt_file": "2026_Du_Capability_Aware_Arbitration_for_Semantic_Intent_Based_Shared.txt",
+  "setting": "teleop_assist",
+  "human_input": {
+   "value": "Nintendo Switch Joy-Con 두 개로 사람의 지령 q_H를 주며, 이것이 VLA 지령과 섞인다. 관절 지령인지 end-effector 동작 지령인지는 본문에 언급 없음.",
+   "lines": [
+    100,
+    238,
+    247
+   ]
+  },
+  "robot": {
+   "value": "LeRobot SO-101 6관절 팔, 한 팔. gripper가 언급되지만 종류는 언급 없음.",
+   "lines": [
+    246,
+    495
+   ]
+  },
+  "assist_content": {
+   "value": "VLM이 추론한 지시문을 조건으로 하는 fine-tuning 된 SmolVLA 정책이 자율 동작 전체(접근, 잡기, 운반, 놓기)를 생성한다. 이 지령은 w_R = sigmoid(kappa*(alpha*beta - tau) - delta) 가중치로 사람의 지령과 섞인다. alpha는 VLM 의도 신뢰도, beta는 VLA 능력 신뢰도(샘플링한 행동 궤적의 퍼짐과 국소 불안정성에서 구함), delta는 사람과 VLA의 불일치다.",
+   "contact_phase": "no",
+   "lines": [
+    97,
+    231,
+    238,
+    302
+   ]
+  },
+  "precision": {
+   "value": "언급 없음. 통에 pick-and-place 하기, 큐브 또는 LEGO를 다른 것 위에 쌓기이며, 끼우기와 체결 부품은 없다.",
+   "lines": [
+    248,
+    249,
+    250
+   ]
+  },
+  "selection": {
+   "who": "vlm_or_llm",
+   "value": "Moondream3(rank-8 LoRA, backbone 고정)가 최근 시각 및 로봇 상태 관측으로 완성된 지시문 다섯 개(물체 + 과제) 각각을 token당 평균 log-likelihood로 점수화한다. 점수는 temperature로 보정한 뒤 recursive Bayesian filter에 넣고, 새 지시문의 posterior가 충분히 높고 연속된 VLM 갱신 동안 안정적이면 현재 지시문을 대체한다. 이것은 VLA의 과제와 목표를 고르는 것이지 접촉 기술을 고르는 것이 아니다. VLM 갱신 주기는 언급 없음(능력 샘플링의 최소 간격은 0.3 s).",
+   "lines": [
+    117,
+    209,
+    299,
+    306
+   ]
+  },
+  "completion_check": {
+   "who": "none",
+   "value": "완료 확인은 설명되어 있지 않다. 120 s 안에 끝내지 못한 시도는 중단하고 실패로 센다.",
+   "lines": [
+    270
+   ]
+  },
+  "horizon": {
+   "value": "시도당 지시문 하나다. pick-and-place 한 번, 또는 물체 하나를 다른 것 위에 쌓는 일 한 번이다.",
+   "lines": [
+    248,
+    266
+   ]
+  },
+  "skill_source": {
+   "value": "SmolVLA를 in-distribution 시연 400개(지시문당 80개)로 fine-tuning 했고, Moondream3는 같은 데이터로 LoRA 적응했다.",
+   "needs_object_model": false,
+   "lines": [
+    297,
+    299,
+    302
+   ]
+  },
+  "sensing": {
+   "value": "위에서 본 RGB 카메라와 손목 RGB 카메라, 로봇 상태. 힘·촉각 센싱은 없다.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    247,
+    248
+   ]
+  },
+  "downstream_policy": {
+   "value": null,
+   "lines": []
+  },
+  "headline_numbers": {
+   "value": "참가자 12명, 192회 시도(참가자당 16회, 절반은 in-distribution, 절반은 out-of-distribution). 전체 성공률은 Sem-Cap 92%, 수동 teleoperation 83%, 의도만 쓰는 arbitration 44%, 50/50 고정 혼합 10%다. in-distribution은 100 / 96 / 62 / 21%, out-of-distribution은 83 / 71 / 25 / 0%다. 평균 완료 시간은 43.1 s로 수동의 50.1 s보다 짧다.",
+   "lines": [
+    266,
+    416,
+    418,
+    419
+   ]
+  },
+  "selection_evaluated": {
+   "value": "있다. 기록된 데이터로 오프라인 평가했다. 의도 정확도는 79.19%(보정으로는 변하지 않음), Bayesian filtering을 쓰면 78.97%다. expected calibration error는 보정 후 39.67% -> 7.62%, filtering을 쓰면 17.31%다. 잘못된 전환 비율은 filtering으로 3.84% -> 1.05%이다(시도 진행도 10-15% 구간에서는 8.30% -> 1.81%).",
+   "lines": [
+    377,
+    384,
+    385,
+    390
+   ]
+  },
+  "limitations": {
+   "value": "주관 평가는 여러 항목에서 수동 teleoperation보다 낮다(VLA가 개인의 동작 선호에 적응하지 못한다). Bayesian filtering은 calibration error를 높이고 실제 의도 변화에 대한 반응을 늦출 수 있다. 더 길고 다양하거나 반복되는 단계가 있는 과제에서도 능력 신뢰도가 계속 유의미한지는 불분명하다. 연산 한계 때문에 작은 VLA만 썼다.",
+   "lines": [
+    1026,
+    1042,
+    1061,
+    1069
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2409.16451",
+  "short_name": "ARCH",
+  "txt_file": "2025_Sun_ARCH_Hierarchical_Hybrid_Learning_for_Long_Horizon_Contact.txt",
+  "setting": "autonomous_policy",
+  "human_input": {
+   "value": "실행 중에는 없다. 상위 수준 정책의 시연은 teleoperation 없이 주어진다. 사람이 키보드로 primitive 번호와 물체 번호를 고르고, 연속 매개변수는 자세 추정에서 나온다. 하위 수준 primitive는 시연이 필요 없다.",
+   "lines": [
+    305,
+    308,
+    310,
+    326
+   ]
+  },
+  "robot": {
+   "value": "UR10e 팔, Robotiq 2F-85 gripper, 힘 센서(F/T sensor), 한 팔(실제 FMB 과제). Beam과 Stool 과제는 시뮬레이션뿐이다.",
+   "lines": [
+    57,
+    60,
+    78,
+    370
+   ]
+  },
+  "assist_content": {
+   "value": "매개변수화된 primitive 라이브러리. GRASP, PLACE, MOVE는 자유 공간에서 계획기가 실행한다. INSERT는 RL 정책(PPO, 시뮬레이션에서 학습)으로, end-effector 상태, 힘 센서 값, 목표 대비 자세를 관측하고 end-effector 속도를 출력해서 자세 추정 오차가 있어도 접촉이 많은 끼우기를 끝낸다.",
+   "contact_phase": "yes",
+   "lines": [
+    258,
+    265,
+    267,
+    271
+   ]
+  },
+  "precision": {
+   "value": "틈은 mm 단위로 언급 없음. 과제: FMB 다중 peg 끼우기(서로 다른 모양의 물체 9개, 실제), 5부품 beam과 9부품 stool 끼우기 조립(시뮬레이션). 체결 부품은 언급 없음. 모든 결합이 끼우기다.",
+   "lines": [
+    369,
+    371,
+    718,
+    721
+   ]
+  },
+  "selection": {
+   "who": "learned_high_level_policy",
+   "value": "Diffusion-Transformer 상위 수준 정책을 시연 10개로 imitation 학습했다. 자세 추정기(CPPF++)의 물체 자세와 로봇 proprioception(이력 포함)을 입력으로 받아 primitive별 softmax 점수와 가장 높은 점수를 받은 primitive의 매개변수를 출력한다. primitive를 골라야 할 때마다 쓴다.",
+   "lines": [
+    284,
+    290,
+    292,
+    380
+   ]
+  },
+  "completion_check": {
+   "who": "other",
+   "value": "별도 모듈로는 설명되지 않는다. 학습된 상위 수준 정책이 새 자세 추정값과 proprioception으로 다음 primitive를 고르는 방식으로 암묵적으로 판단한다. 예를 들어 잡기가 실패하면 다시 잡기를 시도하도록 켠다. (평가에서는 물체가 receptacle에 완전히 들어가면 끼우기가 끝난 것으로 센다.)",
+   "lines": [
+    410,
+    478,
+    479
+   ]
+  },
+  "horizon": {
+   "value": "9부품 Stool 조립(시뮬레이션): 다리 네 개를 base에 끼운 뒤 발 네 개를 다리에 끼운다(끼울 부품 8개, 각각 grasp / move / insert primitive가 필요하며 primitive 수는 언급 없음). FMB: 물체마다 잡기, fixture로 방향 바꾸기, 끼우기.",
+   "lines": [
+    714,
+    721,
+    722
+   ]
+  },
+  "skill_source": {
+   "value": "INSERT: IsaacLab 시뮬레이션에서 domain randomisation을 적용한 PPO(병렬 환경 1,000개), Hexagon 물체 하나로만 학습해 실제 로봇에 zero-shot으로 옮겼다. 나머지 primitive는 모션 계획(lazyPRM)이다. 상위 수준 정책: 키보드 시연 10개로 imitation 학습. 부품의 CAD 모델을 알고 있다고 가정한다.",
+   "needs_object_model": true,
+   "lines": [
+    95,
+    238,
+    468,
+    758
+   ]
+  },
+  "sensing": {
+   "value": "6-D 자세 추정을 위한 3인칭 RGB-D 카메라 하나(Zivid, CAD 모델 사용), 힘 센서(INSERT 정책의 입력), proprioception.",
+   "needs_force_or_tactile": true,
+   "lines": [
+    78,
+    271,
+    336,
+    748
+   ]
+  },
+  "downstream_policy": {
+   "value": "상위 수준 정책용 시연 10개를 키보드로 primitive를 골라 수집했다(절반은 성공 시도, 절반은 실패 후 복구 시도). 하위 수준 primitive용은 없다.",
+   "lines": [
+    305,
+    310,
+    323,
+    380
+   ]
+  },
+  "headline_numbers": {
+   "value": "과제당 20회 시도. 전체 과제 성공률: ARCH 55%(FMB, 실제) / 55%(Beam, 시뮬레이션) / 45%(Stool, 시뮬레이션). Luo et al.의 계층적 imitation baseline 25 / 15 / 20, MimicPlay 20 / 15 / 10, end-to-end RL과 end-to-end imitation 0, 사람이 primitive를 고르는 경우 65 / 60 / 50. FMB Hexagon의 단계별: 잡기 80%, 끼우기 75%, 전체 50%. 처음 보는 모양은 전체 35-80%.",
+   "lines": [
+    384,
+    388,
+    408,
+    439
+   ]
+  },
+  "selection_evaluated": {
+   "value": "간접적으로만 평가했다. 학습된 상위 수준 정책을 같은 하위 수준 라이브러리로 primitive를 고르는 사람 oracle과 비교했다. 성공 55 대 65(FMB), 55 대 60(Beam), 45 대 50(Stool). 경로 길이 가중 성공은 0.51 대 0.55, 0.51 대 0.62, 0.44 대 0.49. primitive 선택 정확도는 보고되지 않았다.",
+   "lines": [
+    388,
+    389,
+    456
+   ]
+  },
+  "limitations": {
+   "value": "상위 수준 정책이 과제 전용이다(조립마다 재학습). 물체에 미리 수동으로 라벨과 번호를 붙인다. 과제가 고정된 primitive 집합으로 분해된다고 가정한다. 실패는 주로 자세 추정과 RL 끼우기 정책에서 나온다.",
+   "lines": [
+    463,
+    494,
+    499,
+    502
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2604.23073",
+  "short_name": "RL Token (RLT)",
+  "txt_file": "2026_Xu_RL_Token_Bootstrapping_Online_RL_with_Vision_Language.txt",
+  "setting": "autonomous_policy",
+  "human_input": {
+   "value": "테스트 시에는 필요 없다. 온라인 RL 중에는 사람 조작자가 (i) 기본 VLA에서 RL 정책으로 제어를 넘길 시점을 고르고, (ii) teleoperation 지령으로 개입해 actor의 action chunk를 덮어쓸 수 있으며, (iii) 에피소드마다 성공 / 실패 신호를 준다. fine-tuning 데이터는 과제당 1-10시간의 teleoperation 시연이며, teleoperation 장치는 언급 없음.",
+   "lines": [
+    347,
+    373,
+    378,
+    410
+   ]
+  },
+  "robot": {
+   "value": "로봇 모델은 언급 없음. 50 Hz로 제어되는 양팔 시스템(스텝당 14차원 행동, 손목 카메라 두 개, zip-tie 과제는 양팔로 서술됨). gripper 종류는 언급 없음.",
+   "lines": [
+    401,
+    403,
+    404,
+    466
+   ]
+  },
+  "assist_content": {
+   "value": "작은 actor-critic(MLP)이 'RL token'(고정된 VLA에서 읽어낸 압축 embedding), proprioception, VLA의 참조 action chunk를 입력으로 받아 VLA 행동 쪽으로 regularise 된 10 스텝짜리 개선 action chunk를 출력한다. 과제마다 핵심 단계(끼우기, 체결, 드라이버 정렬과 회전)에서만 학습하고 쓰며, 쉬운 부분은 기본 VLA가 한다.",
+   "contact_phase": "yes",
+   "lines": [
+    240,
+    368,
+    371,
+    815
+   ]
+  },
+  "precision": {
+   "value": "수치로 된 틈은 없다. 나사 설치는 나사 머리와 드라이버 끝 사이를 1 mm 미만(sub-millimetre)으로 정렬해야 한다(실제 M3 나사를 전동 드라이버로 나사산 있는 receptacle에 박음). zip-tie 꿰기는 millimetre 정밀도가, 충전기 끼우기는 centimetre 수준 정렬이 필요하다.",
+   "lines": [
+    386,
+    388,
+    404,
+    414
+   ]
+  },
+  "selection": {
+   "who": "human_trigger",
+   "value": "고정된 정책 두 개: 핵심이 아닌 부분은 기본 VLA(pi0.6), 핵심 단계는 RL 정책. 데이터 수집 중에는 사람 조작자가 넘기는 시점을 고른다. 자율 사용을 위해 논문은 짧은 마지막 fine-tuning을 설명하는데, 여기서 VLA가 넘길 시점도 예측하도록 배우고(사람이 넘긴 시점이 라벨), 그래서 테스트 시 전환을 자동으로 켤 수 있다.",
+   "lines": [
+    373,
+    385,
+    387,
+    389
+   ]
+  },
+  "completion_check": {
+   "who": "human",
+   "value": "사람 조작자가 RL 구간을 끝내고 sparse reward가 되는 최종 성공 / 실패 신호를 준다. 평가 성공도 사람 조작자가 판정한다.",
+   "lines": [
+    378,
+    418,
+    819
+   ]
+  },
+  "horizon": {
+   "value": "과제당 구간 두 개: 기본 VLA 부분(잡기, 위치 바꾸기, 정렬)과 5-20 s의 핵심 단계 하나. 전체 과제는 30-120 s이며, 나사와 zip-tie 과제는 전체 과제로도 평가한다.",
+   "lines": [
+    419,
+    421,
+    428,
+    431
+   ]
+  },
+  "skill_source": {
+   "value": "먼저 과제당 1-10 h의 teleoperation 시연으로 fine-tuning 한 고정 pi0.6 VLA 위에서, 실제 로봇으로 online off-policy actor-critic RL을 한다. 400-1000 에피소드, 로봇 데이터 약 15분에서 5시간.",
+   "needs_object_model": false,
+   "lines": [
+    410,
+    414,
+    416,
+    829
+   ]
+  },
+  "sensing": {
+   "value": "손목 카메라 두 개와 기본 카메라 하나(VLA를 통해), proprioception(관절 위치 또는 end-effector 자세). 힘·촉각 입력은 없다.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    466,
+    467,
+    469
+   ]
+  },
+  "downstream_policy": {
+   "value": "VLA fine-tuning용으로 과제당 1-10시간의 teleoperation 시연(인터페이스는 언급 없음), 그다음 사람 개입이 선택적으로 들어가는 RL 400-1000 에피소드(로봇 데이터 약 15분에서 5시간).",
+   "lines": [
+    410,
+    414,
+    416
+   ]
+  },
+  "headline_numbers": {
+   "value": "핵심 단계 평가는 과제당 50 에피소드: 나사 과제 성공률이 20%에서 65%로 오르고 핵심 단계가 최대 3배 빨라진다. 전체 과제 평가: 드라이버 과제는 성공이 '40%' 향상되고 zip-tie 과제는 '60%' 향상된다(시도 횟수는 언급 없음). Ethernet: 같은 성공률에서 완료까지 평균 스텝 수가 기본 정책의 절반이다.",
+   "lines": [
+    85,
+    448,
+    548,
+    575
+   ]
+  },
+  "selection_evaluated": {
+   "value": "아니다. 학습된 넘김 시점 예측은 설명되어 있지만 정확도도, 자동 전환과 수동 전환의 비교도 보고되지 않았다.",
+   "lines": [
+    385,
+    389
+   ]
+  },
+  "limitations": {
+   "value": "학습에는 여전히 보상 신호, 교정 개입, RL 정책(핵심 단계)과 기본 정책 사이 전환을 위해 사람이 필요하다. 저자들은 원칙적으로 이를 reward model과 진행도 예측으로 자동화할 수 있다고 말한다.",
+   "lines": [
+    654,
+    656,
+    658
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2610.14854",
+  "short_name": "DEFT-VLA",
+  "txt_file": "2026_Huang_DEFT_VLA_Stage_Localized_Force_Specialization_for_Contact.txt",
+  "setting": "autonomous_policy",
+  "human_input": {
+   "value": "두 pipette 과제는 실행 중에 없다. whiteboard 닦기는 접촉 expert로의 전환을 수동으로 켠다. 시연 수집에 쓴 인터페이스는 언급 없음.",
+   "lines": [
+    227,
+    228,
+    246
+   ]
+  },
+  "robot": {
+   "value": "Elephant Robotics Mercury B2 양팔 로봇, 15 Hz로 동작, gripper 있음(종류는 언급 없음). 과제 하나는 양팔이다.",
+   "lines": [
+    199,
+    200,
+    246,
+    342
+   ]
+  },
+  "assist_content": {
+   "value": "힘에 특화된 접촉 expert. 과제에 맞게 적응한 pi0.5 action expert의 복사본으로, force token(최근 손목 wrench 이력을 투영한 것)도 입력받으며 접촉 단계 데이터로만 post-training 한다. 접촉 중의 행동을 생성한다. pipette 팁이 끼워질 때까지 계속 누르다가 물러나기, plunger 누르고 놓기, 일정한 수직 접촉으로 닦기가 해당한다. 접근과 정렬은 고정된 base expert가 맡는다.",
+   "contact_phase": "yes",
+   "lines": [
+    10,
+    119,
+    133,
+    223
+   ]
+  },
+  "precision": {
+   "value": "mm 단위 허용 오차는 언급 없음. 과제: pipette 팁 압입 끼우기, pipette plunger 누르기(흡입 부피 오차를 microlitre로 보고), whiteboard 닦기. 접촉은 힘 문턱 5.0 / 2.0 / 4.0 N으로 정의한다. 체결 부품은 없다.",
+   "lines": [
+    223,
+    249,
+    256,
+    307
+   ]
+  },
+  "selection": {
+   "who": "learned_classifier",
+   "value": "가벼운 단계 추정기가 실행 중에 base expert와 접촉 expert 중 하나를 고른다. 구조는 frozen VLM 이미지 token에 attention pooling, 로봇 상태에 MLP, 최근 wrench 이력에 causal GRU를 두고 sigmoid 출력의 MLP로 융합하는 것이며, 접촉 라벨은 힘 문턱으로 얻어 학습한다. router는 접촉 진입과 이탈에 서로 다른 문턱을 쓰고, 판단이 연속된 제어 스텝 여러 개 동안 안정적일 때만 전환한 뒤 action chunk를 다시 생성한다. whiteboard 닦기는 전환을 수동으로 켰다.",
+   "lines": [
+    177,
+    180,
+    186,
+    227
+   ]
+  },
+  "completion_check": {
+   "who": "learned_detector",
+   "value": "같은 학습된 단계 router가 별도의 이탈 문턱으로 접촉 단계에서 빠져나온다. 단계 안에서는 접촉 expert가 힘 피드백으로 누르기를 멈추고 물러난다. 별도의 과제 완료 검증기는 없다.",
+   "lines": [
+    10,
+    186,
+    188
+   ]
+  },
+  "horizon": {
+   "value": "과제당 단계 두 개: 시각 위주의 준비 단계(접근 / 정렬 / 잡기) 다음에 접촉 단계 하나.",
+   "lines": [
+    209,
+    214,
+    292
+   ]
+  },
+  "skill_source": {
+   "value": "BC(flow matching): 전체 시연으로 pi0.5를 적응시킨 뒤, 접촉 expert를 접촉 단계 구간으로 30,000 스텝 post-training 한다. 이때 force-attending curriculum(점점 줄어드는 이미지 blur와 state-token masking)을 쓴다. 시연은 팁 끼우기 130개, 흡입과 닦기 각 50개.",
+   "needs_object_model": false,
+   "lines": [
+    116,
+    198,
+    246,
+    261
+   ]
+  },
+  "sensing": {
+   "value": "Intel RealSense D435 카메라 세 개(팔 장착 둘, 외부 하나), 양 손목의 6축 힘 센서(F/T sensor), 로봇 상태.",
+   "needs_force_or_tactile": true,
+   "lines": [
+    200,
+    202,
+    204
+   ]
+  },
+  "downstream_policy": {
+   "value": "시연 130개(pipette 팁 끼우기)와 각 50개(양팔 흡입, whiteboard 닦기). 수집 인터페이스는 언급 없음.",
+   "lines": [
+    246,
+    247
+   ]
+  },
+  "headline_numbers": {
+   "value": "과제당 실제 로봇 20회 시도. 전체 성공률 DEFT-VLA 대 과제 적응 pi0.5: 팁 끼우기 70% 대 30%, 양팔 흡입 50% 대 5%, 닦기 90% 대 70%. 첫 단계가 성공했을 때의 접촉 단계 성공률: 93.3% / 50% / 90% 대 33.3% / 5.3% / 70%. 비접촉 단계: 75 / 100 / 100% 대 90 / 95 / 100%. 처음 보는 잡기 높이(10회 시도): 두 pipette 과제 모두 50%, pi0.5는 0%.",
+   "lines": [
+    249,
+    301,
+    305,
+    340
+   ]
+  },
+  "selection_evaluated": {
+   "value": "아니다. 단계 추정기 / router의 정확도는 보고되지 않았고 자동 전환과 수동 전환을 비교하지도 않았다. 남은 실패 중에 '잘못된 시점의 expert 전환'이 언급되며, 닦기는 수동 전환을 썼다.",
+   "lines": [
+    228,
+    387,
+    427
+   ]
+  },
+  "limitations": {
+   "value": "과제 계열 세 개로만 평가했다. whiteboard 닦기의 expert 전환은 수동이다. 더 일반적인 자동 routing과 과제 간 전이는 향후 과제로 남겼다.",
+   "lines": [
+    425,
+    427,
+    428
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2607.01212",
+  "short_name": "FurnitureVLA",
+  "txt_file": "2026_Ma_FurnitureVLA_Learning_Long_Horizon_Bimanual_Furniture_Assembly_with.txt",
+  "setting": "autonomous_policy",
+  "human_input": {
+   "value": "실행 중에는 없다. 실제 시연: 조작자 한 명이 Quest2ROS를 통해 Meta Quest 3을 사용(6-DoF 컨트롤러 자세의 차분을 end-effector 자세 변화량으로 만들어 Cartesian twist로 전송, trigger로 이동과 회전을 구분, 버튼으로 gripper를 토글, 미리 정한 잡기 방향으로 snap, 양팔 mirror). 시뮬레이션 시연은 스크립트 계획기에서 나온다.",
+   "lines": [
+    235,
+    328,
+    855,
+    886
+   ]
+  },
+  "robot": {
+   "value": "탁상 위에 Kinova Gen3 7-DoF 팔 두 개, 왼쪽에 Robotiq Hand-E gripper, 오른쪽에 2F-85. 양팔.",
+   "lines": [
+    213,
+    214
+   ]
+  },
+  "assist_content": {
+   "value": "별도의 접촉 expert는 없다. 언어 조건 하위 작업으로 fine-tuning 한 pi0.5 VLA 하나가 두 팔의 절대 end-effector 자세와 gripper 상태의 chunk, 그리고 스칼라 진행도 값을 출력하며 잡기, 정렬, 끼우기 / 부착, 들어 올리며 돌리기, 물러나기를 한다. 결합 지점이 약 1 cm 안에 들어오면 관절이 자석으로 붙으므로, 정책은 체결이 아니라 정렬 수준의 끼우기를 한다.",
+   "contact_phase": "partial",
+   "lines": [
+    226,
+    336,
+    353,
+    368
+   ]
+  },
+  "precision": {
+   "value": "정렬 허용 오차는 1 cm(작은 부품) / 2 cm(큰 부품), 그리고 약 4 deg. 자석 포착 범위는 약 1 cm. 허용 오차 sweep에서 평균 성공률은 허용 오차 절반(0.5 / 1.0 cm, 2 deg)에서 0.80 -> 0.65, 4분의 1(0.25 / 0.5 cm, 1 deg)에서 0.18로 떨어진다. 원래 체결 부품은 자석으로 대체했고 나사 조이기는 명시적으로 건너뛴다.",
+   "lines": [
+    222,
+    231,
+    264,
+    519
+   ]
+  },
+  "selection": {
+   "who": "other",
+   "value": "하위 작업 순서는 가구마다 미리 정해져 있다(언어 지시문 4개에서 7개). 정책은 현재 하위 작업을 조건으로 받고 연속적인 진행도 값을 직접 예측한다. 예측이 문턱(0.95)을 넘고 짧은 확인 filter가 유지되면 시스템이 다음 지시문으로 넘어가고 진행도를 초기화하며 action buffer를 비운다. 방법에는 외부 단계 추정기나 VLM이 쓰이지 않는다(VLM 완료 판정기는 baseline으로만 나온다).",
+   "lines": [
+    116,
+    352,
+    358,
+    367
+   ]
+  },
+  "completion_check": {
+   "who": "learned_detector",
+   "value": "VLA 자체의 진행도 출력이다. 라벨은 각 하위 작업의 primitive에 걸쳐 0에서 1까지 선형으로 오르도록 만들며, 하위 작업 경계는 조립 순간이 아니라 물러난 뒤에 둔다. 문턱을 넘고 spike filter를 통과하면 하위 작업이 끝난다.",
+   "lines": [
+    329,
+    332,
+    339,
+    354
+   ]
+  },
+  "horizon": {
+   "value": "IVAR 의자: 하위 작업 7개, 기술 실행 25번, 제어 스텝 1550(약 155 s). LACK 탁자와 KALLAX 선반은 하위 작업 4개(기술 12개와 14개).",
+   "lines": [
+    170,
+    171,
+    202,
+    266
+   ]
+  },
+  "skill_source": {
+   "value": "하위 작업으로 분할한 시연으로 pi0.5를 전체 fine-tuning 했다. 시뮬레이션은 가구당 스크립트 계획기 시연 500개, 실제 로봇은 VR teleoperation 시연 50개(LACK)와 100개(IVAR)이며 시뮬레이션 데이터와 선택적으로 co-training 한다. 실제 데이터만 학습할 때는 물체 모델이 필요 없고, 시뮬레이션 pipeline은 Isaac Gym의 가구 3D 모델을 쓴다.",
+   "needs_object_model": false,
+   "lines": [
+    410,
+    411,
+    588,
+    800
+   ]
+  },
+  "sensing": {
+   "value": "RGB 시점 네 개(정면, 후면, 손목 카메라 둘)와 proprioception. 힘·촉각 센싱은 없다.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    215,
+    219,
+    972,
+    977
+   ]
+  },
+  "downstream_policy": {
+   "value": "시뮬레이션: 가구당 스크립트 시연 500개. 실제: Quest 3 / Quest2ROS teleoperation으로 수집한 LACK 50개, IVAR 100개. LACK을 실제 50 + 시뮬레이션 50 시연으로 co-training 하면 실제 전체 조립 성공률이 0.73에서 0.93으로 오르고, 실제 25 + 시뮬레이션 50이면 0.80이다.",
+   "lines": [
+    411,
+    588,
+    599,
+    604
+   ]
+  },
+  "headline_numbers": {
+   "value": "시뮬레이션, 가구당 100 rollout, 전체 조립 성공률(Table 1): FurnitureVLA 0.98(LACK) / 0.85(KALLAX) / 0.56(IVAR), 평균 0.80. 통째로 fine-tuning 한 pi0.5는 0.91 / 0.11 / 0.41, 평균 0.48. oracle 전환 0.79, 스크립트 계획기 0.66. 실제 로봇, 각 15 rollout: LACK 0.73, IVAR 0.40. 통째 pi0.5는 IVAR의 마지막 하위 작업에서 0이 된다.",
+   "lines": [
+    396,
+    413,
+    574,
+    590
+   ]
+  },
+  "selection_evaluated": {
+   "value": "있다, 시뮬레이션에서(전체 조립 성공률 평균): 학습된 진행도 0.80 대 oracle(시뮬레이터) 전환 0.79. Hi Robot 방식 VLM 판정기(GPT-6 Astra, 정면·후면 이미지, 1 Hz) 0.06. 고정 시간 0.46. 이진 완료 head 0.53. 경계를 조립 완료 시점에 둔 경우 0.41(문턱 0.98에서 0.61). 문턱 0.80 / 0.85 / 0.90 / 0.98은 0.55 / 0.57 / 0.78 / 0.77. spike filter 없음 0.76. 실패 감사: 300 에피소드에서 조기 전환 18회, 놓친 전환 0회. 오프라인 진행도 오차(MAE) 0.003-0.004.",
+   "lines": [
+    392,
+    458,
+    468,
+    1057
+   ]
+  },
+  "limitations": {
+   "value": "고정 base 구성이라 로봇 작업 공간 안의 가구만 조립할 수 있다. 자석은 체결이 아니라 끼우기 전 정렬을 시험하므로, 공구 사용과 이동형 양팔 플랫폼은 미해결이다. 진행도로 켜는 재시도는 거의 복구하지 못한다(멈춘 에피소드 43개 중 7개). 시연에 흐트러진 장면에서의 복구가 없기 때문이다.",
+   "lines": [
+    621,
+    623,
+    625,
+    1098
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2607.16506",
+  "short_name": "Foresight Residual RL",
+  "txt_file": "2026_Liu_Foresight_Residual_RL_for_Long_Horizon_Robot_Manipulation.txt",
+  "setting": "autonomous_policy",
+  "human_input": {
+   "value": "없다. 사람의 teleoperation이 없다. 시연은 시뮬레이터의 privileged 정보를 쓰는 state-machine expert에서 나온다(끼우기는 미리 학습한 state 기반 RL 정책).",
+   "lines": [
+    409,
+    411,
+    414
+   ]
+  },
+  "robot": {
+   "value": "시뮬레이션된 7-DoF Kuka IIWA 팔과 11-DoF Robotiq 손가락 세 개 gripper, 한 팔(Isaac Gym).",
+   "lines": [
+    387,
+    388,
+    389
+   ]
+  },
+  "assist_content": {
+   "value": "단계마다 residual 정책(PPO, 손목 카메라 DINOv2 feature, CNN, LSTM)이 그 하위 작업용으로 fine-tuning 한 고정 pi0 base 정책의 행동에 작은 보정(scale 0.1)을 더한다. 보상은 하위 작업 성공에 다음 단계의 성공을 예측하는 학습된 'foresight' 예측기를 곱한 것이다. 그래서 각 단계(잡기, 너트에 wrench 끼우기)가 다음 단계가 쓸 수 있는 상태로 끝난다.",
+   "contact_phase": "yes",
+   "lines": [
+    263,
+    377,
+    426,
+    433
+   ]
+  },
+  "precision": {
+   "value": "wrench 머리와 너트 사이 틈이 2 mm 미만(크기 변형 5종)이며, 끼우기에 1 mm 미만의 정밀도가 필요하다고 서술된다. 시뮬레이션뿐이다. 체결 부품은 wrench로 60 deg 이상 돌려야 하는 시뮬레이션 육각 너트이다(대체하지 않음).",
+   "lines": [
+    391,
+    403,
+    404,
+    405
+   ]
+  },
+  "selection": {
+   "who": "other",
+   "value": "단계 순서가 잡기 -> 이동·끼우기 -> 돌리기로 고정되어 있고, 단계마다 base + residual 정책이 하나씩 있다. 전환은 flag 기반이다. 'wrench 잡음' 또는 'wrench 끼움' 성공 predicate가 참이 되면 다음 단계가 시작된다(predicate는 언제든 쓸 수 있다고 가정). 학습 또는 VLM 기반 선택은 없다.",
+   "lines": [
+    169,
+    388,
+    390,
+    392
+   ]
+  },
+  "completion_check": {
+   "who": "rule_or_threshold",
+   "value": "단계별 성공 predicate(상태에 대한 종료 predicate, 쓸 수 있다고 가정)가 단계가 끝났음을 판단하고 다음 단계를 켠다.",
+   "lines": [
+    169,
+    200,
+    390
+   ]
+  },
+  "horizon": {
+   "value": "세 단계 - 잡기(160 스텝), 이동·끼우기(200), 돌리기(200) - 20 Hz에서 최대 560 스텝이며, wrench로 너트를 조이는 과제다.",
+   "lines": [
+    392,
+    393,
+    394,
+    395
+   ]
+  },
+  "skill_source": {
+   "value": "residual RL(PPO, Isaac Gym 병렬 환경 128개)을 하위 작업별로 각각 스크립트 expert 시연 2,560개로 fine-tuning 한 pi0 base 정책 위에서 학습했다. foresight 예측기는 단계 경계마다 하나씩, 종료 상태 2,560개와 각 5번의 후속 rollout로 오프라인 학습했다. 모든 학습은 해당 물체의 시뮬레이터에서 한다.",
+   "needs_object_model": true,
+   "lines": [
+    397,
+    409,
+    419,
+    434
+   ]
+  },
+  "sensing": {
+   "value": "RGB 이미지 둘(3인칭과 손목 카메라, 256x256)과 8차원 proprioception. 정책은 힘 피드백과 실제 물체 자세를 쓸 수 없다고 논문이 밝힌다.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    396,
+    397,
+    398,
+    399
+   ]
+  },
+  "downstream_policy": {
+   "value": "하위 작업당 시연 2,560개를 privileged 정보를 쓰는 스크립트 state-machine expert가 생성했다(사람 인터페이스 없음).",
+   "lines": [
+    409,
+    411,
+    412
+   ]
+  },
+  "headline_numbers": {
+   "value": "4개 seed에 걸쳐 512 에피소드. 전체 과제 성공률: foresight residual 85.6 +/- 3.9% 대 표준 residual 54.5 +/- 3.6%, pi0 end-to-end 54.9%, pi0 chained 41.4%. 잡기 + 끼우기 연쇄 87.3% 대 55.5%, 끼우기 + 돌리기 91.8% 대 83.4%. 하위 작업을 따로 평가하면(oracle 시작) 비슷하다: 95.7 / 91.4 / 99.8% 대 98.4 / 92.2 / 99.2%.",
+   "lines": [
+    425,
+    443,
+    445,
+    446
+   ]
+  },
+  "selection_evaluated": {
+   "value": "단계 전환 자체(성공 predicate flag)는 평가하지 않았다. 학습 중 보상으로만 쓰는 foresight 예측기는 held-out 정확도가 잡기 -> 끼우기 경계에서 86.2%(다수 클래스 baseline 73.9%), 끼우기 -> 돌리기에서 93.9%(90.4%)이다.",
+   "lines": [
+    383,
+    384,
+    427,
+    428
+   ]
+  },
+  "limitations": {
+   "value": "시뮬레이션에서만 평가했다. 실제 하드웨어에서의 online RL 비용이 주된 장애물일 것으로 예상한다. 단계 분해가 알려진 wrench-나사 과제 하나뿐이며, 다른 과제, 분해, VLA backbone은 이후로 남겼다.",
+   "lines": [
+    572,
+    575,
+    580,
+    583
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2608.16889",
+  "short_name": "BATON",
+  "txt_file": "2026_Xu_Don_t_Drop_the_BATON_Long_Horizon_Robot.txt",
+  "setting": [
+   "autonomous_policy",
+   "planning"
+  ],
+  "human_input": {
+   "value": "없다. 사람이 개입하지 않고 수집한 시연도 없다. 고정된 VLA checkpoint를 fine-tuning 없이 쓰고, LLM agent는 test-time 탐색으로 학습한다(과제당 에피소드 20개, reference seed 하나).",
+   "lines": [
+    175,
+    475,
+    479
+   ]
+  },
+  "robot": {
+   "value": "시뮬레이션 benchmark RoboMemArena(로봇 이름은 언급 없음). 실제 로봇은 PiPER-X 6-DoF 팔 하나와 gripper(종류는 언급 없음), 한 팔.",
+   "lines": [
+    464,
+    469,
+    603
+   ]
+  },
+  "assist_content": {
+   "value": "primitive VLA_ACT(지시문, 정지 predicate)로 감싼 고정 VLA가 각 하위 작업에서 접촉이 많은 구간(예: 서랍 손잡이 잡기, 집기, 놓기)만 접촉 전 자세에서 실행한다. 자유 공간 이동, 손목 방향 전환, gripper 작동은 LLM agent가 조합하는 해석적 primitive다. 접촉은 가정용 수준이며 허용 오차가 빡빡한 조립이 아니다.",
+   "contact_phase": "partial",
+   "lines": [
+    249,
+    252,
+    260,
+    592
+   ]
+  },
+  "precision": {
+   "value": "언급 없음. 가정 주방 과제(서랍과 전자레인지 열기 / 닫기, 캔 · 병 · 버터 pick and place). 체결 부품은 없고 허용 오차가 빡빡한 끼우기도 없다.",
+   "lines": [
+    464,
+    527,
+    579
+   ]
+  },
+  "selection": {
+   "who": "vlm_or_llm",
+   "value": "GPT-5.6-sol이 코딩 agent로(SAM-3 segmentation과 함께) 지시문을 순서 있는 하위 작업으로 분해하고 프로그램을 작성한다. 역할은 explorer, verifier, scheduler 세 가지다. VLA를 호출하기 전에 verifier가 손목 카메라 이미지로 언어 준비 조건을 확인하고 실패하면 장면을 다시 세팅한다. 하위 작업 경계마다 진입 조건을 확인한다. 하위 작업 전에 scheduler가 남은 계획을 보고 후속 작업이 이어받을 수 있는 실행 전략을 memory에서 고른다. 이벤트 기반이며 질의 주기는 언급 없음.",
+   "lines": [
+    106,
+    406,
+    453,
+    476
+   ]
+  },
+  "completion_check": {
+   "who": "vlm_or_llm",
+   "value": "VLA primitive는 정지 predicate가 만족될 때까지 실행된다(predicate는 agent가 작성한 primitive의 일부이며, 종료 문턱은 탐색 중에 찾는 것들에 속한다). 그다음 LLM verifier가 실시간 관측에서 다음 하위 작업의 진입 조건을 확인하고, 위반되면 해석적 primitive로 장면을 복원한다.",
+   "lines": [
+    122,
+    132,
+    253,
+    418
+   ]
+  },
+  "horizon": {
+   "value": "RoboMemArena 과제는 검증 단계 3-9개를 평균 1,000 제어 스텝 넘게 잇는다(예시 rollout: 1,800 스텝). 실제 로봇: 장기 과제 둘(캔 두 개를 접시에, 캔과 병을 접시에).",
+   "lines": [
+    465,
+    527,
+    591
+   ]
+  },
+  "skill_source": {
+   "value": "사전 학습된 VLA checkpoint를 매개변수 갱신 없이 고정해서 쓴다. 기술과 전환 조건은 test-time 탐색으로 만든 언어 memory로 저장된다(LIBERO에서 Harness VLA가 얻은 기술 memory에서 시작, 과제당 탐색 에피소드 20개).",
+   "needs_object_model": false,
+   "lines": [
+    175,
+    475,
+    478,
+    479
+   ]
+  },
+  "sensing": {
+   "value": "손목 카메라(verifier가 사용)를 포함한 이미지 관측과 SAM-3 segmentation. 힘·촉각 센싱은 언급 없음.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    105,
+    302,
+    407,
+    476
+   ]
+  },
+  "downstream_policy": {
+   "value": "수집한 시연은 없다. VLA는 고정이고 benchmark로 fine-tuning 하지 않았다. 탐색 예산은 reference seed 하나에서 과제당 에피소드 20개이고, 평가는 held-out seed 열 개로 한다.",
+   "lines": [
+    468,
+    475,
+    479,
+    511
+   ]
+  },
+  "headline_numbers": {
+   "value": "RoboMemArena(과제 26개, held-out seed 열 개), 평균 과제 성공률 / 단계 성공률: BATON 63.5 / 82.9% 대 Harness VLA(같은 구성 요소) 23.1 / 37.9%, 가장 강한 기존 방법 46.1 / 63.9%, pi0.5 21.5 / 38.7%. 실제 로봇, 과제당 20회 시도, 평균: BATON 47.5 / 68.3% 대 Harness VLA 27.5 / 52.5% 대 pi0.5 7.5 / 26.7%.",
+   "lines": [
+    448,
+    450,
+    530,
+    533
+   ]
+  },
+  "selection_evaluated": {
+   "value": "전환 memory 세 가지를 ablation 했다(평균 과제 / 단계 성공률, %): invocation check 없음 47.3 / 68.9, handoff check 없음 30.4 / 64.6, lookahead scheduler 없음 37.7 / 68.0, 전체 시스템 63.5 / 82.9. verifier 자체의 정확도는 보고되지 않았다.",
+   "lines": [
+    505,
+    506,
+    507,
+    508
+   ]
+  },
+  "limitations": {
+   "value": null,
+   "lines": []
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2603.15169",
+  "short_name": "ForceVLA2",
+  "txt_file": "2026_Li_ForceVLA2_Unleashing_Hybrid_Force_Position_Control_with_Force.txt",
+  "setting": "autonomous_policy",
+  "human_input": {
+   "value": "실행 중에는 없다. 시연은 Flexiv 팔을 구동하는 힘 피드백 GELLO 조종 장치로 수집했다.",
+   "lines": [
+    415,
+    422,
+    436
+   ]
+  },
+  "robot": {
+   "value": "7-DoF Flexiv Rizon 4s 팔과 DH Robotics AG-95 adaptive gripper, 한 팔.",
+   "lines": [
+    428,
+    429
+   ]
+  },
+  "assist_content": {
+   "value": "pi0 기반의 end-to-end VLA 하나. action expert가 'Cross-Scale Mixture-of-Experts'(시각, 상태, 힘 expert를 gating network로 가중)를 쓰고, 하이브리드 힘-위치 행동(end-effector 자세 변화 + 예측한 6-D 접촉 힘)을 하위 작업 진행도 값과 함께 출력해서 접촉 중(누르기, 닦기, 탐색, 기어 끼우기) 폐루프 힘 조절을 한다.",
+   "contact_phase": "yes",
+   "lines": [
+    260,
+    299,
+    366,
+    368
+   ]
+  },
+  "precision": {
+   "value": "틈이나 허용 오차는 mm 단위로 언급 없음. 과제: 펌프 병 누르기, 꽃병 닦기, 보드 닦기, foam ball 속에 숨은 접시 꺼내기, 기어 조립(잡기, 정렬, 끼우기). 체결 부품은 없다.",
+   "lines": [
+    357,
+    358,
+    435,
+    436
+   ]
+  },
+  "selection": {
+   "who": "other",
+   "value": "과제마다 하위 작업의 순서 목록이 미리 정해져 있고 이산 state machine처럼 다룬다. 현재 하위 작업을 적은 텍스트 'force prompt'를 VLM에 넣으면 모델이 0과 1 사이의 전환 지표를 출력하고, 이것이 문턱을 넘으면 제어기가 다음 하위 작업으로 넘어가며 값을 초기화한다. action expert 안에서는 학습된 gating network가 token마다 시각 / 상태 / 힘 expert를 가중한다. 추론은 15 Hz, chunk 크기 30이다.",
+   "lines": [
+    235,
+    300,
+    372,
+    775
+   ]
+  },
+  "completion_check": {
+   "who": "learned_detector",
+   "value": "모델 자신이 예측하는 전환 지표이다(end-effector 방향 정렬, 목표까지 남은 거리, 접촉 힘으로 계산한 라벨로 학습). 문턱을 넘으면 하위 작업이 끝난다.",
+   "lines": [
+    371,
+    374,
+    383,
+    400
+   ]
+  },
+  "horizon": {
+   "value": "과제마다 주석을 단 하위 작업 3-5개로 나눈다(예: 기어: 잡기, 정렬, 끼우기).",
+   "lines": [
+    33,
+    424
+   ]
+  },
+  "skill_source": {
+   "value": "pi0 방식 VLA를 flow matching으로 BC 학습했다. ForceVLA2-Dataset(5개 과제에 걸친 teleoperation 궤적 1,000개, 약 500K timestep)으로 30,000 스텝 학습했고, 하위 작업 경계는 힘 신호로 오프라인에서 주석했다.",
+   "needs_object_model": false,
+   "lines": [
+    230,
+    439,
+    441,
+    774
+   ]
+  },
+  "sensing": {
+   "value": "RGB 카메라 세 개(고정 RealSense D455 둘, 손목 D435 하나), end-effector의 6-D 힘 센서(F/T sensor, 300 Hz), end-effector 자세.",
+   "needs_force_or_tactile": true,
+   "lines": [
+    430,
+    431,
+    432
+   ]
+  },
+  "downstream_policy": {
+   "value": "5개 과제에 걸친 궤적 1,000개(약 500K timestep)를 힘 피드백 GELLO teleoperation 인터페이스로 수집했다.",
+   "lines": [
+    436,
+    441
+   ]
+  },
+  "headline_numbers": {
+   "value": "실제 과제 5개, 과제당 20회 시도. 평균 성공률: ForceVLA2 66% 대 pi0 18%, pi0.5 31%, ForceVLA 35%, ACP 16%, 힘 입력을 단순하게 넣은 pi0 17%. 과제별(ForceVLA2 / pi0.5 / ForceVLA): 병 누르기 80 / 45 / 70, 꽃병 닦기 75 / 30 / 25, 보드 닦기 70 / 45 / 55, 접시 꺼내기 35 / 15 / 15, 기어 조립 70 / 20 / 10.",
+   "lines": [
+    486,
+    546,
+    548,
+    553
+   ]
+  },
+  "selection_evaluated": {
+   "value": "전환 정확도가 아니라 ablation으로만 평가했다. pi0에 force prompt(하위 작업 상태 입력)를 더하면 평균 성공률이 18%에서 27%로 오르고, 다중 모달 encoder를 더하면 40%, Cross-Scale MoE를 더하면 66%가 된다.",
+   "lines": [
+    559,
+    560,
+    561,
+    562
+   ]
+  },
+  "limitations": {
+   "value": null,
+   "lines": []
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2502.10090",
+  "short_name": "Manual2Skill",
+  "txt_file": "2025_Tie_Manual2Skill_Learning_to_Read_Manuals_and_Acquire_Robotic.txt",
+  "setting": "planning",
+  "human_input": {
+   "value": "teleoperation도 시연도 없다. 로봇이 설명서로 계획한다. 다만 실행 중에는 사람 전문가가 끼우기(연결) 동작을 직접 한다. 폐루프 끼우기는 향후 과제로 남겨 두었기 때문이다.",
+   "lines": [
+    357,
+    361,
+    363
+   ]
+  },
+  "robot": {
+   "value": "UFactory xArm6 팔 두 개(gripper 종류는 언급 없음)와 RealSense D435 카메라.",
+   "lines": [
+    598,
+    599
+   ]
+  },
+  "assist_content": {
+   "value": "하위 수준 실행은 휴리스틱 잡기(부품 모양에 따라 선택)와 RRT-Connect 충돌 없는 이동이다. 이것으로 각 부품을 추정한 목표 자세까지 옮기며, anchor 자세에서 FoundationPose + SAM으로 부품 자세를 다시 추정한다. 접촉 기술은 없고 끼우기는 사람이 한다.",
+   "contact_phase": "no",
+   "lines": [
+    324,
+    338,
+    343,
+    361
+   ]
+  },
+  "precision": {
+   "value": "조립 허용 오차는 mm 단위로 언급 없음. (자세 추정 지표는 Chamfer distance가 0.01 m 미만이면 부품이 제대로 놓인 것으로 센다.) 실제 IKEA 제품이며, 나사 조이기 같은 체결과 끼우기 자체는 자동화하지 않았다. 제외하고 사람이 한다.",
+   "lines": [
+    361,
+    447,
+    618,
+    620
+   ]
+  },
+  "selection": {
+   "who": "vlm_or_llm",
+   "value": "GPT-4o를 실행 전에 오프라인으로 단계마다 질의 한 번씩 쓴다. 1단계는 설명서 표지 스케치와 번호 라벨이 붙은 조립 전 장면 이미지를 받아 부품별 이름과 역할을 돌려준다. 2단계는 설명서 전체 페이지와 라벨 붙은 장면을 받아 설명서의 모든 step에 대해 관련된 부품과 부분 조립체를 돌려준다. 결과는 계층적 조립 그래프이며, 이를 순회하면 step 순서가 나온다. 실행 중에는 단계 인식이 없다.",
+   "lines": [
+    234,
+    255,
+    268,
+    272
+   ]
+  },
+  "completion_check": {
+   "who": "none",
+   "value": "설명되어 있지 않다. step은 그래프 순서를 따르고, 끼우기는 사람이 완료하며, 평가는 완료된 step만 센다.",
+   "lines": [
+    361,
+    363,
+    605
+   ]
+  },
+  "horizon": {
+   "value": "시뮬레이션: 부품 7개 미만의 IKEA-Manuals 제품. 실제: IKEA 제품 4개(FLISAT 스툴, VARIERA 선반, SUNDVIK 의자, KNAGGLIG 상자). 제품당 step 수는 본문에 언급 없음. VLM 계획 생성은 부품 약 6개까지 동작한다.",
+   "lines": [
+    426,
+    488,
+    507,
+    509
+   ]
+  },
+  "skill_source": {
+   "value": "손으로 설계했다. 휴리스틱 잡기와 RRT-Connect 계획이다. 학습된 부분은 zero-shot VLM(in-context prompt)과 합성 PartNet 데이터로 학습한 자세 추정 network(범주당 학습 샘플 12,000개)이다. 3D 부품이 필요하다. 모든 부품의 mesh를 스캔해 FoundationPose에 쓴다.",
+   "needs_object_model": true,
+   "lines": [
+    143,
+    321,
+    395,
+    1120
+   ]
+  },
+  "sensing": {
+   "value": "6-D 자세를 위한 RealSense D435 RGB-D 카메라와 스캔한 부품 mesh. 힘·촉각 센싱은 없다(저자들은 끼우기에는 필요할 것이라고 말한다).",
+   "needs_force_or_tactile": false,
+   "lines": [
+    355,
+    599,
+    1120,
+    1122
+   ]
+  },
+  "downstream_policy": {
+   "value": "시연은 없다. 계획은 설명서에서 나온다. 자세 추정기는 가구 범주당 합성 학습 샘플 12,000개와 테스트 샘플 5,200개를 쓴다.",
+   "lines": [
+    62,
+    395,
+    396
+   ]
+  },
+  "headline_numbers": {
+   "value": "시뮬레이션(물체 중심 계획, 로봇 없음): IKEA 제품 50개 중 29개를 조립(58%), baseline은 50개 중 15개. 실제 로봇, 제품당 10회 시도, step 평균 완료율: 60.0 / 80.0 / 68.0 / 85.0%(FLISAT / VARIERA / SUNDVIK / KNAGGLIG). 정답 자세를 쓰면 72.5 / 85.0 / 80.0 / 90.0%, Mean-Max Pool 변형은 52.5 / 61.7 / 40.0 / 70.0%다. 끼우기는 사람이 한다.",
+   "lines": [
+    492,
+    598,
+    600,
+    607
+   ]
+  },
+  "selection_evaluated": {
+   "value": "있다, VLM 계획에 대해: 생성된 조립 그래프가 정확히 일치하는 성공률을 IKEA-Manuals 제품 102개에서 부품 수별로 평가했다 - 78.6%(부품 2-4개), 55.6%(5-6개), 8.3%(7-8개), 0%(9개 이상), 평균 32.4%. baseline은 평균 SingleStep 10.8%, GeoCluster 3.9%. 다른 제품 세 개에서는 과제당 시도 다섯 번 모두에서 그래프가 맞았다.",
+   "lines": [
+    337,
+    338,
+    340,
+    663
+   ]
+  },
+  "limitations": {
+   "value": "주로 어떤 부품을 결합할지만 파악하고 설명서의 다른 세부 사항(잡기 표시, 커넥터 / 나사 위치)은 무시한다. 힘과 촉각 센싱이 필요한 체결(나사 조이기, 끼우기)은 자동화하지 않았다. VLM 계획 생성은 부품이 약 6개를 넘으면 나빠진다. 장애물이 있을 때 모션 계획이 실패하고 잡기 자세가 나쁘다.",
+   "lines": [
+    426,
+    588,
+    618,
+    673
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2410.21845",
+  "short_name": "HIL-SERL",
+  "txt_file": "2025_Luo_Precise_and_Dexterous_Robotic_Manipulation_via_Human_in.txt",
+  "setting": "autonomous_policy",
+  "human_input": {
+   "value": "실행 중에는 없다. 학습 중에는 사람이 SpaceMouse로 과제당 시연 20-30개를 주고, reward classifier용 긍정 / 부정 샘플을 모으며, 온라인 RL 중에 개입한다(교정 행동으로 제어를 넘겨받음). 정책이 좋아질수록 개입은 줄어든다.",
+   "lines": [
+    238,
+    458,
+    474,
+    487
+   ]
+  },
+  "robot": {
+   "value": "팔 모델은 본문에 언급 없음. 과제에 따라 한 팔 또는 두 팔이며, gripper는 이산적인 열기 / 닫기 / 유지 행동으로 구동한다. 접촉 과제에는 impedance control을 쓴다.",
+   "lines": [
+    352,
+    368,
+    506
+   ]
+  },
+  "assist_content": {
+   "value": "과제마다 비전 기반 RL 정책(사전 학습된 ResNet-10 feature + proprioception)이 reference-limited impedance 제어기에 줄 6-D Cartesian twist 목표를 출력하고, 별도의 DQN critic이 이산 gripper 행동을 출력한다. 동적인 두 과제에서는 feed-forward wrench를 출력한다. 각 정책이 접촉 단계를 직접 수행한다(RAM / SSD / USB 끼우기, panel 핀, 대시보드 핀, 벨트 꿰기).",
+   "contact_phase": "yes",
+   "lines": [
+    322,
+    352,
+    358,
+    512
+   ]
+  },
+  "precision": {
+   "value": "틈은 mm 단위로 언급 없음. 과제에는 RAM, SSD, USB 끼우기, 꽉 맞는 케이블 클립, 핀으로 결합하는 IKEA 선반 panel, 대시보드 핀, timing belt가 있다. 나사나 나사산 있는 체결 부품은 언급 없음.",
+   "lines": [
+    534,
+    536,
+    624,
+    648
+   ]
+  },
+  "selection": {
+   "who": "other",
+   "value": "하위 작업마다 따로 학습한 정책이 하나씩 있다. 다단계 과제(메인보드: 하위 작업 4개, IKEA 선반: 정책 3개)는 하위 작업 사이에 스크립트 동작을 넣어 고정된 순서로 실행한다. 온라인으로 고르는 것은 없다.",
+   "lines": [
+    628,
+    629,
+    660,
+    661
+   ]
+  },
+  "completion_check": {
+   "who": "learned_detector",
+   "value": "과제마다 이진 reward classifier(손목 및/또는 측면 카메라 이미지 -> 성공 또는 실패)가 teleoperation으로 모은 긍정 / 부정 샘플로 오프라인 학습되어 과제 완료와 sparse reward를 정의한다. 연결된 IKEA 실행에서는 하위 정책마다 시도를 최대 두 번 준다. 하위 정책 사이의 인계를 어떻게 켜는지는 자세히 나와 있지 않다.",
+   "lines": [
+    333,
+    514,
+    515,
+    664
+   ]
+  },
+  "horizon": {
+   "value": "메인보드 전체 조립: 하위 작업 4개를 연결(RAM 끼우기, SSD 조립, USB 잡아서 끼우기, 케이블 클립 고정). IKEA 선반: 정책 3개를 연결(양쪽 panel 둘, 그다음 윗 panel), 10회 시도.",
+   "lines": [
+    534,
+    628,
+    636,
+    665
+   ]
+  },
+  "skill_source": {
+   "value": "실제 환경 RL(RLPD, off-policy)을 시연 20-30개와 사람의 교정에서 시작했고, 과제당 학습 1-2.5시간이다(timing belt는 6 h로 적혀 있음). 과제마다 처음부터 학습한다.",
+   "needs_object_model": false,
+   "lines": [
+    25,
+    217,
+    487,
+    738
+   ]
+  },
+  "sensing": {
+   "value": "손목 및 측면 RGB 카메라, end-effector 자세와 twist, end-effector 힘 센서(F/T sensor; 접촉 조립 과제에서는 관측의 일부), gripper 상태.",
+   "needs_force_or_tactile": true,
+   "lines": [
+    508,
+    509,
+    1850
+   ]
+  },
+  "downstream_policy": {
+   "value": "과제당 SpaceMouse 시연 20-30개, classifier 샘플 긍정 약 200개와 부정 약 1,000개(수집에 약 5분), 그리고 1-2.5 h 온라인 학습 중의 개입.",
+   "lines": [
+    96,
+    474,
+    477,
+    487
+   ]
+  },
+  "headline_numbers": {
+   "value": "과제당 평가 100회 시도: HIL-SERL은 모든 과제에서 100%, 같은 사람 데이터를 쓴 HG-DAgger / BC는 평균 49.7%(예: RAM 끼우기 29%, USB 잡아서 끼우기 26%, IKEA 윗 panel 35%, 대시보드 41%, timing belt 2%). 평균 cycle time은 5.4 s 대 9.6 s. 연결된 IKEA 전체 조립은 10/10 대 1/10. 방법 비교에 쓴 세 과제에서, 시연과 교정이 없는 변형은 0%, 교정이 없는 변형은 평균 49%다.",
+   "lines": [
+    728,
+    735,
+    741,
+    752
+   ]
+  },
+  "selection_evaluated": {
+   "value": "단계 선택 구성 요소는 없다. 완료(reward) classifier는 평가 데이터에서 95% 넘는 정확도로 보고된다(과제별 95-99%).",
+   "lines": [
+    486,
+    1854,
+    2152
+   ]
+  },
+  "limitations": {
+   "value": "훨씬 긴 horizon으로 확장되는지는 불분명하다(저자들은 예를 들어 vision-language model로 하위 작업으로 자동 분할하는 것을 제안한다). 광범위한 randomisation도 없고 구조화되지 않은 환경에서의 일반화 시험도 없다. 과제마다 처음부터 학습한다.",
+   "lines": [
+    1232,
+    1236,
+    1240,
+    1241
+   ]
+  },
+  "code": {
+   "value": "https://hil-serl.github.io/ (the paper says videos and code are available at this project website)",
+   "lines": [
+    32
+   ]
+  }
+ },
+ {
+  "arxiv_id": "2407.16677",
+  "short_name": "ResiP",
+  "txt_file": "2024_Ankile_From_Imitation_to_Refinement_Residual_RL_for_Precise.txt",
+  "setting": "autonomous_policy",
+  "human_input": {
+   "value": "실행 중에는 없다. 과제당 시연 50개를 시뮬레이션에서 SpaceMouse로 teleoperation 했다(양팔 과제에는 DART teleoperation 시스템). 실제 로봇 비전 정책에는 실제 시연 10-40개를 더한다.",
+   "lines": [
+    135,
+    244,
+    247,
+    257
+   ]
+  },
+  "robot": {
+   "value": "7-DoF Franka Emika Panda와 평행 gripper, 한 팔, 10 Hz. 양팔 끼우기 과제는 Panda 두 대를 50 Hz로 쓴다(시뮬레이션).",
+   "lines": [
+    259,
+    261,
+    265
+   ]
+  },
+  "assist_content": {
+   "value": "PPO로 학습한 작은 residual MLP 정책이 고정된 Diffusion Policy가 만든 action chunk의 행동 하나하나에 보정을 더한다. 작은 옆 방향 조정을 하고, 부품이 정렬될 때까지 아래 방향 힘을 억제한다. 즉 끼우기와 그 밖의 정밀한 접촉 순간에 작동한다.",
+   "contact_phase": "yes",
+   "lines": [
+    195,
+    201,
+    209,
+    431
+   ]
+  },
+  "precision": {
+   "value": "Peg-in-hole(Factory, 시뮬레이션)의 틈은 0.2 mm이며 FurnitureBench 과제보다 25배 빡빡하다고 한다. FurnitureBench 과제는 나사산 결합을 그대로 둔다. 탁자 다리와 전구는 로봇이 나사로 조인다(대체하지 않음).",
+   "lines": [
+    78,
+    252,
+    1135
+   ]
+  },
+  "selection": {
+   "who": "always_on_single",
+   "value": "선택 없음. 과제마다 base 정책 하나와 residual 하나가 있고, residual은 긴 horizon 과제 전체의 모든 timestep에 적용한다.",
+   "lines": [
+    201,
+    209,
+    216
+   ]
+  },
+  "completion_check": {
+   "who": "none",
+   "value": "실행 중에는 없다. 정책이 end-to-end로 돈다. 완료는 부품 한 쌍이 조립된 상대 자세에 도달했을 때의 sparse reward로만 존재한다.",
+   "lines": [
+    124,
+    128,
+    249
+   ]
+  },
+  "horizon": {
+   "value": "최대 약 750-1000 스텝(10 Hz)의 과제. 다리 하나 조립은 실제 로봇에서 네 단계(corner, grasp, insert, screw)로 보고한다. lamp 과제에는 조립 보상이 둘 있다(전구 조이기, 갓 놓기).",
+   "lines": [
+    251,
+    254,
+    468
+   ]
+  },
+  "skill_source": {
+   "value": "residual은 병렬 시뮬레이션(Factory 충돌 모델을 쓴 IsaacGym)에서 sparse 보상으로 on-policy RL(PPO)로 학습하며, base는 시뮬레이션 시연 50개로 clone한 Diffusion Policy다. 그다음 렌더링한 합성 궤적 약 400개와 실제 시연 10-40개로 co-training 한 RGB 정책으로 distill 한다. 학습에는 CAD나 스캔 모델이 필요하지만 배포 때는 필요 없다.",
+   "needs_object_model": true,
+   "lines": [
+    102,
+    135,
+    243,
+    259
+   ]
+  },
+  "sensing": {
+   "value": "배포: end-effector 자세와 속도, gripper 폭, 고정된 정면 카메라와 손목 카메라(보정 없음)의 RGB. 시뮬레이션 teacher는 privileged 물체 자세를 쓴다. 힘·촉각 센싱은 없다.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    203,
+    226,
+    229,
+    233
+   ]
+  },
+  "downstream_policy": {
+   "value": "과제당 시뮬레이션 시연 50개(SpaceMouse, 양팔 과제는 DART). 실제 로봇은 실제 시연 10개 또는 40개와 렌더링한 합성 궤적 약 400개.",
+   "lines": [
+    135,
+    244,
+    257,
+    259
+   ]
+  },
+  "headline_numbers": {
+   "value": "시뮬레이션, 1024 에피소드, 시연 50개, ResiP 대 Diffusion Policy 성공률(%): one-leg 98 대 54(낮은 randomness)와 76 대 26(중간), round table 94 대 12, lamp 97 대 7, mug-rack 88 대 26, peg-in-hole 99 대 5, 양팔 끼우기 93 대 33. 실제 one-leg, 10회 시도, 실제 시연 40개: 시뮬레이션 co-training 시 5/10과 6/10 완료(표의 두 열 'Part'와 'Obs'), 실제만 쓰면 2/10과 3/10. 'Part' 열의 단계별: corner 10/10, grasp 9/10, insert 6/10, screw 5/10.",
+   "lines": [
+    276,
+    284,
+    286,
+    474
+   ]
+  },
+  "selection_evaluated": {
+   "value": "해당 없음. 선택이나 단계 인식 구성 요소가 없다. (관련 ablation: 모든 timestep을 보정하면 one-leg에서 98%이고, residual이 chunk 전체를 한 번에 보정하면 92%이다.)",
+   "lines": [
+    506,
+    507
+   ]
+  },
+  "limitations": {
+   "value": "큰 규모의 행동은 base 정책에 의존하므로 초기 장면 randomness가 매우 크면 어려워한다. 확장 연구는 사람 시연이 아니라 RL expert의 데이터를 썼다. 비전 sim-to-real은 여전히 어렵고, teacher-student distillation과 sim-to-real 변화에서 격차가 생긴다.",
+   "lines": [
+    574,
+    578,
+    584,
+    617
+   ]
+  },
+  "code": {
+   "value": "https://residual-assembly.github.io/ (the paper says videos, code and data are there)",
+   "lines": [
+    67,
+    1279
+   ]
+  }
+ }
+]

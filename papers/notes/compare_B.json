@@ -1,0 +1,1533 @@
+[
+ {
+  "arxiv_id": "2603.17016",
+  "short_name": "Residual Copilot",
+  "txt_file": "2026_Sha_Efficient_and_Reliable_Teleoperation_through_Real_to_Sim.txt",
+  "setting": [
+   "teleop_assist",
+   "assisted_data_collection"
+  ],
+  "human_input": {
+   "value": "GELLO leader arm; its joint angles are converted by forward kinematics into a task-space end-effector pose target plus a gripper command (7-DoF task space, streamed at 15 Hz).",
+   "lines": [
+    407,
+    408,
+    834,
+    837
+   ]
+  },
+  "robot": {
+   "value": "UFactory xArm 7 (7-DoF) with the standard xArm parallel gripper; single arm on a tabletop.",
+   "lines": [
+    407,
+    826,
+    829
+   ]
+  },
+  "assist_content": {
+   "value": "A residual RL policy adds a small corrective delta (position, rotation, gripper) to the human's Cartesian command, executed under admittance control. It finishes the insertion once the part is near the hole, applies small rotational corrections at contact for gear meshing, stabilises orientation and amplifies rotation while regulating contact force for nut threading, and centres the pre-grasp pose for the peg.",
+   "contact_phase": "yes",
+   "lines": [
+    193,
+    449,
+    456,
+    1038
+   ]
+  },
+  "precision": {
+   "value": "NIST board #1 parts with radial clearance < 1 mm (gear meshing, M32 nut threading, 8 mm-long peg insertion); the simulated success test is position error < 2.5 mm.",
+   "lines": [
+    391,
+    396,
+    399,
+    920
+   ]
+  },
+  "selection": {
+   "who": "always_on_single",
+   "value": "One residual copilot per task (task-specific success reward), active at every control step. No switching and no explicit intent inference: intent is taken implicitly from the pilot command, and the user keeps the timing of grasping and the task sequencing.",
+   "lines": [
+    187,
+    219,
+    464,
+    1007
+   ]
+  },
+  "completion_check": {
+   "who": "human",
+   "value": "The operator sequences the task (e.g. decides when to grasp) and the experimenter calls stop when a trial ends in success or failure. Only the simulation reward uses a pose / rotation threshold for success.",
+   "lines": [
+    465,
+    917,
+    1059
+   ]
+  },
+  "horizon": {
+   "value": "Stages are not counted by the authors. Longest task: nut threading = pick up the nut and tighten it onto the bolt by at least 180 deg, done as three 60 deg turns. Gear meshing = pick up, insert on shaft, mesh.",
+   "lines": [
+    393,
+    396,
+    398
+   ]
+  },
+  "skill_source": {
+   "value": "Model-free RL (PPO) in simulation (Isaac Lab Factory gear and peg environments plus an SDF-collision M32 nut-bolt task), driven by a kNN human surrogate built from < 5 min of real teleoperation; deployed zero-shot on the real robot.",
+   "needs_object_model": true,
+   "lines": [
+    93,
+    113,
+    388,
+    389
+   ]
+  },
+  "sensing": {
+   "value": "Wrist force-torque sensor (admittance control), one external RealSense D455 RGB-D camera with FoundationPose object-pose estimation (15 Hz), robot proprioception.",
+   "needs_force_or_tactile": true,
+   "lines": [
+    386,
+    387,
+    409,
+    828
+   ]
+  },
+  "downstream_policy": {
+   "value": "Yes (gear meshing, vision-based Diffusion Policy, 20 rollouts each). Matched attempts: 18/20 grasp and 11/20 insert with copilot data vs 7/20 and 1/20 with plain teleoperation data. Matched number of successes: 19/20 and 9/20 vs 6/20 and 0/20.",
+   "lines": [
+    512,
+    513,
+    521,
+    522
+   ]
+  },
+  "headline_numbers": {
+   "value": "User study with 16 participants (12 novices on gear and peg, 4 experienced on nut). Mean success as read from the Fig. 3 labels: gear meshing 0.93 with copilot vs 0.69 teleoperation (0.68 for the Residual-BC baseline); nut threading 0.80 vs 0.50; peg insertion 0.80 vs 0.72.",
+   "lines": [
+    267,
+    300,
+    332,
+    392
+   ]
+  },
+  "selection_evaluated": {
+   "value": "No selection or intent-recognition component exists (intent is implicit), so nothing of that kind is measured. The ablations concern the human-surrogate model used in training (kNN vs BC / expert / noisy pilots).",
+   "lines": [
+    187,
+    498,
+    508
+   ]
+  },
+  "limitations": {
+   "value": "Assumes the user behaves the same with assistance as during the initial data collection; in practice users adapt once a copilot is present, adding distribution shift (co-adaptation is not modelled).",
+   "lines": [
+    529,
+    530,
+    584,
+    585
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2503.12287",
+  "short_name": "SharedAssembly",
+  "txt_file": "2025_Wu_SharedAssembly_A_Data_Collection_Approach_via_Shared_Tele.txt",
+  "setting": [
+   "assisted_data_collection",
+   "teleop_assist"
+  ],
+  "human_input": {
+   "value": "A leader robot arm identical to the follower, held by the operator; leader joint velocity is sent as the follower's desired velocity and the follower's contact force is fed back to the leader (bilateral position-force teleoperation).",
+   "lines": [
+    78,
+    123,
+    127,
+    324
+   ]
+  },
+  "robot": {
+   "value": "Two Franka Emika Panda arms, one leader and one follower (a single task arm); end-effector type not stated (it carries the peg).",
+   "lines": [
+    324,
+    325
+   ]
+  },
+  "assist_content": {
+   "value": "Leader side: a soft virtual fixture keeps the end-effector axis aligned with the assembly axis (it constrains the two off-axis rotations) during the whole task. Follower side: a sinusoidal feed-forward wrench (wiggle) in those two rotations is switched on during insertion when the lateral contact force is large. The operator keeps translation along, and rotation about, the assembly axis.",
+   "contact_phase": "yes",
+   "lines": [
+    173,
+    184,
+    268,
+    286
+   ]
+  },
+  "precision": {
+   "value": "Peg-in-hole clearances of 0.25, 0.13, 0.07, 0.10, 0.10 and 0.02 mm; the tightest is 0.02 mm (task F, 20 mm cylinder peg in an aluminium hole).",
+   "lines": [
+    220,
+    222,
+    225
+   ]
+  },
+  "selection": {
+   "who": "other",
+   "value": "Force-threshold rule: the follower's autonomy level is 1 when the measured contact force in the end-effector xy plane exceeds a preset threshold, else 0, which turns the single wiggle skill on and off. The leader-side fixture is always on and the assembly axis is preset (vertical). The overview figure names a skill library and a state-understanding module, but only this one skill and rule are described.",
+   "lines": [
+    156,
+    247,
+    268,
+    287
+   ]
+  },
+  "completion_check": {
+   "who": "none",
+   "value": "No completion detector is described. The wiggle stops when the force condition no longer holds; a trial counts as failed after 60 s or a safety violation. The two stages (move-to-contact, guided insertion) are used only to split the timing analysis.",
+   "lines": [
+    247,
+    338,
+    341,
+    344
+   ]
+  },
+  "horizon": {
+   "value": "2 stages in one peg-in-hole task: move-to-contact, then guided insertion.",
+   "lines": [
+    341,
+    342,
+    344
+   ]
+  },
+  "skill_source": {
+   "value": "Hand-designed: a virtual-fixture controller plus a sinusoidal wiggle feed-forward taken from assembly practice; amplitude, frequency, force threshold and assembly axis are preset. No learning.",
+   "needs_object_model": false,
+   "lines": [
+    268,
+    272,
+    283,
+    290
+   ]
+  },
+  "sensing": {
+   "value": "Measured external wrench / joint torque on the follower arm, used for the skill trigger and for force feedback (sensor type not stated); two RealSense D435i cameras give the operator stereo views.",
+   "needs_force_or_tactile": true,
+   "lines": [
+    164,
+    272,
+    288,
+    333
+   ]
+  },
+  "downstream_policy": {
+   "value": "Not done: no policy is trained. Only collection success rate, time and an efficiency metric (success rate per minute of task time) are reported.",
+   "lines": [
+    296,
+    381,
+    385
+   ]
+  },
+  "headline_numbers": {
+   "value": "29 participants (8 expert, 10 intermediate, 11 novice), 6 tasks, 3 repetitions per method. Mean success: unilateral 67.4%, bilateral 91.0%, SharedAssembly 97.0%. Task C (0.07 mm): 48.2 / 66.7 / 94.1%. Task F (0.02 mm): 48.1 / 90.4 / 94.1%.",
+   "lines": [
+    299,
+    319,
+    401,
+    403
+   ]
+  },
+  "selection_evaluated": {
+   "value": "No. The force-threshold trigger is not evaluated on its own; only the whole system is compared with unilateral and bilateral teleoperation.",
+   "lines": [
+    291,
+    338,
+    342
+   ]
+  },
+  "limitations": {
+   "value": "There is no limitations section. Time delay is not considered; only peg-in-hole was tested; adaptive autonomy allocation and other contact-rich tasks are left to future work.",
+   "lines": [
+    211,
+    464,
+    466
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2603.14068",
+  "short_name": "Stiffness Copilot",
+  "txt_file": "2026_Wang_Stiffness_Copilot_An_Impedance_Policy_for_Contact_Rich.txt",
+  "setting": "teleop_assist",
+  "human_input": {
+   "value": "The operator's hand pose is tracked by an OptiTrack motion-capture system (120 Hz) and the 6D hand pose is mapped to end-effector pose commands; a foot pedal acts as a clutch.",
+   "lines": [
+    275,
+    277,
+    282
+   ]
+  },
+  "robot": {
+   "value": "Franka Research 3 arm, single arm; end-effector type not stated (it grasps a sponge, a gear-shaped pin and a door handle).",
+   "lines": [
+    262,
+    266,
+    277
+   ]
+  },
+  "assist_content": {
+   "value": "A vision policy sets the translational stiffness matrix (direction-dependent, eigenvalues scaled to 300-3000 N/m) of the task-space impedance controller online, while the operator commands the pose. Examples: stiff while picking up the pin and compliant during insertion; compliant normal to the wiped surface.",
+   "contact_phase": "yes",
+   "lines": [
+    173,
+    247,
+    363,
+    364
+   ]
+  },
+  "precision": {
+   "value": "0.3 mm clearance for a 10-tooth gear-shaped pin peg-in-hole; the other tasks are vase wiping and cabinet door opening.",
+   "lines": [
+    266,
+    267
+   ]
+  },
+  "selection": {
+   "who": "always_on_single",
+   "value": "One policy for all three tasks, run at 90 Hz on the wrist-camera image. There is no explicit phase classifier or switching: the stiffness output changes continuously with what the image shows (contact geometry and task phase).",
+   "lines": [
+    48,
+    271,
+    275
+   ]
+  },
+  "completion_check": {
+   "who": "none",
+   "value": "No stage or completion mechanism. Trials end on success, emergency stop, or the 60 s limit.",
+   "lines": [
+    449,
+    462,
+    463
+   ]
+  },
+  "horizon": {
+   "value": "Not counted. Peg-in-hole is pick up, then insert (two situations shown); wiping and door opening are single-phase tasks.",
+   "lines": [
+    266,
+    364,
+    365
+   ]
+  },
+  "skill_source": {
+   "value": "Supervised regression (frozen DINOv3-small features plus a small MLP) on stiffness labels computed from privileged contact forces in a custom simulator, from 16 simulated demonstrations per task given by one author; transferred zero-shot from simulated to real wrist images.",
+   "needs_object_model": true,
+   "lines": [
+    55,
+    259,
+    284,
+    285
+   ]
+  },
+  "sensing": {
+   "value": "The policy input is only a wrist RGB camera (RealSense D405). A wrist force-torque sensor records contact forces for the evaluation, and OptiTrack tracks the operator's hand.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    441,
+    443,
+    460,
+    485
+   ]
+  },
+  "downstream_policy": {
+   "value": "Not done; only teleoperation is evaluated (use inside autonomous policies is mentioned as future work).",
+   "lines": [
+    288,
+    496
+   ]
+  },
+  "headline_numbers": {
+   "value": "18 participants, 3 trials per task and condition (constant low 300 N/m / copilot / constant high 3000 N/m). Success: vase wiping 0.76 / 0.87 / 0.24; peg-in-hole 0.67 / 0.81 / 0.70 (not significant); door opening 0.83 / 0.70 / 0.31. Peg-in-hole peak force 49.0 / 33.4 / 80.6 N and time 35.4 / 24.2 / 22.0 s.",
+   "lines": [
+    426,
+    429,
+    433,
+    474
+   ]
+  },
+  "selection_evaluated": {
+   "value": "No. The predicted stiffness (and the task phase it implies) is shown only qualitatively as example ellipsoids per situation; no accuracy figure or ablation.",
+   "lines": [
+    358,
+    361,
+    363
+   ]
+  },
+  "limitations": {
+   "value": "Only translational stiffness is adapted; wrist-camera-only input can miss occluded contact constraints (no force or tactile feedback after contact); trained for quasi-static contact; no test on unseen objects or tasks.",
+   "lines": [
+    481,
+    485,
+    491,
+    499
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2610.17161",
+  "short_name": "FOMO-Dex",
+  "txt_file": "2026_Yuan_Force_Modulated_Dexterity_Unified_Compliance_for_Contact_Rich.txt",
+  "setting": [
+   "teleop_assist",
+   "assisted_data_collection"
+  ],
+  "human_input": {
+   "value": "A Sharpa Avatar glove tracks the operator's finger motion and an HTC Vive Tracker on the glove tracks the hand pose; together they give a nominal Cartesian end-effector pose plus finger-joint targets.",
+   "lines": [
+    189,
+    190,
+    193
+   ]
+  },
+  "robot": {
+   "value": "7-DoF Tianji Marvin arm with a 22-DoF Sharpa Wave multi-finger hand; single arm.",
+   "lines": [
+    187
+   ]
+  },
+  "assist_content": {
+   "value": "Force-feedback admittance corrections are added to the nominal arm / finger command only along hand-chosen task or contact directions; the other directions keep the operator's command. Three forms: fingertip retreat above a load limit (card picking), lateral and normal tool compliance (knife cutting), and fingertip force regulation toward a grip-level target while the commanded rotation is kept (nut turning, screwdriving).",
+   "contact_phase": "yes",
+   "lines": [
+    203,
+    205,
+    336,
+    351
+   ]
+  },
+  "precision": {
+   "value": "Not stated (no clearances given). Tasks: card picking, paper cutting, bolt-nut turning, screwdriving; force limits are 3.0-3.5 N.",
+   "lines": [
+    25,
+    282
+   ]
+  },
+  "selection": {
+   "who": "always_on_single",
+   "value": "One hand-specified controller configuration per task (interaction directions, force targets or limits), fixed for the whole task. Inside it, contact-dependent modulation is switched on and off by force thresholds, and admittance states are reset when a contact is made or lost. Inferring the directions online is left to future work.",
+   "lines": [
+    262,
+    277,
+    323,
+    674
+   ]
+  },
+  "completion_check": {
+   "who": "none",
+   "value": "No stage or completion detector; the operator drives the task. The turning tasks are run as 60 s capped episodes scored in turns.",
+   "lines": [
+    607,
+    616
+   ]
+  },
+  "horizon": {
+   "value": "No multi-stage task: each task is one skill (pick a card, cut along a path, turn a nut, turn a screw). The card-picking policy is scored as reach / retrieve / lift.",
+   "lines": [
+    429,
+    474,
+    478,
+    630
+   ]
+  },
+  "skill_source": {
+   "value": "Hand-designed task-frame admittance controller with per-task settings; explicitly without a learned compliance or residual model.",
+   "needs_object_model": false,
+   "lines": [
+    140,
+    155,
+    156,
+    323
+   ]
+  },
+  "sensing": {
+   "value": "Six-axis wrist force-torque sensor, fingertip tactile sensing and finger joint-torque measurements; a head ZED camera is used for the learned policy.",
+   "needs_force_or_tactile": true,
+   "lines": [
+    136,
+    188,
+    189,
+    358
+   ]
+  },
+  "downstream_policy": {
+   "value": "Yes: diffusion-policy BC with 50 demos per task and controller. Card-picking lift success (18 trials): 67% when trained on force-modulated actions, 56% with stiff-controller data, 0% when trained on raw commands with modulation applied at test time. Turns per episode (10 trials): bolt-nut 60.8 vs 24.5 with stiff data; screwdriving 6.3 vs 0.6.",
+   "lines": [
+    624,
+    631,
+    632,
+    633
+   ]
+  },
+  "headline_numbers": {
+   "value": "Teleoperation, 50 trials: card-picking success 93.8% vs 90.9% stiff (37.5% with isotropic compliance); screwdriving 34.7 vs 4.2 turns per episode and 0.28 vs 1.00 slips; bolt-nut 20.3 vs 23.7 turns (stiff is higher). User study with 4 participants, successful data per hour after 10 min practice: card 29.3 vs 24.3 min/h, bolt-nut 50.2 vs 30.3, screwdriving 30.7 vs 12.4.",
+   "lines": [
+    388,
+    399,
+    586,
+    615
+   ]
+  },
+  "selection_evaluated": {
+   "value": "No stage or intent component. The closest test is direction-selective vs isotropic (naive) compliance with the same gains: card picking 93.8% vs 37.5% success; screwdriving 34.7 vs 14.6 turns.",
+   "lines": [
+    388,
+    399,
+    411,
+    412
+   ]
+  },
+  "limitations": {
+   "value": "There is no limitations section. Interaction directions and force targets are set by hand per task (online inference is future work), contact estimation is not uncertainty-aware, and few tasks and objects were tested. In bolt-nut turning it completes fewer turns than stiff control.",
+   "lines": [
+    552,
+    554,
+    674,
+    675
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2602.01092",
+  "short_name": "Failure-Aware Bimanual",
+  "txt_file": "2026_Zhou_Failure_Aware_Bimanual_Teleoperation_via_Conservative_Value_Guided.txt",
+  "setting": "teleop_assist",
+  "human_input": {
+   "value": "Two custom 3D-printed leader arms that mirror the xArm 7 kinematics; the operator's joint-velocity commands drive the followers, and a foot pedal is used to confirm actions.",
+   "lines": [
+    286,
+    530,
+    531,
+    535
+   ]
+  },
+  "robot": {
+   "value": "Two UFACTORY xArm 7 follower arms (bimanual); a Robotiq 2F-85 two-finger gripper for the basic tasks and a 16-DoF five-finger hand for the fine-grained tasks.",
+   "lines": [
+    526,
+    527,
+    539,
+    543
+   ]
+  },
+  "assist_content": {
+   "value": "A conservative success score (CQL critic) learned from offline teleoperation data sets how strongly to assist, and a learned actor gives a corrective motion direction. Both are rendered as joint-space impedance torques on the leader arms (haptic guidance), so risky motions feel resistive; commands are not overridden. It runs during contact as well but is not contact-specific: the authors note the actor does not enforce contact constraints.",
+   "contact_phase": "partial",
+   "lines": [
+    32,
+    415,
+    474,
+    701
+   ]
+  },
+  "precision": {
+   "value": "Not stated. Daily-life tasks: towel folding, pen picking with cap removal, water pouring, box opening, cup handover, bowl-lid removal, spoon grasping, scooping salt / rice / soybeans.",
+   "lines": [
+    472,
+    491,
+    498,
+    515
+   ]
+  },
+  "selection": {
+   "who": "always_on_single",
+   "value": "One critic / actor pair trained on 500 trajectories covering all 10 tasks, always running. Assistance strength is a continuous function of the success score (zero when the score is above a threshold); there is no discrete autonomy switching and the actor encodes no explicit task goal.",
+   "lines": [
+    129,
+    174,
+    359,
+    534
+   ]
+  },
+  "completion_check": {
+   "who": "human",
+   "value": "Not automated. The operator confirms actions with a foot pedal; episodes end on task completion, an explicit failure indication or timeout, and trajectories are labelled success / failure afterwards.",
+   "lines": [
+    225,
+    306,
+    307,
+    536
+   ]
+  },
+  "horizon": {
+   "value": "About 3 sequential steps inside one evaluated task (pen picking: take the pen from the holder, pull off the cap, place it; bowl opening: remove three lids; box opening: open lid, take out tape measure, measure). The scooping tasks build on earlier tasks but are scored separately.",
+   "lines": [
+    493,
+    501,
+    511,
+    515
+   ]
+  },
+  "skill_source": {
+   "value": "Offline RL (Conservative Q-Learning critic with an auxiliary short-horizon failure head, plus a guidance actor) on 500 real bilateral-teleoperation trajectories with success / failure labels, from experts and novices.",
+   "needs_object_model": false,
+   "lines": [
+    27,
+    305,
+    354,
+    534
+   ]
+  },
+  "sensing": {
+   "value": "Leader-follower joint velocities and RGB from five cameras (front, left, right, two wrist). The system also relays environment forces on the followers to the leader arms; how those forces are sensed is not stated.",
+   "needs_force_or_tactile": null,
+   "lines": [
+    209,
+    288,
+    290,
+    684
+   ]
+  },
+  "downstream_policy": {
+   "value": "Not done; data collection is named as a motivation, but no policy is trained.",
+   "lines": [
+    139,
+    140
+   ]
+  },
+  "headline_numbers": {
+   "value": "40 trials per task and method. Proposed method: 38-40 successes out of 40 on all ten tasks (average >= 98%) vs about 80% for FACTR / GELLO / VR, and about 25% shorter completion time. Example: towel folding 39/40 in 157 s vs FACTR 35/40 in 198 s and GELLO 32/40 in 179 s. The number of operators for the assisted condition is not stated.",
+   "lines": [
+    520,
+    557,
+    560,
+    702
+   ]
+  },
+  "selection_evaluated": {
+   "value": "No. The critic's failure / out-of-distribution detection is not measured on its own (no accuracy, no ablation); only a qualitative value trace for two tasks is shown.",
+   "lines": [
+    660,
+    661,
+    708
+   ]
+  },
+  "limitations": {
+   "value": "The guidance actor does not enforce contact constraints, so its suggestions can conflict with the contact state and cause local oscillation or inconsistent haptic feedback; failure awareness is limited to what the offline data covers and may degrade when end-effector geometry or materials change.",
+   "lines": [
+    699,
+    701,
+    705,
+    708
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2407.00299",
+  "short_name": "Human-Agent Joint Learning",
+  "txt_file": "2025_Luo_Human_Agent_Joint_Learning_for_Efficient_Robot_Manipulation.txt",
+  "setting": [
+   "assisted_data_collection",
+   "teleop_assist"
+  ],
+  "human_input": {
+   "value": "Bare hand, vision-based: off-the-shelf 3D hand-pose estimation from a camera (Leap Motion / RGB-D in the real setup) gives hand keypoints, which inverse kinematics turns into robot actions from the change of pose. With the gripper arm, the wrist position drives the end-effector position and opening / closing the hand drives grasp / release. Sigma.7 and Quest 3 VR are also reported to work.",
+   "lines": [
+    165,
+    169,
+    606,
+    647
+   ]
+  },
+  "robot": {
+   "value": "Simulation (Isaac Gym): a floating Shadow Hand (arm removed) and a parallel gripper. Real: one Flexiv Rizon4 arm with a gripper.",
+   "lines": [
+    510,
+    512,
+    600
+   ]
+  },
+  "assist_content": {
+   "value": "Diffusion-policy assistant: the human action is noised forward by k diffusion steps and then denoised conditioned on the state; the control ratio k/K sets how much the agent overrides the human (0 = pure teleoperation, 1 = full autonomy). It smooths and corrects imprecise hand commands, e.g. keeping grasps stable. It is active during grasping and tool use, but without force sensing or a mm-level target.",
+   "contact_phase": "partial",
+   "lines": [
+    162,
+    171,
+    279,
+    308
+   ]
+  },
+  "precision": {
+   "value": "Not stated. Pick-and-place, door / drawer opening, cube pushing and hammering a nail (simulation); pot pick-and-place, drawer opening, cube pushing (real).",
+   "lines": [
+    255,
+    261,
+    340,
+    343
+   ]
+  },
+  "selection": {
+   "who": "always_on_single",
+   "value": "One task-specific assistive agent per task, always in the loop. Only the control ratio varies: set by the user, or computed from the cosine alignment between the previous human action and the shared action. Stage changes inside a task are prompted by the operator's own trigger action.",
+   "lines": [
+    235,
+    236,
+    259,
+    677
+   ]
+  },
+  "completion_check": {
+   "who": "human",
+   "value": "The operator: in multi-stage tasks (e.g. pick up the hammer, then hit the nail) the operator gives a trigger action that moves the agent to the next sub-stage. No automatic check is described.",
+   "lines": [
+    257,
+    259,
+    260
+   ]
+  },
+  "horizon": {
+   "value": "3 phases (door opening: reach the latch, twist it, pull); tool use has 2 (pick up hammer, drive nail). All six tasks are called multi-stage.",
+   "lines": [
+    255,
+    261,
+    702,
+    703
+   ]
+  },
+  "skill_source": {
+   "value": "Behaviour cloning with a DDPM diffusion model on teleoperated demos, bootstrapped: first human-only data (e.g. 10 episodes), then fine-tuning with data collected under shared control.",
+   "needs_object_model": false,
+   "lines": [
+    104,
+    189,
+    197,
+    300
+   ]
+  },
+  "sensing": {
+   "value": "Cameras only: a hand-pose camera for the operator; in the real setup two RealSense D435i cameras (wrist and side) give the agent RGB images plus the end-effector pose. Simulation uses hand and object states. No force or tactile sensing.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    601,
+    606,
+    657,
+    665
+   ]
+  },
+  "downstream_policy": {
+   "value": "Yes. Simulation, same total of 40 episodes, human-only vs 10 human + 30 shared-control: Diffusion Policy 0.73 vs 0.76 (pick-place), 0.77 vs 0.78 (door), 0.88 vs 0.89 (tool use), i.e. comparable. Real robot (successes out of 20, human-only vs mixed): BC 13 vs 14, 18 vs 19, 15 vs 15; DP 11 vs 12, 16 vs 12, 15 vs 13. The human-only data came from skilled operators.",
+   "lines": [
+    282,
+    332,
+    333,
+    587
+   ]
+  },
+  "headline_numbers": {
+   "value": "Simulation user study, 10 operators, 3 min per mode, dexterous hand, group 1: collection success with vs without assistance 87.0 vs 51.5% (pick-place), 87.1 vs 62.5% (door), 66.5 vs 42.4% (tool use); speed 320 vs 176 samples per hour (pick-place). Real pick-and-place, 4 volunteers: success 0.79 vs 0.70, speed 151 vs 121 samples per hour.",
+   "lines": [
+    219,
+    266,
+    267,
+    346
+   ]
+  },
+  "selection_evaluated": {
+   "value": "Not as a recognition metric. Success versus control ratio is plotted with a BC-simulated operator, and human-agent action alignment is plotted per phase and ratio (figures only, no numbers in the text). At full autonomy the agent reaches 0.76 / 0.78 / 0.89 success.",
+   "lines": [
+    286,
+    305,
+    325,
+    704
+   ]
+  },
+  "limitations": {
+   "value": "The assistant is task-specific; it cannot handle tasks with multiple subtasks or dynamically changing targets, which would need the control ratio to change along the sequence. Language conditioning and a learnable control ratio for long-horizon tasks are left to future work.",
+   "lines": [
+    677,
+    679,
+    683,
+    686
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2610.25006",
+  "short_name": "MR semi-autonomous telemanipulation",
+  "txt_file": "2026_Duan_Scalable_Intuitive_Mixed_Reality_Based_Semi_Autonomous_Robotic.txt",
+  "setting": [
+   "assisted_data_collection",
+   "teleop_assist"
+  ],
+  "human_input": {
+   "value": "Apple Vision Pro hand tracking (bare hands): wrist poses map to the two end-effector Cartesian poses and the thumb-index distance to gripper opening. In the assisted mode, pinch-and-drag gestures give small translation / rotation increments that are added to the replayed trajectory.",
+   "lines": [
+    150,
+    160,
+    217,
+    229
+   ]
+  },
+  "robot": {
+   "value": "Two UR5e 6-DoF arms, each with a parallel-jaw gripper and a wrist RGB-D camera; bimanual.",
+   "lines": [
+    108,
+    110
+   ]
+  },
+  "assist_content": {
+   "value": "Two modes. Hybrid: the robot grasps both objects autonomously (FoundationPose pose estimate plus path planning), then the operator teleoperates the insertion. Trajectory Execution Control: after the autonomous grasp the robot replays an insertion trajectory taken from one expert demonstration; the operator's hand increments are added, replay pauses on input and resumes after 2 s without input. The replay covers the insertion but is open-loop (no force feedback); the fine alignment comes from the human.",
+   "contact_phase": "partial",
+   "lines": [
+    141,
+    209,
+    215,
+    218
+   ]
+  },
+  "precision": {
+   "value": "1 mm tolerance: bimanual insertion of a connector into an enclosure.",
+   "lines": [
+    280
+   ]
+  },
+  "selection": {
+   "who": "other",
+   "value": "Fixed script, no recognition: the autonomous grasp always comes first, then either teleoperation or trajectory replay depending on the collection mode in use (the operator may use replay from the second episode on).",
+   "lines": [
+    211,
+    214,
+    226,
+    227
+   ]
+  },
+  "completion_check": {
+   "who": "other",
+   "value": "The hand-over after the grasp is scripted (how grasp completion is detected is not described). During replay, a threshold on hand displacement pauses the motion and a 2 s timer resumes it; the operator starts and stops recording with virtual buttons.",
+   "lines": [
+    141,
+    147,
+    211,
+    227
+   ]
+  },
+  "horizon": {
+   "value": "2 stages: grasp both objects, then insert the connector into the enclosure.",
+   "lines": [
+    278,
+    279,
+    331
+   ]
+  },
+  "skill_source": {
+   "value": "Hand-built pipeline: FoundationPose plus vision-based path planning for grasping, and one expert demonstration as the insertion template. No learning in the assist itself. Whether object models are given to the pose estimator is not stated.",
+   "needs_object_model": null,
+   "lines": [
+    209,
+    210,
+    216,
+    220
+   ]
+  },
+  "sensing": {
+   "value": "Three RealSense D435i RGB-D cameras (two wrist, one calibrated global) and the headset's hand tracking. No force / torque sensing (named as a limitation).",
+   "needs_force_or_tactile": false,
+   "lines": [
+    110,
+    111,
+    376,
+    378
+   ]
+  },
+  "downstream_policy": {
+   "value": "Yes: ACT trained on 30 successful demos per mode, 30 rollouts each. Overall success: plain teleoperation data 1/30 (0.03), hybrid 20/30 (0.67), trajectory-replay mode 23/30 (0.77); insertion-only success 0.06 / 0.74 / 0.88. In the two assisted modes the scripted pipeline does the grasp at test time and ACT does only the insertion.",
+   "lines": [
+    259,
+    279,
+    347,
+    349
+   ]
+  },
+  "headline_numbers": {
+   "value": "Data collection until 30 successes: plain teleoperation 30/38 trials (0.78 overall; insertion success 0.81; 35.5 s), hybrid 30/39 (0.77; 0.91; 36.5 s), trajectory replay 30/35 (0.86; 1.00; 41.3 s). The number of operators is not stated.",
+   "lines": [
+    337,
+    338,
+    339
+   ]
+  },
+  "selection_evaluated": {
+   "value": "Not applicable: nothing is selected automatically. Only the three collection modes are compared.",
+   "lines": [
+    256,
+    257
+   ]
+  },
+  "limitations": {
+   "value": "No force feedback, so contact states during insertion cannot be sensed or reacted to; demonstrations were collected only with objects facing up (flipped or swapped objects untested); few demonstrations.",
+   "lines": [
+    376,
+    377,
+    384,
+    388
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2509.10416",
+  "short_name": "TASC",
+  "txt_file": "2025_Fu_TASC_Task_Aware_Shared_Control_for_Relational_Telemanipulation.txt",
+  "setting": "teleop_assist",
+  "human_input": {
+   "value": "Keyboard (simulation) or joystick (real robot): end-effector translation commands, optional rotation commands, and gripper open / close. Intent is inferred from this motion input only.",
+   "lines": [
+    199,
+    200,
+    314,
+    372
+   ]
+  },
+  "robot": {
+   "value": "Franka Research 3, single arm, with a gripper (type not stated).",
+   "lines": [
+    289,
+    315
+   ]
+  },
+  "assist_content": {
+   "value": "Rotation-only assistance blended with the user's translation. While reaching: rotate toward the grasp pose (from a pretrained grasp planner) that needs the least rotation. After the grasp: rotate the held object to satisfy axis-alignment constraints with the inferred target object, computed from VLM-predicted constraints. It supplies a target orientation, not the contact motion itself.",
+   "contact_phase": "no",
+   "lines": [
+    206,
+    219,
+    230,
+    487
+   ]
+  },
+  "precision": {
+   "value": "Not stated. Placing, inserting a marker or tube into a mug, striking a peg with a hammer, drawer opening and similar everyday tasks.",
+   "lines": [
+    306,
+    307,
+    387,
+    388
+   ]
+  },
+  "selection": {
+   "who": "other",
+   "value": "Hybrid. A VLM (Qwen-VL) reads an RGB image and returns object names and object-action-object triplets (the interaction graph); later it is shown axis-overlaid object images and returns axis-alignment constraints. Which object / relation is active is chosen online by a recursive Bayesian belief (MaxEnt IOC) over the user's translation, restricted to candidates from the graph. The stage (grasp vs interaction) follows the grasp state. How often the VLM is called is not stated; its latency is listed as a limitation.",
+   "lines": [
+    204,
+    218,
+    229,
+    290
+   ]
+  },
+  "completion_check": {
+   "who": "other",
+   "value": "Assistance changes from grasping to object interaction after a successful grasp; how that is detected is not described. Nothing checks that the interaction or the task is finished; the user decides.",
+   "lines": [
+    223,
+    241
+   ]
+  },
+  "horizon": {
+   "value": "2 stages per task (grasp, then object interaction). The scale task places two fruits (two grasp-place cycles); longer sequences with a remote control and a kettle are shown only qualitatively.",
+   "lines": [
+    241,
+    386,
+    462,
+    464
+   ]
+  },
+  "skill_source": {
+   "value": "No task training: optimisation-based shared control plus off-the-shelf models (Qwen-VL, GroundedSAM, a pretrained grasp planner), used zero-shot without prior object or task knowledge.",
+   "needs_object_model": false,
+   "lines": [
+    214,
+    229,
+    290,
+    311
+   ]
+  },
+  "sensing": {
+   "value": "One calibrated top-down RGB-D camera (RealSense L515 on the real robot).",
+   "needs_force_or_tactile": false,
+   "lines": [
+    310,
+    383
+   ]
+  },
+  "downstream_policy": {
+   "value": "Not done; teleoperation only.",
+   "lines": [
+    300,
+    378
+   ]
+  },
+  "headline_numbers": {
+   "value": "Simulation, 10 novices (time in s / number of inputs): marker-mug 54.7 / 95.6 with TASC vs 99.9 / 228.3 teleoperation; hammer-peg 72.1 / 186.7 vs 112.9 / 338.6; banana-plate 66.4 / 116.6 vs 54.7 / 135.4 (slower). Real robot, 10 novices: insert-tube success 0.9 vs 0.6 (65.5 vs 78.3 s); scale-fruits 0.9 vs 0.9; open-drawer 1.0 vs 0.8.",
+   "lines": [
+    279,
+    282,
+    436,
+    438
+   ]
+  },
+  "selection_evaluated": {
+   "value": "Partly. Ablation without the interaction graph: marker-mug 124.5 s vs 54.7 s and banana-plate 91.0 s vs 66.4 s. The goal belief over time is shown for one trial (earlier and more stable convergence, no accuracy number). Graph construction was tested with 3 / 6 / 10 objects, 10 trials each (success rates only in a figure; 88.9% of object pairs pruned at 10 objects). The real user study used correctly inferred graphs.",
+   "lines": [
+    281,
+    356,
+    368,
+    392
+   ]
+  },
+  "limitations": {
+   "value": "VLM reasoning adds latency and is occasionally unstable, so real-time robustness is open; limited to prehensile tasks with rigid-object axis alignment; it gives a target pose, not an interaction trajectory.",
+   "lines": [
+    481,
+    484,
+    486,
+    487
+   ]
+  },
+  "code": {
+   "value": "https://github.com/fitz0401/tasc",
+   "lines": [
+    27,
+    28
+   ]
+  }
+ },
+ {
+  "arxiv_id": "2606.23147",
+  "short_name": "Assistron",
+  "txt_file": "2026_Song_Assistron_Bayesian_Shared_Autonomy_with_Off_the_shelf.txt",
+  "setting": "teleop_assist",
+  "human_input": {
+   "value": "Spoken commands (transcribed by Whisper into the VLA prompt) plus a joystick; the joystick command is mapped by inverse kinematics to joint velocities and is used during intervention.",
+   "lines": [
+    55,
+    88,
+    179,
+    180
+   ]
+  },
+  "robot": {
+   "value": "Arm model not stated; one arm with a gripper and a wrist camera, driven by a pi0.5 checkpoint fine-tuned on DROID (8 executed action dimensions).",
+   "lines": [
+    152,
+    173,
+    373,
+    375
+   ]
+  },
+  "assist_content": {
+   "value": "A frozen VLA (pi0.5) performs reaching and transport autonomously from the spoken instruction. Around interaction moments the VLA's gripper action is suspended and control passes to a shared policy in which the user's joystick command steers the VLA's flow-matching action generation as posterior guidance; the user performs the grasp or release. In the contact phase the precision comes from the human; the model supplies only a motion prior.",
+   "contact_phase": "partial",
+   "lines": [
+    53,
+    172,
+    174,
+    197
+   ]
+  },
+  "precision": {
+   "value": "Not stated. Daily tasks: open a drawer, place a grape / avocado, insert a marker pen and a toothpaste tube into cups.",
+   "lines": [
+    308,
+    310,
+    311
+   ]
+  },
+  "selection": {
+   "who": "learned_classifier",
+   "value": "The switch between autonomous and assisted mode is automatic: a ResNet-18 detector on the wrist-camera image outputs an interaction probability, and intervention is requested when it exceeds a threshold (0.5) and the VLA predicts a gripper-state change; the user can also intervene manually at any time. The sub-task itself is chosen by the user's spoken instruction to the VLA (camera images + prompt). Shared-control update rate is 15 Hz with real-time chunking (8 Hz synchronous).",
+   "lines": [
+    152,
+    168,
+    180,
+    231
+   ]
+  },
+  "completion_check": {
+   "who": "human",
+   "value": "The human: once the user has completed the grasp or release and stops giving input, authority returns to the VLA. The next sub-task starts when the user speaks a new instruction; there is no automatic completion check.",
+   "lines": [
+    174,
+    175,
+    263,
+    435
+   ]
+  },
+  "horizon": {
+   "value": "5 sub-tasks in one scene-recovery run (open drawer, grape into drawer, avocado into box, marker into cup, toothpaste into cup).",
+   "lines": [
+    308,
+    309,
+    311
+   ]
+  },
+  "skill_source": {
+   "value": "Off-the-shelf pretrained VLA (pi0.5), frozen, with no fine-tuning or retraining by the authors; plus a small interaction detector trained on more than 12k wrist-camera frames whose labels are taken automatically from the 2 s before each gripper-state change.",
+   "needs_object_model": false,
+   "lines": [
+    47,
+    82,
+    414,
+    418
+   ]
+  },
+  "sensing": {
+   "value": "Robot cameras including a wrist camera, a microphone, and a joystick (with haptic notification). No force or tactile sensing.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    87,
+    152,
+    178
+   ]
+  },
+  "downstream_policy": {
+   "value": "Not done.",
+   "lines": [
+    238,
+    245,
+    248
+   ]
+  },
+  "headline_numbers": {
+   "value": "17 novice participants, 5-sub-task scene recovery (7 min limit). Partial success: VLA alone 13.7% (always timed out), Assistron 91.3%, direct joystick 96.3%. Time 324.5 s vs 305.9 s for the joystick. The user was active 56.5% of the time (41.7% joystick, 14.8% voice).",
+   "lines": [
+    311,
+    314,
+    317,
+    319
+   ]
+  },
+  "selection_evaluated": {
+   "value": "Yes, for the interaction detector alone: 81.2% test accuracy and 84.5% average precision on a wrist-camera dataset of more than 12k frames. Automatic vs manual-only triggering is not compared.",
+   "lines": [
+    414,
+    420,
+    421
+   ]
+  },
+  "limitations": {
+   "value": "Bounded by the frozen VLA: semantic errors (wrong instruction grounding, moving to irrelevant regions) cannot be fixed by local intervention; it assumes user corrections lie within the VLA's action distribution; only able-bodied novices were tested.",
+   "lines": [
+    431,
+    435,
+    438,
+    449
+   ]
+  },
+  "code": {
+   "value": "https://github.com/mousecpn/Assistron.git",
+   "lines": [
+    34,
+    35
+   ]
+  }
+ },
+ {
+  "arxiv_id": "2606.15568",
+  "short_name": "SAPS",
+  "txt_file": "2026_Zhou_SAPS_Shared_Autonomy_for_Policy_Steering_by_Blending.txt",
+  "setting": "teleop_assist",
+  "human_input": {
+   "value": "Gamepad / joystick (an Xbox Adaptive Controller in the case study): 6-DoF end-effector translation and rotation commands plus a gripper toggle.",
+   "lines": [
+    276,
+    279,
+    354,
+    668
+   ]
+  },
+  "robot": {
+   "value": "Franka Emika Panda arm with a gripper, single arm (also simulated Franka arms in LIBERO / CALVIN).",
+   "lines": [
+    347,
+    544,
+    545,
+    562
+   ]
+  },
+  "assist_content": {
+   "value": "A pretrained VLA (pi0.5) proposes actions; SAPS blends its final action with the human command through a weight: full takeover when the human moves, a fixed 50/50 blend, or a sigmoid of the cosine similarity between the two actions. The policy runs alone when the human is idle, and gripper toggles by the user are latched. It works at the action level throughout the task with no contact-specific element (the authors note it uses no contact estimate).",
+   "contact_phase": "partial",
+   "lines": [
+    285,
+    297,
+    316,
+    329
+   ]
+  },
+  "precision": {
+   "value": "Not stated. Cups onto plates, objects into drawers, cup stacking, taking a pen out of a cup, marker pick-and-place, drawer closing, cabinet opening.",
+   "lines": [
+    361,
+    367,
+    549,
+    553
+   ]
+  },
+  "selection": {
+   "who": "always_on_single",
+   "value": "One language-prompted pretrained VLA (pi0.5; third-person and wrist RGB, proprioception, prompt) is always the assistant, replanning at 2 Hz on hardware (3 Hz in LIBERO, 6 Hz in CALVIN). At each control step a fixed rule sets the blend weight from the human input magnitude (threshold 1e-3) or from cosine agreement. No intent inference or task-progress estimate.",
+   "lines": [
+    233,
+    258,
+    287,
+    317
+   ]
+  },
+  "completion_check": {
+   "who": "none",
+   "value": "None in the method (it has no task-progress estimate). Success is judged by the benchmark evaluators and timeouts (30 s LIBERO, 50 s hardware, 12 s CALVIN).",
+   "lines": [
+    312,
+    319,
+    577,
+    687
+   ]
+  },
+  "horizon": {
+   "value": "Chains of 5 sub-tasks (CALVIN long-horizon setting).",
+   "lines": [
+    563
+   ]
+  },
+  "skill_source": {
+   "value": "Pretrained pi0.5 VLA fine-tuned on LIBERO, CALVIN and DROID (plus a released diffusion policy for CALVIN); SAPS itself needs no retraining or extra model.",
+   "needs_object_model": false,
+   "lines": [
+    20,
+    253,
+    254,
+    257
+   ]
+  },
+  "sensing": {
+   "value": "Third-person and wrist RGB cameras plus robot proprioception.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    259,
+    260
+   ]
+  },
+  "downstream_policy": {
+   "value": "Not done.",
+   "lines": [
+    293,
+    430
+   ]
+  },
+  "headline_numbers": {
+   "value": "User study (14 people in simulation, 13 on hardware; 3 repetitions per task and method). Hardware success: full autonomy 8.3%, teleoperation 34.5%, cosine 67.2%, blending 64.3%, takeover 77.4%, with human input about 43-45% of the time. Simulation: 8.3 / 44.0 / 75.0 / 44.0 / 65.5%. CALVIN 5-sub-task chains (n=30): sub-task success 94.85% with cosine vs 91.27% for the VLA alone; all five completed in 76.67% vs 63.33%; human input on 13.7% of steps.",
+   "lines": [
+    344,
+    348,
+    350,
+    586
+   ]
+  },
+  "selection_evaluated": {
+   "value": "Only the three arbitration rules are compared (hardware success 77.4 / 64.3 / 67.2% for takeover / blending / cosine; simulation 65.5 / 44.0 / 75.0%). There is no intent or stage recognition to evaluate.",
+   "lines": [
+    344,
+    348,
+    417
+   ]
+  },
+  "limitations": {
+   "value": "Needs a human at test time, so results depend on operator timing, skill and interface; with no task-progress, intent, uncertainty, contact or safety estimate it can fail when the policy is confidently wrong; blending under partial disagreement can push objects into obstacles; limited tasks, operators and embodiments.",
+   "lines": [
+    684,
+    687,
+    692,
+    700
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2607.17323",
+  "short_name": "From Perception to Assistance",
+  "txt_file": "2026_Silva_From_Perception_to_Assistance_Open_Vocabulary_Shared_Autonomy.txt",
+  "setting": "teleop_assist",
+  "human_input": {
+   "value": "Bare hand and arm seen by one RGB-D camera (ZED 2i), with no wearables or calibration: MediaPipe body / hand landmarks give the right-wrist position (scaled to an end-effector position reference), the palm normal (gripper roll), open-palm / closed-fist gestures (gripper) and finger-count gestures (mode). The target object is named by a free-form text prompt.",
+   "lines": [
+    116,
+    190,
+    237,
+    249
+   ]
+  },
+  "robot": {
+   "value": "Boston Dynamics Spot quadruped with the 6-DoF Spot Arm and its jaw gripper; single arm; base kept stationary.",
+   "lines": [
+    361,
+    362,
+    368
+   ]
+  },
+  "assist_content": {
+   "value": "(1) Collision-aware MPC (cuRobo MPPI, 50 Hz) tracks every command against an online volumetric map. (2) An attractive potential field pulls the operator's position reference toward the VLM-grounded grasp point when within 0.4 m. (3) On a gesture, the robot completes the approach itself and Spot's grasp service closes the grasp. Assistance covers approach, alignment and grasp; contact steps such as turning the valve are done by the operator.",
+   "contact_phase": "no",
+   "lines": [
+    305,
+    343,
+    354,
+    400
+   ]
+  },
+  "precision": {
+   "value": "No clearance stated. Interface position RMSE is 59 mm against motion capture; map voxels are 5 cm. Tasks: quarter-turn of a wheel valve and pick-and-place of a power drill.",
+   "lines": [
+    265,
+    404,
+    420,
+    441
+   ]
+  },
+  "selection": {
+   "who": "human_trigger",
+   "value": "The operator chooses by gesture: one finger = shared control, two fingers = autonomous approach / grasp, started with a closed fist. The potential field engages by a distance rule. The VLM (Qwen3-VL) does not pick the mode: it receives the gripper-camera image and the text prompt and returns a bounding box and candidate grasp points; it runs on demand (operator trigger or new prompt), about 2.2 s per call, with SAM 2 tracking at 2-2.5 Hz in between.",
+   "lines": [
+    238,
+    247,
+    253,
+    257
+   ]
+  },
+  "completion_check": {
+   "who": "human",
+   "value": "The operator decides when to hand off, when to take back control and when to release. Inside autonomous mode, reaching alignment with the grasp frame triggers the grasp service. No automatic task-completion check.",
+   "lines": [
+    353,
+    383,
+    385,
+    400
+   ]
+  },
+  "horizon": {
+   "value": "3 steps after grounding the target: approach, grasp, quarter-turn (valve); grasp, transport, release (drill).",
+   "lines": [
+    420,
+    421,
+    442,
+    444
+   ]
+  },
+  "skill_source": {
+   "value": "Hand-designed controller (potential field plus sampling MPC) combined with off-the-shelf models (Qwen3-VL, SAM 2, MediaPipe, nvblox) and Spot's built-in grasp service; no task training.",
+   "needs_object_model": false,
+   "lines": [
+    151,
+    153,
+    305,
+    401
+   ]
+  },
+  "sensing": {
+   "value": "One RGB-D camera on the operator; on the robot, the gripper camera and two body cameras with stereo depth. Motion capture is used only for the accuracy test. No force or tactile sensing.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    116,
+    252,
+    264,
+    391
+   ]
+  },
+  "downstream_policy": {
+   "value": "Not done.",
+   "lines": [
+    369
+   ]
+  },
+  "headline_numbers": {
+   "value": "5 trials per condition, one operator (repeated by a second user). Valve: plain teleoperation 0/5, with collision avoidance only 2/5, with potential field only 3/5, both 5/5, autonomous 4/5. Drill pick-and-place: 1/5, 2/5, 4/5, 5/5, 4/5. The arm stayed at least 18 cm from obstacles when commanded 6 cm into them.",
+   "lines": [
+    428,
+    484,
+    487,
+    489
+   ]
+  },
+  "selection_evaluated": {
+   "value": "No number for mode selection or gesture recognition. The text only states that the VLM grounding localised the target in every trial and gives its latency (2.2 s median).",
+   "lines": [
+    257,
+    465,
+    466
+   ]
+  },
+  "limitations": {
+   "value": "Only two operators, no external interface baseline, no workload measures; the grounded target is a single grasp point without manipulation axes; autonomous grasps failed once per task because of depth errors.",
+   "lines": [
+    462,
+    521,
+    523,
+    527
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ },
+ {
+  "arxiv_id": "2604.09462",
+  "short_name": "Adaptor",
+  "txt_file": "2026_Liu_Adaptor_Advancing_Assistive_Teleoperation_with_Few_Shot_Learning.txt",
+  "setting": "teleop_assist",
+  "human_input": {
+   "value": "Head-mounted display with handheld controllers; controller poses are mapped by inverse kinematics to robot joint commands. For Adaptor the operator gives a short, possibly partial, coarse trajectory that is used as the intent.",
+   "lines": [
+    313,
+    314,
+    368,
+    370
+   ]
+  },
+  "robot": {
+   "value": "Bimanual: simulated ALOHA (two 6-DoF ViperX arms), AgileX PIPER (two 6-DoF arms), Realman (two 7-DoF arms). End-effector type not stated (gripper status is part of the state; 14- / 16-dim action spaces).",
+   "lines": [
+    157,
+    351,
+    356,
+    363
+   ]
+  },
+  "assist_content": {
+   "value": "A VLA (pi0-based: pretrained VLM and flow-matching action expert, plus a new Intention Expert) takes the operator's coarse trajectory as intent and then generates the robot actions itself: one short demonstration followed by autonomous execution, with no real-time intervention during that phase. The policy carries out contact steps (peg insertion, uncapping) on its own but has no contact-specific mechanism.",
+   "contact_phase": "partial",
+   "lines": [
+    220,
+    300,
+    441,
+    454
+   ]
+  },
+  "precision": {
+   "value": "Not stated. Bimanual peg insertion and cube transfer (simulation), pen uncapping, shirt folding, pen organization, cube stacking.",
+   "lines": [
+    353,
+    359,
+    365
+   ]
+  },
+  "selection": {
+   "who": "other",
+   "value": "No discrete skill or stage selection: a single end-to-end policy. A latent intent is inferred by the Intention Expert (a Gemma-style decoder) from the keyframed human trajectory fused with features of a pretrained VLM (SigLIP + Gemma; camera images and language instruction), and it conditions the action expert. How often it runs is not stated.",
+   "lines": [
+    220,
+    231,
+    284,
+    295
+   ]
+  },
+  "completion_check": {
+   "who": "none",
+   "value": "Not described. The operator's demonstration may stop early and the policy then executes on its own; a trial succeeds if finished within a fixed time limit. Sub-task boundaries are used only to pick keyframes.",
+   "lines": [
+    215,
+    324,
+    369,
+    441
+   ]
+  },
+  "horizon": {
+   "value": "Not counted. Single bimanual tasks; the keyframe example lists reach, grasp, release; pen organization and cube stacking repeat grasp-and-place cycles.",
+   "lines": [
+    215,
+    216,
+    365,
+    366
+   ]
+  },
+  "skill_source": {
+   "value": "Behaviour cloning with conditional flow matching on expert teleoperation trajectories augmented by noise perturbation and keyframe extraction; LoRA fine-tuning of a pretrained VLA (pi0) with a fully trained Intention Expert. The number of demonstrations is not stated.",
+   "needs_object_model": false,
+   "lines": [
+    181,
+    311,
+    314,
+    318
+   ]
+  },
+  "sensing": {
+   "value": "RGB cameras (wrist and base views; one base camera in simulation) plus proprioception. No force or tactile sensing.",
+   "needs_force_or_tactile": false,
+   "lines": [
+    153,
+    352,
+    357,
+    363
+   ]
+  },
+  "downstream_policy": {
+   "value": "Not done (the assistant itself is the policy).",
+   "lines": [
+    335
+   ]
+  },
+  "headline_numbers": {
+   "value": "11 participants, 30 trials per task and method. Success, Adaptor vs full teleoperation vs HAJL: simulated insertion 67.25 / 33.27 / 41.83%; PIPER pen uncapping 89.36 / 45.09 / 60.75%; shirt folding 76.10 / 38.00 / 47.24%. Human input time for insertion 17.92 s vs 38.77 s (autonomous execution time excluded). Operators with 30 min practice: 83.21 / 38.43 / 48.76%.",
+   "lines": [
+    333,
+    410,
+    414,
+    432
+   ]
+  },
+  "selection_evaluated": {
+   "value": "No intent-recognition accuracy. Indirect evidence: spread of success across operator experience levels (SD 5.69 vs 22.08 for teleoperation and 19.20 for HAJL), and ablations of noise level and keyframe density showing an inverted-U trend (figure only, simulation).",
+   "lines": [
+    434,
+    506,
+    523
+   ]
+  },
+  "limitations": {
+   "value": "Intent recognition still fails when operator behaviour differs strongly from the demonstrator's (e.g. untrained novices); no real-time intervention during autonomous execution, which lowers perceived safety.",
+   "lines": [
+    441,
+    508,
+    510,
+    513
+   ]
+  },
+  "code": {
+   "value": null,
+   "lines": []
+  }
+ }
+]
